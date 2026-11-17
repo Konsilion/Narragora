@@ -11,9 +11,9 @@
 .md-typeset p {
   margin-block: 1em;
 }
-/* Largeur de colonne de lecture maîtrisée, confort de site éditorial */
+/* Largeur de site pleine : la grille centrale s'étend presque tout l'écran */
 .md-grid {
-  max-width: 52rem;
+  max-width: 90%;
 }
 .md-typeset h1 {
   font-weight: 700;
@@ -28,6 +28,13 @@
 .md-typeset h3 {
   font-weight: 600;
   letter-spacing: -0.01em;
+}
+
+/* ---------- Header ---------- */
+/* Pas de lien de dépôt dans le header : le site est local, le repo GitHub
+   n'est qu'un backup (repo_url reste nécessaire pour le bouton Zed). */
+.md-header__source {
+  display: none;
 }
 
 /* ---------- Boutons pilules ---------- */
@@ -65,11 +72,15 @@
   color: var(--md-default-fg-color--medium, inherit);
 }
 /* Forcer la couleur accent sur la barre de citation (le variant modern
-   redéfine blockquote avec une spécificité supérieure) */
-.md-typeset blockquote,
-.md-typeset blockquote > p,
+   redéfinie blockquote avec une spécificité supérieure).
+   Sélecteur sur le bloc SEULEMENT : borderer aussi le paragraphe intérieur
+   (blockquote > p) affichait une deuxième barre décalée. */
 .md-content blockquote {
   border-left: 3px solid var(--md-accent-fg-color, #673ab7) !important;
+}
+/* Le padding du variant modern (.6rem) est un peu court pour une barre de 3px */
+.md-content blockquote {
+  padding-left: 1.2em !important;
 }
 
 /* ---------- Admonitions ---------- */

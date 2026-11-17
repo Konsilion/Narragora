@@ -1,3 +1,9 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
 # kNOW-HOW +4°C : Dispositif d'enquête SNA
 
 > **Partager une base de connaissance commune sur les réseaux d'acteurs d'un territoire, pour diagnostiquer, comprendre et agir sur ces réseaux.**

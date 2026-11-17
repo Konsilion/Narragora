@@ -6,7 +6,6 @@ extra_css:
   - stylesheets/extra.css
 
 repo_url: https://github.com/Konsilion/know-how-docs
-repo_name: Konsilion/know-how-docs
 edit_uri: zed://file///home/bremonni/Bureau/Ontologie%20SNA/Documentation/docs/
 
 theme:
