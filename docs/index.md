@@ -6,34 +6,42 @@ hide:
 
 # kNOW-HOW +4°C
 
-> **Partager une base de connaissance commune sur les réseaux d'acteurs d'un territoire, pour diagnostiquer, comprendre et agir sur ces réseaux.**
+> **Partager une base de connaissance commune sur les réseaux d'actants d'un territoire, pour diagnostiquer, comprendre et agir sur ces réseaux.**
 
 [Explorer le dispositif](dispositif/presentation.md){ .md-button .md-button--primary }
 [Installer mon poste](installation/prerequis.md){ .md-button }
 
-**kNOW-HOW +4°C** est un dispositif de recherche qui couple l'analyse de réseaux sociaux (SNA), la théorie de l'acteur-réseau (ANT), les narratives et la gestion de la connaissance culturelle par l'ontologie CIDOC CRM, le tout orchestré par des agents IA encadrés par des humains.
+Cette documentation présente un dispositif de recherche qui couple l'analyse de réseaux sociaux (SNA), la théorie de l'acteur-réseau (ANT), les narratives et la gestion de la connaissance culturelle par l'ontologie CIDOC CRM.
 
-## Pour qui ?
+Ce dispositif a trois objectifs : 
+
+1. Caractériser les récits actuels,
+2. Enregistrer de nouveaux récits,
+3. Analyse la structure du réseau (SNA),
+4. Identifier les concernements,
+5. Accompagner la stratégie d'engagement pour un dialogue "science-société".
+
+## Les usages du dispositif
 
 <div class="grid cards" markdown>
 
--   :material-account-search: **Chercheurs et enquêteurs**
+-   :material-account-search: **Enquêtes**
 
     ---
 
-    Participent aux vagues d'enquête et peuplent la base de connaissance commune.
+    Participent académique et/ou non-académique menent des vagues d'enquête autour de leurs concernements par le biais de récit et de leurs narrations.
 
--   :material-account-group: **Animateurs d'atelier**
-
-    ---
-
-    Accompagnent des usagers dans la contribution à la connaissance autour d'une thématique.
-
--   :material-wrench: **Ingénieurs d'étude**
+-   :material-account-group: **Analyses & Développement**
 
     ---
 
-    Installent et maintiennent le dispositif technique.
+    En fur et à mesure des enquêtes, il doit être possible d'analyser la structure du réseau et d'expertiser le processus même du dispositif.
+
+-   :material-wrench: **Evenement**
+
+    ---
+
+    Le but finale de ce dispositif est d'aider au dimensionnement d'événements participatifs sur objectif de négociation des savoirs (co-production) par la mise en récit.
 
 </div>
 
