@@ -62,7 +62,7 @@ Cette page sert d'aide-mémoire : pour chaque outil du dispositif, à quoi il se
 
 **Quand.** Entre les sessions et entre les vagues, en continu, de façon transparente.
 
-**Usage.** Aucune intervention : le service auto-hébergé tourne en tâche de fond. Voir [l'organisation](../dispositif/organisation.md).
+**Usage.** Aucune intervention : le service auto-hébergé tourne en tâche de fond. Voir [la logique système](../dispositif/logique-systeme.md).
 
 ## ontology_population.py
 

@@ -37,7 +37,7 @@ Concrètement, le dispositif produit :
 
     1. **Tout est sourcé.** Aucune affirmation ne figure dans la base sans renvoyer à un fragment d'inscription (passage de document, plage d'un enregistrement).
     2. **Tout est situé dans un récit.** Un énoncé n'est jamais neutre : c'est toujours quelqu'un qui raconte, dans un ordre choisi, à propos d'événements.
-    3. **L'humain reste dans la boucle.** Les agents IA proposent (requêtes, entités, relations) ; l'enquêteur corrige et valide. Voir [l'organisation du dispositif](organisation.md).
+    3. **L'humain reste dans la boucle.** Les agents IA proposent (requêtes, entités, relations) ; l'enquêteur corrige et valide. Voir [la logique système](logique-systeme.md).
 
 ---
 
