@@ -1,11 +1,19 @@
 /* kNOW-HOW +4°C — raffinement visuel (variant modern)
    Mécanisme officiel : https://zensical.org/docs/customization/#additional-css */
 
-/* ---------- Typographie ---------- */
-/* Titres plus affirmés et resserrés, comme sur les sites commerciaux modernes */
+/* ---------- Lisibilité ---------- */
+/* Corps de texte un peu plus grand pour une lecture confortable,
+   interligne généreux, paragraphes aérés */
 .md-typeset {
-  --md-typeset-font-size: 1rem;
+  font-size: 0.85rem;
   line-height: 1.75;
+}
+.md-typeset p {
+  margin-block: 1em;
+}
+/* Largeur de colonne de lecture maîtrisée, confort de site éditorial */
+.md-grid {
+  max-width: 52rem;
 }
 .md-typeset h1 {
   font-weight: 700;
@@ -46,28 +54,6 @@
   transform: translateY(-3px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
   border-color: var(--md-primary-fg-color--transparent, rgba(103, 58, 183, 0.4));
-}
-
-/* ---------- Halo radial en haut de page ---------- */
-/* Signature visuelle du design Zensical : une lueur douce derrière le titre */
-.md-content__inner {
-  position: relative;
-}
-.md-content__inner::before {
-  content: "";
-  position: absolute;
-  top: -4rem;
-  left: 50%;
-  width: min(60rem, 120%);
-  height: 16rem;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    ellipse at 50% 0%,
-    rgba(103, 58, 183, 0.16),
-    transparent 70%
-  );
-  pointer-events: none;
-  z-index: -1;
 }
 
 /* ---------- Citations ---------- */

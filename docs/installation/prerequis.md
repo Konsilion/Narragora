@@ -14,8 +14,8 @@ Avant d'installer le dispositif, vérifiez que vous disposez des éléments suiv
 ## À installer sur votre machine
 
 - **Python 3.10+** et **pip** (via Miniconda recommandé)
-- **Hermes Agent** — voir la [page dédiée](hermes.md)
-- **Crawl4ai** — installé à la demande de l'agent, voir [services](services.md)
+- **Hermes Agent**, voir la [page dédiée](hermes.md)
+- **Crawl4ai**, installé à la demande de l'agent, voir [services](services.md)
 
 ## Clés d'accès à récupérer auprès de l'équipe
 

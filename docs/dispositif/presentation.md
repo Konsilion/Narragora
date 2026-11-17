@@ -2,7 +2,7 @@
 
 ## À quoi répond le dispositif ?
 
-Les controverses territoriales — adaptation au changement climatique, gestion de l'eau, aménagement — mobilisent une multitude d'acteurs : collectivités, associations, chercheurs, entreprises, habitants. Chacun produit de l'information (rapports, comptes rendus, articles, cartes), mais cette information reste **dispersée, hétérogène et rarement reliée**. Il n'existe pas de mémoire commune des événements, des acteurs et de leurs positions.
+Les controverses territoriales (adaptation au changement climatique, gestion de l'eau, aménagement) mobilisent une multitude d'acteurs : collectivités, associations, chercheurs, entreprises, habitants. Chacun produit de l'information (rapports, comptes rendus, articles, cartes), mais cette information reste **dispersée, hétérogène et rarement reliée**. Il n'existe pas de mémoire commune des événements, des acteurs et de leurs positions.
 
 Le dispositif kNOW-HOW +4°C répond à ce problème en construisant une **base de connaissance commune** : un graphe de connaissances interrogeable, peuplé collectivement, où chaque affirmation est sourcée et située dans un récit.
 
@@ -23,7 +23,7 @@ Centralité de degré, d'intermédiarité (brokerage), position périphérique o
 
 ## Le rendu opérationnel : network weaving
 
-Le diagnostic n'est pas une fin en soi. Il sert à **concevoir des interventions science-société** pour agir sur le réseau — ce qu'on appelle le *network weaving*[^weaving] : connecter délibérément des acteurs ou des clusters qui gagneraient à collaborer, identifier les intermédiaires à renforcer, faire circuler des inscriptions entre des mondes qui s'ignorent.
+Le diagnostic n'est pas une fin en soi. Il sert à **concevoir des interventions science-société** pour agir sur le réseau, ce qu'on appelle le *network weaving*[^weaving] : connecter délibérément des acteurs ou des clusters qui gagneraient à collaborer, identifier les intermédiaires à renforcer, faire circuler des inscriptions entre des mondes qui s'ignorent.
 
 Concrètement, le dispositif produit :
 

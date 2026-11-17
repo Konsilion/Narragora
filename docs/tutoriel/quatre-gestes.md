@@ -32,7 +32,7 @@ Relis ton énoncé et repère chaque mention. Pour chacune, demande : *quel type
 Chaque proposition se rattache à un événement. Pose les quatre questions :
 
 - *Qu'est-ce que l'événement a produit ?* (documents, annonces, décisions)
-- *Qui était là — et en quel rôle ?* (acteur + rôle : organisateur, scribe, expert...)
+- *Qui était là, et en quel rôle ?* (acteur + rôle : organisateur, scribe, expert...)
 - *Qu'ont-ils fait comme activité ?*
 - *Quels effets ces activités ont-ils eus ?* (chaîne causale vers d'autres événements)
 

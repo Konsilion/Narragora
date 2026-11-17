@@ -5,8 +5,8 @@
 /* Corps de texte un peu plus grand pour une lecture confortable,
    interligne généreux, paragraphes aérés */
 .md-typeset {
-  font-size: 1rem;
-  line-height: 1.8;
+  font-size: 0.85rem;
+  line-height: 1.75;
 }
 .md-typeset p {
   margin-block: 1em;

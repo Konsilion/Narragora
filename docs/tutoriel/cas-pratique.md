@@ -4,13 +4,13 @@ Ce tutoriel suit une vague d'enquête complète, du prompt initial au graphe vis
 
 ## Le principe de travail
 
-On travaille toujours **à partir d'énoncés** — textes libres, comptes rendus, articles, notes de terrain — jamais à partir des classes de l'ontologie. L'ontologie est une grille de lecture ; l'énoncé est le matériau.
+On travaille toujours **à partir d'énoncés** (textes libres, comptes rendus, articles, notes de terrain), jamais à partir des classes de l'ontologie. L'ontologie est une grille de lecture ; l'énoncé est le matériau.
 
 !!! abstract "La règle d'or"
 
     > Un énoncé n'est jamais une information flottante : c'est un ensemble de propositions que quelqu'un porte sur des événements, inscrites dans un récit. Peupler l'ontologie, c'est rendre explicites ces quatre dimensions.
 
-Les quatre gestes — dépeuiller, ancrer, proposer, situer — sont détaillés dans [les quatre gestes](quatre-gestes.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** du dispositif.
+Les quatre gestes (dépeuiller, ancrer, proposer, situer) sont détaillés dans [les quatre gestes](quatre-gestes.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** du dispositif.
 
 ## Étape 0 — Lancer la vague
 
@@ -18,7 +18,7 @@ Les quatre gestes — dépeuiller, ancrer, proposer, situer — sont détaillés
 
 L'enquêteur formule le prompt d'enquête et le confie à l'agent. L'agent propose une **stratégie d'enquête** : la liste des requêtes web à mener pour identifier les événements du territoire liés au sujet.
 
-**Rôle humain : corriger la stratégie.** C'est la première intervention du human in the loop — on ajuste les requêtes, on en ajoute, on en retire.
+**Rôle humain : corriger la stratégie.** C'est la première intervention du human in the loop, on ajuste les requêtes, on en ajoute, on en retire.
 
 ## Étape 1 — Ramener les inscriptions
 
@@ -38,7 +38,7 @@ L'enquêteur formule le prompt d'enquête et le confie à l'agent. L'agent propo
 
 **Outil : Hermes Agent**
 
-À partir des inscriptions, l'agent rédige une **narration** : l'histoire de la mobilisation autour de l'eau sur le territoire — qui a fait quoi, quand, avec quels effets. Cette narration mobilise des entités qui ont des relations entre elles.
+À partir des inscriptions, l'agent rédige une **narration** : l'histoire de la mobilisation autour de l'eau sur le territoire (qui a fait quoi, quand, avec quels effets). Cette narration mobilise des entités qui ont des relations entre elles.
 
 **Rôle humain : relire la narration.** On ne cherche pas la perfection littéraire : on vérifie que l'histoire est fidèle aux inscriptions, qu'aucun événement majeur ne manque, qu'aucune affirmation ne sort des sources.
 
@@ -48,7 +48,7 @@ L'enquêteur formule le prompt d'enquête et le confie à l'agent. L'agent propo
 
 Sur la base de la narration, le script de peuplement propose des **entités et relations** (acteurs, événements, participations, inscriptions, positions...) et les écrit dans le fichier `individus.ttl`, en équivalence avec la narration.
 
-**Rôle humain : valider les déclarations justificatives.** Chaque assertion doit renvoyer à un fragment d'inscription — c'est ici qu'on applique les [quatre gestes](quatre-gestes.md) :
+**Rôle humain : valider les déclarations justificatives.** Chaque assertion doit renvoyer à un fragment d'inscription, c'est ici qu'on applique les [quatre gestes](quatre-gestes.md) :
 
 - **Dépeuiller** : chaque mention de la narration est-elle typée correctement (événement, acteur, lieu, inscription, mesure) ?
 - **Ancrer** : chaque proposition est-elle rattachée à un événement, avec ses participants et ses effets ?
@@ -57,9 +57,9 @@ Sur la base de la narration, le script de peuplement propose des **entités et r
 
 ## Étape 4 — Vérifier la cohérence
 
-**Outil : Hermes Agent — vérification ontologique**
+**Outil : Hermes Agent (vérification ontologique)**
 
-La vérification de cohérence est **portée par l'agent** : le dispositif doit rester accessible, et cette étape repose sur une logique informatique et d'autocorrection, pas sur la manipulation manuelle d'un éditeur d'ontologie. L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérification : les **vérificateurs et raisonneurs nécessaires sont déjà définis par les ontologies du dispositif** (CIDOC CRM et ses extensions, GeoSPARQL, OWL-Time, contraintes SWRL) — l'agent mobilise le raisonneur pertinent selon ce que l'ontologie embarque, sans choix ni configuration de la part de l'utilisateur.
+La vérification de cohérence est **portée par l'agent** : le dispositif doit rester accessible, et cette étape repose sur une logique informatique et d'autocorrection, pas sur la manipulation manuelle d'un éditeur d'ontologie. L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérification : les **vérificateurs et raisonneurs nécessaires sont déjà définis par les ontologies du dispositif** (CIDOC CRM et ses extensions, GeoSPARQL, OWL-Time, contraintes SWRL), l'agent mobilise le raisonneur pertinent selon ce que l'ontologie embarque, sans choix ni configuration de la part de l'utilisateur.
 
 En cas d'incohérence détectée, l'agent **tente d'abord l'autocorrection** (corriger l'assertion fautive, réaligner le peuplement sur la narration). Seule une incohérence qui résiste à l'autocorrection est **remontée à l'humain** pour correction.
 

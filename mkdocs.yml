@@ -5,6 +5,10 @@ site_description: Documentation opérationnelle du dispositif d'analyse de rése
 extra_css:
   - stylesheets/extra.css
 
+repo_url: https://github.com/Konsilion/know-how-docs
+repo_name: Konsilion/know-how-docs
+edit_uri: zed://file///home/bremonni/Bureau/Ontologie%20SNA/Documentation/docs/
+
 theme:
   name: material
   variant: modern
@@ -21,6 +25,8 @@ theme:
     - toc.follow
     - content.code.copy
     - content.footnote.tooltips
+    - content.action.edit
+    - content.action.view
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default

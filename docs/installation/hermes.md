@@ -22,7 +22,7 @@ Les instructions ci-dessous sont tirées de la [documentation officielle](https:
     !!! info "Linux : à savoir"
 
         - Le script a besoin de `git`, `curl`, `tar` et des utilitaires SHA-256.
-        - Sur glibc Linux, le Node.js géré a besoin de `libatomic.so.1` ; l'installateur installe le paquet de votre distribution (`libatomic1` sur apt/zypper, `gcc-libs` sur pacman) — il peut demander votre mot de passe sudo une seule fois.
+        - Sur glibc Linux, le Node.js géré a besoin de `libatomic.so.1` ; l'installateur installe le paquet de votre distribution (`libatomic1` sur apt/zypper, `gcc-libs` sur pacman), il peut demander votre mot de passe sudo une seule fois.
         - L'installation atterrit dans `~/.hermes/hermes-agent/`, le lanceur dans `~/.local/bin/hermes`, les données dans `~/.hermes/`.
 
 === "Windows"
@@ -31,7 +31,7 @@ Les instructions ci-dessous sont tirées de la [documentation officielle](https:
     iex (irm https://hermes-agent.nousresearch.com/install.ps1)
     ```
 
-    Aucun droit administrateur requis. L'installation atterrit dans `%LOCALAPPDATA%\hermes\` et ajoute `hermes` au PATH utilisateur — **ouvrez un nouveau terminal** après l'installation, puis vérifiez :
+    Aucun droit administrateur requis. L'installation atterrit dans `%LOCALAPPDATA%\hermes\` et ajoute `hermes` au PATH utilisateur, **ouvrez un nouveau terminal** après l'installation, puis vérifiez :
 
     ```powershell
     Get-Command hermes
@@ -66,7 +66,7 @@ Les instructions ci-dessous sont tirées de la [documentation officielle](https:
     - **Windows** : ouvrir le fichier `.appinstaller` avec Windows App Installer (MSIX signé ; nécessite Windows 11 22H2 ou plus récent).
     - **macOS** : ouvrir le DMG, puis copier `Hermes.app` dans Applications.
 
-    Les paquets Desktop embarquent l'agent, Python et les dépendances — le premier lancement ne construit rien. Après une installation en ligne de commande seule, `hermes desktop` peut installer le Desktop ensuite.
+    Les paquets Desktop embarquent l'agent, Python et les dépendances (le premier lancement ne construit rien). Après une installation en ligne de commande seule, `hermes desktop` peut installer le Desktop ensuite.
 
 !!! failure "Méthodes non supportées"
 
@@ -95,13 +95,13 @@ Crawl4ai n'est pas installé d'emblée : c'est l'agent qui l'installe quand il e
 pip install crawl4ai
 ```
 
-Validez l'installation quand l'agent la propose — c'est le comportement attendu.
+Validez l'installation quand l'agent la propose, c'est le comportement attendu.
 
 ## 5. Brancher les API externes
 
 Deux services externes demandent une clé API à configurer dans votre environnement :
 
-- **Brave Search** — la clé API permet à l'agent de faire ses recherches web. Voir [services web](services.md#brave-search).
-- **MinerU** — la clé API permet la conversion des PDF en Markdown. Voir [services web](services.md#mineru).
+- **Brave Search**, la clé API permet à l'agent de faire ses recherches web. Voir [services web](services.md#brave-search).
+- **MinerU**, la clé API permet la conversion des PDF en Markdown. Voir [services web](services.md#mineru).
 
 Une fois Hermes installé et le profil importé, connectez la [base Zotero commune](zotero.md).

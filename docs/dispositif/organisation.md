@@ -51,19 +51,19 @@ Le flux en deux boucles :
 
 ### Boucle pilotée par l'agent IA
 
-1. **Requêtes web corrigées** — le prompt d'enquête amène l'agent à définir une stratégie d'enquête pour identifier les événements sur le territoire (ex. le SCoT grenoblois) qui ont traité les sujets de l'enquête. La stratégie est corrigée par l'enquêteur.
-2. **URLs automatiques** — sur la base de la stratégie, l'agent crawl et scrape le web via Crawl4ai à la recherche d'inscriptions (PDF, pages web, comptes rendus, articles, rapports, contenus média).
-3. **Fichiers Markdown automatiques** — les PDF trouvés dans les URLs sont convertis par MinerU ; les URLs sont converties en Markdown.
-4. **Entités & relations automatiques** — à partir des inscriptions identifiées (récits), l'agent constitue une narration ; sur la base de sa narration, il mobilise des entités qui ont des relations entre elles. C'est ce mapping que le script `ontology_population.py` traduit en équivalence entre la narration et la base de connaissance (`individus.ttl`).
+1. **Requêtes web corrigées**, le prompt d'enquête amène l'agent à définir une stratégie d'enquête pour identifier les événements sur le territoire (ex. le SCoT grenoblois) qui ont traité les sujets de l'enquête. La stratégie est corrigée par l'enquêteur.
+2. **URLs automatiques**, sur la base de la stratégie, l'agent crawl et scrape le web via Crawl4ai à la recherche d'inscriptions (PDF, pages web, comptes rendus, articles, rapports, contenus média).
+3. **Fichiers Markdown automatiques**, les PDF trouvés dans les URLs sont convertis par MinerU ; les URLs sont converties en Markdown.
+4. **Entités & relations automatiques**, à partir des inscriptions identifiées (récits), l'agent constitue une narration ; sur la base de sa narration, il mobilise des entités qui ont des relations entre elles. C'est ce mapping que le script `ontology_population.py` traduit en équivalence entre la narration et la base de connaissance (`individus.ttl`).
 
 ### Boucle pilotée par l'humain
 
-1. **Narrative de l'enquête** — l'enquêteur relit la narration produite et la corrige.
-2. **Déclarations justificatives / Entités & relations corrigées** — chaque affirmation de la narration doit être justifiée par un fragment d'inscription ; l'enquêteur valide ou corrige les entités et relations proposées.
+1. **Narrative de l'enquête**, l'enquêteur relit la narration produite et la corrige.
+2. **Déclarations justificatives / Entités & relations corrigées**, chaque affirmation de la narration doit être justifiée par un fragment d'inscription ; l'enquêteur valide ou corrige les entités et relations proposées.
 
 !!! note "Rôle de Zotero dans le flux"
 
-    Zotero est le pivot : les inscriptions remontées par vague y sont stockées (un dossier par vague `<Evenement>`, avec les fichiers de contexte des agents — KVcache, Entry, Output). Ces fichiers aboutissent au `individus.ttl` `<Resultat>`, accompagné de sa documentation `<Collection>` qui présente les récits justifiant les assertions. Zotero alimente aussi directement **Kumu** pour la visualisation du graphe, et **Hindsight** pour l'actualisation du contexte de l'agent.
+    Zotero est le pivot : les inscriptions remontées par vague y sont stockées (un dossier par vague `<Evenement>`, avec les fichiers de contexte des agents (KVcache, Entry, Output)). Ces fichiers aboutissent au `individus.ttl` `<Resultat>`, accompagné de sa documentation `<Collection>` qui présente les récits justifiant les assertions. Zotero alimente aussi directement **Kumu** pour la visualisation du graphe, et **Hindsight** pour l'actualisation du contexte de l'agent.
 
 ---
 

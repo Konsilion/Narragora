@@ -6,7 +6,7 @@ Trois services externes alimentent le dispositif : **Brave Search** (recherche w
 
 ### À quoi ça sert ?
 
-Brave Search est le moteur de recherche de l'agent : c'est lui qui permet les stratégies d'enquête — identifier les événements du territoire qui ont traité les sujets de l'enquête.
+Brave Search est le moteur de recherche de l'agent : c'est lui qui permet les stratégies d'enquête (identifier les événements du territoire qui ont traité les sujets de l'enquête).
 
 ### Obtenir une clé API
 
@@ -26,7 +26,7 @@ export BRAVE_API_KEY="votre_cle"
 
 ### À quoi ça sert ?
 
-MinerU convertit les **PDF en Markdown** : rapports, comptes rendus, articles — tout document PDF remonté par le crawl devient exploitable par l'agent.
+MinerU convertit les **PDF en Markdown** : rapports, comptes rendus, articles, tout document PDF remonté par le crawl devient exploitable par l'agent.
 
 ### Obtenir une clé API
 
@@ -43,7 +43,7 @@ export MINERU_API_KEY="votre_cle"
 
 ### À quoi ça sert ?
 
-Kumu est la plateforme de **visualisation du graphe** Social Network Analysis : c'est là que la base de connaissance devient lisible — cartes de réseau, position des acteurs, visualisation des clusters.
+Kumu est la plateforme de **visualisation du graphe** Social Network Analysis : c'est là que la base de connaissance devient lisible (cartes de réseau, position des acteurs, visualisation des clusters).
 
 ### Créer un compte
 

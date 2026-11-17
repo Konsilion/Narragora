@@ -19,7 +19,7 @@ La clé API permet à Hermes d'accéder à la bibliothèque partagée sans conne
     - **Accès à la bibliothèque** : lecture/écriture sur le groupe kNOW-HOW +4°C ;
     - **Autoriser l'accès à la bibliothèque** : coché.
 
-4. Copiez la clé générée — elle ne sera affichée qu'une fois.
+4. Copiez la clé générée, elle ne sera affichée qu'une fois.
 
 ## 3. Configurer la clé dans votre environnement
 
@@ -46,7 +46,7 @@ Groupe kNOW-HOW +4°C
         └── Output
 ```
 
-Chaque vague aboutit à un **résultat** : le fichier `individus.ttl` (les individus de l'ontologie), accompagné de sa **documentation** — les récits qui justifient les assertions faites dans le fichier.
+Chaque vague aboutit à un **résultat** : le fichier `individus.ttl` (les individus de l'ontologie), accompagné de sa **documentation**, les récits qui justifient les assertions faites dans le fichier.
 
 !!! tip "Zotero, pivot du dispositif"
 

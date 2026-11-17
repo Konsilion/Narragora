@@ -1,6 +1,6 @@
 # kNOW-HOW +4°C — Dispositif d'enquête SNA
 
-Bienvenue dans la documentation du dispositif d'enquête **kNOW-HOW +4°C** : un dispositif de recherche qui couple l'analyse de réseaux sociaux (SNA), la théorie de l'acteur-réseau (ANT), les narratives et la gestion de la connaissance culturelle par l'ontologie CIDOC CRM — le tout orchestré par des agents IA encadrés par des humains.
+Bienvenue dans la documentation du dispositif d'enquête **kNOW-HOW +4°C** : un dispositif de recherche qui couple l'analyse de réseaux sociaux (SNA), la théorie de l'acteur-réseau (ANT), les narratives et la gestion de la connaissance culturelle par l'ontologie CIDOC CRM, le tout orchestré par des agents IA encadrés par des humains.
 
 ## Pour qui ?
 
@@ -12,11 +12,11 @@ Bienvenue dans la documentation du dispositif d'enquête **kNOW-HOW +4°C** : un
 
 <div class="grid cards" markdown>
 
-- :material-book-open-variant: **[Le dispositif](dispositif/presentation.md)** — à quoi il répond, ce qu'il permet, comment il s'organise.
+- :material-book-open-variant: **[Le dispositif](dispositif/presentation.md)** (à quoi il répond, ce qu'il permet, comment il s'organise).
 
-- :wrench: **[Installation](installation/prerequis.md)** — mettre en place son poste de travail : Hermes, Zotero, services web.
+- :wrench: **[Installation](installation/prerequis.md)** (mettre en place son poste de travail : Hermes, Zotero, services web).
 
-- :school: **[Tutoriel](tutoriel/cas-pratique.md)** — un cas pratique pour apprendre les gestes, du texte libre au graphe peuplé.
+- :school: **[Tutoriel](tutoriel/cas-pratique.md)** (un cas pratique pour apprendre les gestes, du texte libre au graphe peuplé).
 
 </div>
 
@@ -28,8 +28,9 @@ Bienvenue dans la documentation du dispositif d'enquête **kNOW-HOW +4°C** : un
 
 La documentation est organisée en trois temps, qui correspondent au parcours d'un nouvel entrant :
 
-1. **Comprendre** — la problématique et l'architecture du dispositif (partie *Le dispositif*).
-2. **Installer** — la mise en place technique, outil par outil (partie *Installation*).
-3. **Pratiquer** — le tutoriel, sur un cas concret (partie *Tutoriel*).
+1. **Comprendre**, la problématique et l'architecture du dispositif (partie *Le dispositif*).
+2. **Installer**, la mise en place technique, outil par outil (partie *Installation*).
+3. **Pratiquer**, le tutoriel, sur un cas concret (partie *Tutoriel*).
 
 Les points méthodologiques sont sourcés en notes de bas de page : les références renvoient aux spécifications officielles (CIDOC CRM, narrative ontology) et aux articles scientifiques fondateurs.
+
