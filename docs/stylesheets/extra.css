@@ -15,19 +15,31 @@
 .md-grid {
   max-width: 80%;
 }
+/* ---------- Hiérarchie des titres ----------
+   Le variant modern rend h1/h2/h3 très proches (poids 300/400). Pour les
+   différencier nettement : taille décroissante, poids décroissant, et couleur
+   de plus en plus discrète du h1 au h3. */
 .md-typeset h1 {
-  font-weight: 700;
+  font-weight: 800;
+  font-size: 2.2em;
   letter-spacing: -0.02em;
   line-height: 1.15;
+  color: var(--md-default-fg-color);
 }
 .md-typeset h2 {
   font-weight: 700;
+  font-size: 1.6em;
   letter-spacing: -0.015em;
   margin-top: 2.25em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color);
 }
 .md-typeset h3 {
   font-weight: 600;
+  font-size: 1.25em;
   letter-spacing: -0.01em;
+  color: var(--md-default-fg-color--light);
 }
 
 /* ---------- Couleur primaire : bleu marine clair ----------
@@ -57,9 +69,11 @@ body[data-md-color-scheme="slate"] {
   --md-accent-fg-color: #7fb3e0;
   --md-accent-fg-color--transparent: rgba(127, 179, 224, 0.1);
 }
-/* Pas de lien de dépôt dans le header : le site est local, le repo GitHub
-   n'est qu'un backup (repo_url reste nécessaire pour le bouton Zed). */
-.md-header__source {
+/* Pas de lien de dépôt : le site est local, le repo GitHub n'est qu'un backup
+   (repo_url reste nécessaire pour le bouton Zed). Deux emplacements :
+   header desktop et drawer mobile/tablette. */
+.md-header__source,
+.md-nav__source {
   display: none;
 }
 
@@ -86,7 +100,7 @@ body[data-md-color-scheme="slate"] {
 .md-typeset .grid.cards > :is(dl) > *:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
-  border-color: var(--md-primary-fg-color--transparent, rgba(103, 58, 183, 0.4));
+  border-color: var(--md-primary-fg-color, #4a7ba6);
 }
 
 /* ---------- Citations ---------- */
@@ -126,5 +140,5 @@ body[data-md-color-scheme="slate"] {
 /* ---------- Mode clair : ombres plus douces ---------- */
 [data-md-color-scheme="default"] .md-typeset .grid.cards > :is(ul, ol) > li:hover,
 [data-md-color-scheme="default"] .md-typeset .grid.cards > :is(dl) > *:hover {
-  box-shadow: 0 10px 24px rgba(67, 33, 122, 0.12);
+  box-shadow: 0 10px 24px rgba(74, 123, 166, 0.18);
 }
