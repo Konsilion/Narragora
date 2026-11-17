@@ -1,0 +1,68 @@
+site_name: kNOW-HOW +4°C — Dispositif d'enquête SNA
+site_url: ""
+site_description: Documentation opérationnelle du dispositif d'analyse de réseaux sociaux couplant Hermes Agent, CIDOC CRM, la théorie de l'acteur-réseau et la narrative ontology.
+
+extra_css:
+  - stylesheets/extra.css
+
+theme:
+  name: material
+  variant: modern
+  language: fr
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - content.code.copy
+    - content.footnote.tooltips
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Passer en mode sombre
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Passer en mode clair
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Accueil: index.md
+  - Le dispositif:
+      - Présentation: dispositif/presentation.md
+      - Organisation: dispositif/organisation.md
+  - Installation:
+      - Prérequis: installation/prerequis.md
+      - Hermes Agent: installation/hermes.md
+      - Zotero: installation/zotero.md
+      - Services web: installation/services.md
+  - Tutoriel:
+      - Cas pratique: tutoriel/cas-pratique.md
+      - Les quatre gestes: tutoriel/quatre-gestes.md
+      - Outils & usages: tutoriel/outils.md

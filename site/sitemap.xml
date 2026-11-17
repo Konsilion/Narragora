@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url>
+        <loc>/</loc>
+      </url>
+      <url>
+        <loc>/dispositif/organisation/</loc>
+      </url>
+      <url>
+        <loc>/dispositif/presentation/</loc>
+      </url>
+      <url>
+        <loc>/installation/hermes/</loc>
+      </url>
+      <url>
+        <loc>/installation/prerequis/</loc>
+      </url>
+      <url>
+        <loc>/installation/services/</loc>
+      </url>
+      <url>
+        <loc>/installation/zotero/</loc>
+      </url>
+      <url>
+        <loc>/tutoriel/cas-pratique/</loc>
+      </url>
+      <url>
+        <loc>/tutoriel/outils/</loc>
+      </url>
+      <url>
+        <loc>/tutoriel/quatre-gestes/</loc>
+      </url>
+</urlset>
