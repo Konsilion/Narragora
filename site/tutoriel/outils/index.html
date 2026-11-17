@@ -1196,7 +1196,7 @@
 <p><strong>Usage.</strong> Un dossier par vague d'enquête. Bien ranger une inscription dans Zotero, c'est la rendre exploitable par tous les autres outils. Voir <a href="../../installation/zotero/">l'installation</a>.</p>
 <h2 id="brave-search">Brave Search<a class="headerlink" href="#brave-search" title="Permanent link">&para;</a></h2>
 <p><strong>À quoi ça sert.</strong> Le moteur de recherche web de l'agent : il alimente les stratégies d'enquête en identifiant les événements du territoire liés au sujet.</p>
-<p><strong>Quand.</strong> Étape 1 du flux (stratégie), l'agent formule des requêtes, l'humain les corrige, l'agent les exécute.</p>
+<p><strong>Quand.</strong> Étape 0 du flux (stratégie), l'agent formule des requêtes, l'humain les corrige, l'agent les exécute.</p>
 <p><strong>Usage.</strong> On ne l'utilise jamais directement : tout passe par l'agent. L'humain corrige les requêtes proposées.</p>
 <h2 id="crawl4ai">Crawl4ai<a class="headerlink" href="#crawl4ai" title="Permanent link">&para;</a></h2>
 <p><strong>À quoi ça sert.</strong> Le crawling et le scraping du web : ramener les inscriptions (pages, PDF, comptes rendus, articles, contenus média) depuis les URLs identifiées.</p>
@@ -1205,11 +1205,11 @@
 <h2 id="mineru">MinerU<a class="headerlink" href="#mineru" title="Permanent link">&para;</a></h2>
 <p><strong>À quoi ça sert.</strong> La conversion des PDF en Markdown : rendre les documents PDF exploitables par l'agent.</p>
 <p><strong>Quand.</strong> Étape 1 du flux (collecte), automatiquement sur chaque PDF remonté par le crawl.</p>
-<p><strong>Usage.</strong> Nécessite une clé API (voir <a href="../../installation/services/#mineru">l'installation</a>). Aucune intervention humaine.</p>
+<p><strong>Usage.</strong> Nécessite une clé API (voir <a href="../../installation/services/#2-mineru">l'installation</a>). Aucune intervention humaine.</p>
 <h2 id="hindsight">Hindsight<a class="headerlink" href="#hindsight" title="Permanent link">&para;</a></h2>
 <p><strong>À quoi ça sert.</strong> La mémoire long terme de l'agent : il actualise son contexte entre les sessions, retient les acquis des vagues précédentes.</p>
 <p><strong>Quand.</strong> Entre les sessions et entre les vagues, en continu, de façon transparente.</p>
-<p><strong>Usage.</strong> Aucune intervention : le service auto-hebergé tourne en tâche de fond. Voir <a href="../../dispositif/organisation/">l'organisation</a>.</p>
+<p><strong>Usage.</strong> Aucune intervention : le service auto-hébergé tourne en tâche de fond. Voir <a href="../../dispositif/organisation/">l'organisation</a>.</p>
 <h2 id="ontology_populationpy">ontology_population.py<a class="headerlink" href="#ontology_populationpy" title="Permanent link">&para;</a></h2>
 <p><strong>À quoi ça sert.</strong> Le script de peuplement (zai-glm-5-3-flash, multimodal) : il transforme la narration de l'agent en entités et relations, et écrit le fichier <code>individus.ttl</code>.</p>
 <p><strong>Quand.</strong> Étape 3 du flux (peuplement), après la narration relue et corrigée.</p>
@@ -1217,7 +1217,11 @@
 <h2 id="verification-ontologique">Vérification ontologique<a class="headerlink" href="#verification-ontologique" title="Permanent link">&para;</a></h2>
 <p><strong>À quoi ça sert.</strong> La vérification de la cohérence du graphe peuplé : s'assurer qu'aucune contradiction n'existe entre les assertions du <code>individus.ttl</code> et l'ontologie.</p>
 <p><strong>Quand.</strong> Étape 4 du flux (vérification), puis en continu : l'agent surveille la cohérence de la base, y compris après la visualisation ou la manipulation du graphe dans Kumu.</p>
-<p><strong>Usage.</strong> Portée entièrement par l'agent : les vérificateurs et raisonneurs nécessaires sont déjà définis par les ontologies du dispositif (CIDOC CRM et ses extensions, GeoSPARQL, OWL-Time, contraintes SWRL), l'agent mobilise le raisonneur pertinent selon ce que l'ontologie embarque. En cas d'incohérence, l'agent tente d'abord l'autocorrection ; seule une incohérence persistante est remontée à l'humain. Aucune manipulation d'éditeur d'ontologie n'est requise.</p>
+<p><strong>Usage.</strong> Portée entièrement par l'agent : en cas d'incohérence, il tente d'abord l'autocorrection ; seule une incohérence persistante est remontée à l'humain. Aucune manipulation d'éditeur d'ontologie n'est requise.</p>
+<details class="note">
+<summary>Sous le capot</summary>
+<p>Les vérificateurs et raisonneurs nécessaires sont déjà définis par les ontologies du dispositif (CIDOC CRM et ses extensions, GeoSPARQL, OWL-Time, contraintes SWRL) : l'agent mobilise le raisonneur pertinent selon ce que l'ontologie embarque.</p>
+</details>
 <h2 id="kumu">Kumu<a class="headerlink" href="#kumu" title="Permanent link">&para;</a></h2>
 <p><strong>À quoi ça sert.</strong> La visualisation du graphe SNA : la base de connaissance devient une carte lisible (acteurs, liens, clusters, positions).</p>
 <p><strong>Quand.</strong> Étape 5 du flux (analyse), une fois la base peuplée et vérifiée.</p>

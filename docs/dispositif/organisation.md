@@ -1,6 +1,6 @@
 # Comment s'organise le dispositif
 
-Le dispositif s'organise en **quatre zones** : le cœur du système (Hermes Agent), les services informatiques auto-hebergés, les services externes, et la base de connaissances. Les flux distinguent ce qui est **piloté par l'agent IA** de ce qui est **piloté par l'humain** (human in the loop).
+Le dispositif s'organise en **quatre zones** : le cœur du système (Hermes Agent), les services informatiques auto-hébergés, les services externes, et la base de connaissances. Les flux distinguent ce qui est **piloté par l'agent IA** de ce qui est **piloté par l'humain** (human in the loop).
 
 ## Vue d'ensemble
 
@@ -15,7 +15,7 @@ Le dispositif s'organise en **quatre zones** : le cœur du système (Hermes Agen
 
 L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par le **profil unique du dispositif**, qui l'accompagne autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). C'est lui qui pilote les autres services, formule les stratégies d'enquête et rédige les narrations.
 
-### 2. Les services informatiques auto-hebergés
+### 2. Les services informatiques auto-hébergés
 
 | Service | Rôle |
 |---|---|
@@ -79,6 +79,8 @@ Le flux en deux boucles :
 | Peuplement (`individus.ttl`) | Fait (`ontology_population.py`) | — |
 | Cohérence (vérification ontologique) | Vérifie et **s'autocorrige** | **Corrige si l'incohérence persiste** |
 | Visualisation (Kumu) | Exporte | **Interprète, anime** |
+
+Votre poste de travail à installer : [les prérequis](../installation/prerequis.md).
 
 ---
 

@@ -36,7 +36,7 @@ Cette page sert d'aide-mémoire : pour chaque outil du dispositif, à quoi il se
 
 **À quoi ça sert.** Le moteur de recherche web de l'agent : il alimente les stratégies d'enquête en identifiant les événements du territoire liés au sujet.
 
-**Quand.** Étape 1 du flux (stratégie), l'agent formule des requêtes, l'humain les corrige, l'agent les exécute.
+**Quand.** Étape 0 du flux (stratégie), l'agent formule des requêtes, l'humain les corrige, l'agent les exécute.
 
 **Usage.** On ne l'utilise jamais directement : tout passe par l'agent. L'humain corrige les requêtes proposées.
 
@@ -54,7 +54,7 @@ Cette page sert d'aide-mémoire : pour chaque outil du dispositif, à quoi il se
 
 **Quand.** Étape 1 du flux (collecte), automatiquement sur chaque PDF remonté par le crawl.
 
-**Usage.** Nécessite une clé API (voir [l'installation](../installation/services.md#mineru)). Aucune intervention humaine.
+**Usage.** Nécessite une clé API (voir [l'installation](../installation/services.md#2-mineru)). Aucune intervention humaine.
 
 ## Hindsight
 
@@ -62,7 +62,7 @@ Cette page sert d'aide-mémoire : pour chaque outil du dispositif, à quoi il se
 
 **Quand.** Entre les sessions et entre les vagues, en continu, de façon transparente.
 
-**Usage.** Aucune intervention : le service auto-hebergé tourne en tâche de fond. Voir [l'organisation](../dispositif/organisation.md).
+**Usage.** Aucune intervention : le service auto-hébergé tourne en tâche de fond. Voir [l'organisation](../dispositif/organisation.md).
 
 ## ontology_population.py
 
@@ -78,7 +78,11 @@ Cette page sert d'aide-mémoire : pour chaque outil du dispositif, à quoi il se
 
 **Quand.** Étape 4 du flux (vérification), puis en continu : l'agent surveille la cohérence de la base, y compris après la visualisation ou la manipulation du graphe dans Kumu.
 
-**Usage.** Portée entièrement par l'agent : les vérificateurs et raisonneurs nécessaires sont déjà définis par les ontologies du dispositif (CIDOC CRM et ses extensions, GeoSPARQL, OWL-Time, contraintes SWRL), l'agent mobilise le raisonneur pertinent selon ce que l'ontologie embarque. En cas d'incohérence, l'agent tente d'abord l'autocorrection ; seule une incohérence persistante est remontée à l'humain. Aucune manipulation d'éditeur d'ontologie n'est requise.
+**Usage.** Portée entièrement par l'agent : en cas d'incohérence, il tente d'abord l'autocorrection ; seule une incohérence persistante est remontée à l'humain. Aucune manipulation d'éditeur d'ontologie n'est requise.
+
+??? note "Sous le capot"
+
+    Les vérificateurs et raisonneurs nécessaires sont déjà définis par les ontologies du dispositif (CIDOC CRM et ses extensions, GeoSPARQL, OWL-Time, contraintes SWRL) : l'agent mobilise le raisonneur pertinent selon ce que l'ontologie embarque.
 
 ## Kumu
 

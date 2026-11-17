@@ -101,7 +101,7 @@ Validez l'installation quand l'agent la propose, c'est le comportement attendu.
 
 Deux services externes demandent une clé API à configurer dans votre environnement :
 
-- **Brave Search**, la clé API permet à l'agent de faire ses recherches web. Voir [services web](services.md#brave-search).
-- **MinerU**, la clé API permet la conversion des PDF en Markdown. Voir [services web](services.md#mineru).
+- **Brave Search**, la clé API permet à l'agent de faire ses recherches web. Voir [services web](services.md#1-brave-search).
+- **MinerU**, la clé API permet la conversion des PDF en Markdown. Voir [services web](services.md#2-mineru).
 
 Une fois Hermes installé et le profil importé, connectez la [base Zotero commune](zotero.md).

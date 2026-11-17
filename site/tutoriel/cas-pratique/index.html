@@ -1118,7 +1118,11 @@
 </ul>
 <h2 id="etape-4-verifier-la-coherence">Étape 4 : Vérifier la cohérence<a class="headerlink" href="#etape-4-verifier-la-coherence" title="Permanent link">&para;</a></h2>
 <p><strong>Outil : Hermes Agent (vérification ontologique)</strong></p>
-<p>La vérification de cohérence est <strong>portée par l'agent</strong> : le dispositif doit rester accessible, et cette étape repose sur une logique informatique et d'autocorrection, pas sur la manipulation manuelle d'un éditeur d'ontologie. L'agent charge le fichier <code>individus.ttl</code> avec l'ontologie et lance la vérification : les <strong>vérificateurs et raisonneurs nécessaires sont déjà définis par les ontologies du dispositif</strong> (CIDOC CRM et ses extensions, GeoSPARQL, OWL-Time, contraintes SWRL), l'agent mobilise le raisonneur pertinent selon ce que l'ontologie embarque, sans choix ni configuration de la part de l'utilisateur.</p>
+<p>La vérification de cohérence est <strong>portée par l'agent</strong> : le dispositif doit rester accessible, et cette étape repose sur une logique informatique et d'autocorrection, pas sur la manipulation manuelle d'un éditeur d'ontologie. L'agent charge le fichier <code>individus.ttl</code> avec l'ontologie et lance la vérification, sans choix ni configuration de la part de l'utilisateur.</p>
+<details class="note">
+<summary>Sous le capot</summary>
+<p>Les <strong>vérificateurs et raisonneurs nécessaires sont déjà définis par les ontologies du dispositif</strong> (CIDOC CRM et ses extensions, GeoSPARQL, OWL-Time, contraintes SWRL) : l'agent mobilise le raisonneur pertinent selon ce que l'ontologie embarque.</p>
+</details>
 <p>En cas d'incohérence détectée, l'agent <strong>tente d'abord l'autocorrection</strong> (corriger l'assertion fautive, réaligner le peuplement sur la narration). Seule une incohérence qui résiste à l'autocorrection est <strong>remontée à l'humain</strong> pour correction.</p>
 <div class="admonition warning">
 <p class="admonition-title">Incohérence post-Kumu</p>

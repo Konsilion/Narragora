@@ -2,7 +2,7 @@
 
 Trois services externes alimentent le dispositif : **Brave Search** (recherche web), **MinerU** (conversion PDF) et **Kumu** (visualisation). Brave et MinerU demandent une clé API à brancher dans Hermes ; Kumu demande simplement un compte.
 
-## Brave Search
+## 1. Brave Search
 
 ### À quoi ça sert ?
 
@@ -22,7 +22,7 @@ Configurez la clé dans votre environnement Hermes :
 export BRAVE_API_KEY="votre_cle"
 ```
 
-## MinerU
+## 2. MinerU
 
 ### À quoi ça sert ?
 
@@ -39,7 +39,7 @@ MinerU convertit les **PDF en Markdown** : rapports, comptes rendus, articles, t
 export MINERU_API_KEY="votre_cle"
 ```
 
-## Kumu
+## 3. Kumu
 
 ### À quoi ça sert ?
 

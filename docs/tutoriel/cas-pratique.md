@@ -59,7 +59,11 @@ Sur la base de la narration, le script de peuplement propose des **entités et r
 
 **Outil : Hermes Agent (vérification ontologique)**
 
-La vérification de cohérence est **portée par l'agent** : le dispositif doit rester accessible, et cette étape repose sur une logique informatique et d'autocorrection, pas sur la manipulation manuelle d'un éditeur d'ontologie. L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérification : les **vérificateurs et raisonneurs nécessaires sont déjà définis par les ontologies du dispositif** (CIDOC CRM et ses extensions, GeoSPARQL, OWL-Time, contraintes SWRL), l'agent mobilise le raisonneur pertinent selon ce que l'ontologie embarque, sans choix ni configuration de la part de l'utilisateur.
+La vérification de cohérence est **portée par l'agent** : le dispositif doit rester accessible, et cette étape repose sur une logique informatique et d'autocorrection, pas sur la manipulation manuelle d'un éditeur d'ontologie. L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérification, sans choix ni configuration de la part de l'utilisateur.
+
+??? note "Sous le capot"
+
+    Les **vérificateurs et raisonneurs nécessaires sont déjà définis par les ontologies du dispositif** (CIDOC CRM et ses extensions, GeoSPARQL, OWL-Time, contraintes SWRL) : l'agent mobilise le raisonneur pertinent selon ce que l'ontologie embarque.
 
 En cas d'incohérence détectée, l'agent **tente d'abord l'autocorrection** (corriger l'assertion fautive, réaligner le peuplement sur la narration). Seule une incohérence qui résiste à l'autocorrection est **remontée à l'humain** pour correction.
 

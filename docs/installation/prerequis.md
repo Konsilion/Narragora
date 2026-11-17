@@ -9,13 +9,13 @@ Avant d'installer le dispositif, vérifiez que vous disposez des éléments suiv
 | **Zotero** | Accès à la bibliothèque partagée kNOW-HOW +4°C | [zotero.org](https://www.zotero.org/user/register/) |
 | **Kumu** | Visualisation des graphes SNA | [kumu.io](https://kumu.io/) (s'inscrire avec le compte gratuit) |
 | **Brave Search API** | Recherche web de l'agent | [brave.com/search/api](https://brave.com/search/api/) (clé API) |
-| **MinerU** | Conversion PDF → Markdown | [mineru.net](https:// mineru.net) (clé API) |
+| **MinerU** | Conversion PDF → Markdown | [mineru.net](https://mineru.net) (clé API) |
 
 ## À installer sur votre machine
 
 - **Python 3.10+** et **pip** (via Miniconda recommandé)
 - **Hermes Agent**, voir la [page dédiée](hermes.md)
-- **Crawl4ai**, installé à la demande de l'agent, voir [services](services.md)
+- **Crawl4ai**, installé à la demande de l'agent, voir [Hermes Agent](hermes.md#4-demander-linstallation-de-crawl4ai)
 
 ## Clés d'accès à récupérer auprès de l'équipe
 
