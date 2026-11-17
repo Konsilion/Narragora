@@ -8,20 +8,16 @@ hide:
 
 > **Partager une base de connaissance commune sur les réseaux d'actants d'un territoire, pour diagnostiquer, comprendre et agir sur ces réseaux.**
 
-[Explorer le dispositif](dispositif/presentation.md){ .md-button .md-button--primary }
-[Installer mon poste](installation/prerequis.md){ .md-button }
+Cette documentation présente un dispositif de recherche qui couple l'analyse de réseaux sociaux (SNA), la théorie de l'acteur-réseau (ANT), et enfin les narratives, la gestion des connaissances et de processus de traduction autour de l'ontologie CIDOC CRM.
 
-Cette documentation présente un dispositif de recherche qui couple l'analyse de réseaux sociaux (SNA), la théorie de l'acteur-réseau (ANT), les narratives et la gestion de la connaissance culturelle par l'ontologie CIDOC CRM.
+
+## Les usages du dispositif
 
 Ce dispositif a trois objectifs : 
 
-1. Caractériser les récits actuels,
-2. Enregistrer de nouveaux récits,
-3. Analyse la structure du réseau (SNA),
-4. Identifier les concernements,
+1. Caractériser les récits actuels et en enregistrer de nouveaux,
+3. Analyser la structure du réseau (SNA-ANT) et le dispositif lui même,
 5. Accompagner la stratégie d'engagement pour un dialogue "science-société".
-
-## Les usages du dispositif
 
 <div class="grid cards" markdown>
 
@@ -29,13 +25,13 @@ Ce dispositif a trois objectifs :
 
     ---
 
-    Participent académique et/ou non-académique menent des vagues d'enquête autour de leurs concernements par le biais de récit et de leurs narrations.
+    Participent académique et/ou non-académique menent des vagues d'enquête autour de leurs concernements par le biais de récits.
 
 -   :material-account-group: **Analyses & Développement**
 
     ---
 
-    En fur et à mesure des enquêtes, il doit être possible d'analyser la structure du réseau et d'expertiser le processus même du dispositif.
+    Au fur et à mesure des enquêtes, il doit être possible d'analyser la structure du réseau et d'expertiser le processus du présent dispositif.
 
 -   :material-wrench: **Evenement**
 
@@ -44,6 +40,8 @@ Ce dispositif a trois objectifs :
     Le but finale de ce dispositif est d'aider au dimensionnement d'événements participatifs sur objectif de négociation des savoirs (co-production) par la mise en récit.
 
 </div>
+
+> Ainsi les espaces de dialogue coexiste avec les enquêtes par le concept d'événement et de narration portée par l'ontologie. 
 
 ## Comment lire cette documentation
 
