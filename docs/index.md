@@ -8,8 +8,6 @@ hide:
 
 > **Partager une base de connaissance commune sur les réseaux d'acteurs d'un territoire, pour diagnostiquer, comprendre et agir sur ces réseaux.**
 
-test
-
 [Explorer le dispositif](dispositif/presentation.md){ .md-button .md-button--primary }
 [Installer mon poste](installation/prerequis.md){ .md-button }
 
@@ -17,9 +15,27 @@ test
 
 ## Pour qui ?
 
-- **Chercheurs et enquêteurs** qui participent aux vagues d'enquête et peuplent la base de connaissance commune.
-- **Animateurs d'atelier** qui accompagnent des usagers dans la contribution à la connaissance autour d'une thématique.
-- **Ingénieurs d'étude** qui installent et maintiennent le dispositif technique.
+<div class="grid cards" markdown>
+
+-   :material-account-search: **Chercheurs et enquêteurs**
+
+    ---
+
+    Participent aux vagues d'enquête et peuplent la base de connaissance commune.
+
+-   :material-account-group: **Animateurs d'atelier**
+
+    ---
+
+    Accompagnent des usagers dans la contribution à la connaissance autour d'une thématique.
+
+-   :material-wrench: **Ingénieurs d'étude**
+
+    ---
+
+    Installent et maintiennent le dispositif technique.
+
+</div>
 
 ## Par où commencer ?
 
@@ -27,9 +43,9 @@ test
 
 - :material-book-open-variant: **[Le dispositif](dispositif/presentation.md)** (à quoi il répond, ce qu'il permet, comment il s'organise).
 
-- :wrench: **[Installation](installation/prerequis.md)** (mettre en place son poste de travail : Hermes, Zotero, services web).
+- :material-laptop: **[Installation](installation/prerequis.md)** (mettre en place son poste de travail : Hermes, Zotero, services web).
 
-- :school: **[Tutoriel](tutoriel/cas-pratique.md)** (un cas pratique pour apprendre les gestes, du texte libre au graphe peuplé).
+- :material-school: **[Tutoriel](tutoriel/cas-pratique.md)** (un cas pratique pour apprendre les gestes, du texte libre au graphe peuplé).
 
 </div>
 

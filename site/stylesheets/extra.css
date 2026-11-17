@@ -13,7 +13,7 @@
 }
 /* Largeur de site pleine : la grille centrale s'étend presque tout l'écran */
 .md-grid {
-  max-width: 90%;
+  max-width: 80%;
 }
 .md-typeset h1 {
   font-weight: 700;
@@ -30,7 +30,33 @@
   letter-spacing: -0.01em;
 }
 
-/* ---------- Header ---------- */
+/* ---------- Couleur primaire : bleu marine clair ----------
+   Mécanisme officiel : palette "primary: custom / accent: custom" dans mkdocs.yml
+   (aucune règle du thème ne définit alors les variables) + définition ici.
+   https://squidfunk.github.io/mkdocs-material/setup/changing-the-colors/#custom-colors */
+:root,
+body {
+  --md-primary-fg-color: #4a7ba6;
+  --md-primary-fg-color--light: #5c8ab3;
+  --md-primary-fg-color--dark: #3c678d;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #ffffff;
+  --md-primary-bg-color--dark: #f0f2f5;
+  --md-typeset-a-color: #4a7ba6;
+  --md-accent-fg-color: #4a7ba6;
+  --md-accent-fg-color--transparent: rgba(74, 123, 166, 0.1);
+}
+body[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #6b9cc7;
+  --md-primary-fg-color--light: #7fabd3;
+  --md-primary-fg-color--dark: #5a8ab8;
+  --md-primary-bg-color: #1e2530;
+  --md-primary-bg-color--light: #242c3a;
+  --md-primary-bg-color--dark: #171d27;
+  --md-typeset-a-color: #7fb3e0;
+  --md-accent-fg-color: #7fb3e0;
+  --md-accent-fg-color--transparent: rgba(127, 179, 224, 0.1);
+}
 /* Pas de lien de dépôt dans le header : le site est local, le repo GitHub
    n'est qu'un backup (repo_url reste nécessaire pour le bouton Zed). */
 .md-header__source {
