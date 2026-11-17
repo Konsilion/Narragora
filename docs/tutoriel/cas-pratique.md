@@ -12,7 +12,7 @@ On travaille toujours **à partir d'énoncés** (textes libres, comptes rendus, 
 
 Les quatre gestes (dépeuiller, ancrer, proposer, situer) sont détaillés dans [les quatre gestes](quatre-gestes.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** du dispositif.
 
-## Étape 0 — Lancer la vague
+## Étape 0 : Lancer la vague
 
 **Outil : Hermes Agent**
 
@@ -20,7 +20,7 @@ L'enquêteur formule le prompt d'enquête et le confie à l'agent. L'agent propo
 
 **Rôle humain : corriger la stratégie.** C'est la première intervention du human in the loop, on ajuste les requêtes, on en ajoute, on en retire.
 
-## Étape 1 — Ramener les inscriptions
+## Étape 1 : Ramener les inscriptions
 
 **Outils : Brave Search → Crawl4ai → MinerU** *(piloté par l'agent)*
 
@@ -34,7 +34,7 @@ L'enquêteur formule le prompt d'enquête et le confie à l'agent. L'agent propo
 
     Une trace écrite ou matérielle par laquelle une position, un cadrage ou un compromis est fixé et circule : article, rapport, loi, courriel, carte, enregistrement... Chaque inscription est typée (article de presse, entretien, carte...) par le thésaurus du dispositif.
 
-## Étape 2 — Laisser l'agent narrer
+## Étape 2 : Laisser l'agent narrer
 
 **Outil : Hermes Agent**
 
@@ -42,7 +42,7 @@ L'enquêteur formule le prompt d'enquête et le confie à l'agent. L'agent propo
 
 **Rôle humain : relire la narration.** On ne cherche pas la perfection littéraire : on vérifie que l'histoire est fidèle aux inscriptions, qu'aucun événement majeur ne manque, qu'aucune affirmation ne sort des sources.
 
-## Étape 3 — Peupler l'ontologie
+## Étape 3 : Peupler l'ontologie
 
 **Outil : ontology_population.py (zai-glm-5-3-flash, multimodal)**
 
@@ -55,7 +55,7 @@ Sur la base de la narration, le script de peuplement propose des **entités et r
 - **Proposer** : chaque affirmation est-elle décomposée en proposition élémentaire, sourcée par un fragment ?
 - **Situer** : chaque événement est-il rattaché au récit de l'enquête ?
 
-## Étape 4 — Vérifier la cohérence
+## Étape 4 : Vérifier la cohérence
 
 **Outil : Hermes Agent (vérification ontologique)**
 
@@ -67,7 +67,7 @@ En cas d'incohérence détectée, l'agent **tente d'abord l'autocorrection** (co
 
     La vérification ne s'arrête pas à la sortie du peuplement : si une incohérence est détectée par l'agent **après la visualisation ou la manipulation du graphe dans Kumu** (étape 5), l'humain est de même sollicité pour la corriger. L'agent veille en continu sur la cohérence de la base.
 
-## Étape 5 — Visualiser et interpréter
+## Étape 5 : Visualiser et interpréter
 
 **Outil : Kumu**
 

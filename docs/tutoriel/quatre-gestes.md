@@ -8,7 +8,7 @@ Ce guide méthodologique s'adresse à tous les participants d'une vague d'enquê
 
 Les classes mentionnées (Event, Acteur, Inscription, Proposition, Narrative...) sont celles de l'ontologie du dispositif, ancrée sur le CIDOC CRM[^crm] et le module narratif[^narrative].
 
-## Geste 1 — Dépeuiller : de quoi parle ton énoncé ?
+## Geste 1 : Dépeuiller : de quoi parle ton énoncé ?
 
 Relis ton énoncé et repère chaque mention. Pour chacune, demande : *quel type de chose est-ce ?*
 
@@ -27,7 +27,7 @@ Relis ton énoncé et repère chaque mention. Pour chacune, demande : *quel type
 
     Dépeuillé : 1 événement (la réunion) · 1 acteur (Mme Martin) · 1 lieu (salle des fêtes) · 1 date (12 mars) · 1 inscription (le compte rendu).
 
-## Geste 2 — Ancrer : remonte à l'événement
+## Geste 2 : Ancrer : remonte à l'événement
 
 Chaque proposition se rattache à un événement. Pose les quatre questions :
 
@@ -40,7 +40,7 @@ Chaque proposition se rattache à un événement. Pose les quatre questions :
 
     L'événement « réunion publique » : Mme Martin y participait en rôle d'orateur ; l'annonce du classement y a été produite ; l'événement « opposition des agriculteurs » en est l'effet (chaîne causale).
 
-## Geste 3 — Proposer : décompose en propositions, ancre-les dans les inscriptions
+## Geste 3 : Proposer : décompose en propositions, ancre-les dans les inscriptions
 
 Découpe l'énoncé en phrases élémentaires : chacune devient une **proposition** (sujet–prédicat–objet). Puis demande : *où cela est-il écrit, enregistré, montré ?*
 
@@ -57,7 +57,7 @@ Découpe l'énoncé en phrases élémentaires : chacune devient une **propositio
 
     Si tu peux le dire en une phrase simple sujet–verbe–complément, c'est une proposition. Si tu ne peux pas, demande-toi ce qui manque.
 
-## Geste 4 — Situer : rattache au récit
+## Geste 4 : Situer : rattache au récit
 
 Dernier geste, **jamais optionnel** : *dans quel récit cet énoncé s'inscrit-il, et qui parle ?*
 

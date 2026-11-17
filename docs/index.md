@@ -1,4 +1,4 @@
-# kNOW-HOW +4°C — Dispositif d'enquête SNA
+# kNOW-HOW +4°C : Dispositif d'enquête SNA
 
 Bienvenue dans la documentation du dispositif d'enquête **kNOW-HOW +4°C** : un dispositif de recherche qui couple l'analyse de réseaux sociaux (SNA), la théorie de l'acteur-réseau (ANT), les narratives et la gestion de la connaissance culturelle par l'ontologie CIDOC CRM, le tout orchestré par des agents IA encadrés par des humains.
 
