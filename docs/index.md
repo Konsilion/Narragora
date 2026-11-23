@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# kNOW-HOW +4°C - Base de connaissances
+# Dispositif d'enquête semi-automatique — Base de connaissances
 
 Cette documentation présente un dispositif de recherche qui lie enquête, analyse et préconisation autour des réseaux d'actants territoriaux. 
 
@@ -74,6 +74,6 @@ La documentation est organisée en trois temps, qui correspondent au parcours d'
 
 1. **[Comprendre](dispositif/presentation.md)**, la problématique et l'architecture du dispositif (partie *Le dispositif*).
 2. **[Installer](installation/prerequis.md)**, la mise en place technique, outil par outil (partie *Installation*).
-3. **[Pratiquer](tutoriel/cas-pratique.md)**, le tutoriel, sur un cas concret (partie *Tutoriel*).
+3. **[Pratiquer](tutoriel/cas-pratique.md)**, le tutoriel, sur un cas d'illustration (partie *Tutoriel*). Le cas qui y sert de fil rouge — la gestion de l'eau sur le territoire du SCoT grenoblois — est un cas parmi d'autres : le dispositif vaut pour toute enquête articulant récits, analyse de réseau et graphe ontologique, sur quelque territoire et thématique que ce soit.
 
 Les points méthodologiques sont sourcés en notes de bas de page : les références renvoient aux spécifications officielles (CIDOC CRM, narrative ontology) et aux articles scientifiques fondateurs.

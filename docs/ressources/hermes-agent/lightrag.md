@@ -19,7 +19,7 @@ LightRAG est un moteur de *retrieval-augmented generation* (RAG) : chaque docume
 | Documentation | `9621` | la documentation du dispositif |
 | Enquête | `9622`, `9623`, … | le dossier « Corpus LightRAG » de chaque enquête |
 
-L'instance de la documentation gère la connaissance du dispositif lui-même : le corpus documentaire du projet, ses pages et sa littérature. L'instance d'une enquête est déployée à l'ouverture de cette enquête et gère le corpus qui lui est propre ; son numéro de port suit l'ordre d'ouverture.
+L'instance de la documentation gère la connaissance du dispositif lui-même : le corpus documentaire du dispositif, ses pages et sa littérature. L'instance d'une enquête est déployée à l'ouverture de cette enquête et gère le corpus qui lui est propre ; son numéro de port suit l'ordre d'ouverture.
 
 ## Le corpus vit dans Zotero
 

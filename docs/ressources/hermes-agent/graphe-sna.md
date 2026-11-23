@@ -9,7 +9,7 @@ title: Graphe SNA
 ## Créer le compte
 
 1. Créez un compte sur [kumu.io](https://kumu.io/) (**Sign up**, le compte gratuit convenant).
-2. Demandez à l'équipe l'accès au projet kNOW-HOW +4°C (l'invitation se fait par courriel depuis Kumu).
+2. Demandez à l'équipe l'accès au **projet Kumu du dispositif** (l'invitation se fait par courriel depuis Kumu).
 
 ??? note "Alternatives possibles"
 

@@ -1,5 +1,5 @@
 ---
-title: "SCoT Grenoblois & Enjeux de l'eau"
+title: "Cas d'illustration : SCoT Grenoblois & enjeux de l'eau"
 hide:
   - toc
 ---

@@ -4,7 +4,7 @@ Pour saisir la complexité d'un territoire traversé par une thématique, notre 
 
 > **Un territoire traversé par une thématique est d'abord un entrelacs de récits — débats, usages, vécus. Cartographier son social, c'est révéler les dynamiques humaines, relationnelles et politiques qui le façonnent.**
 
-Ce bloc expose l'architecture méthodologique de la recherche. Il est auto-porteur : la thèse — cartographier le social d'un territoire — se suffit à elle-même ; le dispositif kNOW-HOW +4°C en est l'opérationnalisation, présentée dans la suite de la documentation ([présentation du dispositif](presentation.md)).
+Ce bloc expose l'architecture méthodologique de la recherche. Il est auto-porteur : la thèse — cartographier le social d'un territoire — se suffit à elle-même ; le dispositif d'enquête semi-automatique en est l'opérationnalisation, présentée dans la suite de la documentation ([présentation du dispositif](presentation.md)).
 
 ## Trois niveaux, trois questions
 
@@ -30,6 +30,6 @@ Une même matière circule d'un niveau à l'autre, mais chaque champ disciplinai
 
 ## Sortie du bloc
 
-Le protocole ainsi fondé — un matériau, un outil, un socle — devient instrument : c'est le dispositif kNOW-HOW +4°C, objet de la [présentation](presentation.md). La boucle réflexive est assumée : par la symétrie généralisée, le dispositif entre à son tour dans le graphe et s'analyse et se critique comme n'importe quel autre actant du réseau ([théorie de l'acteur-réseau](theorie-acteur-reseau.md)).
+Le protocole ainsi fondé — un matériau, un outil, un socle — devient instrument : c'est le dispositif d'enquête semi-automatique, objet de la [présentation](presentation.md). La boucle réflexive est assumée : par la symétrie généralisée, le dispositif entre à son tour dans le graphe et s'analyse et se critique comme n'importe quel autre actant du réseau ([théorie de l'acteur-réseau](theorie-acteur-reseau.md)).
 
 [^bartalesi]: Bartalesi, V., Coro, G., Lenzi, E. et al. (2023). « Using Semantic Story Maps to Describe a Territory beyond Its Map ». *Semantic Web*. [DOI : 10.3233/SW-233485](https://doi.org/10.3233/SW-233485).

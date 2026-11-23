@@ -33,7 +33,7 @@ L'instrument a un substrat : le graphe de connaissances, où le formalisme est p
 
 ## L'ancrage territorial : un fond, pas un moteur
 
-Le SIG n'est pas rejeté ; il est réduit au rang d'ancrage. Les périmètres, lieux et géométries du territoire sont portés dans le graphe par [CRMgeo] et [GeoSPARQL] — périmètres du SCoT, volumes spatiotemporels des événements — mais l'outil d'analyse central reste la SNA. C'est un choix de positionnement argumenté : l'analyse porte sur les associations entre actants, l'ancrage spatial en garde la situabilité.
+Le SIG n'est pas rejeté ; il est réduit au rang d'ancrage. Les périmètres, lieux et géométries du territoire sont portés dans le graphe par [CRMgeo] et [GeoSPARQL] — périmètres du territoire d'étude (ex. un SCoT), volumes spatiotemporels des événements — mais l'outil d'analyse central reste la SNA. C'est un choix de positionnement argumenté : l'analyse porte sur les associations entre actants, l'ancrage spatial en garde la situabilité.
 
 ## Du diagnostic à l'action
 

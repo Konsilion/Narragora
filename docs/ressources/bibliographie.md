@@ -1,6 +1,6 @@
 # Bibliographie
 
-Cette page recense l'ensemble des sources — académiques ou non — qui servent d'appui aux propos de cette documentation. Les références sont présentées au format **Chicago** (bibliographie), classées par type puis par ordre alphabétique d'auteur. Les documents eux-mêmes sont gérés dans la **bibliothèque Zotero du groupe** kNOW-HOW +4°C, qui fait office de bibliothèque partagée du dispositif.
+Cette page recense l'ensemble des sources — académiques ou non — qui servent d'appui aux propos de cette documentation. Les références sont présentées au format **Chicago** (bibliographie), classées par type puis par ordre alphabétique d'auteur. Les documents eux-mêmes sont gérés dans la **bibliothèque Zotero partagée du dispositif**.
 
 ## Corpus documentaire
 

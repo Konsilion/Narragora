@@ -1,4 +1,4 @@
-site_name: kNOW-HOW +4°C
+site_name: Dispositif d'enquête semi-automatique
 site_url: ""
 site_description: Documentation opérationnelle du dispositif d'analyse de réseaux sociaux couplant Hermes Agent, CIDOC CRM, la théorie de l'acteur-réseau et la narrative ontology.
 
@@ -90,7 +90,7 @@ nav:
       - Cas pratique: tutoriel/cas-pratique.md
       - Peupler l'ontologie: tutoriel/peupler-ontologie.md
   - Résultat:
-      - SCoT Grenoblois & Enjeux de l'eau: graphe/index.md
+      - "Cas d'illustration : SCoT Grenoblois & enjeux de l'eau": graphe/index.md
   - Ressources:
       - Hermes Agent:
           - Profils Enquête:

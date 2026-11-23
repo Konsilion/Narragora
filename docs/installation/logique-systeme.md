@@ -9,8 +9,8 @@ Le dispositif s'organise en **quatre zones** : le cœur du système (Hermes Agen
 ## Vue d'ensemble
 
 <figure markdown>
-  ![Configuration logicielle du dispositif kNOW-HOW +4°C](../assets/Configuration_logicielle.gif){ loading=lazy }
-  <figcaption>Configuration logicielle — kNOW-HOW +4°C, Social Network Analysis : les quatre zones du dispositif et les flux, pilotés par l'agent IA ou par l'humain (human in the loop).</figcaption>
+  ![Configuration logicielle du dispositif](../assets/Configuration_logicielle.gif){ loading=lazy }
+  <figcaption>Configuration logicielle — dispositif d'enquête semi-automatique, Social Network Analysis : les quatre zones du dispositif et les flux, pilotés par l'agent IA ou par l'humain (human in the loop).</figcaption>
 </figure>
 
 ## Les quatre zones
@@ -23,7 +23,7 @@ L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **p
 
 | Service | Rôle |
 |---|---|
-| **Zotero kNOW-HOW +4°C** | La bibliothèque partagée : prompts de base, inscriptions remontées par vague, dossiers de contexte des agents, résultats (`individus.ttl`) et leur documentation |
+| **Zotero** | La bibliothèque partagée : prompts de base, inscriptions remontées par vague, dossiers de contexte des agents, résultats (`individus.ttl`) et leur documentation |
 | **Hindsight** | La mémoire long terme de l'agent (zai-glm-5-2 + mistral-embed) : actualisation du contexte entre les sessions |
 | **LightRAG** | La gestion de la connaissance documentaire : une instance par corpus (documentation, enquêtes), alimentée depuis les dossiers « Corpus LightRAG » de Zotero |
 | **Crawl4ai** | Le crawling et le scraping du web (pages, PDF, contenus média) : l'agent l'installe à la demande dans un conteneur Docker sur le poste |

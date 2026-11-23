@@ -9,7 +9,7 @@ Zotero est la **mémoire partagée du dispositif** : bibliothèque d'inscription
 ## 1. Rejoindre le groupe Zotero
 
 1. Créez un compte sur [zotero.org](https://www.zotero.org/user/register/) si nécessaire.
-2. Demandez l'accès au groupe **kNOW-HOW +4°C** auprès de l'équipe (un administrateur vous y invitera).
+2. Demandez l'accès au **groupe Zotero du dispositif** auprès de l'équipe (un administrateur vous y invitera).
 3. Vérifiez que le groupe apparaît dans votre Zotero (client web ou application de bureau).
 
 ## 2. Créer une clé API Zotero
@@ -20,7 +20,7 @@ La clé API permet à Hermes d'accéder à la bibliothèque partagée sans conne
 2. Cliquez sur **Créer une nouvelle clé privée**.
 3. Autorisez :
 
-    - **Accès à la bibliothèque** : lecture/écriture sur le groupe kNOW-HOW +4°C ;
+    - **Accès à la bibliothèque** : lecture/écriture sur le groupe du dispositif ;
     - **Autoriser l'accès à la bibliothèque** : coché.
 
 4. Copiez la clé générée, elle ne sera affichée qu'une fois.
