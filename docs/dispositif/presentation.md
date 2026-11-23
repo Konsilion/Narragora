@@ -2,15 +2,15 @@
 
 Narragora est le dispositif d'enquête semi-automatique documenté ici ; dans la suite de la documentation, « le dispositif » le désigne.
 
-## À quoi répond le dispositif ?
+## À quoi répond Narragora ?
 
 Les controverses territoriales (adaptation au changement climatique, gestion de l'eau, aménagement) mobilisent une multitude d'acteurs : collectivités, associations, chercheurs, entreprises, habitants. Chacun produit de l'information (rapports, comptes rendus, articles, cartes), mais cette information peut rester **dispersée et hétérogène**.
 
 > Narragora répond à ce problème en construisant une **base de connaissance commune** : un graphe de connaissances interrogeable, peuplé collectivement, où chaque affirmation est sourcée et située dans un récit.
 
-## Ce que permet le dispositif
+## Ce que permet Narragora
 
-Le dispositif repose sur un triptyque : une **base de connaissance commune**, couplée à la **[théorie de l'acteur-réseau](theorie-acteur-reseau.md)**[^traduction], couplée aux **récits**[^narrative] et à la **gestion de la connaissance culturelle par CIDOC CRM**[^crm] (détaillée dans [les ontologies informatiques](ontologies/vue-densemble.md)).
+Narragora repose sur un triptyque : une **base de connaissance commune**, couplée à la **[théorie de l'acteur-réseau](theorie-acteur-reseau.md)**[^traduction], couplée aux **récits**[^narrative] et à la **gestion de la connaissance culturelle par CIDOC CRM**[^crm] (détaillée dans [les ontologies informatiques](ontologies/vue-densemble.md)).
 
 Cela permet de :
 

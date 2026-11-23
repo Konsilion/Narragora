@@ -9,7 +9,7 @@ Narragora s'organise en **quatre zones** : le cœur du système (Hermes Agent), 
 ## Vue d'ensemble
 
 <figure markdown>
-  ![Configuration logicielle du dispositif](../assets/Configuration_logicielle.gif){ loading=lazy }
+  ![Configuration logicielle de Narragora](../assets/Configuration_logicielle.gif){ loading=lazy }
   <figcaption>Configuration logicielle — Narragora, Social Network Analysis : les quatre zones du dispositif et les flux, pilotés par l'agent IA ou par l'humain (human in the loop).</figcaption>
 </figure>
 
@@ -17,7 +17,7 @@ Narragora s'organise en **quatre zones** : le cœur du système (Hermes Agent), 
 
 ### 1. Le cœur : le harness Hermes Agent
 
-L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **profils du dispositif** — le profil Enquête et le profil Copilot —, qui l'accompagnent autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). C'est lui qui pilote les autres services, formule les stratégies d'enquête et rédige les narrations.
+L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **profils de Narragora** — le profil Enquête et le profil Copilot —, qui l'accompagnent autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). C'est lui qui pilote les autres services, formule les stratégies d'enquête et rédige les narrations.
 
 ### 2. Les services informatiques auto-hébergés
 
@@ -41,7 +41,7 @@ L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **p
 
 ### 4. La base de connaissance
 
-Le graphe peuplé vit à deux adresses : le **dépôt git partagé**, copie de référence du `individus.ttl` peuplé et de sa documentation (les récits `Narrative` qui justifient les assertions), source de vérité du dispositif versée après la vérification de l’agent ; et le graphe dans **Kumu**, surface de visualisation et de manipulation où l’humain saisit et corrige les entités et relations.
+Le graphe peuplé vit à deux adresses : le **dépôt git partagé**, copie de référence du `individus.ttl` peuplé et de sa documentation (les récits `Narrative` qui justifient les assertions), source de vérité de Narragora versée après la vérification de l’agent ; et le graphe dans **Kumu**, surface de visualisation et de manipulation où l’humain saisit et corrige les entités et relations.
 
 ## Le flux d'une vague d'enquête
 
@@ -61,7 +61,7 @@ Le flux en deux boucles :
 1. **Narration de l'enquête**, l'enquêteur relit la narration produite et la corrige.
 2. **Déclarations justificatives / Entités & relations corrigées**, chaque affirmation de la narration doit être justifiée par un fragment d'inscription et reliée à son acte de signature E13 — la règle complète vit dans la skill [Peupler l'ontologie](../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md) ; l'enquêteur valide ou corrige les entités et relations proposées.
 
-3. **Export déjà vérifié vers le dépôt git**, le `.ttl` peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues), est versé dans le dépôt git partagé du dispositif, copie de référence de la base de connaissance.
+3. **Export déjà vérifié vers le dépôt git**, le `.ttl` peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues), est versé dans le dépôt git partagé de Narragora, copie de référence de la base de connaissance.
 
 !!! note "Rôle de Zotero dans le flux"
 
@@ -85,4 +85,4 @@ Le flux en deux boucles :
 
 Votre poste de travail à installer : [les prérequis](../installation/prerequis.md).
 
-[^narrative-model]: Modèle narratif inspiré de Bartalesi, V., Meghini, C., & Metilli, D. (2016). *Steps Towards a Formal Ontology of Narratives Based on Narratology*. CMN 2016. Le dispositif adapte la triade fabula/narration/plot aux besoins de l'enquête SNA : voir la présentation du [module narratif](https://cidoc-crm.org/Resources/steps-towards-a-formal-ontology-of-narratives).
+[^narrative-model]: Modèle narratif inspiré de Bartalesi, V., Meghini, C., & Metilli, D. (2016). *Steps Towards a Formal Ontology of Narratives Based on Narratology*. CMN 2016. Narragora adapte la triade fabula/narration/plot aux besoins de l'enquête SNA : voir la présentation du [module narratif](https://cidoc-crm.org/Resources/steps-towards-a-formal-ontology-of-narratives).

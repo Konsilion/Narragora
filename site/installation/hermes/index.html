@@ -1121,10 +1121,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-importer-les-profils-du-dispositif" class="md-nav__link">
+  <a href="#3-importer-les-profils-de-narragora" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Importer les profils du dispositif
+        3. Importer les profils de Narragora
       </span>
     </span>
   </a>
@@ -1132,10 +1132,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-lancer-linstallation-du-dispositif" class="md-nav__link">
+  <a href="#4-lancer-linstallation-de-narragora" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        4. Lancer l'installation du dispositif
+        4. Lancer l'installation de Narragora
       </span>
     </span>
   </a>
@@ -2636,10 +2636,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-importer-les-profils-du-dispositif" class="md-nav__link">
+  <a href="#3-importer-les-profils-de-narragora" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Importer les profils du dispositif
+        3. Importer les profils de Narragora
       </span>
     </span>
   </a>
@@ -2647,10 +2647,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-lancer-linstallation-du-dispositif" class="md-nav__link">
+  <a href="#4-lancer-linstallation-de-narragora" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        4. Lancer l'installation du dispositif
+        4. Lancer l'installation de Narragora
       </span>
     </span>
   </a>
@@ -2691,7 +2691,7 @@
 
 
 <h1 id="installer-hermes-desktop">Installer Hermes Desktop<a class="headerlink" href="#installer-hermes-desktop" title="Permanent link">&para;</a></h1>
-<p>Le dispositif s'utilise via <strong>Hermes Desktop</strong>, l'application graphique officielle de Hermes Agent. Le paquet Desktop <strong>embarque l'agent complet</strong> (même moteur, même configuration, mêmes sessions et compétences que l'interface en ligne de commande) ainsi que Python et les dépendances : rien d'autre à installer.</p>
+<p>Narragora s'utilise via <strong>Hermes Desktop</strong>, l'application graphique officielle de Hermes Agent. Le paquet Desktop <strong>embarque l'agent complet</strong> (même moteur, même configuration, mêmes sessions et compétences que l'interface en ligne de commande) ainsi que Python et les dépendances : rien d'autre à installer.</p>
 <p>Les instructions sont tirées de la <a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation" target="_blank">documentation officielle</a>. En cas de divergence, la documentation officielle fait foi.</p>
 <h2 id="1-installer-lapplication">1. Installer l'application<a class="headerlink" href="#1-installer-lapplication" title="Permanent link">&para;</a></h2>
 <p>Téléchargez le paquet correspondant à votre plateforme depuis le <a href="https://hermes-agent.nousresearch.com/" target="_blank">site officiel</a> :</p>
@@ -2735,18 +2735,18 @@ hermes<span class="w"> </span>desktop
 <p>Le site officiel liste comme <strong>non supportées</strong> les installations via <code>pip</code>/PyPI (<code>pip install hermes-agent</code>, <code>uv tool install</code>, etc.), via <code>brew</code>, ou via l'AUR. Utilisez uniquement les méthodes ci-dessus.</p>
 </div>
 <h2 id="2-configurer-le-modele">2. Configurer le modèle<a class="headerlink" href="#2-configurer-le-modele" title="Permanent link">&para;</a></h2>
-<p>Au premier lancement, choisissez le fournisseur et le modèle dans <strong>Settings → Model → Main model</strong>, puis cliquez sur <strong>Apply</strong>. Le dispositif utilise le modèle <strong>zai-glm-5-3</strong> comme modèle principal.</p>
+<p>Au premier lancement, choisissez le fournisseur et le modèle dans <strong>Settings → Model → Main model</strong>, puis cliquez sur <strong>Apply</strong>. Narragora utilise le modèle <strong>zai-glm-5-3</strong> comme modèle principal.</p>
 <details class="note">
 <summary>En ligne de commande (installation Linux)</summary>
 <div class="highlight"><pre><span></span><code>hermes<span class="w"> </span>model<span class="w">      </span><span class="c1"># choisir le fournisseur et le modèle</span>
 hermes<span class="w"> </span>setup<span class="w">      </span><span class="c1"># ou l'assistant de configuration complet</span>
 </code></pre></div>
 </details>
-<h2 id="3-importer-les-profils-du-dispositif">3. Importer les profils du dispositif<a class="headerlink" href="#3-importer-les-profils-du-dispositif" title="Permanent link">&para;</a></h2>
-<p>Importez les <strong>deux profils Hermes</strong> fournis (le profil Enquête et le profil Copilot) dans le dossier des profils (<code>~/.hermes/profiles/</code> sous Linux/macOS, <code>%LOCALAPPDATA%\hermes\profiles\</code> sous Windows), puis vérifiez qu'ils apparaissent dans la liste des profils de Hermes Desktop. Le rôle de chaque profil : <a href="../../ressources/hermes-agent/profils-install/">les profils du dispositif</a>.</p>
-<h2 id="4-lancer-linstallation-du-dispositif">4. Lancer l'installation du dispositif<a class="headerlink" href="#4-lancer-linstallation-du-dispositif" title="Permanent link">&para;</a></h2>
+<h2 id="3-importer-les-profils-de-narragora">3. Importer les profils de Narragora<a class="headerlink" href="#3-importer-les-profils-de-narragora" title="Permanent link">&para;</a></h2>
+<p>Importez les <strong>deux profils Hermes</strong> fournis (le profil Enquête et le profil Copilot) dans le dossier des profils (<code>~/.hermes/profiles/</code> sous Linux/macOS, <code>%LOCALAPPDATA%\hermes\profiles\</code> sous Windows), puis vérifiez qu'ils apparaissent dans la liste des profils de Hermes Desktop. Le rôle de chaque profil : <a href="../../ressources/hermes-agent/profils-install/">les profils de Narragora</a>.</p>
+<h2 id="4-lancer-linstallation-de-narragora">4. Lancer l'installation de Narragora<a class="headerlink" href="#4-lancer-linstallation-de-narragora" title="Permanent link">&para;</a></h2>
 <p>Le profil Enquête, importé et actif, gère toute l'installation (services locaux et branchement des clés des services en ligne), en s'appuyant sur les pages de la section <a href="../../ressources/hermes-agent/profils-install/">Ressources : Hermes Agent</a> — le détail de ce que fait le profil à chaque étape y vit, une seule fois. La façon recommandée est de <strong>confier l'installation à l'agent</strong> : collez le prompt ci-dessous dans une session de conversation.</p>
-<div class="highlight"><span class="filename">Prompt d&#x27;installation du dispositif</span><pre><span></span><code>Installe Narragora, le dispositif d'enquête semi-automatique, en suivant la documentation à ta disposition (section Ressources de la documentation) : déploie la stack Hindsight (Docker, modèle officiel external-pg, à conserver dans ~/hindsight-migration/, puis vérifie que l'API répond sur 127.0.0.1:8888), déploie la stack LightRAG (Docker, à conserver dans ~/lightrags/, puis vérifie que l'API répond sur 127.0.0.1:9621), vérifie que Docker est prêt pour Crawl4ai (installé à la demande à la première vague), et branche les clés des services en ligne (Brave Search, MinerU, Zotero) dans le .env de Hermes. Demande-moi les clés et identifiants quand tu en as besoin, et installe service après service en me rendant compte à chaque étape.
+<div class="highlight"><span class="filename">Prompt d&#x27;installation de Narragora</span><pre><span></span><code>Installe Narragora, le dispositif d'enquête semi-automatique, en suivant la documentation à ta disposition (section Ressources de la documentation) : déploie la stack Hindsight (Docker, modèle officiel external-pg, à conserver dans ~/hindsight-migration/, puis vérifie que l'API répond sur 127.0.0.1:8888), déploie la stack LightRAG (Docker, à conserver dans ~/lightrags/, puis vérifie que l'API répond sur 127.0.0.1:9621), vérifie que Docker est prêt pour Crawl4ai (installé à la demande à la première vague), et branche les clés des services en ligne (Brave Search, MinerU, Zotero) dans le .env de Hermes. Demande-moi les clés et identifiants quand tu en as besoin, et installe service après service en me rendant compte à chaque étape.
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Une consigne, toute l'installation</p>
@@ -2773,7 +2773,7 @@ hermes<span class="w"> </span>setup<span class="w">      </span><span class="c1"
      les termes-sœurs apparaissent en survol -->
 <!-- (matériau ← → inscription ← → énoncé : trois registres d'une même matière) -->
 
-<!-- Plateformes du dispositif -->
+<!-- Plateformes de Narragora -->
 
 
 

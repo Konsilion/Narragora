@@ -1,12 +1,12 @@
 # Glossaire
 
-Le glossaire rassemble le vocabulaire du dispositif : les notions de l'enquête (théorie de l'acteur-réseau), celles du graphe de connaissances (CIDOC CRM, module narratif) et celles de la méthode (grille de peuplement, vagues). Les entrées sont classées par ordre alphabétique ; chaque terme est employé et défini par les pages du dispositif, auxquelles l'entrée renvoie.
+Le glossaire rassemble le vocabulaire de Narragora : les notions de l'enquête (théorie de l'acteur-réseau), celles du graphe de connaissances (CIDOC CRM, module narratif) et celles de la méthode (grille de peuplement, vagues). Les entrées sont classées par ordre alphabétique ; chaque terme est employé et défini par les pages de Narragora, auxquelles l'entrée renvoie.
 
 ## A
 
 - **Actant.** Toute entité du graphe (tout individu de l'ontologie) qui a un effet dans le social, humaine ou non-humaine, analysée dans les mêmes termes selon la symétrie généralisée[^ant-traduction]. Les personnes et organisations — les acteurs — sont les actants humains. Voir **Acteur**, **Actants non-humains** et **Symétrie généralisée** ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
 
-- **Acteur.** Dans le dispositif, toute personne ou organisation engagée dans l'enquête : les acteurs sont les actants humains, que le concept d'actant englobe ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+- **Acteur.** Dans Narragora, toute personne ou organisation engagée dans l'enquête : les acteurs sont les actants humains, que le concept d'actant englobe ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
 
 - **Actants non-humains.** Rapports, cartes, dispositifs : des nœuds à part entière, selon le principe de symétrie exposé dans la [théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md). Saisir un rapport comme nœud, et non comme simple source, revient à lui donner une position dans la controverse : un rapport peut être un point de passage obligé, l'objet d'une dispute ou le support d'un ralliement.
 
@@ -16,11 +16,11 @@ Le glossaire rassemble le vocabulaire du dispositif : les notions de l'enquête 
 
 ## B
 
-- **Base de connaissance commune.** Un graphe de connaissances interrogeable, peuplé collectivement, où chaque affirmation est sourcée et située dans un récit : la réponse du dispositif à l'information territoriale dispersée et hétérogène ([présentation du dispositif](../dispositif/presentation.md)).
+- **Base de connaissance commune.** Un graphe de connaissances interrogeable, peuplé collectivement, où chaque affirmation est sourcée et située dans un récit : la réponse de Narragora à l'information territoriale dispersée et hétérogène ([présentation du dispositif](../dispositif/presentation.md)).
 
 ## C
 
-- **Centralité.** Position de chaque nœud dans le réseau et son pouvoir d'influence sur les résultats : centralité de degré, d'intermédiarité (*brokerage*), position périphérique ou charnière. Chaque position raconte un rôle possible dans la controverse ([présentation du dispositif](../dispositif/presentation.md)).
+- **Centralité.** Position de chaque nœud dans le réseau et son pouvoir d'influence sur les résultats : centralité de degré, d'intermédiarité (*brokerage*), position périphérique ou charnière. Chaque position raconte un rôle possible dans la controverse ([présentation de Narragora](../dispositif/presentation.md)).
 
 - **Chose négociée (*matter of concern*).** Un énoncé contesté : dès qu'un autre actant pointe vers lui en le contestant, il devient une chose négociée. La distinction avec le fait établi n'est pas un jugement que porte l'enquêteur : c'est une propriété du réseau, observable en suivant les associations[^ant-latour2004] (voir **Fait établi**) ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
 
@@ -30,7 +30,7 @@ Le glossaire rassemble le vocabulaire du dispositif : les notions de l'enquête 
 
 ## D
 
-- **Diagnostic de structure.** La forme du réseau est un diagnostic en soi : un réseau très centralisé autour d'un acteur unique est fragile (départ de l'acteur = effondrement du réseau) ; un réseau fragmenté en clusters étanches signale des communautés qui ne se parlent pas ([présentation du dispositif](../dispositif/presentation.md)).
+- **Diagnostic de structure.** La forme du réseau est un diagnostic en soi : un réseau très centralisé autour d'un acteur unique est fragile (départ de l'acteur = effondrement du réseau) ; un réseau fragmenté en clusters étanches signale des communautés qui ne se parlent pas ([présentation de Narragora](../dispositif/presentation.md)).
 
 ## É
 
@@ -62,7 +62,7 @@ Le glossaire rassemble le vocabulaire du dispositif : les notions de l'enquête 
 
 - **Narration.** Le fait de raconter en mobilisant des récits (*Narrative*) : une activité de création qui repose sur des objets informationnels. Portée par un support physique, la narration s'inscrit à son tour dans l'ontologie et devient ainsi un récit pour les narrations ultérieures. Une vague d'enquête est un acte de création d'une narration : l'agent cherche à raconter l'enquête dans une histoire, en mobilisant des récits autour d'événements ; la narration fonde le peuplement du graphe ([logique système](../installation/logique-systeme.md)).
 
-- **Network weaving.** Le diagnostic aide à **concevoir des interventions science-société** pour agir sur le réseau identifié : connecter délibérément des acteurs ou des clusters qui gagneraient à collaborer, identifier les intermédiaires à renforcer, faire circuler des inscriptions entre des mondes qui s'ignorent. On tisse avec des non-humains autant qu'avec des humains ; l'intervention entre à son tour dans le graphe, et le dispositif s'analyse et se critique comme n'importe quel autre actant du réseau ([présentation du dispositif](../dispositif/presentation.md), [théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+- **Network weaving.** Le diagnostic aide à **concevoir des interventions science-société** pour agir sur le réseau identifié : connecter délibérément des acteurs ou des clusters qui gagneraient à collaborer, identifier les intermédiaires à renforcer, faire circuler des inscriptions entre des mondes qui s'ignorent. On tisse avec des non-humains autant qu'avec des humains ; l'intervention entre à son tour dans le graphe, et Narragora s'analyse et se critique comme n'importe quel autre actant du réseau ([présentation du dispositif](../dispositif/presentation.md), [théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
 
 ## O
 
@@ -96,7 +96,7 @@ Le glossaire rassemble le vocabulaire du dispositif : les notions de l'enquête 
 
 ## T
 
-- **Thésaurus.** Le vocabulaire des types du dispositif : le genre d'une inscription (article, carte, entretien...) relève du thésaurus de l'enquête ([peupler l'ontologie](../tutoriel/peupler-ontologie.md)).
+- **Thésaurus.** Le vocabulaire des types de Narragora : le genre d'une inscription (article, carte, entretien...) relève du thésaurus de l'enquête ([peupler l'ontologie](../tutoriel/peupler-ontologie.md)).
 
 - **Traduction.** Jamais un transport neutre : représenter d'autres actants, c'est les déplacer et les transformer au passage[^ant-traduction]. Elle opère une **perpétuelle révision de l'existant pour créer du nouveau** (c'est le même mot que la traduction linguistique : reprendre une inscription dans une autre langue ou un autre format, la résumer pour un autre public, produisent de la nouveauté). Une traduction réussie fait tenir un lien ; une traduction qui échoue bloque la controverse. Dans le graphe, les événements qui portent ces déplacements sont, comme tout événement, des atomes de récit : ils peuplent les récits par les mêmes propriétés narratives ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
 

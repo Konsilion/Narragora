@@ -1,6 +1,6 @@
 # Bridge ontologique : assembler les modèles
 
-Le fichier `ontologie.ttl` est l'acte d'assemblage du dispositif : il importe tous les modèles décrits dans cette série de pages et les relie en un seul graphe cohérent. Cette page expose le **pont** (comment tout est assemblé) et ce que le socle rend possible ; le [module narratif NOnt](nont-narrative.md), qui vit sur ce socle, a sa page propre.
+Le fichier `ontologie.ttl` est l'acte d'assemblage de Narragora : il importe tous les modèles décrits dans cette série de pages et les relie en un seul graphe cohérent. Cette page expose le **pont** (comment tout est assemblé) et ce que le socle rend possible ; le [module narratif NOnt](nont-narrative.md), qui vit sur ce socle, a sa page propre.
 
 ## Le pont : comment tout est assemblé
 
@@ -34,18 +34,18 @@ Le pont comporte enfin une section de **stubs de déclaration** (les classes E, 
 
 **Des requêtes qui traversent les ontologies (SPARQL).** Tout convergeant vers l'événement, une même requête peut demander : quelles propositions portent sur tel événement, sur quels fragments reposent-elles, dans quels récits sont-elles présentées, quels acteurs les tiennent pour vraies (CRMinf), quelles mesures du territoire les concernent (CRMsci), dans quel périmètre géométrique elles s'inscrivent (CRMgeo, GeoSPARQL), quels fichiers et dérivations numériques les portent (CRMdig). Une seule interrogation traverse les neuf modèles, sans duplication de saisie.
 
-**Une cohérence vérifiée mécaniquement (raisonneur).** Le raisonneur charge la pile complète (CRM, extensions, module narratif, standards externes) et vérifie sa cohérence formelle ; les vérifications déjà réalisées par le dispositif (Pellet sur la pile complète, HermiT sur le module avant intégration) ont confirmé la consistance de l'ensemble. La cohérence du socle n'est pas affirmée, elle est vérifiée.
+**Une cohérence vérifiée mécaniquement (raisonneur).** Le raisonneur charge la pile complète (CRM, extensions, module narratif, standards externes) et vérifie sa cohérence formelle ; les vérifications déjà réalisées par Narragora (Pellet sur la pile complète, HermiT sur le module avant intégration) ont confirmé la consistance de l'ensemble. La cohérence du socle n'est pas affirmée, elle est vérifiée.
 
 **Des affirmations sourcées, situées, critiquables.** « Tout est sourcé » est outillé : chaque proposition porte son fragment, localisé au fragment de média près (RFC 5147, W3C Media Fragments). « Tout est situé dans un récit » l'est aussi : chaque événement tient sa place dans un récit (partOfNarrative), avec son ordre causal et son ordre de présentation. Et tout reste critiquable : deux propositions contradictoires coexistent sur le même événement, chacune traçable jusqu'à son fragment et à son énonciateur. Le graphe n'arbitre pas, il rend le désaccord documenté.
 
 **Des vocabulaires contrôlés (thesaurus).** Deux thesaurus de données, chargés à côté des ontologies dans Protégé et jamais importés par elles, fournissent les individus E55_Type : le thésaurus narratif (rôles des acteurs d'un récit) et le thésaurus de l'enquête (types d'inscriptions, valeurs de confiance pour le contournement I6, artefacts territoriaux...). Ils complètent les ontologies sans les modifier.
 
-Ces capacités outillent les principes de la [présentation du dispositif](../presentation.md) : « tout est sourcé » et « tout est situé dans un récit » ne reposent pas sur la seule discipline des enquêteurs, mais sur le socle lui-même.
+Ces capacités outillent les principes de la [présentation de Narragora](../presentation.md) : « tout est sourcé » et « tout est situé dans un récit » ne reposent pas sur la seule discipline des enquêteurs, mais sur le socle lui-même.
 
 ??? question "Autres ontologies : les standards externes"
-    Trois standards externes complètent la pile : ils ne sont pas importés pour eux-mêmes, mais parce que le CIDOC CRM et ses extensions s'en servent. Chacun est importé par un modèle de la pile (CRMgeo pour les deux premiers, le module narratif pour le troisième), jamais directement par le dispositif.
+    Trois standards externes complètent la pile : ils ne sont pas importés pour eux-mêmes, mais parce que le CIDOC CRM et ses extensions s'en servent. Chacun est importé par un modèle de la pile (CRMgeo pour les deux premiers, le module narratif pour le troisième), jamais directement par Narragora.
     
-    | Standard | Importé par | Rôle dans le dispositif |
+    | Standard | Importé par | Rôle dans Narragora |
     |---|---|---|
     | [OWL-Time](https://www.w3.org/TR/owl-time/){ target=_blank } | Module narratif NOnt | instants et intervalles temporels, fondement des relations d'Allen |
     | [GeoSPARQL](https://ogc.org/standard/geosparql/){ target=_blank } | CRMgeo (2.0.1, avec WGS84) | géométries, entités spatiales, sérialisation des périmètres |

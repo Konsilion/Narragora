@@ -1,6 +1,6 @@
 # Outils & usages : quand utiliser quoi
 
-Aide-mémoire du poste installé : pour chaque outil du dispositif, à quoi il sert, quand il intervient et qui le pilote.
+Aide-mémoire du poste installé : pour chaque outil de Narragora, à quoi il sert, quand il intervient et qui le pilote.
 
 | Outil | À quoi ça sert | Quand | Piloté par |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Aide-mémoire du poste installé : pour chaque outil du dispositif, à quoi il s
 
 ## Hermes Agent
 
-Le harness orchestre tout : il formule les stratégies d'enquête, pilote les services, rédige les narrations, peuple l'ontologie et vérifie la cohérence. Le dispositif utilise **deux profils** qui accompagnent l'agent sur tous ces volets — le [profil Enquête](../ressources/hermes-agent/profils-enquete/soul.md) et le [profil Copilot](../ressources/hermes-agent/profil-copilot/soul.md).
+Le harness orchestre tout : il formule les stratégies d'enquête, pilote les services, rédige les narrations, peuple l'ontologie et vérifie la cohérence. Narragora utilise **deux profils** qui accompagnent l'agent sur tous ces volets — le [profil Enquête](../ressources/hermes-agent/profils-enquete/soul.md) et le [profil Copilot](../ressources/hermes-agent/profil-copilot/soul.md).
 
 L'humain intervient à quatre moments clés : corriger la stratégie, relire la narration, valider le peuplement, puis corriger dans Kumu les incohérences signalées par l'agent. Le déroulé complet d'une vague : [le cas pratique](../tutoriel/cas-pratique.md).
 
@@ -39,11 +39,11 @@ La conversion des PDF en Markdown : rendre les documents PDF exploitables par l'
 
 ## Hindsight
 
-La mémoire long terme de l'agent : le [rôle détaillé du service dans le dispositif](../ressources/hermes-agent/hindsight.md). Le service tourne en tâche de fond sur le poste, aucune intervention humaine.
+La mémoire long terme de l'agent : le [rôle détaillé du service dans Narragora](../ressources/hermes-agent/hindsight.md). Le service tourne en tâche de fond sur le poste, aucune intervention humaine.
 
 ## LightRAG
 
-La gestion de la connaissance documentaire du dispositif : le [rôle détaillé du service dans le dispositif](../ressources/hermes-agent/lightrag.md).
+La gestion de la connaissance documentaire de Narragora : le [rôle détaillé du service dans Narragora](../ressources/hermes-agent/lightrag.md).
 
 ## ontology_population.py
 
@@ -57,7 +57,7 @@ La vérification de la cohérence du graphe peuplé : le [rôle détaillé](../r
 
 La visualisation et la manipulation du graphe SNA : la base de connaissance devient une carte lisible (acteurs, liens, clusters, positions). L'export Zotero → Kumu produit la carte ; le travail humain commence alors : diagnostiquer la structure, comprendre les dynamiques, situer les acteurs, et concevoir les interventions (network weaving). Voir [la présentation](../dispositif/presentation.md#le-rendu-operationnel-network-weaving).
 
-Kumu est aussi la **surface de saisie manuelle** du dispositif : l'enquêteur y saisit et corrige, à la main, les entités et relations du graphe, l'alternative humaine au script de peuplement. La saisie suit les mêmes exigences que le peuplement par l'agent : toute affirmation renvoie à un fragment d'inscription et à son acte de signature E13 ; la [grille de peuplement](../tutoriel/peupler-ontologie.md) s'applique à l'identique. L'agent vérifie ensuite l'export comme pour toute saisie, avant son versement au dépôt git partagé.
+Kumu est aussi la **surface de saisie manuelle** de Narragora : l'enquêteur y saisit et corrige, à la main, les entités et relations du graphe, l'alternative humaine au script de peuplement. La saisie suit les mêmes exigences que le peuplement par l'agent : toute affirmation renvoie à un fragment d'inscription et à son acte de signature E13 ; la [grille de peuplement](../tutoriel/peupler-ontologie.md) s'applique à l'identique. L'agent vérifie ensuite l'export comme pour toute saisie, avant son versement au dépôt git partagé.
 
 ---
 

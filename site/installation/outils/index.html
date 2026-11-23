@@ -2823,7 +2823,7 @@
 
 
 <h1 id="outils-usages-quand-utiliser-quoi">Outils &amp; usages : quand utiliser quoi<a class="headerlink" href="#outils-usages-quand-utiliser-quoi" title="Permanent link">&para;</a></h1>
-<p>Aide-mémoire du poste installé : pour chaque outil du dispositif, à quoi il sert, quand il intervient et qui le pilote.</p>
+<p>Aide-mémoire du poste installé : pour chaque outil de Narragora, à quoi il sert, quand il intervient et qui le pilote.</p>
 <table>
 <thead>
 <tr>
@@ -2897,7 +2897,7 @@
 </tbody>
 </table>
 <h2 id="hermes-agent">Hermes Agent<a class="headerlink" href="#hermes-agent" title="Permanent link">&para;</a></h2>
-<p>Le harness orchestre tout : il formule les stratégies d'enquête, pilote les services, rédige les narrations, peuple l'ontologie et vérifie la cohérence. Le dispositif utilise <strong>deux profils</strong> qui accompagnent l'agent sur tous ces volets — le <a href="../../ressources/hermes-agent/profils-enquete/soul/">profil Enquête</a> et le <a href="../../ressources/hermes-agent/profil-copilot/soul/">profil Copilot</a>.</p>
+<p>Le harness orchestre tout : il formule les stratégies d'enquête, pilote les services, rédige les narrations, peuple l'ontologie et vérifie la cohérence. Narragora utilise <strong>deux profils</strong> qui accompagnent l'agent sur tous ces volets — le <a href="../../ressources/hermes-agent/profils-enquete/soul/">profil Enquête</a> et le <a href="../../ressources/hermes-agent/profil-copilot/soul/">profil Copilot</a>.</p>
 <p>L'humain intervient à quatre moments clés : corriger la stratégie, relire la narration, valider le peuplement, puis corriger dans Kumu les incohérences signalées par l'agent. Le déroulé complet d'une vague : <a href="../../tutoriel/cas-pratique/">le cas pratique</a>.</p>
 <h2 id="zotero">Zotero<a class="headerlink" href="#zotero" title="Permanent link">&para;</a></h2>
 <p>La mémoire partagée : inscriptions remontées par vague, fichiers de contexte des agents, résultats (<code>individus.ttl</code>) et leur documentation. Un dossier par vague d'enquête : bien ranger une <abbr title="la trace écrite ou matérielle qui fixe et fait circuler une position, un cadrage ou un compromis ; le matériau formalisé de la collecte, cité par fragments au peuplement">inscription</abbr> dans Zotero, c'est la rendre exploitable par tous les autres outils (Hindsight, Kumu). La structure de la bibliothèque : <a href="../logique-systeme/">la logique système</a>.</p>
@@ -2908,16 +2908,16 @@
 <h2 id="mineru">MinerU<a class="headerlink" href="#mineru" title="Permanent link">&para;</a></h2>
 <p>La conversion des PDF en Markdown : rendre les documents PDF exploitables par l'agent. Aucune intervention humaine, tout passe par la clé <abbr title="Application Programming Interface — l'interface par laquelle un programme accède au service d'un autre">API</abbr> branchée à l'installation.</p>
 <h2 id="hindsight">Hindsight<a class="headerlink" href="#hindsight" title="Permanent link">&para;</a></h2>
-<p>La mémoire long terme de l'agent : le <a href="../../ressources/hermes-agent/hindsight/">rôle détaillé du service dans le dispositif</a>. Le service tourne en tâche de fond sur le poste, aucune intervention humaine.</p>
+<p>La mémoire long terme de l'agent : le <a href="../../ressources/hermes-agent/hindsight/">rôle détaillé du service dans Narragora</a>. Le service tourne en tâche de fond sur le poste, aucune intervention humaine.</p>
 <h2 id="lightrag">LightRAG<a class="headerlink" href="#lightrag" title="Permanent link">&para;</a></h2>
-<p>La gestion de la connaissance documentaire du dispositif : le <a href="../../ressources/hermes-agent/lightrag/">rôle détaillé du service dans le dispositif</a>.</p>
+<p>La gestion de la connaissance documentaire de Narragora : le <a href="../../ressources/hermes-agent/lightrag/">rôle détaillé du service dans Narragora</a>.</p>
 <h2 id="ontology_populationpy">ontology_population.py<a class="headerlink" href="#ontology_populationpy" title="Permanent link">&para;</a></h2>
 <p>Le script de peuplement (<code>zai-glm-5-3-flash</code>, multimodal). Le détail de son rôle à l'étape de peuplement : la skill <a href="../../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie/">Peupler l'ontologie</a>.</p>
 <h2 id="verification-ontologique">Vérification ontologique<a class="headerlink" href="#verification-ontologique" title="Permanent link">&para;</a></h2>
 <p>La vérification de la cohérence du graphe peuplé : le <a href="../../ressources/hermes-agent/profils-enquete/skills/surveiller-ontologie/">rôle détaillé</a>.</p>
 <h2 id="kumu">Kumu<a class="headerlink" href="#kumu" title="Permanent link">&para;</a></h2>
 <p>La visualisation et la manipulation du graphe <abbr title="Social Network Analysis — analyse de réseaux sociaux">SNA</abbr> : la base de connaissance devient une carte lisible (acteurs, liens, clusters, positions). L'export Zotero → Kumu produit la carte ; le travail humain commence alors : diagnostiquer la structure, comprendre les dynamiques, situer les acteurs, et concevoir les interventions (network weaving). Voir <a href="../../dispositif/presentation/#le-rendu-operationnel-network-weaving">la présentation</a>.</p>
-<p>Kumu est aussi la <strong>surface de saisie manuelle</strong> du dispositif : l'enquêteur y saisit et corrige, à la main, les entités et relations du graphe, l'alternative humaine au script de peuplement. La saisie suit les mêmes exigences que le peuplement par l'agent : toute affirmation renvoie à un fragment d'<abbr title="la trace écrite ou matérielle qui fixe et fait circuler une position, un cadrage ou un compromis ; le matériau formalisé de la collecte, cité par fragments au peuplement">inscription</abbr> et à son acte de signature <abbr title="Attribute Assignment — l'attribution d'attribut : porter qu'une chose a telle propriété devient un acte, avec son auteur (P14) et son moment (P4). Pivot de la convention « toute assertion est signée »">E13</abbr> ; la <a href="../../tutoriel/peupler-ontologie/">grille de peuplement</a> s'applique à l'identique. L'agent vérifie ensuite l'export comme pour toute saisie, avant son versement au dépôt git partagé.</p>
+<p>Kumu est aussi la <strong>surface de saisie manuelle</strong> de Narragora : l'enquêteur y saisit et corrige, à la main, les entités et relations du graphe, l'alternative humaine au script de peuplement. La saisie suit les mêmes exigences que le peuplement par l'agent : toute affirmation renvoie à un fragment d'<abbr title="la trace écrite ou matérielle qui fixe et fait circuler une position, un cadrage ou un compromis ; le matériau formalisé de la collecte, cité par fragments au peuplement">inscription</abbr> et à son acte de signature <abbr title="Attribute Assignment — l'attribution d'attribut : porter qu'une chose a telle propriété devient un acte, avec son auteur (P14) et son moment (P4). Pivot de la convention « toute assertion est signée »">E13</abbr> ; la <a href="../../tutoriel/peupler-ontologie/">grille de peuplement</a> s'applique à l'identique. L'agent vérifie ensuite l'export comme pour toute saisie, avant son versement au dépôt git partagé.</p>
 <hr />
 <div class="admonition success">
 <p class="admonition-title">Installation terminée</p>
@@ -2945,7 +2945,7 @@
      les termes-sœurs apparaissent en survol -->
 <!-- (matériau ← → inscription ← → énoncé : trois registres d'une même matière) -->
 
-<!-- Plateformes du dispositif -->
+<!-- Plateformes de Narragora -->
 
 
 

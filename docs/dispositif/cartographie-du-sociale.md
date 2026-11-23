@@ -18,7 +18,7 @@ Afin de garantir la rigueur scientifique de l'enquête, l'architecture méthodol
 
 ## Une même matière, trois registres
 
-Une même matière circule d'un niveau à l'autre, mais chaque champ disciplinaire la nomme selon son registre : la note méthodologique parle de **matériau**, le dispositif d'**inscriptions**, la grille de peuplement d'**énoncés**. Chaque terme garde son identité propre à son champ — c'est ce qui fait la difficulté de l'interdisciplinarité ; les passerelles sémantiques sont indiquées en survolant les mots, et chacun peut être suivi dans sa définition du [glossaire](../ressources/glossaire.md).
+Une même matière circule d'un niveau à l'autre, mais chaque champ disciplinaire la nomme selon son registre : la note méthodologique parle de **matériau**, Narragora d'**inscriptions**, la grille de peuplement d'**énoncés**. Chaque terme garde son identité propre à son champ — c'est ce qui fait la difficulté de l'interdisciplinarité ; les passerelles sémantiques sont indiquées en survolant les mots, et chacun peut être suivi dans sa définition du [glossaire](../ressources/glossaire.md).
 
 ## Le positionnement en un coup d'œil
 
@@ -30,6 +30,6 @@ Une même matière circule d'un niveau à l'autre, mais chaque champ disciplinai
 
 ## Sortie du bloc
 
-Le protocole ainsi fondé — un matériau, un outil, un socle — devient instrument : c'est le dispositif Narragora, objet de la [présentation](presentation.md). La boucle réflexive est assumée : par la symétrie généralisée, le dispositif entre à son tour dans le graphe et s'analyse et se critique comme n'importe quel autre actant du réseau ([théorie de l'acteur-réseau](theorie-acteur-reseau.md)).
+Le protocole ainsi fondé — un matériau, un outil, un socle — devient instrument : c'est le dispositif Narragora, objet de la [présentation](presentation.md). La boucle réflexive est assumée : par la symétrie généralisée, Narragora entre à son tour dans le graphe et s'analyse et se critique comme n'importe quel autre actant du réseau ([théorie de l'acteur-réseau](theorie-acteur-reseau.md)).
 
 [^bartalesi]: Bartalesi, V., Coro, G., Lenzi, E. et al. (2023). « Using Semantic Story Maps to Describe a Territory beyond Its Map ». *Semantic Web*. [DOI : 10.3233/SW-233485](https://doi.org/10.3233/SW-233485).

@@ -2,9 +2,9 @@
 title: Profils & services
 ---
 
-# Les profils du dispositif et l'installation des services
+# Les profils de Narragora et l'installation des services
 
-Le dispositif compte **deux profils Hermes** : le **profil Enquête**, qui conduit les vagues d'enquête (stratégie, collecte, narration, peuplement, surveillance de l'ontologie), et le **profil Copilot**, qui accompagne le travail autour du dispositif (documentation, ontologies, mémoire). Chacun est un dossier sous `.hermes/profiles/` embarquant les fichiers `SOUL.md`, `MEMORY.md`, `USER.md` et ses skills (voir [Profils Enquête](profils-enquete/soul.md) et [Profil Copilot](profil-copilot/soul.md) pour le détail de chaque profil). Importés dans Hermes Desktop (voir [Hermes Desktop, §3](../../installation/hermes.md#3-importer-les-profils-du-dispositif)), ils sont considérés comme un service local du dispositif : c'est le profil Enquête qui **câble tout**.
+Narragora compte **deux profils Hermes** : le **profil Enquête**, qui conduit les vagues d'enquête (stratégie, collecte, narration, peuplement, surveillance de l'ontologie), et le **profil Copilot**, qui accompagne le travail autour de Narragora (documentation, ontologies, mémoire). Chacun est un dossier sous `.hermes/profiles/` embarquant les fichiers `SOUL.md`, `MEMORY.md`, `USER.md` et ses skills (voir [Profils Enquête](profils-enquete/soul.md) et [Profil Copilot](profil-copilot/soul.md) pour le détail de chaque profil). Importés dans Hermes Desktop (voir [Hermes Desktop, §3](../../installation/hermes.md#3-importer-les-profils-du-dispositif)), ils sont considérés comme un service local de Narragora : c'est le profil Enquête qui **câble tout**.
 
 ## Le service qui câble l'installation
 
@@ -17,7 +17,7 @@ C'est le profil Enquête qui gère toute l'installation des services locaux, ser
 
 ??? note "Alternatives possibles"
 
-    D'autres configurations de l'agent (un profil vierge, installé et réglé à la main) pourraient piloter l'installation. Elles ne sont **pas disponibles** dans le dispositif actuel : la preuve de concept (POC) est branchée sur les profils du dispositif, seuls profils fournis et testés.
+    D'autres configurations de l'agent (un profil vierge, installé et réglé à la main) pourraient piloter l'installation. Elles ne sont **pas disponibles** dans Narragora actuel : la preuve de concept (POC) est branchée sur les profils de Narragora, seuls profils fournis et testés.
 
 ## Recommandation : laisser faire les profils
 

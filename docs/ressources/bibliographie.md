@@ -1,6 +1,6 @@
 # Bibliographie
 
-Cette page recense l'ensemble des sources — académiques ou non — qui servent d'appui aux propos de cette documentation. Les références sont présentées au format **Chicago** (bibliographie), classées par type puis par ordre alphabétique d'auteur. Les documents eux-mêmes sont gérés dans la **bibliothèque Zotero partagée du dispositif**.
+Cette page recense l'ensemble des sources — académiques ou non — qui servent d'appui aux propos de cette documentation. Les références sont présentées au format **Chicago** (bibliographie), classées par type puis par ordre alphabétique d'auteur. Les documents eux-mêmes sont gérés dans la **bibliothèque Zotero partagée de Narragora**.
 
 ## Corpus documentaire
 
@@ -56,7 +56,7 @@ Cette page recense l'ensemble des sources — académiques ou non — qui serven
 
 ## Normes, standards et modèles de référence
 
-Les modèles importés par le [pont ontologique](../dispositif/ontologies/bridge-ontologic.md) sont cités ici dans les versions épinglées par le dispositif ; la liste détaillée des extensions figure dans [CIDOC CRM et extensions](../dispositif/ontologies/cidoc-crm.md) et dans [Ontologies officielles](ontologies.md).
+Les modèles importés par le [pont ontologique](../dispositif/ontologies/bridge-ontologic.md) sont cités ici dans les versions épinglées par Narragora ; la liste détaillée des extensions figure dans [CIDOC CRM et extensions](../dispositif/ontologies/cidoc-crm.md) et dans [Ontologies officielles](ontologies.md).
 
 - Crofts, N., M. Doerr, T. Gill, S. Stead et M. Stiff (dir.). 2023. *Definition of the CIDOC Conceptual Reference Model*. Norme ISO 21127:2023. CIDOC CRM Special Interest Group. [cidoc-crm.org](https://www.cidoc-crm.org/).
 
@@ -68,7 +68,7 @@ Les modèles importés par le [pont ontologique](../dispositif/ontologies/bridge
 
 - CIDOC CRM SIG. 2026. *CRMsci: Scientific Observation Model, an Extension of CIDOC CRM*. Version 3.2, mai 2026. [cidoc-crm.org/extensions/crmsci](https://www.cidoc-crm.org/extensions/crmsci/html/CRMsci_v3.2.html).
 
-- Bartalesi, V., C. Meghini et D. Metilli. *Narrative Ontology (NOnt) — documentation du modèle*. [dlnarratives.eu/ontology.html](https://dlnarratives.eu/ontology.html). Publication du fichier du dispositif : [konsilion.github.io/narrative-ontology](https://konsilion.github.io/narrative-ontology/narrative-ontology.ttl).
+- Bartalesi, V., C. Meghini et D. Metilli. *Narrative Ontology (NOnt) — documentation du modèle*. [dlnarratives.eu/ontology.html](https://dlnarratives.eu/ontology.html). Publication du fichier de Narragora : [konsilion.github.io/narrative-ontology](https://konsilion.github.io/narrative-ontology/narrative-ontology.ttl).
 
 - Open Geospatial Consortium. 2024. *OGC GeoSPARQL — A Geographic Query Language for RDF Data*. Version 1.1, rapport OGC 22-047r1. [ogc.org](https://www.ogc.org/).
 

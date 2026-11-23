@@ -1,6 +1,6 @@
 # Théorie de l'acteur-réseau
 
-La théorie de l'acteur-réseau (*Actor-Network-Theory*, ANT) est le cadre d'enquête du dispositif. Cette page en expose successivement les actants, la saisie des événements, la posture descriptive qui commande la saisie, le régime de controverse qui en résulte, puis l'action sur le réseau. Sa traduction formelle dans le graphe de connaissances tient en une phrase : **aucune arête du graphe n'est tacitement vraie**. Son vocabulaire opérationnel a son propre [glossaire](../ressources/glossaire.md).
+La théorie de l'acteur-réseau (*Actor-Network-Theory*, ANT) est le cadre d'enquête de Narragora. Cette page en expose successivement les actants, la saisie des événements, la posture descriptive qui commande la saisie, le régime de controverse qui en résulte, puis l'action sur le réseau. Sa traduction formelle dans le graphe de connaissances tient en une phrase : **aucune arête du graphe n'est tacitement vraie**. Son vocabulaire opérationnel a son propre [glossaire](../ressources/glossaire.md).
 
 | **Tout est sourcé** | **Tout est subjectif** | **Tout est criticable** |
 |---|---|---|
@@ -12,7 +12,7 @@ Suivre le réseau suppose de mettre sur un même plan analytique tous ses élém
 
 La symétrie est traduite jusque dans la structure du graphe : un rapport n'y est pas une « source » rangée en annexe d'une affirmation, c'est un **nœud à part entière**, relié par des assertions signées, doté d'une position (centralité, intermédiarité) au même titre qu'un acteur humain. C'est aussi ce qui distingue l'analyse produite d'une simple analyse de réseaux sociaux entre personnes : le réseau du territoire compte des documents, des instruments et des lieux parmi ses nœuds.
 
-Actant et acteur sont liés : le terme d'**acteur** désigne, dans le dispositif, toute personne ou organisation engagée dans l'enquête ; celui d'**actant** est plus englobant. Les actants sont toutes les entités du graphe (tous les individus de l'ontologie) qui ont un effet dans le social : les personnes et organisations sont les actants humains, les rapports, cartes, instruments et lieux les actants non-humains. Tout acteur du dispositif est donc un actant ; la réciproque est fausse.
+Actant et acteur sont liés : le terme d'**acteur** désigne, dans Narragora, toute personne ou organisation engagée dans l'enquête ; celui d'**actant** est plus englobant. Les actants sont toutes les entités du graphe (tous les individus de l'ontologie) qui ont un effet dans le social : les personnes et organisations sont les actants humains, les rapports, cartes, instruments et lieux les actants non-humains. Tout acteur de Narragora est donc un actant ; la réciproque est fausse.
 
 ## L'événement comme atome de récit
 
@@ -82,12 +82,12 @@ D'où la règle de saisie : une assertion est réputée débattue dès lors qu'u
 
 ## Du diagnostic au network weaving
 
-La posture descriptive n'autorise pas une enquête contemplative : dans le dispositif, elle détermine l'action. Décrire le réseau (ses centralités, ses clusters, ses points de passage obligés) fournit des points d'entrée concrets pour agir sur lui : connecter des acteurs ou des clusters qui gagneraient à collaborer, faire circuler des inscriptions entre des mondes qui s'ignorent, resserrer les liens entre des sous-groupes mal connectés. C'est le **network weaving**, présenté avec le diagnostic dans la [présentation du dispositif](presentation.md)[^ant-bixler].
+La posture descriptive n'autorise pas une enquête contemplative : dans Narragora, elle détermine l'action. Décrire le réseau (ses centralités, ses clusters, ses points de passage obligés) fournit des points d'entrée concrets pour agir sur lui : connecter des acteurs ou des clusters qui gagneraient à collaborer, faire circuler des inscriptions entre des mondes qui s'ignorent, resserrer les liens entre des sous-groupes mal connectés. C'est le **network weaving**, présenté avec le diagnostic dans la [présentation de Narragora](presentation.md)[^ant-bixler].
 
 Deux conséquences découlent directement de l'ANT :
 
 - **On tisse avec des non-humains autant qu'avec des humains.** Faire circuler une inscription entre deux clusters (transmettre un rapport, introduire une carte dans un débat) est une intervention réticulaire : les objets qui circulent entre des mondes sociaux hétérogènes y forment des ponts partiels et provisoires[^ant-objets].
-- **L'intervention entre à son tour dans le graphe.** Ateliers, mises en relation, événements de co-production organisés par le dispositif sont des événements, saisis en assertions signées : le dispositif s'analyse et se critique comme n'importe quel autre actant du réseau. Aucune observation ne peut échapper à son origine[^ant-venturini] : c'est la symétrie généralisée, appliquée au dispositif lui-même.
+- **L'intervention entre à son tour dans le graphe.** Ateliers, mises en relation, événements de co-production organisés par Narragora sont des événements, saisis en assertions signées : le dispositif s'analyse et se critique comme n'importe quel autre actant du réseau. Aucune observation ne peut échapper à son origine[^ant-venturini] : c'est la symétrie généralisée, appliquée à Narragora lui-même.
 
 [^ant-traduction]: Callon, M., Akrich, M. et Latour, B. (2006). *Sociologie de la traduction. Textes fondateurs*. Paris : Presses des Mines.
 

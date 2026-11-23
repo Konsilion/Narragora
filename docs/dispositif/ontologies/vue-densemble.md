@@ -1,8 +1,8 @@
 # Ontologies informatiques : vue d'ensemble
 
-Le dispositif construit une **base de connaissance commune** : un graphe où chaque affirmation est sourcée, située dans un récit et critiquable. Pour qu'un tel graphe s'écrive et se lise de la même façon par tous (participants, agents IA, outils tiers), ni le vocabulaire ni les règles du jeu ne peuvent être laissés à l'appréciation de chacun. C'est ce que fixent les **ontologies formelles**.
+Narragora construit une **base de connaissance commune** : un graphe où chaque affirmation est sourcée, située dans un récit et critiquable. Pour qu'un tel graphe s'écrive et se lise de la même façon par tous (participants, agents IA, outils tiers), ni le vocabulaire ni les règles du jeu ne peuvent être laissés à l'appréciation de chacun. C'est ce que fixent les **ontologies formelles**.
 
-Cette série de pages décrit le socle du dispositif : ce qu'est une ontologie formelle, le CIDOC CRM et ses extensions ([CRMsci, CRMinf, CRMgeo, CRMdig](cidoc-crm.md)), le [module narratif](nont-narrative.md) NOnt, les [standards externes](autres-ontologies.md) (OWL-Time, GeoSPARQL, WGS84), et le [pont](bridge-ontologic.md) qui les assemble. Le dispositif n'invente pas son format : il importe des modèles publiés, dans leurs versions officielles épinglées, et les relie sans ajouter d'axiome d'intégration maison.
+Cette série de pages décrit le socle de Narragora : ce qu'est une ontologie formelle, le CIDOC CRM et ses extensions ([CRMsci, CRMinf, CRMgeo, CRMdig](cidoc-crm.md)), le [module narratif](nont-narrative.md) NOnt, les [standards externes](autres-ontologies.md) (OWL-Time, GeoSPARQL, WGS84), et le [pont](bridge-ontologic.md) qui les assemble. Narragora n'invente pas son format : il importe des modèles publiés, dans leurs versions officielles épinglées, et les relie sans ajouter d'axiome d'intégration maison.
 
 !!! abstract "L'essentiel"
 
@@ -26,9 +26,9 @@ La formalisation tient dans les **IRI** (*Internationalized Resource Identifier*
     - `A ⊑ B` : tout A est un B (A est une sous-classe de B). L'inférence ne remonte jamais la chaîne : affirmer un A donne un B, jamais l'inverse.
     - `A ≡ B` : A et B couvrent exactement les mêmes individus ; c'est une seule et même chose sous deux noms.
 
-Le dispositif mobilise neuf modèles, tous publiés et entretenus (le CIDOC CRM, ses quatre extensions, le module narratif, et trois standards externes importés par eux) :
+Narragora mobilise neuf modèles, tous publiés et entretenus (le CIDOC CRM, ses quatre extensions, le module narratif, et trois standards externes importés par eux) :
 
-| Modèle | Version chargée | Rôle dans le dispositif |
+| Modèle | Version chargée | Rôle dans Narragora |
 |---|---|---|
 | [CIDOC CRM](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html){ target=_blank } | 7.1.3 (RDFS, février 2024) | socle : événement, attribution neutre, vocabulaire patrimonial |
 | [CRMsci](https://cidoc-crm.org/extensions/crmsci/html/CRMsci_v3.2.html){ target=_blank } | 3.2 (mai 2026) | observation scientifique, mesure, inférence |

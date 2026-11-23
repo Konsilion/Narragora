@@ -1,6 +1,6 @@
 # NOnt - Narrative : raconter, de façon formelle
 
-La *Narrative Ontology* (NOnt) du projet DL Narratives (dlnarratives.eu)[^onto-nont] formalise les concepts de la narratologie sur le socle du CIDOC CRM. Elle vit sur le socle assemblé par le [bridge ontologique](bridge-ontologic.md) : le dispositif en maintient un **module local** (`narrative-ontology.ttl` dans les imports locaux), qui reprend les classes et propriétés de la NOnt publiée, les ré-ancre sur CRM 7.1.x et documente chaque décision dans les commentaires du fichier.
+La *Narrative Ontology* (NOnt) du projet DL Narratives (dlnarratives.eu)[^onto-nont] formalise les concepts de la narratologie sur le socle du CIDOC CRM. Elle vit sur le socle assemblé par le [bridge ontologique](bridge-ontologic.md) : Narragora en maintient un **module local** (`narrative-ontology.ttl` dans les imports locaux), qui reprend les classes et propriétés de la NOnt publiée, les ré-ancre sur CRM 7.1.x et documente chaque décision dans les commentaires du fichier.
 
 ## Une copie locale ancrée sur le CRM
 

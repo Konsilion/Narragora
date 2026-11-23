@@ -31,13 +31,13 @@ La transdisciplinarité constitue l'horizon global de la démarche, indispensabl
 
 !!! info "L'articulation n'est pas proclamée : elle est réalisée"
 
-    Là où la transdisciplinarité s'énonce le plus souvent comme un programme, le dispositif en fournit une réalisation concrète : par le pont ontologique, l'expérience vécue y est un récit d'événements, le débat un acte d'assertion signé, le réseau un triplet requêtable. Les trois registres coexistent dans un même formalisme, sans que l'un soit traduit dans les termes d'un autre — chacun garde son identité propre, les passerelles sémantiques étant explicites.
+    Là où la transdisciplinarité s'énonce le plus souvent comme un programme, Narragora en fournit une réalisation concrète : par le pont ontologique, l'expérience vécue y est un récit d'événements, le débat un acte d'assertion signé, le réseau un triplet requêtable. Les trois registres coexistent dans un même formalisme, sans que l'un soit traduit dans les termes d'un autre — chacun garde son identité propre, les passerelles sémantiques étant explicites.
 
 ## Ce que le formalisme fait au socle
 
-C'est ce qui justifie la place des [ontologies informatiques](ontologies/vue-densemble.md) sous ce socle : la formalisation CIDOC CRM et module narratif n'est pas une technique de rang 2, c'est un choix épistémologique. Sa traduction formelle tient en une phrase : **aucune arête du graphe n'est tacitement vraie** ([théorie de l'acteur-réseau](theorie-acteur-reseau.md)) — le graphe ne stocke pas du vrai ou du faux, mais des actes d'assertion signés, traçables et critiquables, y compris ceux du dispositif lui-même.
+C'est ce qui justifie la place des [ontologies informatiques](ontologies/vue-densemble.md) sous ce socle : la formalisation CIDOC CRM et module narratif n'est pas une technique de rang 2, c'est un choix épistémologique. Sa traduction formelle tient en une phrase : **aucune arête du graphe n'est tacitement vraie** ([théorie de l'acteur-réseau](theorie-acteur-reseau.md)) — le graphe ne stocke pas du vrai ou du faux, mais des actes d'assertion signés, traçables et critiquables, y compris ceux de Narragora lui-même.
 
-Le protocole ainsi fondé devient instrument : voir le bloc [Cartographie du sociale](cartographie-du-sociale.md) et la [présentation du dispositif](presentation.md).
+Le protocole ainsi fondé devient instrument : voir le bloc [Cartographie du sociale](cartographie-du-sociale.md) et la [présentation de Narragora](presentation.md).
 
 [^norstrom]: Norström, A. V., Cvitanovic, C., Löf, M. F., West, S. et al. (2020). « Principles for knowledge co-production in sustainability research ». *Nature Sustainability*, 3(3), p. 182-190. [DOI : 10.1038/s41893-019-0448-2](https://doi.org/10.1038/s41893-019-0448-2).
 

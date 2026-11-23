@@ -14,9 +14,9 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 - c'est l'agent qui le remplit, via l'outil `memory`, quand l'enquêteur lui confie un fait durable (« retiens que... ») ; les deux systèmes ne se nourrissent pas l'un l'autre : éditer `SOUL.md` ne remplit pas le profil, et le profil ne change pas la voix de l'agent ;
 - comme `MEMORY.md`, il est borné (environ 1 375 caractères) et injecté figé au démarrage de chaque session.
 
-## La version du dispositif
+## La version de Narragora
 
-Le profil importé amorce le portrait de l'enquêteur du dispositif, à partir des rôles humains du flux :
+Le profil importé amorce le portrait de l'enquêteur de Narragora, à partir des rôles humains du flux :
 
 ```markdown
 L'enquêteur corrige la stratégie d'enquête proposée par l'agent : il ajuste
@@ -34,4 +34,4 @@ Le portrait s'étoffe ensuite de lui-même : à mesure que l'enquêteur travaill
 
 Identité, notes, portrait : ces trois fichiers configurent l'agent une fois pour toutes. La compétence opérationnelle, elle, vit dans les **skills** du profil : des documents de connaissance que l'agent charge à la demande quand l'étape en cours l'appelle ([documentation officielle](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills){: target="_blank"}) : le profil embarque une skill par étape pilotée par l'agent de la vague d'enquête. La première : [Établir la stratégie d'enquête](skills/etablir-strategie-enquete.md).
 
-Les cinq skills du profil sont **verrouillées** (`hermes curator lock`) : l'agent ne peut les créer, les modifier ni les supprimer dans aucun type de session. C'est ce verrou qui rend le processus standard indépendant de l'appréciation de chacun : les procédures ne se réécrivent pas en conversation, leur évolution appartient à l'équipe du dispositif.
+Les cinq skills du profil sont **verrouillées** (`hermes curator lock`) : l'agent ne peut les créer, les modifier ni les supprimer dans aucun type de session. C'est ce verrou qui rend le processus standard indépendant de l'appréciation de chacun : les procédures ne se réécrivent pas en conversation, leur évolution appartient à l'équipe de Narragora.

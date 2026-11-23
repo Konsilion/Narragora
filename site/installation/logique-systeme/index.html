@@ -2694,13 +2694,13 @@
 <p>Narragora s'organise en <strong>quatre zones</strong> : le cœur du système (Hermes Agent), les services informatiques auto-hébergés, les services externes, et la base de connaissances. Les flux distinguent ce qui est <strong>piloté par l'agent <abbr title="Intelligence artificielle">IA</abbr></strong> de ce qui est <strong>piloté par l'humain</strong> (human in the loop).</p>
 <h2 id="vue-densemble">Vue d'ensemble<a class="headerlink" href="#vue-densemble" title="Permanent link">&para;</a></h2>
 <figure>
-<p><img alt="Configuration logicielle du dispositif" loading="lazy" src="../../assets/Configuration_logicielle.gif" />
+<p><img alt="Configuration logicielle de Narragora" loading="lazy" src="../../assets/Configuration_logicielle.gif" />
   </p>
 <figcaption>Configuration logicielle — Narragora, Social Network Analysis : les quatre zones du dispositif et les flux, pilotés par l'agent IA ou par l'humain (human in the loop).</figcaption>
 </figure>
 <h2 id="les-quatre-zones">Les quatre zones<a class="headerlink" href="#les-quatre-zones" title="Permanent link">&para;</a></h2>
 <h3 id="1-le-cur-le-harness-hermes-agent">1. Le cœur : le harness Hermes Agent<a class="headerlink" href="#1-le-cur-le-harness-hermes-agent" title="Permanent link">&para;</a></h3>
-<p>L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les <strong>profils du dispositif</strong> — le profil Enquête et le profil Copilot —, qui l'accompagnent autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). C'est lui qui pilote les autres services, formule les stratégies d'enquête et rédige les narrations.</p>
+<p>L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les <strong>profils de Narragora</strong> — le profil Enquête et le profil Copilot —, qui l'accompagnent autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). C'est lui qui pilote les autres services, formule les stratégies d'enquête et rédige les narrations.</p>
 <h3 id="2-les-services-informatiques-auto-heberges">2. Les services informatiques auto-hébergés<a class="headerlink" href="#2-les-services-informatiques-auto-heberges" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2744,7 +2744,7 @@
 | <strong>Mistral AI</strong> | Le fournisseur <abbr title="Large Language Model — grand modèle de langage">LLM</abbr> (CNRS Emmy) |
 | <strong>kumu.io</strong> | La visualisation et la manipulation du graphe Social Network Analysis : l’humain y saisit et corrige à la main les entités et relations |</p>
 <h3 id="4-la-base-de-connaissance">4. La base de connaissance<a class="headerlink" href="#4-la-base-de-connaissance" title="Permanent link">&para;</a></h3>
-<p>Le graphe peuplé vit à deux adresses : le <strong>dépôt git partagé</strong>, copie de référence du <code>individus.ttl</code> peuplé et de sa documentation (les récits <code>Narrative</code> qui justifient les assertions), source de vérité du dispositif versée après la vérification de l’agent ; et le graphe dans <strong>Kumu</strong>, surface de visualisation et de manipulation où l’humain saisit et corrige les entités et relations.</p>
+<p>Le graphe peuplé vit à deux adresses : le <strong>dépôt git partagé</strong>, copie de référence du <code>individus.ttl</code> peuplé et de sa documentation (les récits <code>Narrative</code> qui justifient les assertions), source de vérité de Narragora versée après la vérification de l’agent ; et le graphe dans <strong>Kumu</strong>, surface de visualisation et de manipulation où l’humain saisit et corrige les entités et relations.</p>
 <h2 id="le-flux-dune-vague-denquete">Le flux d'une vague d'enquête<a class="headerlink" href="#le-flux-dune-vague-denquete" title="Permanent link">&para;</a></h2>
 <p>Une vague d'enquête est un acte de <strong>création</strong> : sa <strong>narration</strong><sup id="fnref:narrative-model"><a class="footnote-ref" href="#fn:narrative-model">1</a></sup> produit une histoire peuplable. Les trois termes — récits, narration, fabula — sont définis dans le <a href="../../ressources/glossaire/">glossaire</a>.</p>
 <p>Le flux en deux boucles :</p>
@@ -2762,7 +2762,7 @@
 <p><strong>Déclarations justificatives / Entités &amp; relations corrigées</strong>, chaque affirmation de la narration doit être justifiée par un fragment d'<abbr title="la trace écrite ou matérielle qui fixe et fait circuler une position, un cadrage ou un compromis ; le matériau formalisé de la collecte, cité par fragments au peuplement">inscription</abbr> et reliée à son acte de signature <abbr title="Attribute Assignment — l'attribution d'attribut : porter qu'une chose a telle propriété devient un acte, avec son auteur (P14) et son moment (P4). Pivot de la convention « toute assertion est signée »">E13</abbr> — la règle complète vit dans la skill <a href="../../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie/">Peupler l'ontologie</a> ; l'enquêteur valide ou corrige les entités et relations proposées.</p>
 </li>
 <li>
-<p><strong>Export déjà vérifié vers le dépôt git</strong>, le <code>.ttl</code> peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues), est versé dans le dépôt git partagé du dispositif, copie de référence de la base de connaissance.</p>
+<p><strong>Export déjà vérifié vers le dépôt git</strong>, le <code>.ttl</code> peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues), est versé dans le dépôt git partagé de Narragora, copie de référence de la base de connaissance.</p>
 </li>
 </ol>
 <div class="admonition note">
@@ -2849,13 +2849,13 @@
      les termes-sœurs apparaissent en survol -->
 <!-- (matériau ← → inscription ← → énoncé : trois registres d'une même matière) -->
 
-<!-- Plateformes du dispositif -->
+<!-- Plateformes de Narragora -->
 
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:narrative-model">
-<p>Modèle narratif inspiré de Bartalesi, V., Meghini, C., &amp; Metilli, D. (2016). <em>Steps Towards a Formal Ontology of Narratives Based on Narratology</em>. CMN 2016. Le dispositif adapte la triade fabula/narration/plot aux besoins de l'enquête <abbr title="Social Network Analysis — analyse de réseaux sociaux">SNA</abbr> : voir la présentation du <a href="https://cidoc-crm.org/Resources/steps-towards-a-formal-ontology-of-narratives">module narratif</a>.&#160;<a class="footnote-backref" href="#fnref:narrative-model" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p>Modèle narratif inspiré de Bartalesi, V., Meghini, C., &amp; Metilli, D. (2016). <em>Steps Towards a Formal Ontology of Narratives Based on Narratology</em>. CMN 2016. Narragora adapte la triade fabula/narration/plot aux besoins de l'enquête <abbr title="Social Network Analysis — analyse de réseaux sociaux">SNA</abbr> : voir la présentation du <a href="https://cidoc-crm.org/Resources/steps-towards-a-formal-ontology-of-narratives">module narratif</a>.&#160;<a class="footnote-backref" href="#fnref:narrative-model" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

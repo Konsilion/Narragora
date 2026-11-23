@@ -2,7 +2,7 @@
 
 ## Raconter le territoire
 
-L'objectif premier du terrain est de comprendre comment le territoire est décrit, raconté, justifié et débattu autour de la thématique. Chaque démarche mobilisée produit un ensemble d'éléments descriptifs indissociables de leur contexte d'obtention : c'est le **matériau** de l'enquête. Le dispositif en conserve la trace sous forme d'**inscriptions** et leurs fragments, lus au moment du peuplement comme **énoncés** ([peupler l'ontologie](../tutoriel/peupler-ontologie.md)).
+L'objectif premier du terrain est de comprendre comment le territoire est décrit, raconté, justifié et débattu autour de la thématique. Chaque démarche mobilisée produit un ensemble d'éléments descriptifs indissociables de leur contexte d'obtention : c'est le **matériau** de l'enquête. Narragora en conserve la trace sous forme d'**inscriptions** et leurs fragments, lus au moment du peuplement comme **énoncés** ([peupler l'ontologie](../tutoriel/peupler-ontologie.md)).
 
 ## Le panorama des pratiques de collecte
 
@@ -20,9 +20,9 @@ Pour capter à la fois le vécu intime, l'usage collectif et la conflictualité 
 - **La cartographie sensible.** Méthode de collecte qualitative (dessins, cartes mentales, récits situés) captant la dimension subjective, affective et émotionnelle des lieux — attachements, barrières symboliques, perceptions — ignorée par les données institutionnelles.
 - **La cartographie des controverses.** Enquête sociotechnique explorant les arènes publiques pour saisir les tensions, les désaccords, les régimes de justification et les jeux d'alliances qui traversent le sujet[^controverses].
 
-## Les moyens de collecte du dispositif
+## Les moyens de collecte de Narragora
 
-Les trois démarches sont cumulatives, non séquentielles : elles peuvent être menées en parallèle ou dans n'importe quel ordre, et se répéter. Ce qui les distingue n'est pas leur place dans un déroulé, mais leur outillage actuel par le dispositif — état documenté tel quel :
+Les trois démarches sont cumulatives, non séquentielles : elles peuvent être menées en parallèle ou dans n'importe quel ordre, et se répéter. Ce qui les distingue n'est pas leur place dans un déroulé, mais leur outillage actuel par Narragora — état documenté tel quel :
 
 - **L'enquête web — outillée.** La [vague d'enquête](theorie-acteur-reseau.md) en est la traduction opérationnelle — une stratégie d'enquête, des inscriptions remontées, une narration, un peuplement du graphe ([logique système](../installation/logique-systeme.md)) — dans la filiation des *digital methods* de la cartographie des controverses[^venturini12]. Réutilisable à volonté, elle sert la cartographie des controverses. Le cas d'appui en est la mobilisation autour de l'eau sur le territoire du SCoT grenoblois ([cas pratique](../tutoriel/cas-pratique.md)).
 - **Les espaces de co-production (dialogue, négociation).** Ils portent la cartographie participative : identification des concernements, dimensionnement d'événements participatifs, négociation des savoirs — dont les quatre principes de co-production fixent la grille de dimensionnement ([accueil](../index.md)) et dont le rendu opérationnel est le *network weaving* ([présentation](presentation.md)). Ils n'ont pas d'outillage propre dans cette documentation et s'y adossent pour l'instant.
@@ -31,7 +31,7 @@ Dans les espaces de co-production, le graphe tient lieu d'**objet-frontière**[^
 
 ## Le sensible : une exigence, pas un moyen
 
-La cartographie sensible n'occupe pas une case à côté de l'enquête web ou des espaces de dialogue : dans le dispositif, elle n'est pas un moyen de collecte distinct. C'est une **exigence sur le contenu recueilli** — que le vécu subjectif, les attachements, les perceptions des lieux soient racontés — transversale à tous les moyens de collecte. Un entretien en marchant, un atelier participatif ou une vague d'enquête web peuvent ou non satisfaire cette exigence ; l'enquête web, à elle seule, ne la remplit évidemment pas. Les dessins, cartes mentales et récits situés restent les matériaux types du sensible ([démarches retenues](#les-demarches-retenues)) ; ils entrent dans le dispositif par le même canal que toute autre matière : inscriptions, récits, peuplement.
+La cartographie sensible n'occupe pas une case à côté de l'enquête web ou des espaces de dialogue : dans Narragora, elle n'est pas un moyen de collecte distinct. C'est une **exigence sur le contenu recueilli** — que le vécu subjectif, les attachements, les perceptions des lieux soient racontés — transversale à tous les moyens de collecte. Un entretien en marchant, un atelier participatif ou une vague d'enquête web peuvent ou non satisfaire cette exigence ; l'enquête web, à elle seule, ne la remplit évidemment pas. Les dessins, cartes mentales et récits situés restent les matériaux types du sensible ([démarches retenues](#les-demarches-retenues)) ; ils entrent dans Narragora par le même canal que toute autre matière : inscriptions, récits, peuplement.
 
 ??? note "Concerne-ments et sensible : deux lignées distinctes"
 
@@ -39,7 +39,7 @@ La cartographie sensible n'occupe pas une case à côté de l'enquête web ou de
 
 ## Le point de convergence : tout récit peuple le graphe
 
-Quel que soit le moyen de collecte, le débouché est unique : **raconter l'enquête et peupler l'ontologie**. La narration de l'enquête — une stratégie, des inscriptions, une histoire produite ([logique système](../installation/logique-systeme.md)) — fonde le peuplement du graphe, seul moyen de formaliser et de stocker les récits. Et l'enquête elle-même est racontée : elle entre à son tour dans la base de connaissance (`individus.ttl`) comme événement au même titre que les événements qu'elle a enquêtés — la boucle réflexive du dispositif ([théorie de l'acteur-réseau](theorie-acteur-reseau.md)) s'applique à sa propre collecte.
+Quel que soit le moyen de collecte, le débouché est unique : **raconter l'enquête et peupler l'ontologie**. La narration de l'enquête — une stratégie, des inscriptions, une histoire produite ([logique système](../installation/logique-systeme.md)) — fonde le peuplement du graphe, seul moyen de formaliser et de stocker les récits. Et l'enquête elle-même est racontée : elle entre à son tour dans la base de connaissance (`individus.ttl`) comme événement au même titre que les événements qu'elle a enquêtés — la boucle réflexive de Narragora ([théorie de l'acteur-réseau](theorie-acteur-reseau.md)) s'applique à sa propre collecte.
 
 ## La matière produite par la collecte
 

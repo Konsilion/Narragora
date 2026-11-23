@@ -2655,7 +2655,7 @@
 
 
 <h1 id="lightrag-installation-du-service">LightRAG : installation du service<a class="headerlink" href="#lightrag-installation-du-service" title="Permanent link">&para;</a></h1>
-<p>LightRAG est le service de <strong>gestion de la connaissance</strong> du dispositif — le rôle du service et la règle des instances : <a href="../lightrag/">LightRAG</a>. Sa page est la référence conceptuelle ; celle-ci ne couvre que l'installation.</p>
+<p>LightRAG est le service de <strong>gestion de la connaissance</strong> de Narragora — le rôle du service et la règle des instances : <a href="../lightrag/">LightRAG</a>. Sa page est la référence conceptuelle ; celle-ci ne couvre que l'installation.</p>
 <h2 id="1-rien-a-installer-a-la-main">1. Rien à installer à la main<a class="headerlink" href="#1-rien-a-installer-a-la-main" title="Permanent link">&para;</a></h2>
 <p>Le service tourne en <strong>Docker</strong>, sur le poste : la stack LightRAG (fichier <code>docker-compose.yml</code> documenté à partir de l'<a href="https://ghcr.io/hkuds/lightrag" target="_blank">image officielle</a>, à conserver par ex. dans <code>~/lightrags/</code>) démarre deux services.</p>
 <table>
@@ -2679,7 +2679,7 @@
 </tr>
 </tbody>
 </table>
-<p>Le dispositif compte <strong>une instance LightRAG par corpus</strong> (voir <a href="../lightrag/">LightRAG</a>). Seule l'instance de la documentation est déployée à l'installation du poste (<code>127.0.0.1:9621</code>) ; les instances d'enquête le sont à l'ouverture de chaque enquête.</p>
+<p>Narragora compte <strong>une instance LightRAG par corpus</strong> (voir <a href="../lightrag/">LightRAG</a>). Seule l'instance de la documentation est déployée à l'installation du poste (<code>127.0.0.1:9621</code>) ; les instances d'enquête le sont à l'ouverture de chaque enquête.</p>
 <p>La clé <abbr title="Application Programming Interface — l'interface par laquelle un programme accède au service d'un autre">API</abbr> du service, générée au déploiement, prend place dans le <code>.env</code> de Hermes :</p>
 <div class="highlight"><pre><span></span><code><span class="nv">LIGHTRAG_API_KEY</span><span class="o">=</span><span class="s2">"cle_generee_au_deploiement"</span>
 <span class="nv">LIGHTRAG_API_URL</span><span class="o">=</span><span class="s2">"http://127.0.0.1:9621"</span>
@@ -2710,7 +2710,7 @@ curl<span class="w"> </span>-s<span class="w"> </span>http://127.0.0.1:9621/heal
      les termes-sœurs apparaissent en survol -->
 <!-- (matériau ← → inscription ← → énoncé : trois registres d'une même matière) -->
 
-<!-- Plateformes du dispositif -->
+<!-- Plateformes de Narragora -->
 
 
 

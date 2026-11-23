@@ -16,7 +16,7 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 
 ## Ce qui n'y vit pas
 
-`MEMORY.md` est le seul fichier du prompt système que l'agent réécrit lui-même, à sa main. Les règles qui fondent le dispositif n'y ont donc pas leur place : une consigne donnée en conversation pourrait amener l'agent à les retoucher, et la maintenance dériverait d'une session à l'autre. La répartition :
+`MEMORY.md` est le seul fichier du prompt système que l'agent réécrit lui-même, à sa main. Les règles qui fondent Narragora n'y ont donc pas leur place : une consigne donnée en conversation pourrait amener l'agent à les retoucher, et la maintenance dériverait d'une session à l'autre. La répartition :
 
 - les **principes de conduite** vivent dans [SOUL.md](soul.md), rédigé par l'humain et hors de portée de l'agent ;
 - la **procédure de chaque travail** vit dans les [skills du profil](user.md), verrouillées : une demande faite en conversation ne réécrit pas le standard ;
@@ -27,7 +27,7 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 Le profil Copilot embarque des notes de départ :
 
 ```markdown
-La documentation du dispositif se construit avec Zensical : un build propre
+La documentation de Narragora se construit avec Zensical : un build propre
 et complet fait foi après chaque changement, l'état servi se vérifie sur le
 site construit.
 §

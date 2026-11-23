@@ -2697,7 +2697,7 @@
 
 
 <h1 id="lightrag-la-gestion-de-la-connaissance">LightRAG : la gestion de la connaissance<a class="headerlink" href="#lightrag-la-gestion-de-la-connaissance" title="Permanent link">&para;</a></h1>
-<p>Les profils configurent l'agent, les skills portent ses étapes de travail, <a href="../hindsight/">Hindsight</a> est sa mémoire long terme. LightRAG est d'un autre ordre : la <strong>gestion de la connaissance documentaire</strong> du dispositif, le service qui indexe les corpus et répond aux questions en citant les documents sources.</p>
+<p>Les profils configurent l'agent, les skills portent ses étapes de travail, <a href="../hindsight/">Hindsight</a> est sa mémoire long terme. LightRAG est d'un autre ordre : la <strong>gestion de la connaissance documentaire</strong> de Narragora, le service qui indexe les corpus et répond aux questions en citant les documents sources.</p>
 <h2 id="le-role">Le rôle<a class="headerlink" href="#le-role" title="Permanent link">&para;</a></h2>
 <p>LightRAG est un moteur de <em>retrieval-augmented generation</em> (RAG) : chaque document ingéré est découpé, indexé et relié dans un graphe d'entités et de relations ; à chaque requête, le service retrouve les passages pertinents du corpus et génère une réponse qui cite ses sources. Le corpus ingéré fait foi — LightRAG ne répond que depuis les documents réellement ingérés : un texte absent du corpus ne peut être ni retrouvé ni cité.</p>
 <h2 id="les-instances">Les instances<a class="headerlink" href="#les-instances" title="Permanent link">&para;</a></h2>
@@ -2714,7 +2714,7 @@
 <tr>
 <td>Documentation</td>
 <td><code>9621</code></td>
-<td>la documentation du dispositif</td>
+<td>la documentation de Narragora</td>
 </tr>
 <tr>
 <td>Enquête</td>
@@ -2723,9 +2723,9 @@
 </tr>
 </tbody>
 </table>
-<p>L'instance de la documentation gère la connaissance du dispositif lui-même : le corpus documentaire du dispositif, ses pages et sa littérature. L'instance d'une enquête est déployée à l'ouverture de cette enquête et gère le corpus qui lui est propre ; son numéro de port suit l'ordre d'ouverture.</p>
+<p>L'instance de la documentation gère la connaissance de Narragora lui-même : le corpus documentaire de Narragora, ses pages et sa littérature. L'instance d'une enquête est déployée à l'ouverture de cette enquête et gère le corpus qui lui est propre ; son numéro de port suit l'ordre d'ouverture.</p>
 <h2 id="le-corpus-vit-dans-zotero">Le corpus vit dans Zotero<a class="headerlink" href="#le-corpus-vit-dans-zotero" title="Permanent link">&para;</a></h2>
-<p>Les fichiers à indexer ne se déposent pas dans LightRAG : ils se déposent dans <a href="../zotero/">Zotero</a>, dans un dossier <strong>« Corpus LightRAG »</strong> — celui de la Documentation pour l'instance du dispositif, un par dossier d'enquête pour les instances d'enquête. Chaque fiche porte son texte en pièce jointe.</p>
+<p>Les fichiers à indexer ne se déposent pas dans LightRAG : ils se déposent dans <a href="../zotero/">Zotero</a>, dans un dossier <strong>« Corpus LightRAG »</strong> — celui de la Documentation pour l'instance de Narragora, un par dossier d'enquête pour les instances d'enquête. Chaque fiche porte son texte en pièce jointe.</p>
 <table>
 <thead>
 <tr>
@@ -2746,7 +2746,7 @@
 </table>
 <h2 id="la-synchronisation-pilotee-par-le-profil">La synchronisation, pilotée par le profil<a class="headerlink" href="#la-synchronisation-pilotee-par-le-profil" title="Permanent link">&para;</a></h2>
 <p>La synchronisation entre Zotero et une instance est un acte <strong>à la demande</strong> : on demande au profil de synchroniser son corpus avec son instance. L'agent compare le dossier Zotero et le contenu de l'instance, ingère les nouveaux fichiers, retire ceux qui ont été retirés, et rend compte. Aucune synchronisation automatique : le corpus ingéré ne change que sur commande.</p>
-<p>La place de LightRAG dans l'architecture complète du dispositif : la <a href="../../../installation/logique-systeme/">logique système</a>.</p>
+<p>La place de LightRAG dans l'architecture complète de Narragora : la <a href="../../../installation/logique-systeme/">logique système</a>.</p>
 <!-- Glossaire des abréviations — auto-appelé sur chaque page via pymdownx.snippets (auto_append).
      Chaque *[CODE] : devient une infobulle au survol dans toutes les pages du site. -->
 
@@ -2768,7 +2768,7 @@
      les termes-sœurs apparaissent en survol -->
 <!-- (matériau ← → inscription ← → énoncé : trois registres d'une même matière) -->
 
-<!-- Plateformes du dispositif -->
+<!-- Plateformes de Narragora -->
 
 
 

@@ -16,7 +16,7 @@ Les extensions du CRM partagent une même architecture : elles ajoutent des clas
 
 CRMsci 3.2 (mai 2026, références CRM 7.1.3 et CRMinf 1.2.1)[^onto-crmsci] modélise le raisonnement scientifique au sens de l'observation mesurée du monde. Sa classe centrale est **S4 *Single Observation*** (⊑ E13 : observer, c'est déjà attribuer) ; **S15 *Observable Entity*** (⊑ E1) définit ce qui peut être observé, si bien que tout E5 Event est, par généralisation inverse officielle, une entité observable ; **S21 *Measurement*** (⊑ E7) saisit l'acte de mesurer. Les propriétés O spécialisent les P de la base : O8 *observed* ⊑ P140, O9 *observed property type* ⊑ P177, O16 *observed value* ⊑ P141, O19 *encountered object* ⊑ P12, O31 *has validity time-span* ⊑ P4.
 
-Pour le dispositif, CRMsci outille la saisie des mesures du territoire (crues, températures, débits, emprises observées) comme des actes datés portant sur des entités identifiables, donc critiquables et traçables au même titre que toute autre assertion du graphe.
+Pour Narragora, CRMsci outille la saisie des mesures du territoire (crues, températures, débits, emprises observées) comme des actes datés portant sur des entités identifiables, donc critiquables et traçables au même titre que toute autre assertion du graphe.
 
 ### CRMinf : l'argumentation et les croyances
 
@@ -31,7 +31,7 @@ Les propriétés J spécialisent les P : J1 *used as premise* ⊑ P17, J2 *concl
 
 !!! info "La valeur de croyance (I6) : un contournement documenté"
 
-    La spécification CRMinf 1.2.1 ne donne pas d'IRI à la classe I6 *Belief Value* (la mention « URI: - » figure dans la spécification, et la classe est absente du RDFS). La propriété J5, qui l'aurait prise pour range, est donc inutilisable en l'état. Le dispositif contourne ce vide en typant la valeur par `P2 has type` vers un `E55 Type` d'un thesaurus local (par exemple ConfianceHaute, Incertain, Nié) directement sur le nœud I2 Belief. La spécification CRMinf utilise elle-même ce pattern de repli (P2 sur I7), et la migration vers J5 restera triviale le jour où I6 obtiendra une IRI officielle.
+    La spécification CRMinf 1.2.1 ne donne pas d'IRI à la classe I6 *Belief Value* (la mention « URI: - » figure dans la spécification, et la classe est absente du RDFS). La propriété J5, qui l'aurait prise pour range, est donc inutilisable en l'état. Narragora contourne ce vide en typant la valeur par `P2 has type` vers un `E55 Type` d'un thesaurus local (par exemple ConfianceHaute, Incertain, Nié) directement sur le nœud I2 Belief. La spécification CRMinf utilise elle-même ce pattern de repli (P2 sur I7), et la migration vers J5 restera triviale le jour où I6 obtiendra une IRI officielle.
 
 ### CRMgeo : la spatiotemporalité
 
@@ -46,7 +46,7 @@ CRMgeo importe lui-même GeoSPARQL 1.1 et WGS84 1.22 : les géométries déclara
 
 ### CRMdig : les objets et processus numériques
 
-CRMdig 5.0 (octobre 2025, compatible CRM 7.1.3 et CRMsci 3.2)[^onto-crmdig] modélise le monde numérique du dispositif :
+CRMdig 5.0 (octobre 2025, compatible CRM 7.1.3 et CRMsci 3.2)[^onto-crmdig] modélise le monde numérique de Narragora :
 
 - **D1 *Digital Object*** (⊑ E73) : l'objet numérique, fichier ou donnée ;
 - **D3 *Formal Derivation*** (⊑ E7) : la dérivation formelle, c'est-à-dire un calcul reproductible qui produit un objet à partir d'autres (une transformation, une exportation, une visualisation générée) ;
@@ -55,7 +55,7 @@ CRMdig 5.0 (octobre 2025, compatible CRM 7.1.3 et CRMsci 3.2)[^onto-crmdig] mod�
 
 Les propriétés L spécialisent les P : L11 *had output* ⊑ P94 (ce que le processus a créé), L10 *had input* ⊑ P16, L23 *used software or firmware* ⊑ P16, L19 *stores* ⊑ P128 (ce qu'un support porte), L43 *annotates* ⊑ P129.
 
-Pour le dispositif, CRMdig donne la traçabilité numérique complète : le fichier importé, le logiciel qui l'a traité, la dérivation qui a produit une carte ou une visualisation, l'annotation posée par l'enquêteur sont des événements et des objets du graphe, soumis au même régime que le reste (signés, sourcés, critiquables). Le numérique du dispositif est dans le graphe, pas à côté.
+Pour Narragora, CRMdig donne la traçabilité numérique complète : le fichier importé, le logiciel qui l'a traité, la dérivation qui a produit une carte ou une visualisation, l'annotation posée par l'enquêteur sont des événements et des objets du graphe, soumis au même régime que le reste (signés, sourcés, critiquables). Le numérique de Narragora est dans le graphe, pas à côté.
 
 [^onto-crm]: Crofts, N., Doerr, M., Gill, T., Stead, S., & Stiff, M. (eds.) (2023). *Definition of the CIDOC Conceptual Reference Model*. CIDOC CRM Special Interest Group, ISO 21127:2023. [cidoc-crm.org](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html)
 

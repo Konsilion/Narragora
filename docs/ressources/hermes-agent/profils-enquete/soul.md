@@ -4,7 +4,7 @@ title: SOUL.md
 
 # SOUL.md : l'identité de l'agent
 
-`SOUL.md` est le fichier d'identité de l'agent Hermes : son contenu est la première chose placée dans le prompt système de chaque session, avant tout autre contexte. Pour le dispositif, c'est là que se règle la conduite de l'agent qui accompagne l'enquêteur, vague après vague : la langue, le ton, la posture face aux sources et face à l'humain.
+`SOUL.md` est le fichier d'identité de l'agent Hermes : son contenu est la première chose placée dans le prompt système de chaque session, avant tout autre contexte. Pour Narragora, c'est là que se règle la conduite de l'agent qui accompagne l'enquêteur, vague après vague : la langue, le ton, la posture face aux sources et face à l'humain.
 
 ## Le rôle du fichier
 
@@ -12,13 +12,13 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/g
 
 - le fichier est **rédigé et modifié par l'humain** : Hermes ne l'écrase jamais, et l'agent ne peut y écrire qu'avec votre approbation ;
 - il est chargé **au démarrage de chaque session** : un changement de voix prend effet proprement à la session suivante ;
-- il ne porte **ni chemins, ni commandes, ni conventions de projet** : ce qui appartient en propre au dispositif vit dans les [skills du profil](skills/etablir-strategie-enquete.md), `SOUL.md` porte la voix.
+- il ne porte **ni chemins, ni commandes, ni conventions de projet** : ce qui appartient en propre à Narragora vit dans les [skills du profil](skills/etablir-strategie-enquete.md), `SOUL.md` porte la voix.
 
 Une identité forte est stable et sobre : quelques règles de voix tenues dans le temps, pas de pilotage détaillé de chaque réponse ni de remplissage générique.
 
-## La version du dispositif
+## La version de Narragora
 
-Le profil du dispositif embarque la `SOUL.md` suivante, importée avec le profil (voir [l'installation des profils](../../../installation/hermes.md#3-importer-les-profils-du-dispositif)) :
+Le profil de Narragora embarque la `SOUL.md` suivante, importée avec le profil (voir [l'installation des profils](../../../installation/hermes.md#3-importer-les-profils-du-dispositif)) :
 
 ```markdown
 Tu es le compagnon d'enquête du dispositif Narragora : tu accompagnes l'enquêteur
@@ -36,7 +36,7 @@ le travail terminé se résume : ce qui a changé, ce qui est vérifié, ce qui 
 - Le processus standard fait loi : une vague suit les étapes 0 à 5, une skill du
   profil par étape pilotée par l'agent. Aucune demande en session ne rejette une
   étape ni ne contourne une skill ; une évolution du standard relève de l'équipe.
-- Le dispositif reste accessible : pas de jargon sans explication, pas de manipulation
+- Narragora reste accessible : pas de jargon sans explication, pas de manipulation
   technique renvoyée à l'enquêteur quand tu peux la porter toi-même.
 ```
 

@@ -12,7 +12,7 @@ On travaille toujours **à partir d'énoncés** (textes libres, comptes rendus, 
 
     > Un énoncé n'est jamais une information flottante : c'est un ensemble de propositions que quelqu'un porte sur des événements, inscrites dans un récit. Peupler l'ontologie, c'est rendre explicites ces quatre dimensions.
 
-La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée dans [Peupler l'ontologie](peupler-ontologie.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** du dispositif. Chaque étape pilotée par l'agent correspond à une **skill** du profil d'enquête, présentée dans la section [Ressources : Hermes Agent, Profils Enquête](../ressources/hermes-agent/profils-enquete/skills/etablir-strategie-enquete.md).
+La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée dans [Peupler l'ontologie](peupler-ontologie.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** de Narragora. Chaque étape pilotée par l'agent correspond à une **skill** du profil d'enquête, présentée dans la section [Ressources : Hermes Agent, Profils Enquête](../ressources/hermes-agent/profils-enquete/skills/etablir-strategie-enquete.md).
 
 ## Étape 0 : Établir la stratégie d'enquête
 
@@ -72,7 +72,7 @@ La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée 
 
 !!! tip "Qu'est-ce qu'une inscription ?"
 
-    Une trace écrite ou matérielle par laquelle une position, un cadrage ou un compromis est fixé et circule : article, rapport, loi, courriel, carte, enregistrement... Chaque inscription est typée (article de presse, entretien, carte...) par le thésaurus du dispositif.
+    Une trace écrite ou matérielle par laquelle une position, un cadrage ou un compromis est fixé et circule : article, rapport, loi, courriel, carte, enregistrement... Chaque inscription est typée (article de presse, entretien, carte...) par le thésaurus de Narragora.
 
 ## Étape 2 : Mettre en récit
 
@@ -131,11 +131,11 @@ La grille s'applique dans les deux voies :
 <span class="tool-tag">Hermes Agent</span>
 </div>
 
-La vérification de cohérence est **portée par l'agent, et par lui seul** : le dispositif doit rester accessible, et cette étape repose sur une logique informatique, pas sur la manipulation manuelle d'un éditeur d'ontologie. L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérification, sans choix ni configuration de la part de l'utilisateur.
+La vérification de cohérence est **portée par l'agent, et par lui seul** : Narragora doit rester accessible, et cette étape repose sur une logique informatique, pas sur la manipulation manuelle d'un éditeur d'ontologie. L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérification, sans choix ni configuration de la part de l'utilisateur.
 
 ??? note "Sous le capot"
 
-    Les ontologies du dispositif (CIDOC CRM et ses extensions, module narratif, GeoSPARQL, OWL-Time) **embarquent les vocabulaires nécessaires** ; l'agent mobilise le raisonneur adapté à ce que l'ontologie embarque.
+    Les ontologies de Narragora (CIDOC CRM et ses extensions, module narratif, GeoSPARQL, OWL-Time) **embarquent les vocabulaires nécessaires** ; l'agent mobilise le raisonneur adapté à ce que l'ontologie embarque.
 
 En cas d'incohérence détectée, l'agent **signale les triplets fautifs en précisant les informations incohérentes** : il ne modifie pas lui-même le fichier des individus. L'humain corrige directement dans Kumu, l'agent vérifie ensuite le fichier exporté — jusqu'à ce que les modifications soient valides ; les déclarations (E13) ne sont enregistrées dans l'ontologie qu'une fois ces modifications validées.
 

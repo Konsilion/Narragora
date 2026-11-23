@@ -25,7 +25,7 @@ Narragora, le nom, dit le programme : la **narration** — les récits par lesqu
 
 > Narragora a pour but d'**identifier les concernements des acteurs** afin d'**engager un dialogue territorial** pour aboutir à de nouveaux récits communs.
 
-Pour cela, le dispositif réalise les tâches suivantes : 
+Pour cela, Narragora réalise les tâches suivantes : 
 
 1. **Caractériser les récits** actuels du réseau territorial autour d'une thématique donnée,
 2. **Analyser la structure du réseau** afin d'identifier les processus de traduction autour de la thématique,
@@ -68,14 +68,14 @@ Pour cela, le dispositif réalise les tâches suivantes :
     - **Orienté vers les concernements** : dispositif axé sur des problèmes et objectifs partagés entre les participants ;
     - **Interactif** : interactions fréquentes et itératives tout au long du processus, favorisant l'apprentissage continu et la confiance entre acteurs.
 
-> Ainsi les enquêtes, les analyses et les espaces de dialogue coexistent par le biais du [pont ontologique](dispositif/ontologies/bridge-ontologic.md) au coeur du dispositif. 
+> Ainsi les enquêtes, les analyses et les espaces de dialogue coexistent par le biais du [pont ontologique](dispositif/ontologies/bridge-ontologic.md) au coeur de Narragora. 
 
 ## Comment lire cette documentation
 
 La documentation est organisée en trois temps, qui correspondent au parcours d'un nouvel entrant :
 
-1. **[Comprendre](dispositif/presentation.md)**, la problématique et l'architecture du dispositif (partie *Le dispositif*).
+1. **[Comprendre](dispositif/presentation.md)**, la problématique et l'architecture de Narragora (partie *Narragora*).
 2. **[Installer](installation/prerequis.md)**, la mise en place technique, outil par outil (partie *Installation*).
-3. **[Pratiquer](tutoriel/cas-pratique.md)**, le tutoriel, sur un cas d'illustration (partie *Tutoriel*). Le cas qui y sert de fil rouge — la gestion de l'eau sur le territoire du SCoT grenoblois — est un cas parmi d'autres : le dispositif vaut pour toute enquête articulant récits, analyse de réseau et graphe ontologique, sur quelque territoire et thématique que ce soit.
+3. **[Pratiquer](tutoriel/cas-pratique.md)**, le tutoriel, sur un cas d'illustration (partie *Tutoriel*). Le cas qui y sert de fil rouge — la gestion de l'eau sur le territoire du SCoT grenoblois — est un cas parmi d'autres : Narragora vaut pour toute enquête articulant récits, analyse de réseau et graphe ontologique, sur quelque territoire et thématique que ce soit.
 
 Les points méthodologiques sont sourcés en notes de bas de page : les références renvoient aux spécifications officielles (CIDOC CRM, narrative ontology) et aux articles scientifiques fondateurs.

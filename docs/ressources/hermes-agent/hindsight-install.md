@@ -1,6 +1,6 @@
 # Hindsight : installation du service
 
-Hindsight est la **mémoire long terme** de l'agent — le rôle du service dans le dispositif : [Hindsight](hindsight.md). Sa page est la référence conceptuelle ; celle-ci ne couvre que l'installation.
+Hindsight est la **mémoire long terme** de l'agent — le rôle du service dans Narragora : [Hindsight](hindsight.md). Sa page est la référence conceptuelle ; celle-ci ne couvre que l'installation.
 
 ## 1. Rien à installer à la main
 

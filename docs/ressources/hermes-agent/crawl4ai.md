@@ -1,6 +1,6 @@
 # Crawl4ai : le crawling du web
 
-Crawl4ai est le serveur de crawling et de scraping du web — le rôle du service dans le dispositif : [Outils & usages](../../installation/outils.md#crawl4ai) ; son usage à l'étape de collecte : la skill [Enquêter](profils-enquete/skills/enqueter.md).
+Crawl4ai est le serveur de crawling et de scraping du web — le rôle du service dans Narragora : [Outils & usages](../../installation/outils.md#crawl4ai) ; son usage à l'étape de collecte : la skill [Enquêter](profils-enquete/skills/enqueter.md).
 
 ## Rien à installer à la main
 
@@ -10,6 +10,6 @@ Validez le lancement du conteneur quand l'agent le propose : c'est le comporteme
 
 ??? note "Alternatives possibles"
 
-    D'autres outils de crawling (ex. Scrapy, Playwright, Firecrawl) pourraient alimenter cette étape. Ils ne sont **pas disponibles** dans le dispositif actuel : la preuve de concept (POC) est branchée sur Crawl4ai, seul service testé et intégré.
+    D'autres outils de crawling (ex. Scrapy, Playwright, Firecrawl) pourraient alimenter cette étape. Ils ne sont **pas disponibles** dans Narragora actuel : la preuve de concept (POC) est branchée sur Crawl4ai, seul service testé et intégré.
 
 Votre poste est prêt pour la collecte : les services locaux sont terminés, les clés des services en ligne se branchent dans le `.env` de Hermes (voir [Brave Search](brave-search.md)).

@@ -16,24 +16,24 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 
 ## Ce qui n'y vit pas
 
-`MEMORY.md` est le seul fichier du prompt système que l'agent réécrit lui-même, à sa main. Les règles qui fondent le dispositif n'y ont donc pas leur place : une consigne donnée en conversation pourrait amener l'agent à les retoucher, et le processus standard dériverait d'un enquêteur à l'autre. La répartition :
+`MEMORY.md` est le seul fichier du prompt système que l'agent réécrit lui-même, à sa main. Les règles qui fondent Narragora n'y ont donc pas leur place : une consigne donnée en conversation pourrait amener l'agent à les retoucher, et le processus standard dériverait d'un enquêteur à l'autre. La répartition :
 
 - les **principes de conduite** vivent dans [SOUL.md](soul.md), rédigé par l'équipe et hors de portée de l'agent ;
 - la **procédure de chaque étape** vit dans les [skills du profil](user.md), verrouillées : une demande faite en conversation ne réécrit pas le standard, son évolution relève de l'équipe ;
 - `MEMORY.md` ne retient que des faits d'environnement : rien qui fasse autorité sur la conduite de l'enquête.
 
-## La version du dispositif
+## La version de Narragora
 
 Le profil importé embarque des notes de départ :
 
 ```markdown
-Zotero est le pivot du dispositif : un dossier par vague d'enquête, avec les
+Zotero est le pivot de Narragora : un dossier par vague d'enquête, avec les
 inscriptions, les contextes, les résultats (individus.ttl) et leur documentation.
 §
 Les cinq skills du profil couvrent les étapes 0 à 4 de la vague : elles sont
 verrouillées, l'agent ne les modifie ni ne les remplace.
 §
-La mémoire long terme vit dans Hindsight, service auto-hébergé du dispositif :
+La mémoire long terme vit dans Hindsight, service auto-hébergé de Narragora :
 l'agent y écrit librement.
 ```
 

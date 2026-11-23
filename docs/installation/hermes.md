@@ -1,6 +1,6 @@
 # Installer Hermes Desktop
 
-Le dispositif s'utilise via **Hermes Desktop**, l'application graphique officielle de Hermes Agent. Le paquet Desktop **embarque l'agent complet** (même moteur, même configuration, mêmes sessions et compétences que l'interface en ligne de commande) ainsi que Python et les dépendances : rien d'autre à installer.
+Narragora s'utilise via **Hermes Desktop**, l'application graphique officielle de Hermes Agent. Le paquet Desktop **embarque l'agent complet** (même moteur, même configuration, mêmes sessions et compétences que l'interface en ligne de commande) ainsi que Python et les dépendances : rien d'autre à installer.
 
 Les instructions sont tirées de la [documentation officielle](https://hermes-agent.nousresearch.com/docs/getting-started/installation){: target="_blank"}. En cas de divergence, la documentation officielle fait foi.
 
@@ -51,7 +51,7 @@ Téléchargez le paquet correspondant à votre plateforme depuis le [site offici
 
 ## 2. Configurer le modèle
 
-Au premier lancement, choisissez le fournisseur et le modèle dans **Settings → Model → Main model**, puis cliquez sur **Apply**. Le dispositif utilise le modèle **zai-glm-5-3** comme modèle principal.
+Au premier lancement, choisissez le fournisseur et le modèle dans **Settings → Model → Main model**, puis cliquez sur **Apply**. Narragora utilise le modèle **zai-glm-5-3** comme modèle principal.
 
 ??? note "En ligne de commande (installation Linux)"
 
@@ -60,15 +60,15 @@ Au premier lancement, choisissez le fournisseur et le modèle dans **Settings �
     hermes setup      # ou l'assistant de configuration complet
     ```
 
-## 3. Importer les profils du dispositif
+## 3. Importer les profils de Narragora
 
-Importez les **deux profils Hermes** fournis (le profil Enquête et le profil Copilot) dans le dossier des profils (`~/.hermes/profiles/` sous Linux/macOS, `%LOCALAPPDATA%\hermes\profiles\` sous Windows), puis vérifiez qu'ils apparaissent dans la liste des profils de Hermes Desktop. Le rôle de chaque profil : [les profils du dispositif](../ressources/hermes-agent/profils-install.md).
+Importez les **deux profils Hermes** fournis (le profil Enquête et le profil Copilot) dans le dossier des profils (`~/.hermes/profiles/` sous Linux/macOS, `%LOCALAPPDATA%\hermes\profiles\` sous Windows), puis vérifiez qu'ils apparaissent dans la liste des profils de Hermes Desktop. Le rôle de chaque profil : [les profils de Narragora](../ressources/hermes-agent/profils-install.md).
 
-## 4. Lancer l'installation du dispositif
+## 4. Lancer l'installation de Narragora
 
 Le profil Enquête, importé et actif, gère toute l'installation (services locaux et branchement des clés des services en ligne), en s'appuyant sur les pages de la section [Ressources : Hermes Agent](../ressources/hermes-agent/profils-install.md) — le détail de ce que fait le profil à chaque étape y vit, une seule fois. La façon recommandée est de **confier l'installation à l'agent** : collez le prompt ci-dessous dans une session de conversation.
 
-```text title="Prompt d'installation du dispositif"
+```text title="Prompt d'installation de Narragora"
 Installe Narragora, le dispositif d'enquête semi-automatique, en suivant la documentation à ta disposition (section Ressources de la documentation) : déploie la stack Hindsight (Docker, modèle officiel external-pg, à conserver dans ~/hindsight-migration/, puis vérifie que l'API répond sur 127.0.0.1:8888), déploie la stack LightRAG (Docker, à conserver dans ~/lightrags/, puis vérifie que l'API répond sur 127.0.0.1:9621), vérifie que Docker est prêt pour Crawl4ai (installé à la demande à la première vague), et branche les clés des services en ligne (Brave Search, MinerU, Zotero) dans le .env de Hermes. Demande-moi les clés et identifiants quand tu en as besoin, et installe service après service en me rendant compte à chaque étape.
 ```
 

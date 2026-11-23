@@ -16,10 +16,10 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 
 ## La version du profil
 
-Le profil Copilot amorce le portrait du professionnel du dispositif :
+Le profil Copilot amorce le portrait du professionnel de Narragora :
 
 ```markdown
-Le professionnel construit et maintient le dispositif : documentation,
+Le professionnel construit et maintient Narragora : documentation,
 ontologies, outillage. Il communique en français.
 §
 Il attend de rester au plus près de la version officielle des applications :

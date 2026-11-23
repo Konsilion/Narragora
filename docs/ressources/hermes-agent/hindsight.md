@@ -23,7 +23,7 @@ L'agent dispose en outre de trois outils de mémoire :
 
 ## La banque mémoire
 
-Chaque profil a sa **banque mémoire propre**, dans le serveur Hindsight du poste : une pour le profil Enquête, une pour le profil Copilot — et, pour les dispositifs qui ouvrent plusieurs profils d'enquête en parallèle, une par profil d'enquête. Les souvenirs d'un profil n'entament pas ceux de l'autre : le profil Enquête y conserve les faits et arbitrages de ses enquêtes, le profil Copilot ceux des chantiers autour du dispositif (documentation, ontologies). Chaque banque est l'un des services auto-hébergés du dispositif (voir la [logique système](../../installation/logique-systeme.md)) : elle reste sur le poste ; seules les phases de consolidation de la mémoire passent par le fournisseur LLM du dispositif. L'agent y écrit librement, sans solliciter l'humain à chaque entrée : c'est une convention permanente du dispositif.
+Chaque profil a sa **banque mémoire propre**, dans le serveur Hindsight du poste : une pour le profil Enquête, une pour le profil Copilot — et, pour les dispositifs qui ouvrent plusieurs profils d'enquête en parallèle, une par profil d'enquête. Les souvenirs d'un profil n'entament pas ceux de l'autre : le profil Enquête y conserve les faits et arbitrages de ses enquêtes, le profil Copilot ceux des chantiers autour de Narragora (documentation, ontologies). Chaque banque est l'un des services auto-hébergés de Narragora (voir la [logique système](../../installation/logique-systeme.md)) : elle reste sur le poste ; seules les phases de consolidation de la mémoire passent par le fournisseur LLM de Narragora. L'agent y écrit librement, sans solliciter l'humain à chaque entrée : c'est une convention permanente de Narragora.
 
 ## Ce que la mémoire change pour l'enquête
 
@@ -31,4 +31,4 @@ Là où `MEMORY.md` porte les règles stables du profil, toujours dans le contex
 
 La mémoire entre sessions est portée par l'agent seul, des deux côtés de la boucle : il retient ce qui doit survivre à la vague et le retrouve à la suivante. Le tableau récapitulatif du [cas pratique](../../tutoriel/cas-pratique.md) en porte la ligne « Mémoire entre sessions ».
 
-La place de la mémoire dans l'architecture complète du dispositif : la [logique système](../../installation/logique-systeme.md).
+La place de la mémoire dans l'architecture complète de Narragora : la [logique système](../../installation/logique-systeme.md).

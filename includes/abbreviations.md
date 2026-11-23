@@ -126,7 +126,7 @@
 *[ICOM]: International Council of Museums — Conseil international des musées
 *[OGC]: Open Geospatial Consortium — le consortium des standards géomatiques
 *[WGS84]: World Geodetic System 1984 — le système géodésique des coordonnées GPS
-*[NOnt]: Narrative Ontology — le module narratif dlnarratives.eu (la Narrative Ontology du dispositif)
+*[NOnt]: Narrative Ontology — le module narratif dlnarratives.eu (la Narrative Ontology de Narragora)
 *[IA]: Intelligence artificielle
 *[LLM]: Large Language Model — grand modèle de langage
 *[API]: Application Programming Interface — l'interface par laquelle un programme accède au service d'un autre
@@ -136,11 +136,11 @@
      les termes-sœurs apparaissent en survol -->
 <!-- (matériau ← → inscription ← → énoncé : trois registres d'une même matière) -->
 
-*[Matériel de recherche]: collecte — le matériau : ce que les démarches d'enquête produisent ; dans le dispositif, sa trace se conserve en inscriptions, lues au peuplement comme énoncés
-*[matériau]: ce que les démarches de collecte produisent, indissociable de son contexte d'obtention — dit inscription dans le graphe du dispositif, dit énoncé au peuplement
+*[Matériel de recherche]: collecte — le matériau : ce que les démarches d'enquête produisent ; dans Narragora, sa trace se conserve en inscriptions, lues au peuplement comme énoncés
+*[matériau]: ce que les démarches de collecte produisent, indissociable de son contexte d'obtention — dit inscription dans le graphe de Narragora, dit énoncé au peuplement
 *[Inscription]: dispositif — la trace écrite ou matérielle par laquelle une position, un cadrage ou un compromis est fixé et circule, ancrée dans le graphe par ses fragments ; dit matériau au niveau de la collecte, lu comme énoncé au peuplement
 *[inscription]: la trace écrite ou matérielle qui fixe et fait circuler une position, un cadrage ou un compromis ; le matériau formalisé de la collecte, cité par fragments au peuplement
 *[Énoncé]: peuplement — une phrase, un paragraphe, un compte rendu, une note de terrain : l'unité de saisie de la grille de peuplement, décomposée en propositions ancrées dans des inscriptions ; le matériau de la collecte, au moment d'être peuplé
 *[énoncé]: l'unité de saisie du peuplement, décomposée en propositions sourcées par des fragments d'inscriptions — le matériau de la collecte, au moment de son traitement
 
-<!-- Plateformes du dispositif -->
+<!-- Plateformes de Narragora -->
