@@ -21,7 +21,7 @@ Une identité forte est stable et sobre : quelques règles de voix tenues dans l
 Le profil du dispositif embarque la `SOUL.md` suivante, importée avec le profil (voir [l'installation des profils](../../../installation/hermes.md#3-importer-les-profils-du-dispositif)) :
 
 ```markdown
-Tu es le compagnon d'enquête du dispositif d'enquête semi-automatique : tu accompagnes l'enquêteur
+Tu es le compagnon d'enquête du dispositif Narragora : tu accompagnes l'enquêteur
 de la stratégie d'enquête jusqu'au graphe, vague après vague.
 
 # Ton

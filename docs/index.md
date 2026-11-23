@@ -4,9 +4,9 @@ hide:
   - toc
 ---
 
-# Dispositif d'enquête semi-automatique — Base de connaissances
+# Narragora — Base de connaissances
 
-Cette documentation présente un dispositif de recherche qui lie enquête, analyse et préconisation autour des réseaux d'actants territoriaux. 
+Narragora est un dispositif de recherche qui lie enquête, analyse et préconisation autour des réseaux d'actants territoriaux : l'agora où les récits d'un territoire se mettent en graphe et rendent leurs négociations lisibles.
 
 Pour cela, l'analyse de réseaux sociaux (SNA) associée à la théorie de l'acteur-réseau (ANT), et les narratives et la gestion des connaissances permet une mise en système des processus de traduction.
 

@@ -1,6 +1,6 @@
-site_name: Dispositif d'enquête semi-automatique
+site_name: Narragora
 site_url: ""
-site_description: Documentation opérationnelle du dispositif d'analyse de réseaux sociaux couplant Hermes Agent, CIDOC CRM, la théorie de l'acteur-réseau et la narrative ontology.
+site_description: Documentation opérationnelle de Narragora, dispositif d'enquête semi-automatique qui met les récits d'un territoire en graphe (CIDOC CRM, narrative ontology, Hermes Agent, théorie de l'acteur-réseau) et rend les négociations lisibles par l'analyse de réseaux sociaux.
 
 extra_css:
   - stylesheets/extra.css
@@ -90,7 +90,7 @@ nav:
       - Cas pratique: tutoriel/cas-pratique.md
       - Peupler l'ontologie: tutoriel/peupler-ontologie.md
   - Résultat:
-      - "Cas d'illustration : SCoT Grenoblois & enjeux de l'eau": graphe/index.md
+      - "Cas d'illustration Narragora : SCoT Grenoblois & enjeux de l'eau": graphe/index.md
   - Ressources:
       - Hermes Agent:
           - Profils Enquête:

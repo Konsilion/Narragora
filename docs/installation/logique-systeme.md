@@ -10,7 +10,7 @@ Le dispositif s'organise en **quatre zones** : le cœur du système (Hermes Agen
 
 <figure markdown>
   ![Configuration logicielle du dispositif](../assets/Configuration_logicielle.gif){ loading=lazy }
-  <figcaption>Configuration logicielle — dispositif d'enquête semi-automatique, Social Network Analysis : les quatre zones du dispositif et les flux, pilotés par l'agent IA ou par l'humain (human in the loop).</figcaption>
+  <figcaption>Configuration logicielle — Narragora, Social Network Analysis : les quatre zones du dispositif et les flux, pilotés par l'agent IA ou par l'humain (human in the loop).</figcaption>
 </figure>
 
 ## Les quatre zones
