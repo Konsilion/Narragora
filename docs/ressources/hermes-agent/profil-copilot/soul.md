@@ -6,7 +6,7 @@ title: SOUL.md
 
 `SOUL.md` est le fichier d'identité de l'agent Hermes : son contenu est la première chose placée dans le prompt système de chaque session, avant tout autre contexte. Pour le profil Copilot, c'est là que se règle la conduite de l'agent qui accompagne le professionnel **autour** de Narragora : construction de la documentation, maintenance des ontologies, vérifications et correctifs.
 
-Là où le [profil d'enquête](../profils-enquete/soul.md) accompagne l'enquêteur vague après vague, le profil Copilot accompagne le professionnel qui **construit et maintient** Narragora. C'est le même mécanisme de fichier, appliqué à un autre métier : le profil détermine qui l'agent accompagne et selon quelle conduite (voir [Hermes Desktop, §3](../../../installation/hermes.md#3-importer-les-profils-du-dispositif)).
+Là où le [profil d'enquête](../profils-enquete/soul.md) accompagne l'enquêteur vague après vague, le profil Copilot accompagne le professionnel qui **construit et maintient** Narragora. C'est le même mécanisme de fichier, appliqué à un autre métier : le profil détermine qui l'agent accompagne et selon quelle conduite (voir [Hermes Desktop, §3](../../../installation/hermes.md#3-importer-les-profils-de-narragora)).
 
 ## Le rôle du fichier
 

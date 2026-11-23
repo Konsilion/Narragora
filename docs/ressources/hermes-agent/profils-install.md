@@ -4,7 +4,7 @@ title: Profils & services
 
 # Les profils de Narragora et l'installation des services
 
-Narragora compte **deux profils Hermes** : le **profil Enquête**, qui conduit les vagues d'enquête (stratégie, collecte, narration, peuplement, surveillance de l'ontologie), et le **profil Copilot**, qui accompagne le travail autour de Narragora (documentation, ontologies, mémoire). Chacun est un dossier sous `.hermes/profiles/` embarquant les fichiers `SOUL.md`, `MEMORY.md`, `USER.md` et ses skills (voir [Profils Enquête](profils-enquete/soul.md) et [Profil Copilot](profil-copilot/soul.md) pour le détail de chaque profil). Importés dans Hermes Desktop (voir [Hermes Desktop, §3](../../installation/hermes.md#3-importer-les-profils-du-dispositif)), ils sont considérés comme un service local de Narragora : c'est le profil Enquête qui **câble tout**.
+Narragora compte **deux profils Hermes** : le **profil Enquête**, qui conduit les vagues d'enquête (stratégie, collecte, narration, peuplement, surveillance de l'ontologie), et le **profil Copilot**, qui accompagne le travail autour de Narragora (documentation, ontologies, mémoire). Chacun est un dossier sous `.hermes/profiles/` embarquant les fichiers `SOUL.md`, `MEMORY.md`, `USER.md` et ses skills (voir [Profils Enquête](profils-enquete/soul.md) et [Profil Copilot](profil-copilot/soul.md) pour le détail de chaque profil). Importés dans Hermes Desktop (voir [Hermes Desktop, §3](../../installation/hermes.md#3-importer-les-profils-de-narragora)), ils sont considérés comme un service local de Narragora : c'est le profil Enquête qui **câble tout**.
 
 ## Le service qui câble l'installation
 

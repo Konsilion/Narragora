@@ -18,7 +18,7 @@ Une identité forte est stable et sobre : quelques règles de voix tenues dans l
 
 ## La version de Narragora
 
-Le profil de Narragora embarque la `SOUL.md` suivante, importée avec le profil (voir [l'installation des profils](../../../installation/hermes.md#3-importer-les-profils-du-dispositif)) :
+Le profil de Narragora embarque la `SOUL.md` suivante, importée avec le profil (voir [l'installation des profils](../../../installation/hermes.md#3-importer-les-profils-de-narragora)) :
 
 ```markdown
 Tu es le compagnon d'enquête du dispositif Narragora : tu accompagnes l'enquêteur
