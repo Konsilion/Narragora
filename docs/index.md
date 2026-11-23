@@ -10,6 +10,8 @@ Narragora est un dispositif de recherche qui lie enquête, analyse et préconisa
 
 Pour cela, l'analyse de réseaux sociaux (SNA) associée à la théorie de l'acteur-réseau (ANT), et les narratives et la gestion des connaissances permet une mise en système des processus de traduction.
 
+Narragora, le nom, dit le programme : la **narration** — les récits par lesquels un territoire se raconte et se dispute — et l'**agora** — l'espace où ces récits s'affrontent, se traduisent et se négocient. Dans la suite de cette documentation, « le dispositif » désigne toujours Narragora.
+
 <div class="text-right" markdown>
 
 [:material-arrow-right: Présentation](dispositif/presentation.md){ .md-button .md-button--primary }
@@ -19,11 +21,11 @@ Pour cela, l'analyse de réseaux sociaux (SNA) associée à la théorie de l'act
 > **Partager une base de connaissance commune sur les réseaux d'actants d'un territoire, pour diagnostiquer, comprendre et agir sur ces réseaux.**
 
 
-## Les usages du dispositif
+## Les usages de Narragora
 
-> Ce dispositif a pour but d'**identifier les concernements des acteurs** afin d'**engager un dialogue territorial** pour aboutir à de nouveaux récits communs.
+> Narragora a pour but d'**identifier les concernements des acteurs** afin d'**engager un dialogue territorial** pour aboutir à de nouveaux récits communs.
 
-Pour cela le dispositif réalise les tâches suivantes : 
+Pour cela, le dispositif réalise les tâches suivantes : 
 
 1. **Caractériser les récits** actuels du réseau territorial autour d'une thématique donnée,
 2. **Analyser la structure du réseau** afin d'identifier les processus de traduction autour de la thématique,

@@ -2,9 +2,9 @@
 title: Logique système
 ---
 
-# Comment s'organise le dispositif
+# Comment s'organise Narragora
 
-Le dispositif s'organise en **quatre zones** : le cœur du système (Hermes Agent), les services informatiques auto-hébergés, les services externes, et la base de connaissances. Les flux distinguent ce qui est **piloté par l'agent IA** de ce qui est **piloté par l'humain** (human in the loop).
+Narragora s'organise en **quatre zones** : le cœur du système (Hermes Agent), les services informatiques auto-hébergés, les services externes, et la base de connaissances. Les flux distinguent ce qui est **piloté par l'agent IA** de ce qui est **piloté par l'humain** (human in the loop).
 
 ## Vue d'ensemble
 

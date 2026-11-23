@@ -58,6 +58,8 @@ Le glossaire rassemble le vocabulaire du dispositif : les notions de l'enquête 
 
 ## N
 
+- **Narragora.** Le nom du dispositif documenté ici : la **narration** — les récits par lesquels un territoire se raconte et se dispute — et l'**agora** — l'espace où ces récits s'affrontent, se traduisent et se négocient. Dans toute la documentation, « le dispositif » désigne Narragora ([accueil](../index.md), [présentation](../dispositif/presentation.md)).
+
 - **Narration.** Le fait de raconter en mobilisant des récits (*Narrative*) : une activité de création qui repose sur des objets informationnels. Portée par un support physique, la narration s'inscrit à son tour dans l'ontologie et devient ainsi un récit pour les narrations ultérieures. Une vague d'enquête est un acte de création d'une narration : l'agent cherche à raconter l'enquête dans une histoire, en mobilisant des récits autour d'événements ; la narration fonde le peuplement du graphe ([logique système](../installation/logique-systeme.md)).
 
 - **Network weaving.** Le diagnostic aide à **concevoir des interventions science-société** pour agir sur le réseau identifié : connecter délibérément des acteurs ou des clusters qui gagneraient à collaborer, identifier les intermédiaires à renforcer, faire circuler des inscriptions entre des mondes qui s'ignorent. On tisse avec des non-humains autant qu'avec des humains ; l'intervention entre à son tour dans le graphe, et le dispositif s'analyse et se critique comme n'importe quel autre actant du réseau ([présentation du dispositif](../dispositif/presentation.md), [théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).

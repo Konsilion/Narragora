@@ -1,6 +1,6 @@
 # Cas pratique : une vague d'enquête de bout en bout
 
-Ce tutoriel suit une vague d'enquête complète, du prompt initial au graphe visualisé. Le cas d'illustration — le dispositif vaut pour tout couple territoire/thématique confié à une vague d'enquête — est le suivant : **« Quels acteurs se sont mobilisés autour de la gestion de l'eau sur le territoire du SCoT grenoblois ? »**
+Ce tutoriel suit une vague d'enquête complète avec Narragora, du prompt initial au graphe visualisé. Le cas d'illustration — Narragora vaut pour tout couple territoire/thématique confié à une vague d'enquête — est le suivant : **« Quels acteurs se sont mobilisés autour de la gestion de l'eau sur le territoire du SCoT grenoblois ? »**
 
 Les étapes 0 à 3 existent en deux versions : **pilotée par l'agent** ou **pilotée par l'humain**. Choisissez la version avec les onglets de chaque étape.
 

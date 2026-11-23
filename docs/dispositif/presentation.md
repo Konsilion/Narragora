@@ -1,10 +1,12 @@
-# Présentation du dispositif
+# Présentation de Narragora
+
+Narragora est le dispositif d'enquête semi-automatique documenté ici ; dans la suite de la documentation, « le dispositif » le désigne.
 
 ## À quoi répond le dispositif ?
 
 Les controverses territoriales (adaptation au changement climatique, gestion de l'eau, aménagement) mobilisent une multitude d'acteurs : collectivités, associations, chercheurs, entreprises, habitants. Chacun produit de l'information (rapports, comptes rendus, articles, cartes), mais cette information peut rester **dispersée et hétérogène**.
 
-> Le dispositif répond à ce problème en construisant une **base de connaissance commune** : un graphe de connaissances interrogeable, peuplé collectivement, où chaque affirmation est sourcée et située dans un récit.
+> Narragora répond à ce problème en construisant une **base de connaissance commune** : un graphe de connaissances interrogeable, peuplé collectivement, où chaque affirmation est sourcée et située dans un récit.
 
 ## Ce que permet le dispositif
 
