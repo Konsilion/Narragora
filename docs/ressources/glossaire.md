@@ -1,0 +1,109 @@
+# Glossaire
+
+Le glossaire rassemble le vocabulaire du dispositif : les notions de l'enquête (théorie de l'acteur-réseau), celles du graphe de connaissances (CIDOC CRM, module narratif) et celles de la méthode (grille de peuplement, vagues). Les entrées sont classées par ordre alphabétique ; chaque terme est employé et défini par les pages du dispositif, auxquelles l'entrée renvoie.
+
+## A
+
+- **Actant.** Toute entité du graphe (tout individu de l'ontologie) qui a un effet dans le social, humaine ou non-humaine, analysée dans les mêmes termes selon la symétrie généralisée[^ant-traduction]. Les personnes et organisations — les acteurs — sont les actants humains. Voir **Acteur**, **Actants non-humains** et **Symétrie généralisée** ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+
+- **Acteur.** Dans le dispositif, toute personne ou organisation engagée dans l'enquête : les acteurs sont les actants humains, que le concept d'actant englobe ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+
+- **Actants non-humains.** Rapports, cartes, dispositifs : des nœuds à part entière, selon le principe de symétrie exposé dans la [théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md). Saisir un rapport comme nœud, et non comme simple source, revient à lui donner une position dans la controverse : un rapport peut être un point de passage obligé, l'objet d'une dispute ou le support d'un ralliement.
+
+- **Acteur-réseau (théorie de l'–, ANT).** Voir [théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md).
+
+- **Assertion (acte d').** Toute affirmation portée par le graphe (toute proposition sur une relation entre deux entités) est un nœud **E13 Attribute Assignment** *signé* : *P14 carried out by* (qui dit ça ?) et *P4 has time-span* (quand ?). Il n'existe pas de triplet sémantique « nu » : toute arête est portée par un acte. Le graphe ne stocke jamais du vrai ou du faux, mais des actes d'assertion, un même énoncé devient davantage un fait ou davantage une fiction selon le rapport des forces entre ceux qui le reprennent[^ant-latour2004] ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+
+## B
+
+- **Base de connaissance commune.** Un graphe de connaissances interrogeable, peuplé collectivement, où chaque affirmation est sourcée et située dans un récit : la réponse du dispositif à l'information territoriale dispersée et hétérogène ([présentation du dispositif](../dispositif/presentation.md)).
+
+## C
+
+- **Centralité.** Position de chaque nœud dans le réseau et son pouvoir d'influence sur les résultats : centralité de degré, d'intermédiarité (*brokerage*), position périphérique ou charnière. Chaque position raconte un rôle possible dans la controverse ([présentation du dispositif](../dispositif/presentation.md)).
+
+- **Chose négociée (*matter of concern*).** Un énoncé contesté : dès qu'un autre actant pointe vers lui en le contestant, il devient une chose négociée. La distinction avec le fait établi n'est pas un jugement que porte l'enquêteur : c'est une propriété du réseau, observable en suivant les associations[^ant-latour2004] (voir **Fait établi**) ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+
+- **Controverse.** Une controverse territoriale (la gestion de l'eau, un document d'urbanisme, un projet d'aménagement) se lit comme le **déploiement d'un réseau** : une succession de mesures, d'inscriptions et d'alliances qu'il s'agit de retracer sans présupposer lesquelles tiendront. Le graphe conserve la controverse : une contradiction entre deux assertions n'est pas une erreur de saisie, c'est l'observable même de l'enquête ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+
+- **Croyance.** Ce qu'un acteur tient pour vrai : `holdsBelief` relie un acteur (E39) à ce qu'il tient pour vrai ; le champ « qui croit quoi » est approfondi par CRMinf (classe **I2 Belief**, reliée par J4 *that* à sa proposition et par J5 *holds to be* à sa valeur) ([module narratif](../dispositif/ontologies/nont-narrative.md), [CIDOC CRM et extensions](../dispositif/ontologies/cidoc-crm.md)).
+
+## D
+
+- **Diagnostic de structure.** La forme du réseau est un diagnostic en soi : un réseau très centralisé autour d'un acteur unique est fragile (départ de l'acteur = effondrement du réseau) ; un réseau fragmenté en clusters étanches signale des communautés qui ne se parlent pas ([présentation du dispositif](../dispositif/presentation.md)).
+
+## É
+
+- **Énoncé.** Le matériau de l'enquête : une phrase, un paragraphe, un compte rendu, un texte libre, une note de terrain. « Un énoncé n'est jamais une information flottante : c'est un ensemble de propositions que quelqu'un porte sur des événements, inscrites dans un récit. Peupler l'ontologie, c'est rendre explicites ces quatre dimensions » ([peupler l'ontologie](../tutoriel/peupler-ontologie.md), [cas pratique](../tutoriel/cas-pratique.md)).
+
+- **Événement.** Ce que l'enquête saisit de la controverse : les événements où les actants renégocient leurs associations au fil du processus de traduction — réunions, débats, décisions, signatures de conventions. Pivot **E5** du CIDOC CRM (nœud daté et situé auquel le reste du graphe s'accroche) ; par l'axiome d'ancrage **Event ≡ E5_Event**, tout événement saisi par l'enquête est, par inférence, un **atome de récit**, auquel s'appliquent les propriétés narratives du module NOnt ([CIDOC CRM et extensions](../dispositif/ontologies/cidoc-crm.md), [module narratif](../dispositif/ontologies/nont-narrative.md)).
+
+## F
+
+- **Fabula.** La suite des événements dans leur ordre chronologique (l'ordre de l'histoire), portée par `causallyDependsOn`, distincte de l'ordre du discours (`isPresentedBefore`). Un récit peut raconter la fin avant le début (analepse) : l'écart entre les deux ordres est lui-même une information narrative ([module narratif](../dispositif/ontologies/nont-narrative.md)).
+
+- **Fait établi (*matter of fact*).** Un énoncé qui circule dans le réseau sans rencontrer de résistance et se comporte, en pratique, comme un fait établi : stabilisé faute de débat, jamais « vrai ». Dès qu'un autre actant le conteste, il devient **chose négociée**[^ant-latour2004] ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+
+- **Fragment.** La portion exacte citée d'une inscription, localisée précisément dans le média qui la porte : passage de texte, plage d'un enregistrement, zone d'une image. Règle : **toute proposition doit pouvoir être citée ; sans fragment, elle n'est pas sourcée**. Le principe est indépendant du média : quatre classes symétriques (`TextFragment`, `ImageFragment`, `AudioFragment`, `VideoFragment`) sous `MediaFragment` (⊑ E73), localisées par `hasLocator` ([peupler l'ontologie](../tutoriel/peupler-ontologie.md), [module narratif](../dispositif/ontologies/nont-narrative.md)).
+
+## H
+
+- **Humain dans la boucle (*human in the loop*).** Les agents IA proposent ; l'enquêteur relit, corrige et valide. Cette validation est elle-même un acte signé, donc, à son tour, critiquable ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md), [logique système](../installation/logique-systeme.md)).
+
+## I
+
+- **Inscription.** Une trace écrite ou matérielle par laquelle une position, un cadrage ou un compromis est fixé et circule : article, rapport, loi, courriel, carte, enregistrement. Elle matérialise un moment de la controverse et sert de preuve aux assertions (principe « tout est sourcé » : chaque proposition du graphe renvoie à un fragment d'inscription, c'est-à-dire à un passage précisément localisé du média qui la porte). Dans le graphe, une inscription est une entité à part entière du monde modélisé, selon la symétrie généralisée : c'est le fragment qui relie chaque proposition à sa source matérielle, et le genre de l'inscription (article, carte, entretien...) relève du thésaurus de l'enquête ([peupler l'ontologie](../tutoriel/peupler-ontologie.md)).
+
+- **IRI (*Internationalized Resource Identifier*).** L'adresse unique identifiant chaque élément du modèle, comme une URL identifie une page web. C'est ce qui rend le modèle **interopérable** : deux personnes, deux bases, deux outils qui citent le même IRI parlent rigoureusement de la même chose, aujourd'hui comme dans dix ans ([vue d'ensemble](../dispositif/ontologies/vue-densemble.md)).
+
+## N
+
+- **Narration.** Le fait de raconter en mobilisant des récits (*Narrative*) : une activité de création qui repose sur des objets informationnels. Portée par un support physique, la narration s'inscrit à son tour dans l'ontologie et devient ainsi un récit pour les narrations ultérieures. Une vague d'enquête est un acte de création d'une narration : l'agent cherche à raconter l'enquête dans une histoire, en mobilisant des récits autour d'événements ; la narration fonde le peuplement du graphe ([logique système](../installation/logique-systeme.md)).
+
+- **Network weaving.** Le diagnostic aide à **concevoir des interventions science-société** pour agir sur le réseau identifié : connecter délibérément des acteurs ou des clusters qui gagneraient à collaborer, identifier les intermédiaires à renforcer, faire circuler des inscriptions entre des mondes qui s'ignorent. On tisse avec des non-humains autant qu'avec des humains ; l'intervention entre à son tour dans le graphe, et le dispositif s'analyse et se critique comme n'importe quel autre actant du réseau ([présentation du dispositif](../dispositif/presentation.md), [théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+
+## O
+
+- **Ontologie formelle.** Un modèle conceptuel **partagé** d'un domaine de connaissance, qui tient en trois ingrédients : des **classes**, qui nomment les types de choses du domaine ; des **propriétés**, qui typent les relations entre ces choses ; des **axiomes**, c'est-à-dire les contraintes que la machine peut vérifier ou dériver. Décrit dans un langage normalisé, le modèle devient requêtable en SPARQL et vérifiable par un raisonneur ([vue d'ensemble](../dispositif/ontologies/vue-densemble.md)).
+
+## P
+
+- **Peuplement.** Le mapping que le script `ontology_population.py` traduit en équivalence entre la narration et la base de connaissance (`individus.ttl`), ou que l'enquêteur saisit à la main dans Kumu : à partir des inscriptions identifiées, la narration ou l'enquêteur mobilise des entités qui ont des relations entre elles ([logique système](../installation/logique-systeme.md), [Kumu](../ressources/hermes-agent/graphe-sna.md)).
+
+- **Point de passage obligé.** Actant par lequel le réseau doit passer pour que la controverse se poursuive : étude d'impact, document d'urbanisme, réunion publique, personne ressource, instrument. La notion vient de la sociologie de la traduction[^ant-traduction]. Un point de passage est un avantage (qui le contrôle oriente la suite du débat) et une vulnérabilité : un réseau trop centralisé sur lui s'effondre s'il se dérobe (voir le [diagnostic de structure](../dispositif/presentation.md)). La centralité d'intermédiarité (*brokerage*) de l'analyse de réseaux en repère les candidats.
+
+- **Pont (ontologique).** Le fichier `ontologie.ttl`, qui importe l'ensemble des modèles (CIDOC CRM, ses extensions, le module narratif), épingle chaque version et récapitule les liens d'ancrage déjà déclarés par les spécifications, sans ajouter d'axiome d'intégration maison. Les enquêtes, les analyses et les espaces de dialogue coexistent par son biais ([vue d'ensemble](../dispositif/ontologies/vue-densemble.md), [pont ontologique](../dispositif/ontologies/bridge-ontologic.md)).
+
+- **Proposition.** Chaque affirmation du récit devient un nœud du graphe, articulé en trois propriétés : `propSubject` (range Event : l'événement dont il est question ; un choix délibéré des auteurs de la NOnt), `propPredicate` (la propriété du modèle qui est affirmée) et `propObject` (ce qui est affirmé). « La réunion publique du 12 mars a eu pour participant l'association R » s'enregistre ainsi comme une proposition, non comme un fait : le graphe note qu'un énoncé est fait à propos d'un événement, et où le vérifier, il ne l'affirme pas comme vrai ([module narratif](../dispositif/ontologies/nont-narrative.md)).
+
+## Q
+
+- **Grille de peuplement.** La grille de lecture commune — **dépouiller, ancrer, proposer, situer** — qui transforme un énoncé en connaissances peuplées, détaillée dans [Peupler l'ontologie](../tutoriel/peupler-ontologie.md) et qui s'applique aussi bien à la version IA que manuelle de l'enquête : **dépouiller** (de quoi parle ton énoncé ?), **ancrer** (remonte à l'événement), **proposer** (décompose en propositions, ancre-les dans les inscriptions), **situer** (rattache au récit : jamais optionnel).
+
+## R
+
+- **Récit (*Narrative*).** La mise en récit, « ce qui est raconté », qui se compose d'événements ; distinct de la fabula (la suite chronologique des événements) et de la narration (l'acte de raconter). Un même ensemble d'événements admet des récits concurrents : le compte rendu de la mairie propose un récit parmi d'autres, les opposants en produisent un autre, sur les mêmes événements ([module narratif](../dispositif/ontologies/nont-narrative.md), [cas pratique](../tutoriel/cas-pratique.md)).
+
+- **Rôle.** Toute participation porte un rôle (organisateur, scribe, expert...) : un événement relie par `hadParticipant` un couple actant-rôle (*ActorWithRole*, qui pointe l'actant E39 par *hasSubject* et son rôle par *hasRole* vers la classe `Role`) ([module narratif](../dispositif/ontologies/nont-narrative.md), [peupler l'ontologie](../tutoriel/peupler-ontologie.md)).
+
+## S
+
+- **Stratégie d'enquête.** La liste des requêtes web à mener pour identifier les événements du territoire liés au sujet de l'enquête. Dans la version IA, l'agent la propose ; dans la version manuelle, l'enquêteur l'établit lui-même — dans les deux cas, l'humain corrige et arbitre : première intervention du *human in the loop* ([cas pratique](../tutoriel/cas-pratique.md)).
+
+- **Symétrie généralisée.** Suivre le réseau suppose de mettre sur un même plan analytique tous ses éléments, analysés dans les mêmes termes[^ant-traduction]. Traduite jusque dans la structure du graphe : un rapport n'y est pas une « source » rangée en annexe d'une affirmation, c'est un **nœud à part entière**, relié par des assertions signées, doté d'une position (centralité, intermédiarité) au même titre qu'un acteur humain. C'est aussi ce qui distingue l'analyse produite d'une simple analyse de réseaux sociaux entre personnes ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+
+## T
+
+- **Thésaurus.** Le vocabulaire des types du dispositif : le genre d'une inscription (article, carte, entretien...) relève du thésaurus de l'enquête ([peupler l'ontologie](../tutoriel/peupler-ontologie.md)).
+
+- **Traduction.** Jamais un transport neutre : représenter d'autres actants, c'est les déplacer et les transformer au passage[^ant-traduction]. Elle opère une **perpétuelle révision de l'existant pour créer du nouveau** (c'est le même mot que la traduction linguistique : reprendre une inscription dans une autre langue ou un autre format, la résumer pour un autre public, produisent de la nouveauté). Une traduction réussie fait tenir un lien ; une traduction qui échoue bloque la controverse. Dans le graphe, les événements qui portent ces déplacements sont, comme tout événement, des atomes de récit : ils peuplent les récits par les mêmes propriétés narratives ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+
+## V
+
+- **Vague d'enquête.** Une stratégie d'enquête, des inscriptions remontées, une narration, un peuplement du graphe ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md), [logique système](../installation/logique-systeme.md)).
+
+[^ant-traduction]: Akrich, M., Callon, M. et Latour, B. (dir.) (2006). *Sociologie de la traduction. Textes fondateurs*. Paris : Presses des Mines.
+
+[^ant-latour2004]: Latour, B. (2025). *Pourquoi la critique est-elle à court de carburant ?* Traduction de D. Brosteaux et R.-S. Sanli, préface de D. Debaise. Bruxelles : Éditions Météores.
+
+

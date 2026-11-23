@@ -1,0 +1,88 @@
+---
+title: Logique système
+---
+
+# Comment s'organise le dispositif
+
+Le dispositif s'organise en **quatre zones** : le cœur du système (Hermes Agent), les services informatiques auto-hébergés, les services externes, et la base de connaissances. Les flux distinguent ce qui est **piloté par l'agent IA** de ce qui est **piloté par l'humain** (human in the loop).
+
+## Vue d'ensemble
+
+<figure markdown>
+  ![Configuration logicielle du dispositif kNOW-HOW +4°C](../assets/Configuration_logicielle.gif){ loading=lazy }
+  <figcaption>Configuration logicielle — kNOW-HOW +4°C, Social Network Analysis : les quatre zones du dispositif et les flux, pilotés par l'agent IA ou par l'humain (human in the loop).</figcaption>
+</figure>
+
+## Les quatre zones
+
+### 1. Le cœur : le harness Hermes Agent
+
+L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **profils du dispositif** — le profil Enquête et le profil Copilot —, qui l'accompagnent autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). C'est lui qui pilote les autres services, formule les stratégies d'enquête et rédige les narrations.
+
+### 2. Les services informatiques auto-hébergés
+
+| Service | Rôle |
+|---|---|
+| **Zotero kNOW-HOW +4°C** | La bibliothèque partagée : prompts de base, inscriptions remontées par vague, dossiers de contexte des agents, résultats (`individus.ttl`) et leur documentation |
+| **Hindsight** | La mémoire long terme de l'agent (zai-glm-5-2 + mistral-embed) : actualisation du contexte entre les sessions |
+| **LightRAG** | La gestion de la connaissance documentaire : une instance par corpus (documentation, enquêtes), alimentée depuis les dossiers « Corpus LightRAG » de Zotero |
+| **Crawl4ai** | Le crawling et le scraping du web (pages, PDF, contenus média) : l'agent l'installe à la demande dans un conteneur Docker sur le poste |
+| **ontology_population.py** | Le script de peuplement (zai-glm-5-3-flash, multimodal) : transforme les narrations en entités et relations |
+| **Ontologies CIDOC CRM** | Le formalisme : `ontologie.ttl`, le pont qui importe le CIDOC CRM, ses extensions et le module narratif, et garantit la cohérence du graphe |
+
+### 3. Les services informatiques externes
+
+| Service | Rôle |
+|---|---|---|
+| **Brave Search** | La recherche web qui alimente les stratégies d'enquête |
+| **MinerU** | La conversion PDF → Markdown pour rendre les documents exploitables |
+| **Mistral AI** | Le fournisseur LLM (CNRS Emmy) |
+| **kumu.io** | La visualisation et la manipulation du graphe Social Network Analysis : l’humain y saisit et corrige à la main les entités et relations |
+
+### 4. La base de connaissance
+
+Le graphe peuplé vit à deux adresses : le **dépôt git partagé**, copie de référence du `individus.ttl` peuplé et de sa documentation (les récits `Narrative` qui justifient les assertions), source de vérité du dispositif versée après la vérification de l’agent ; et le graphe dans **Kumu**, surface de visualisation et de manipulation où l’humain saisit et corrige les entités et relations.
+
+## Le flux d'une vague d'enquête
+
+Une vague d'enquête est un acte de **création** : sa **narration**[^narrative-model] produit une histoire peuplable. Les trois termes — récits, narration, fabula — sont définis dans le [glossaire](../ressources/glossaire.md).
+
+Le flux en deux boucles :
+
+### Boucle pilotée par l'agent IA
+
+1. **Requêtes web corrigées**, le prompt d'enquête amène l'agent à définir une stratégie d'enquête pour identifier les événements sur le territoire (ex. le SCoT grenoblois) qui ont traité les sujets de l'enquête. La stratégie est corrigée par l'enquêteur.
+2. **URLs automatiques**, sur la base de la stratégie, l'agent crawl et scrape le web via Crawl4ai à la recherche d'inscriptions (PDF, pages web, comptes rendus, articles, rapports, contenus média).
+3. **Fichiers Markdown automatiques**, les PDF trouvés dans les URLs sont convertis par MinerU ; les URLs sont converties en Markdown.
+4. **Entités & relations automatiques**, à partir des inscriptions identifiées, l'agent constitue une narration ; le peuplement — ce mapping vers la base de connaissance (`individus.ttl`) — est porté par le script `ontology_population.py` (voir [Peupler l'ontologie](../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md) et la [grille de peuplement](../tutoriel/peupler-ontologie.md)).
+
+### Boucle pilotée par l'humain
+
+1. **Narration de l'enquête**, l'enquêteur relit la narration produite et la corrige.
+2. **Déclarations justificatives / Entités & relations corrigées**, chaque affirmation de la narration doit être justifiée par un fragment d'inscription et reliée à son acte de signature E13 — la règle complète vit dans la skill [Peupler l'ontologie](../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md) ; l'enquêteur valide ou corrige les entités et relations proposées.
+
+3. **Export déjà vérifié vers le dépôt git**, le `.ttl` peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues), est versé dans le dépôt git partagé du dispositif, copie de référence de la base de connaissance.
+
+!!! note "Rôle de Zotero dans le flux"
+
+    Zotero est le pivot : les inscriptions remontées par vague y sont stockées (un dossier par vague `<Evenement>`, avec les fichiers de contexte des agents (KVcache, Entry, Output)). Ces fichiers aboutissent au `individus.ttl` `<Resultat>`, accompagné de sa documentation `<Collection>` qui présente les récits justifiant les assertions. Zotero conserve l'archive du résultat ; la copie de référence vit dans le dépôt git partagé. Zotero alimente aussi directement **Kumu** pour la visualisation du graphe, et **Hindsight** pour l'actualisation du contexte de l'agent.
+
+---
+
+## Rôles : qui fait quoi ?
+
+| Étape | Agent IA | Humain |
+|---|---|---|
+| Stratégie d'enquête | Propose | **Corrige et valide** |
+| Crawl / scrape | Fait (Crawl4ai) | — |
+| Conversion (MinerU) | Fait | — |
+| Narration | Rédige | **Relit et corrige** |
+| Entités & relations | Propose | **Valide**, ou saisit directement dans **Kumu** |
+| Peuplement (`individus.ttl`) | Fait (`ontology_population.py`) | **Valide (entités & relations)**, ou saisit via **Kumu** |
+| Cohérence (surveillance de l'ontologie) | **Vérifie seul**, signale les triplets fautifs | **Corrige dans Kumu** (l'agent revalide l'export) |
+| Export vers le dépôt git | **Fait**, après sa propre vérification | **Valide le commit** |
+| Visualisation (Kumu) | Exporte | **Interprète, anime** |
+
+Votre poste de travail à installer : [les prérequis](../installation/prerequis.md).
+
+[^narrative-model]: Modèle narratif inspiré de Bartalesi, V., Meghini, C., & Metilli, D. (2016). *Steps Towards a Formal Ontology of Narratives Based on Narratology*. CMN 2016. Le dispositif adapte la triade fabula/narration/plot aux besoins de l'enquête SNA : voir la présentation du [module narratif](https://cidoc-crm.org/Resources/steps-towards-a-formal-ontology-of-narratives).

@@ -4,30 +4,138 @@
         <loc>/</loc>
       </url>
       <url>
-        <loc>/dispositif/logique-systeme/</loc>
+        <loc>/dispositif/cartographie-du-sociale/</loc>
+      </url>
+      <url>
+        <loc>/dispositif/materiel-de-recherche/</loc>
+      </url>
+      <url>
+        <loc>/dispositif/moyen-danalyse/</loc>
+      </url>
+      <url>
+        <loc>/dispositif/ontologies/autres-ontologies/</loc>
+      </url>
+      <url>
+        <loc>/dispositif/ontologies/bridge-ontologic/</loc>
+      </url>
+      <url>
+        <loc>/dispositif/ontologies/cidoc-crm/</loc>
+      </url>
+      <url>
+        <loc>/dispositif/ontologies/nont-narrative/</loc>
+      </url>
+      <url>
+        <loc>/dispositif/ontologies/vue-densemble/</loc>
       </url>
       <url>
         <loc>/dispositif/presentation/</loc>
       </url>
       <url>
+        <loc>/dispositif/socle-epistemologique/</loc>
+      </url>
+      <url>
+        <loc>/dispositif/theorie-acteur-reseau/</loc>
+      </url>
+      <url>
+        <loc>/graphe/</loc>
+      </url>
+      <url>
         <loc>/installation/hermes/</loc>
+      </url>
+      <url>
+        <loc>/installation/logique-systeme/</loc>
+      </url>
+      <url>
+        <loc>/installation/outils/</loc>
       </url>
       <url>
         <loc>/installation/prerequis/</loc>
       </url>
       <url>
-        <loc>/installation/services/</loc>
+        <loc>/ressources/bibliographie/</loc>
       </url>
       <url>
-        <loc>/installation/zotero/</loc>
+        <loc>/ressources/glossaire/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/brave-search/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/crawl4ai/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/graphe-sna/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/hindsight-install/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/hindsight/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/lightrag-install/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/lightrag/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/mineru/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/profil-copilot/memory/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/profil-copilot/skills/exploiter-hindsight/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/profil-copilot/skills/gerer-ontologies/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/profil-copilot/skills/maintenir-documentation/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/profil-copilot/soul/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/profil-copilot/user/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/profils-enquete/memory/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/profils-enquete/skills/enqueter/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/profils-enquete/skills/etablir-strategie-enquete/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/profils-enquete/skills/mettre-en-recit/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/profils-enquete/skills/peupler-ontologie/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/profils-enquete/skills/surveiller-ontologie/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/profils-enquete/soul/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/profils-enquete/user/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/profils-install/</loc>
+      </url>
+      <url>
+        <loc>/ressources/hermes-agent/zotero/</loc>
+      </url>
+      <url>
+        <loc>/ressources/ontologies/</loc>
       </url>
       <url>
         <loc>/tutoriel/cas-pratique/</loc>
       </url>
       <url>
-        <loc>/tutoriel/outils/</loc>
-      </url>
-      <url>
-        <loc>/tutoriel/quatre-gestes/</loc>
+        <loc>/tutoriel/peupler-ontologie/</loc>
       </url>
 </urlset>

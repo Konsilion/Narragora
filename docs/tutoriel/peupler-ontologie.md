@@ -1,0 +1,87 @@
+# Peupler l'ontologie
+
+Ce guide méthodologique s'adresse à tous les participants d'une vague d'enquête : enquêteurs, contributeurs d'atelier, relecteurs. Il définit la grille de lecture commune — **dépouiller, ancrer, proposer, situer** — pour transformer un énoncé en connaissances peuplées.
+
+## Le principe
+
+> Un énoncé (une phrase, un paragraphe, un compte rendu) n'est jamais une information flottante : c'est un ensemble de propositions que quelqu'un porte sur des événements, inscrites dans un récit. Peupler l'ontologie, c'est rendre explicites ces quatre dimensions.
+
+Les classes mentionnées (Event, Acteur, Proposition, Narrative...) sont celles de l'ontologie du dispositif, ancrée sur le CIDOC CRM[^crm] et le module narratif[^narrative] ; l'« inscription » est un terme opérationnel du dispositif (le genre d'une inscription relève du thésaurus), porté dans le graphe par les mêmes classes. La grille vaut quel que soit le canal de saisie : peuplement par le script de l'agent (voix « Avec IA ») ou saisie humaine dans Kumu (voir le [cas pratique, étape 3](cas-pratique.md#etape-3-peupler-lontologie)).
+
+## Opération 1 : Dépouiller : de quoi parle ton énoncé ?
+
+Relis ton énoncé et repère chaque mention. Pour chacune, demande : *quel type de chose est-ce ?*
+
+| Si c'est... | Alors c'est... |
+|---|---|
+| ce qui se passe | un **événement** |
+| une personne, une organisation | un **acteur** |
+| une date, un lieu | un temps, un lieu |
+| un document, un propos recueilli | une **inscription** (son genre vient du thésaurus : article, carte, entretien...[^inscription]) |
+| un chiffre, une observation | une **mesure**, une observation |
+| un raisonnement, une prise de position | une **argumentation**, une croyance |
+
+??? example "Exemple"
+
+    *« Lors de la réunion publique du 12 mars à la salle des fêtes, l'élue Mme Martin a annoncé que la zone humide serait classée en 2027, ce qui a provoqué l'opposition des agriculteurs ; le compte rendu est sur le site de la mairie. »*
+
+    Dépouillé : 1 événement (la réunion) · 1 acteur (Mme Martin) · 1 lieu (salle des fêtes) · 1 date (12 mars) · 1 inscription (le compte rendu).
+
+## Opération 2 : Ancrer : remonte à l'événement
+
+Chaque proposition se rattache à un événement. Pose les quatre questions :
+
+- *Qu'est-ce que l'événement a produit ?* (documents, annonces, décisions)
+- *Qui était là, et en quel rôle ?* (acteur + rôle : organisateur, scribe, expert...)
+- *Qu'ont-ils fait comme activité ?*
+- *Quels effets ces activités ont-ils eus ?* (chaîne causale vers d'autres événements)
+
+??? example "Exemple (suite)"
+
+    L'événement « réunion publique » : Mme Martin y participait en rôle d'orateur ; l'annonce du classement y a été produite ; l'événement « opposition des agriculteurs » en est l'effet (chaîne causale).
+
+## Opération 3 : Proposer : décompose en propositions, ancre-les dans les inscriptions
+
+Découpe l'énoncé en phrases élémentaires : chacune devient une **proposition** (sujet–prédicat–objet). Puis demande : *où cela est-il écrit, enregistré, montré ?*
+
+- Le média qui encode le propos est une **inscription**.
+- La portion exacte citée est un **fragment** (passage de texte, plage d'un enregistrement, zone d'une image), localisé précisément dans le média.
+
+**Toute proposition doit pouvoir être citée : sans fragment, elle n'est pas sourcée.**
+
+??? example "Exemple (suite)"
+
+    La proposition *« la réunion a produit l'annonce du classement en 2027 »* est citée dans le compte rendu : le fragment est la phrase exacte du document qui porte cette annonce.
+
+!!! tip "Le critère de décomposabilité"
+
+    Si tu peux le dire en une phrase simple sujet–verbe–complément, c'est une proposition. Si tu ne peux pas, demande-toi ce qui manque.
+
+## Opération 4 : Situer : rattache au récit
+
+Dernière opération, **jamais optionnelle** : *dans quel récit cet énoncé s'inscrit-il, et qui parle ?*
+
+- L'événement appartient à un **récit** (celui de l'enquête, ou d'un acteur).
+- Le propos est porté par quelqu'un qui raconte (une **narration**).
+- L'ordre dans lequel on te l'a raconté n'est pas l'ordre chronologique des faits : c'est la distinction entre l'ordre du discours et la chaîne causale des événements.
+
+Situer, c'est rendre explicite cette mise en récit : un énoncé n'est jamais neutre, c'est toujours quelqu'un qui raconte, dans un ordre choisi.
+
+??? example "Exemple (fin)"
+
+    L'énoncé complet s'inscrit dans le récit « controverse de la zone humide ». Le compte rendu de la mairie propose un récit parmi d'autres : les agriculteurs en produisent un autre, sur les mêmes événements.
+
+## Les pièges fréquents
+
+| Piège | Symptôme | Remède |
+|---|---|---|
+| Opération 4 zappée | « c'est un fait, pas un récit » | Toujours demander : qui parle, dans quel récit ? |
+| Énoncé vague | « les acteurs se sont opposés » | La grille répond d'elle-même : *qui, précisément ? où est-ce écrit ?* |
+| Proposition non sourcée | une affirmation sans fragment | Pas de fragment = pas de proposition |
+| Rôle implicite | l'acteur est relié sans rôle | Toute participation porte un rôle (organisateur, scribe, expert...) |
+
+[^crm]: Crofts, N., Doerr, M., Gill, T., Stead, S., & Stiff, M. (eds.) (2023). *Definition of the CIDOC Conceptual Reference Model*. ISO 21127:2023. [cidoc-crm.org](https://cidoc-crm.org/)
+
+[^narrative]: Bartalesi, V., Meghini, C., & Metilli, D. (2016). *Steps Towards a Formal Ontology of Narratives Based on Narratology*. OASIcs, CMN 2016. [DOI: 10.4230/OASIcs.CMN.2016.4](https://drops.dagstuhl.de/entities/document/10.4230/OASIcs.CMN.2016.4)
+
+[^inscription]: Une inscription est une trace écrite ou matérielle par laquelle une position, un cadrage ou un compromis est fixé et circule : article, rapport, loi, courriel, carte, enregistrement. Le genre de l'inscription est un type du thésaurus du dispositif.

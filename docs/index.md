@@ -4,20 +4,30 @@ hide:
   - toc
 ---
 
-# kNOW-HOW +4°C
+# kNOW-HOW +4°C - Base de connaissances
+
+Cette documentation présente un dispositif de recherche qui lie enquête, analyse et préconisation autour des réseaux d'actants territoriaux. 
+
+Pour cela, l'analyse de réseaux sociaux (SNA) associée à la théorie de l'acteur-réseau (ANT), et les narratives et la gestion des connaissances permet une mise en système des processus de traduction.
+
+<div class="text-right" markdown>
+
+[:material-arrow-right: Présentation](dispositif/presentation.md){ .md-button .md-button--primary }
+
+</div>
 
 > **Partager une base de connaissance commune sur les réseaux d'actants d'un territoire, pour diagnostiquer, comprendre et agir sur ces réseaux.**
-
-Cette documentation présente un dispositif de recherche qui couple l'analyse de réseaux sociaux (SNA), la théorie de l'acteur-réseau (ANT), et enfin les narratives, la gestion des connaissances et de processus de traduction autour de l'ontologie CIDOC CRM.
 
 
 ## Les usages du dispositif
 
-Ce dispositif a trois objectifs : 
+> Ce dispositif a pour but d'**identifier les concernements des acteurs** afin d'**engager un dialogue territorial** pour aboutir à de nouveaux récits communs.
 
-1. Caractériser les récits actuels et en enregistrer de nouveaux,
-3. Analyser la structure du réseau (SNA-ANT) et le dispositif lui même,
-5. Accompagner la stratégie d'engagement pour un dialogue "science-société".
+Pour cela le dispositif réalise les tâches suivantes : 
+
+1. **Caractériser les récits** actuels du réseau territorial autour d'une thématique donnée,
+2. **Analyser la structure du réseau** afin d'identifier les processus de traduction autour de la thématique,
+3. **Accompagner le dialogue "science-société"** par l'aide à la définition d'une stratégie d'engagement des acteurs dans des espaces communs de traduction.
 
 <div class="grid cards" markdown>
 
@@ -25,23 +35,38 @@ Ce dispositif a trois objectifs :
 
     ---
 
-    Participent académique et/ou non-académique menent des vagues d'enquête autour de leurs concernements par le biais de récits.
+    ![Construction du réseau d'enquêtes](assets/1_construction_reseau_16x9_transparent.gif){ loading=lazy }
 
--   :material-account-group: **Analyses & Développement**
+    Participants académiques et/ou non-académiques mènent des vagues d'enquête autour de leurs concernements par le biais de récits.
 
-    ---
-
-    Au fur et à mesure des enquêtes, il doit être possible d'analyser la structure du réseau et d'expertiser le processus du présent dispositif.
-
--   :material-wrench: **Evenement**
+-   :material-wrench: **Analyses**
 
     ---
 
-    Le but finale de ce dispositif est d'aider au dimensionnement d'événements participatifs sur objectif de négociation des savoirs (co-production) par la mise en récit.
+    ![Analyse du réseau à la loupe](assets/2_analyse_loupe_16x9_transparent.gif){ loading=lazy }
+
+    Au fur et à mesure des enquêtes, il doit être possible d'analyser la structure du réseau et d'expertiser l'enquête.
+
+-   :material-account-group: **Espace de dialogue**
+
+    ---
+
+    ![Négociation des savoirs](assets/3_clusters_chemin_16x9_transparent.gif){ loading=lazy }
+
+    Le but final de ce dispositif est d'**aider au dimensionnement d'événements participatifs** en vue de la **négociation des savoirs (co-production)**, par l'identification d'acteurs intermédiaires et la mise en récit.
 
 </div>
 
-> Ainsi les espaces de dialogue coexiste avec les enquêtes par le concept d'événement et de narration portée par l'ontologie. 
+??? question "Calibrer la co-production ?"
+
+    Norström et al. (2020) définissent la co-production de connaissances de haute qualité pour la recherche en durabilité par quatre principes généraux, qui servent de grille de dimensionnement et de base à la classification des démarches participatives selon leur intensité de co-production :
+    
+    - **Basé sur le contexte** : ancrage du processus dans le contexte des acteurs et des enjeux visés ;
+    - **Pluraliste** : reconnaissance explicite des multiples façons de savoir, intégrant conjointement savoirs experts, locaux et non-académiques ;
+    - **Orienté vers les concernements** : dispositif axé sur des problèmes et objectifs partagés entre les participants ;
+    - **Interactif** : interactions fréquentes et itératives tout au long du processus, favorisant l'apprentissage continu et la confiance entre acteurs.
+
+> Ainsi les enquêtes, les analyses et les espaces de dialogue coexistent par le biais du [pont ontologique](dispositif/ontologies/bridge-ontologic.md) au coeur du dispositif. 
 
 ## Comment lire cette documentation
 

@@ -18,11 +18,11 @@ theme:
   features:
     - navigation.tabs
     - navigation.tabs.sticky
-    - navigation.sections
     - navigation.top
     - navigation.footer
     - toc.follow
     - content.code.copy
+    - content.tooltips
     - content.footnote.tooltips
     - content.action.edit
     - content.action.view
@@ -43,6 +43,10 @@ theme:
         name: Passer en mode clair
 
 markdown_extensions:
+  - abbr
+  - pymdownx.snippets:
+      auto_append:
+        - includes/abbreviations.md
   - admonition
   - attr_list
   - md_in_html
@@ -59,18 +63,66 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+      toc_depth: 2
 
 nav:
   - Accueil: index.md
-  - Le dispositif:
-      - Présentation: dispositif/presentation.md
-      - Logique système: dispositif/logique-systeme.md
+  - Présentation:
+      - Introduction: dispositif/presentation.md
+      - Cartographie du sociale:
+          - Introduction: dispositif/cartographie-du-sociale.md
+          - Matériel de recherche: dispositif/materiel-de-recherche.md
+          - Analyse & Expertise: dispositif/moyen-danalyse.md
+          - Socle épistémologique:
+              - Introduction: dispositif/socle-epistemologique.md
+              - Théorie de l'acteur-réseau: dispositif/theorie-acteur-reseau.md
+              - Ontologies informatiques:
+                  - Vue d'ensemble: dispositif/ontologies/vue-densemble.md
+                  - CIDOC CRM & Extensions: dispositif/ontologies/cidoc-crm.md
+                  - NOnt - Narrative: dispositif/ontologies/nont-narrative.md
+                  - Pont ontologique: dispositif/ontologies/bridge-ontologic.md
+      - Logique logicielle: installation/logique-systeme.md
   - Installation:
       - Prérequis: installation/prerequis.md
-      - Hermes Agent: installation/hermes.md
-      - Zotero: installation/zotero.md
-      - Services web: installation/services.md
+      - Hermes Desktop: installation/hermes.md
+      - Usages des outils: installation/outils.md
   - Tutoriel:
       - Cas pratique: tutoriel/cas-pratique.md
-      - Les quatre gestes: tutoriel/quatre-gestes.md
-      - Outils & usages: tutoriel/outils.md
+      - Peupler l'ontologie: tutoriel/peupler-ontologie.md
+  - Résultat:
+      - SCoT Grenoblois & Enjeux de l'eau: graphe/index.md
+  - Ressources:
+      - Hermes Agent:
+          - Profils Enquête:
+              - SOUL.md: ressources/hermes-agent/profils-enquete/soul.md
+              - MEMORY.md: ressources/hermes-agent/profils-enquete/memory.md
+              - USER.md: ressources/hermes-agent/profils-enquete/user.md
+              - Skills:
+                  - Établir la stratégie d'enquête: ressources/hermes-agent/profils-enquete/skills/etablir-strategie-enquete.md
+                  - Enquêter: ressources/hermes-agent/profils-enquete/skills/enqueter.md
+                  - Mettre en récit: ressources/hermes-agent/profils-enquete/skills/mettre-en-recit.md
+                  - Peupler l'ontologie: ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md
+                  - Surveiller l'ontologie: ressources/hermes-agent/profils-enquete/skills/surveiller-ontologie.md
+          - Profil Copilot:
+              - SOUL.md: ressources/hermes-agent/profil-copilot/soul.md
+              - MEMORY.md: ressources/hermes-agent/profil-copilot/memory.md
+              - USER.md: ressources/hermes-agent/profil-copilot/user.md
+              - Skills:
+                  - Maintenir la documentation: ressources/hermes-agent/profil-copilot/skills/maintenir-documentation.md
+                  - Gérer les ontologies: ressources/hermes-agent/profil-copilot/skills/gerer-ontologies.md
+                  - Exploiter Hindsight: ressources/hermes-agent/profil-copilot/skills/exploiter-hindsight.md
+          - Hindsight: ressources/hermes-agent/hindsight.md
+          - LightRAG: ressources/hermes-agent/lightrag.md
+          - Services du poste:
+              - Profils & services: ressources/hermes-agent/profils-install.md
+              - Hindsight (installation): ressources/hermes-agent/hindsight-install.md
+              - LightRAG (installation): ressources/hermes-agent/lightrag-install.md
+              - Crawl4ai: ressources/hermes-agent/crawl4ai.md
+          - Services en ligne:
+              - Recherche Web (Brave Search): ressources/hermes-agent/brave-search.md
+              - Parsing PDF (MinerU): ressources/hermes-agent/mineru.md
+              - Graphe SNA (Kumu): ressources/hermes-agent/graphe-sna.md
+              - Zotero: ressources/hermes-agent/zotero.md
+      - Ontologies: ressources/ontologies.md
+      - Bibliographie: ressources/bibliographie.md
+      - Glossaire: ressources/glossaire.md

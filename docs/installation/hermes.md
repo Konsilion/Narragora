@@ -1,22 +1,38 @@
-# Installer Hermes Agent
+# Installer Hermes Desktop
 
-Hermes Agent est le harness qui orchestre tout le dispositif : c'est lui qui pilote le crawl, la recherche web, la conversion des documents et le peuplement de l'ontologie.
+Le dispositif s'utilise via **Hermes Desktop**, l'application graphique officielle de Hermes Agent. Le paquet Desktop **embarque l'agent complet** (même moteur, même configuration, mêmes sessions et compétences que l'interface en ligne de commande) ainsi que Python et les dépendances : rien d'autre à installer.
 
-## 1. Installer Hermes
+Les instructions sont tirées de la [documentation officielle](https://hermes-agent.nousresearch.com/docs/getting-started/installation){: target="_blank"}. En cas de divergence, la documentation officielle fait foi.
 
-Les instructions ci-dessous sont tirées de la [documentation officielle](https://hermes-agent.nousresearch.com/docs/getting-started/installation){: target="_blank"}. En cas de divergence, la documentation officielle fait foi.
+## 1. Installer l'application
 
-=== "Linux"
+Téléchargez le paquet correspondant à votre plateforme depuis le [site officiel](https://hermes-agent.nousresearch.com/){: target="_blank"} :
+
+=== "Windows"
+
+    Ouvrez le fichier `.appinstaller` avec Windows App Installer (MSIX signé ; nécessite **Windows 11 22H2 ou plus récent**).
+
+=== "macOS"
+
+    Ouvrez le DMG, puis copiez `Hermes.app` dans Applications.
+
+    !!! warning "macOS : Apple Silicon uniquement"
+
+        L'application Desktop ne supporte que les Mac **Apple Silicon** (arm64). Les Mac Intel (x86_64) ne sont pas une plateforme supportée pour le Desktop.
+
+=== "Linux / WSL2"
+
+    Il n'existe pas de paquet Desktop pour Linux : l'installation officielle passe par le script en ligne de commande, puis l'application graphique s'installe avec `hermes desktop`.
 
     ```bash
     curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
     ```
 
-    Puis rechargez votre shell et démarrez :
+    Puis rechargez votre shell et installez le Desktop :
 
     ```bash
     source ~/.bashrc  # ou: source ~/.zshrc
-    hermes
+    hermes desktop
     ```
 
     !!! info "Linux : à savoir"
@@ -25,48 +41,9 @@ Les instructions ci-dessous sont tirées de la [documentation officielle](https:
         - Sur glibc Linux, le Node.js géré a besoin de `libatomic.so.1` ; l'installateur installe le paquet de votre distribution (`libatomic1` sur apt/zypper, `gcc-libs` sur pacman), il peut demander votre mot de passe sudo une seule fois.
         - L'installation atterrit dans `~/.hermes/hermes-agent/`, le lanceur dans `~/.local/bin/hermes`, les données dans `~/.hermes/`.
 
-=== "Windows"
+!!! note "Ce que le paquet Desktop embarque"
 
-    ```powershell
-    iex (irm https://hermes-agent.nousresearch.com/install.ps1)
-    ```
-
-    Aucun droit administrateur requis. L'installation atterrit dans `%LOCALAPPDATA%\hermes\` et ajoute `hermes` au PATH utilisateur, **ouvrez un nouveau terminal** après l'installation, puis vérifiez :
-
-    ```powershell
-    Get-Command hermes
-    ```
-
-    !!! tip "Windows : natif ou WSL2 ?"
-
-        - **Natif** convient pour l'usage courant du dispositif (chat, gateway, navigateur, outils).
-        - **WSL2** est utile si vous voulez un environnement POSIX complet (le terminal embarqué du dashboard l'exige). Dans ce cas : `wsl --install`, puis la commande Linux ci-dessus à l'intérieur de WSL2.
-
-=== "macOS"
-
-    ```bash
-    curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
-    ```
-
-    Puis rechargez votre shell et démarrez :
-
-    ```bash
-    source ~/.zshrc
-    hermes
-    ```
-
-    !!! warning "macOS : Apple Silicon uniquement"
-
-        L'installateur et l'application Desktop ne supportent que les Mac **Apple Silicon** (arm64). Les Mac Intel (x86_64) ne sont pas une plateforme supportée pour le Desktop (le CLI reste installable en ligne de commande).
-
-!!! note "Application Desktop (macOS ou Windows)"
-
-    Pour installer aussi l'application graphique **Hermes Desktop**, téléchargez le paquet correspondant à votre plateforme depuis le [site officiel](https://hermes-agent.nousresearch.com/){: target="_blank"} :
-
-    - **Windows** : ouvrir le fichier `.appinstaller` avec Windows App Installer (MSIX signé ; nécessite Windows 11 22H2 ou plus récent).
-    - **macOS** : ouvrir le DMG, puis copier `Hermes.app` dans Applications.
-
-    Les paquets Desktop embarquent l'agent, Python et les dépendances (le premier lancement ne construit rien). Après une installation en ligne de commande seule, `hermes desktop` peut installer le Desktop ensuite.
+    Les paquets Desktop contiennent l'agent, Python et les dépendances prêts à l'emploi : le premier lancement ne construit rien. L'accès aux fournisseurs de modèles et aux services externes (clés API) nécessite toujours le réseau.
 
 !!! failure "Méthodes non supportées"
 
@@ -74,34 +51,27 @@ Les instructions ci-dessous sont tirées de la [documentation officielle](https:
 
 ## 2. Configurer le modèle
 
-Au premier lancement, Hermes propose la configuration (fournisseur, modèle). Le dispositif utilise le modèle **zai-glm-5-3** comme modèle principal :
+Au premier lancement, choisissez le fournisseur et le modèle dans **Settings → Model → Main model**, puis cliquez sur **Apply**. Le dispositif utilise le modèle **zai-glm-5-3** comme modèle principal.
 
-```bash
-hermes model      # choisir le fournisseur et le modèle
-hermes setup      # ou l'assistant de configuration complet
+??? note "En ligne de commande (installation Linux)"
+
+    ```bash
+    hermes model      # choisir le fournisseur et le modèle
+    hermes setup      # ou l'assistant de configuration complet
+    ```
+
+## 3. Importer les profils du dispositif
+
+Importez les **deux profils Hermes** fournis (le profil Enquête et le profil Copilot) dans le dossier des profils (`~/.hermes/profiles/` sous Linux/macOS, `%LOCALAPPDATA%\hermes\profiles\` sous Windows), puis vérifiez qu'ils apparaissent dans la liste des profils de Hermes Desktop. Le rôle de chaque profil : [les profils du dispositif](../ressources/hermes-agent/profils-install.md).
+
+## 4. Lancer l'installation du dispositif
+
+Le profil Enquête, importé et actif, gère toute l'installation (services locaux et branchement des clés des services en ligne), en s'appuyant sur les pages de la section [Ressources : Hermes Agent](../ressources/hermes-agent/profils-install.md) — le détail de ce que fait le profil à chaque étape y vit, une seule fois. La façon recommandée est de **confier l'installation à l'agent** : collez le prompt ci-dessous dans une session de conversation.
+
+```text title="Prompt d'installation du dispositif"
+Installe le dispositif kNOW-HOW +4°C en suivant la documentation à ta disposition (section Ressources de la documentation kNOW-HOW +4°C) : déploie la stack Hindsight (Docker, modèle officiel external-pg, à conserver dans ~/hindsight-migration/, puis vérifie que l'API répond sur 127.0.0.1:8888), déploie la stack LightRAG (Docker, à conserver dans ~/lightrags/, puis vérifie que l'API répond sur 127.0.0.1:9621), vérifie que Docker est prêt pour Crawl4ai (installé à la demande à la première vague), et branche les clés des services en ligne (Brave Search, MinerU, Zotero) dans le .env de Hermes. Demande-moi les clés et identifiants quand tu en as besoin, et installe service après service en me rendant compte à chaque étape.
 ```
 
-## 3. Importer le profil du dispositif
+!!! tip "Une consigne, toute l'installation"
 
-Le dispositif fonctionne avec **un seul profil Hermes**, fourni par l'équipe. Ce profil unique accompagne l'agent sur **tous les volets du dispositif** : la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) et la compréhension de l'ontologie (peuplement, entités et relations, cohérence).
-
-Le profil s'importe dans le dossier des profils de votre installation (`~/.hermes/profiles/` sous Linux/macOS, `%LOCALAPPDATA%\hermes\profiles\` sous Windows). Après import, vérifiez qu'il apparaît dans la liste des profils disponibles.
-
-## 4. Demander l'installation de Crawl4ai
-
-Crawl4ai n'est pas installé d'emblée : c'est l'agent qui l'installe quand il en a besoin. Lors de la première vague d'enquête, l'agent demandera à exécuter :
-
-```bash
-pip install crawl4ai
-```
-
-Validez l'installation quand l'agent la propose, c'est le comportement attendu.
-
-## 5. Brancher les API externes
-
-Deux services externes demandent une clé API à configurer dans votre environnement :
-
-- **Brave Search**, la clé API permet à l'agent de faire ses recherches web. Voir [services web](services.md#1-brave-search).
-- **MinerU**, la clé API permet la conversion des PDF en Markdown. Voir [services web](services.md#2-mineru).
-
-Une fois Hermes installé et le profil importé, connectez la [base Zotero commune](zotero.md).
+    Le prompt est auto-porteur : le profil lit la documentation (section [Ressources](../ressources/hermes-agent/profils-install.md)), installe et vérifie chaque service, et explique ce qu'il fait. L'installation manuelle reste possible de bout en bout : les mêmes pages décrivent chaque brique, pour l'humain qui préfère installer lui-même.

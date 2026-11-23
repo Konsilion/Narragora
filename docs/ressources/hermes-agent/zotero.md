@@ -1,0 +1,37 @@
+---
+title: Zotero
+---
+
+# Zotero : la mémoire partagée du dispositif
+
+Zotero est la **mémoire partagée du dispositif** : bibliothèque d'inscriptions, fichiers de contexte des agents, résultats d'enquête. Toutes les vagues d'enquête s'y déposent — le rôle du service dans le dispositif : [Outils & usages](../../installation/outils.md#zotero).
+
+## 1. Rejoindre le groupe Zotero
+
+1. Créez un compte sur [zotero.org](https://www.zotero.org/user/register/) si nécessaire.
+2. Demandez l'accès au groupe **kNOW-HOW +4°C** auprès de l'équipe (un administrateur vous y invitera).
+3. Vérifiez que le groupe apparaît dans votre Zotero (client web ou application de bureau).
+
+## 2. Créer une clé API Zotero
+
+La clé API permet à Hermes d'accéder à la bibliothèque partagée sans connexion interactive :
+
+1. Allez sur [zotero.org/settings/keys](https://www.zotero.org/settings/keys).
+2. Cliquez sur **Créer une nouvelle clé privée**.
+3. Autorisez :
+
+    - **Accès à la bibliothèque** : lecture/écriture sur le groupe kNOW-HOW +4°C ;
+    - **Autoriser l'accès à la bibliothèque** : coché.
+
+4. Copiez la clé générée, elle ne sera affichée qu'une fois.
+
+## 3. Brancher la clé
+
+Configurez la clé API et l'identifiant du groupe dans votre environnement Hermes (`~/.hermes/.env` sous Linux/macOS, `%LOCALAPPDATA%\hermes\.env` sous Windows) :
+
+```bash
+ZOTERO_API_KEY="votre_cle"
+ZOTERO_GROUP_ID="id_du_groupe"
+```
+
+L'essentiel à retenir : la bibliothèque partagée s'organise par vague d'enquête, chaque vague aboutit à un résultat (`individus.ttl` et sa documentation, la copie de référence vivant dans le dépôt git partagé), et elle comporte des dossiers **« Corpus LightRAG »**. Le détail de la structure : [la logique système](../../installation/logique-systeme.md) ; le rôle des dossiers « Corpus LightRAG » : [LightRAG](lightrag.md).

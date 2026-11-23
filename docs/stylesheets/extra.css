@@ -11,9 +11,26 @@
 .md-typeset p {
   margin-block: 1em;
 }
-/* Largeur de site pleine : la grille centrale s'étend presque tout l'écran */
+/* Largeur de la grille : dépend de la TAILLE DE L'ÉCRAN uniquement (plus de
+   règle sur la présence des divs de barres latérales). NB : en media query,
+   « em » vaut la taille de police initiale du navigateur (16 px), PAS les
+   125 % du html (le zoom de police du thème n'affecte pas les breakpoints).
+   - grand écran (> 76.234375em ≈ 1220 px) : 80 % du viewport ;
+   - tablette (≤ 1220 px) : 90 % ;
+   - mobile (≤ 59.984375em ≈ 960 px) : pleine largeur ; il ne reste que la
+     marge fixe du thème (.8rem ≈ 16 px) de .md-content__inner. */
 .md-grid {
   max-width: 80%;
+}
+@media screen and (max-width: 76.234375em) {
+  .md-grid {
+    max-width: 90%;
+  }
+}
+@media screen and (max-width: 59.984375em) {
+  .md-grid {
+    max-width: 100%;
+  }
 }
 /* ---------- Hiérarchie des titres ----------
    Le variant modern rend h1/h2/h3 très proches (poids 300/400). Pour les
@@ -87,6 +104,12 @@ body[data-md-color-scheme="slate"] {
 .md-typeset .md-button:hover {
   transform: translateY(-1px);
 }
+/* Bouton flottant à droite : le titre suivant se place à gauche du bouton
+   au lieu d'être repoussé vers le bas (limite l'espace vertical). */
+.md-typeset .text-right {
+  float: right;
+  margin: 0 0 0 1em;
+}
 
 /* ---------- Cartes de grille ----------
    Coins arrondis, bordure discrète, ombre douce permanente (effet de
@@ -106,6 +129,48 @@ body[data-md-color-scheme="slate"] {
   transform: translateY(-3px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
   border-color: var(--md-primary-fg-color, #4a7ba6);
+}
+/* Carte entièrement cliquable : le lien du titre de la carte (marqué
+   .card-link dans le markdown) s'étend à toute la carte via un
+   pseudo-élément ::after qui couvre le <li> — pas de JavaScript. */
+.md-typeset .grid.cards > :is(ul, ol) > li:has(> p > a.card-link) {
+  position: relative;
+}
+.md-typeset .grid.cards > :is(ul, ol) > li > p > a.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+/* Un autre lien présent dans la carte (ex. lien de documentation dans le
+   texte) doit rester cliquable : il passe au-dessus de la zone. */
+.md-typeset .grid.cards > :is(ul, ol) > li a:not(.card-link) {
+  position: relative;
+  z-index: 1;
+}
+/* Le lien-titre ne se comporte pas visuellement comme un lien (toute la
+   carte est le lien) : couleur du texte courant, pas de soulignement. */
+.md-typeset .grid.cards > :is(ul, ol) > li > p > a.card-link,
+.md-typeset .grid.cards > :is(ul, ol) > li > p > a.card-link:hover {
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+
+/* ---------- Pastilles de version (page Ontologies) ----------
+   Petite pilule monospace à droite du titre de chaque carte d'ontologie,
+   affichant le numéro de la version utilisée par le dispositif. */
+.md-typeset .onto-version {
+  display: inline-block;
+  margin-left: 0.6em;
+  padding: 0.1em 0.65em;
+  border-radius: 999px;
+  font-size: 0.7em;
+  font-weight: 600;
+  font-family: var(--md-code-font, monospace);
+  line-height: 1.6;
+  vertical-align: middle;
+  white-space: nowrap;
+  color: var(--md-primary-fg-color);
+  background: var(--md-accent-fg-color--transparent, rgba(74, 123, 166, 0.1));
 }
 
 /* ---------- Citations ---------- */
@@ -134,6 +199,12 @@ body[data-md-color-scheme="slate"] {
 .md-typeset details {
   border-radius: 12px;
 }
+/* Police des encadrés : le thème les met à 0.64rem, plus petit que le corps
+   (0.85rem) — intermédiaire ici, plus lisible sans égaler le texte. */
+.md-typeset .admonition,
+.md-typeset details {
+  font-size: 0.74rem;
+}
 
 /* ---------- Tables ---------- */
 /* Légère transparence et coins arrondis */
@@ -146,4 +217,50 @@ body[data-md-color-scheme="slate"] {
 [data-md-color-scheme="default"] .md-typeset .grid.cards > :is(ul, ol) > li:hover,
 [data-md-color-scheme="default"] .md-typeset .grid.cards > :is(dl) > *:hover {
   box-shadow: 0 10px 24px rgba(74, 123, 166, 0.18);
+}
+
+/* ---------- Pastilles d'outils (page Cas pratique) ----------
+   Une pastille pilule par outil en tête d'étape, flèche de flux entre
+   deux outils chaînés. */
+.step-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-block: 0 1em;
+  padding: 0.15em 0;
+}
+.tool-tag {
+  display: inline-block;
+  padding: 0.28em 0.95em;
+  border-radius: 999px;
+  font-size: 0.82em;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--md-primary-fg-color);
+  background: var(--md-accent-fg-color--transparent, rgba(74, 123, 166, 0.1));
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.tool-tag--code {
+  font-family: var(--md-code-font, monospace);
+  font-size: 0.78em;
+}
+.tool-sep {
+  font-size: 0.8em;
+  color: var(--md-default-fg-color--lighter, rgba(120, 120, 130, 0.5));
+}
+/* Pastilles d'outils : Markdown enrobe les spans dans un <p>, c'est lui
+   le conteneur flexible effectif. */
+.md-typeset .step-tools p {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 0;
+  flex: 1 1 100%;
+}
+/* Étapes 3-4 sans bloc alternatif : même marge haute que les headings */
+.md-typeset > .step-tools {
+  margin-block: 0.2em 1em;
 }

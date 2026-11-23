@@ -1,0 +1,117 @@
+---
+title: Ontologies
+---
+
+# Ontologies
+
+Cette page regroupe les **ontologies et standards** mobilisés par le dispositif : le CIDOC CRM, ses extensions, la Narrative Ontology, et les standards annexes pour le territoire et le temps.
+
+## Pont ontologique
+
+<div class="grid cards" markdown>
+
+-   [:material-graph-outline: **Pont ontologique** <span class="onto-version">v1</span>](../assets/ontologies/sna-bridge-v1.ttl){ .card-link download="" }
+
+    ---
+
+    Le fichier d'assemblage du dispositif (namespace `sna-onto-bridge`) : il importe le CIDOC CRM 7.1.3 et ses quatre extensions, le module NOnt et OWL-Time avec des **versions épinglées**, et ancre explicitement chaque classe et propriété d'extension sur le CRM de base — zéro axiome d'intégration maison.
+
+    :material-download: [Télécharger `sna-bridge-v1.ttl`](../assets/ontologies/sna-bridge-v1.ttl){ target=_blank }
+
+    *Dernière version publiée : **v1** · compatible CIDOC CRM 7.1.3.*
+
+</div>
+
+## CIDOC CRM & Extensions
+
+### CIDOC CRM - ISO 21127
+
+<div class="grid cards" markdown>
+
+-   [:material-graph-outline: **CIDOC CRM** <span class="onto-version">7.1.3</span>](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html){ .card-link target=_blank }
+
+    ---
+
+    Le modèle conceptuel de référence du patrimoine culturel, norme ISO 21127. L'événement (E5) y est le pivot du graphe, l'attribution (E13) l'acte neutre qui enregistre chaque affirmation. Toutes les extensions ci-dessous s'ancrent sur lui.
+
+</div>
+
+### Extensions
+
+<div class="grid cards" markdown>
+
+-   [:material-graph-outline: **CRMsci** <span class="onto-version">3.2</span>](https://cidoc-crm.org/extensions/crmsci/html/CRMsci_v3.2.html){ .card-link target=_blank }
+
+    ---
+
+    L'observation scientifique : mesures, inférences et tout ce qui s'observe du monde, saisi comme des actes datés portant sur des entités identifiables. Les mesures du territoire (crues, températures, débits).
+
+-   [:material-graph-outline: **CRMinf** <span class="onto-version">1.2.1</span>](https://cidoc-crm.org/extensions/crminf/html/CRMinf_v1.2.1.html){ .card-link target=_blank }
+
+    ---
+
+    L'argumentation : qui croit quoi, à partir de quelle preuve, sur quel énoncé. Croyances (I2), adoption de croyance (I7) et chaîne de l'argumentation.
+
+-   [:material-graph-outline: **CRMgeo** <span class="onto-version">2.0.1</span>](https://cidoc-crm.org/extensions/crmgeo/html/CRMgeo_v2.0.1.html){ .card-link target=_blank }
+
+    ---
+
+    La spatiotemporalité : volumes temporels, lieux déclaratifs et projections. Importe lui-même GeoSPARQL et WGS84 pour les géométries.
+
+-   [:material-graph-outline: **CRMdig** <span class="onto-version">5.0</span>](https://cidoc-crm.org/extensions/crmdig/html/CRMdig_v5.0.html){ .card-link target=_blank }
+
+    ---
+
+    Les objets et processus numériques : fichiers importés, exécutions logicielles, dérivations formelles et annotations. La traçabilité numérique du dispositif.
+
+</div>
+
+#### La narratologie
+
+<div class="grid cards" markdown>
+
+-   [:material-graph-outline: **Narrative Ontology** <span class="onto-version">2016</span>](https://konsilion.github.io/narrative-ontology/narrative-ontology.ttl){ .card-link target=_blank }
+
+    ---
+
+    Les récits sur le socle du CIDOC CRM : comparaison entre fabula et ordre du discours par des propositions ancrées dans des fragments de source. Formalisation publiée par le dispositif (fichier `.ttl`).
+
+</div>
+
+!!! abstract "Le travail local sur la Narrative Ontology"
+
+    La Narrative Ontology vient d'un papier académique : Bartalesi, Meghini & Metilli (2016), *Steps Towards a Formal Ontology of Narratives Based on Narratology*, CMN 2016[^ref-nont]. La formalisation publiée a vieilli : ancres sur un miroir CRM non officiel (Erlangen), ancrage textuel unique. Le dispositif l'a reprise au minimum, sans rien inventer : ancrage sur le CIDOC CRM 7.1.3 officiel importé, généralisation des fragments à tous les médias, et publication du fichier `.ttl` remis au format des autres ontologies.
+
+    Ontologie initiale : [dlnarratives.eu/ontology.html](https://dlnarratives.eu/ontology.html)[^ref-nont-doc]
+
+## Les standards annexes
+
+<div class="grid cards" markdown>
+
+-   [:material-graph-outline: **GeoSPARQL** <span class="onto-version">1.1</span>](https://ogc.org/standard/geosparql/){ .card-link target=_blank }
+
+    ---
+
+    L'ancrage territorial du graphe : la norme de l'Open Geospatial Consortium pour les données géospatiales liées. Périmètres et géométries explicites pour les questions territoriales.
+
+-   [:material-graph-outline: **OWL-Time** <span class="onto-version">2026</span>](https://www.w3.org/TR/owl-time/){ .card-link target=_blank }
+
+    ---
+
+    La temporalité du graphe : la recommandation du W3C pour décrire instants et intervalles temporels, et raisonner sur le temps (relations d'Allen).
+
+-   [:material-graph-outline: **WGS84 pos** <span class="onto-version">1.22</span>](https://www.w3.org/2003/01/geo/wgs84_pos){ .card-link target=_blank }
+
+    ---
+
+    Les points géolocalisés : le vocabulaire W3C pour les positions latitude/longitude, importé par CRMgeo au côté de GeoSPARQL.
+
+</div>
+
+!!! note "Pour aller plus loin"
+
+    [Ontologies informatiques](../dispositif/ontologies/vue-densemble.md) : rôle de chaque ontologie dans le dispositif et les requêtes qui les traversent.
+
+[^ref-nont]: Bartalesi, V., Meghini, C., & Metilli, D. (2016). *Steps Towards a Formal Ontology of Narratives Based on Narratology*. OASIcs, 7th Workshop on Computational Models of Narrative (CMN 2016). [DOI: 10.4230/OASIcs.CMN.2016.4](https://doi.org/10.4230/OASIcs.CMN.2016.4)
+
+[^ref-nont-doc]: Documentation du modèle NOnt par ses auteurs : [dlnarratives.eu/ontology.html](https://dlnarratives.eu/ontology.html)
