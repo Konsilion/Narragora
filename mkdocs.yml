@@ -77,11 +77,9 @@ nav:
           - Introduction: dispositif/socle-epistemologique/socle-epistemologique.md
           - Théorie de l'acteur-réseau: dispositif/socle-epistemologique/theorie-acteur-reseau.md
           - Ontologies informatiques:
-              - Vue d'ensemble: dispositif/ontologies/vue-densemble.md
               - Pont ontologique: dispositif/ontologies/bridge-ontologic.md
               - CIDOC CRM & Extensions: dispositif/ontologies/cidoc-crm.md
               - NOnt - Narrative: dispositif/ontologies/nont-narrative.md
-              - Autres ontologies: dispositif/ontologies/autres-ontologies.md
       - Logique logicielle: dispositif/logique-systeme/logique-systeme.md
   - Installation:
       - Prérequis: installation/prerequis.md
@@ -91,7 +89,7 @@ nav:
       - Cas pratique: tutoriel/cas-pratique.md
       - Peupler l'ontologie: tutoriel/peupler-ontologie.md
   - Résultat:
-      - "Cas d'illustration Narragora : SCoT Grenoblois & enjeux de l'eau": graphe/index.md
+      - "Cas d'illustration Narragora : SCoT Grenoblois & enjeux de l'eau": resultat/index.md
   - Ressources:
       - Hermes Agent:
           - Profils Enquête:
