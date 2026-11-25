@@ -22,7 +22,7 @@ D'autres méthodes font appelle au carte et au sensible pour décrire le territo
 
 **La cartographie des controverses** : méthode d'enquête socio-technique explorant les arènes publiques pour saisir les tensions, les désaccords, les régimes de justification et les jeux d'alliances qui traversent une thématique dans un territoire[^controverses]. L'ontologie CIDOC CRM et ses extensions orientent l'expression de la connaissance autour des événements. 
 
-Ainsi, en considérant les arènes publiques comme des événements, l'ensemble des connaissances qui y sont exprimées au travers des récits sont classifiables selon l'ontologie mise en place dans le cadre de Narragora (voir le [pont ontologique](/ressources/ontologies)).
+Ainsi, en considérant les arènes publiques comme des événements, l'ensemble des connaissances qui y sont exprimées au travers des récits sont classifiables selon l'ontologie mise en place dans le cadre de Narragora (voir le [pont ontologique](/ressources/ontologies/ontologies-mobilisees)).
 
 - **L'enquête** se décompose en [vague d'enquête](../socle-epistemologique/theorie-acteur-reseau.md) et formalise la narration de l'enquêteur autour d'une inscription. Au départ il est définit une stratégie d'enquête dans le but d'identifier des événements, et leurs inscriptions, afin de peupler l'ontologie avec des individus mobilisés dans les récits ([logique système](../logique-systeme/logique-systeme.md)). Cette démarche s'inscrit dans la filiation des *digital methods* de la cartographie des controverses[^venturini12]. 
 > Dans le cadre de Narragora, le cas d'étude permettant la preuve de concept mobilise la thématique des enjeux de l'eau sur le territoire du SCoT grenoblois ([cas pratique](../../tutoriel/cas-pratique.md)).

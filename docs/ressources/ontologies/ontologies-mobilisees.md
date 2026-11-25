@@ -1,8 +1,8 @@
 ---
-title: Ontologies
+title: Ontologies mobilisées
 ---
 
-# Ontologies
+# Ontologies mobilisées
 
 Cette page regroupe les **ontologies et standards** mobilisés par Narragora : le CIDOC CRM, ses extensions, la Narrative Ontology, et les standards annexes pour le territoire et le temps.
 
@@ -10,13 +10,13 @@ Cette page regroupe les **ontologies et standards** mobilisés par Narragora : l
 
 <div class="grid cards" markdown>
 
--   [:material-graph-outline: **Pont ontologique** <span class="onto-version">v1</span>](../assets/ontologies/sna-bridge-v1.ttl){ .card-link download="" }
+-   [:material-graph-outline: **Pont ontologique** <span class="onto-version">v1</span>](../../assets/ontologies/sna-bridge-v1.ttl){ .card-link download="" }
 
     ---
 
     Le fichier d'assemblage de Narragora (namespace `sna-onto-bridge`) importe le CIDOC CRM 7.1.3 et ses quatre extensions, le module NOnt et OWL-Time avec des **versions épinglées**, et ancre explicitement chaque classe et propriété d'extension sur le CRM de base (zéro axiome d'intégration maison).
 
-    :material-download: [Télécharger `sna-bridge-v1.ttl`](../assets/ontologies/sna-bridge-v1.ttl){ target=_blank }
+    :material-download: [Télécharger `sna-bridge-v1.ttl`](../../assets/ontologies/sna-bridge-v1.ttl){ target=_blank }
 
     *Dernière version publiée : **v1** · compatible CIDOC CRM 7.1.3.*
 
@@ -110,7 +110,7 @@ Cette page regroupe les **ontologies et standards** mobilisés par Narragora : l
 
 !!! note "Pour aller plus loin"
 
-    [Ontologies informatiques](../dispositif/ontologies/bridge-ontologic.md#une-ontologie-cest-quoi) : rôle de chaque ontologie dans Narragora et les requêtes qui les traversent.
+    [Ontologies informatiques](../../dispositif/ontologies/bridge-ontologic.md#une-ontologie-cest-quoi) : rôle de chaque ontologie dans Narragora et les requêtes qui les traversent.
 
 [^ref-nont]: Bartalesi, V., Meghini, C., & Metilli, D. (2016). *Steps Towards a Formal Ontology of Narratives Based on Narratology*. OASIcs, 7th Workshop on Computational Models of Narrative (CMN 2016). [DOI: 10.4230/OASIcs.CMN.2016.4](https://doi.org/10.4230/OASIcs.CMN.2016.4)
 

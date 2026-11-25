@@ -122,6 +122,9 @@ nav:
               - Parsing PDF (MinerU): ressources/hermes-agent/mineru.md
               - Graphe SNA (Kumu): ressources/hermes-agent/graphe-sna.md
               - Zotero: ressources/hermes-agent/zotero.md
-      - Ontologies: ressources/ontologies.md
+      - Ontologies:
+          - Ontologies mobilisées: ressources/ontologies/ontologies-mobilisees.md
+          - Maintenance du pont: ressources/ontologies/maintenance-pont.md
+          - Rapport d'intégration du narratif: ressources/ontologies/rapport-narratif.md
       - Bibliographie: ressources/bibliographie.md
       - Glossaire: ressources/glossaire.md
