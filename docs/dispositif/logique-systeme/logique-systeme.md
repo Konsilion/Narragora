@@ -41,7 +41,7 @@ L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **p
 
 ### 4. La base de connaissance
 
-La base de connaissance vit dans les **dépôts Git**. Le dépôt officiel de Narragora en est le point de convergence, chaque enquête vit dans son propre dépôt, un fork du dépôt officiel. Chacun porte le pont et ses imports locaux, la documentation (`docs/`), l'ABox d'introspection `commits.ttl` et un `README.md`. Le graphe peuplé y vit dans `individus.ttl`, avec les récits `Narrative` qui justifient les assertions, source de vérité de Narragora versée après la vérification de l'agent. Le protocole d'enquête suit la grammaire Git, une saisie est un commit, une vague une branche, un territoire-thématique un fork, formalisée par le module Git du pont (voir le [pont ontologique](../../dispositif/ontologies/bridge-ontologic.md)).
+La base de connaissance vit dans les **dépôts Git**. Le dépôt officiel de Narragora en est le point de convergence, chaque enquête vit dans son propre dépôt, un fork du dépôt officiel. Chacun porte le pont et ses imports locaux, la documentation (`docs/`), l'ABox d'introspection `commits.ttl` et un `README.md`. Le graphe peuplé y vit dans `individus.ttl`, avec les récits `Narrative` qui justifient les assertions, source de vérité de Narragora versée après la vérification de l'agent. Le protocole d'enquête suit la grammaire Git, une saisie est un commit, une vague une branche, un territoire-thématique un fork, formalisée par le module Git du pont (voir le [pont ontologique](../../dispositif/ontologies/bridge-ontologic.md)). Chaque enquête correspond à un profil Enquête, qui n'agit que dans ce périmètre ([les profils de Narragora](../../ressources/hermes-agent/profils-install.md)).
 
 ## Le flux d'une vague d'enquête
 
