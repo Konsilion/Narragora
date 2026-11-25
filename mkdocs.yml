@@ -70,17 +70,19 @@ nav:
   - Présentation:
       - Narragora: dispositif/presentation.md
       - Cartographie du sociale:
-          - Introduction: dispositif/cartographie-du-sociale.md
-          - Matériel de recherche: dispositif/materiel-de-recherche.md
-          - Moyen d'analyse: dispositif/moyen-danalyse.md
+          - Introduction: dispositif/cartographie-du-sociale/cartographie-du-sociale.md
+          - Matériel de recherche: dispositif/cartographie-du-sociale/materiel-de-recherche.md
+          - Moyen d'analyse: dispositif/cartographie-du-sociale/moyen-danalyse.md
       - Socle épistémologique:
-          - Introduction: dispositif/socle-epistemologique.md
-          - Théorie de l'acteur-réseau: dispositif/theorie-acteur-reseau.md
+          - Introduction: dispositif/socle-epistemologique/socle-epistemologique.md
+          - Théorie de l'acteur-réseau: dispositif/socle-epistemologique/theorie-acteur-reseau.md
           - Ontologies informatiques:
+              - Vue d'ensemble: dispositif/ontologies/vue-densemble.md
               - Pont ontologique: dispositif/ontologies/bridge-ontologic.md
               - CIDOC CRM & Extensions: dispositif/ontologies/cidoc-crm.md
               - NOnt - Narrative: dispositif/ontologies/nont-narrative.md
-      - Logique logicielle: installation/logique-systeme.md
+              - Autres ontologies: dispositif/ontologies/autres-ontologies.md
+      - Logique logicielle: dispositif/logique-systeme/logique-systeme.md
   - Installation:
       - Prérequis: installation/prerequis.md
       - Hermes Desktop: installation/hermes.md

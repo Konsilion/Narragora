@@ -4,15 +4,15 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 ## A
 
-- **Actant.** Toute entité du graphe (tout individu de l'ontologie) qui a un effet dans le social, humaine ou non-humaine, analysée dans les mêmes termes selon la symétrie généralisée[^ant-traduction]. Les personnes et organisations (les acteurs) sont les actants humains. Voir **Acteur**, **Actants non-humains** et **Symétrie généralisée** ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+- **Actant.** Toute entité du graphe (tout individu de l'ontologie) qui a un effet dans le social, humaine ou non-humaine, analysée dans les mêmes termes selon la symétrie généralisée[^ant-traduction]. Les personnes et organisations (les acteurs) sont les actants humains. Voir **Acteur**, **Actants non-humains** et **Symétrie généralisée** ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
-- **Acteur.** Dans Narragora, toute personne ou organisation engagée dans l'enquête. Les acteurs sont les actants humains, que le concept d'actant englobe ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+- **Acteur.** Dans Narragora, toute personne ou organisation engagée dans l'enquête. Les acteurs sont les actants humains, que le concept d'actant englobe ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
-- **Actants non-humains.** Rapports, cartes, dispositifs sont des nœuds à part entière, selon le principe de symétrie exposé dans la [théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md). Saisir un rapport comme nœud, et non comme simple source, revient à lui donner une position dans la controverse. Un rapport peut être un point de passage obligé, l'objet d'une dispute ou le support d'un ralliement.
+- **Actants non-humains.** Rapports, cartes, dispositifs sont des nœuds à part entière, selon le principe de symétrie exposé dans la [théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md). Saisir un rapport comme nœud, et non comme simple source, revient à lui donner une position dans la controverse. Un rapport peut être un point de passage obligé, l'objet d'une dispute ou le support d'un ralliement.
 
-- **Acteur-réseau (théorie de l'–, ANT).** Voir [théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md).
+- **Acteur-réseau (théorie de l'–, ANT).** Voir [théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md).
 
-- **Assertion (acte d').** Toute affirmation portée par le graphe (toute proposition sur une relation entre deux entités) est un nœud **E13 Attribute Assignment** *signé*, avec *P14 carried out by* (qui dit ça ?) et *P4 has time-span* (quand ?). Il n'existe pas de triplet sémantique « nu ». Toute arête est portée par un acte. Le graphe ne stocke jamais du vrai ou du faux, mais des actes d'assertion, un même énoncé devient davantage un fait ou davantage une fiction selon le rapport des forces entre ceux qui le reprennent[^ant-latour2004] ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+- **Assertion (acte d').** Toute affirmation portée par le graphe (toute proposition sur une relation entre deux entités) est un nœud **E13 Attribute Assignment** *signé*, avec *P14 carried out by* (qui dit ça ?) et *P4 has time-span* (quand ?). Il n'existe pas de triplet sémantique « nu ». Toute arête est portée par un acte. Le graphe ne stocke jamais du vrai ou du faux, mais des actes d'assertion, un même énoncé devient davantage un fait ou davantage une fiction selon le rapport des forces entre ceux qui le reprennent[^ant-latour2004] ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
 ## B
 
@@ -22,9 +22,9 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Centralité.** Position de chaque nœud dans le réseau et son pouvoir d'influence sur les résultats (centralité de degré, d'intermédiarité (*brokerage*), position périphérique ou charnière). Chaque position raconte un rôle possible dans la controverse ([présentation de Narragora](../dispositif/presentation.md)).
 
-- **Chose négociée (*matter of concern*).** Un énoncé contesté. Dès qu'un autre actant pointe vers lui en le contestant, il devient une chose négociée. La distinction avec le fait établi n'est pas un jugement que porte l'enquêteur, c'est une propriété du réseau, observable en suivant les associations[^ant-latour2004] (voir **Fait établi**) ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+- **Chose négociée (*matter of concern*).** Un énoncé contesté. Dès qu'un autre actant pointe vers lui en le contestant, il devient une chose négociée. La distinction avec le fait établi n'est pas un jugement que porte l'enquêteur, c'est une propriété du réseau, observable en suivant les associations[^ant-latour2004] (voir **Fait établi**) ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
-- **Controverse.** Une controverse territoriale (la gestion de l'eau, un document d'urbanisme, un projet d'aménagement) se lit comme le **déploiement d'un réseau**, une succession de mesures, d'inscriptions et d'alliances qu'il s'agit de retracer sans présupposer lesquelles tiendront. Le graphe conserve la controverse. Une contradiction entre deux assertions n'est pas une erreur de saisie, c'est l'observable même de l'enquête ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+- **Controverse.** Une controverse territoriale (la gestion de l'eau, un document d'urbanisme, un projet d'aménagement) se lit comme le **déploiement d'un réseau**, une succession de mesures, d'inscriptions et d'alliances qu'il s'agit de retracer sans présupposer lesquelles tiendront. Le graphe conserve la controverse. Une contradiction entre deux assertions n'est pas une erreur de saisie, c'est l'observable même de l'enquête ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
 - **Croyance.** Ce qu'un acteur tient pour vrai. `holdsBelief` relie un acteur (E39) à ce qu'il tient pour vrai. Le champ « qui croit quoi » est approfondi par CRMinf (classe **I2 Belief**, reliée par J4 *that* à sa proposition et par J5 *holds to be* à sa valeur) ([module narratif](../dispositif/ontologies/nont-narrative.md), [CIDOC CRM et extensions](../dispositif/ontologies/cidoc-crm.md)).
 
@@ -42,13 +42,13 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Fabula.** La suite des événements dans leur ordre chronologique (l'ordre de l'histoire), portée par `causallyDependsOn`, distincte de l'ordre du discours (`isPresentedBefore`). Un récit peut raconter la fin avant le début (analepse), et l'écart entre les deux ordres est lui-même une information narrative ([module narratif](../dispositif/ontologies/nont-narrative.md)).
 
-- **Fait établi (*matter of fact*).** Un énoncé qui circule dans le réseau sans rencontrer de résistance et se comporte, en pratique, comme un fait établi, stabilisé faute de débat, jamais « vrai ». Dès qu'un autre actant le conteste, il devient **chose négociée**[^ant-latour2004] ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+- **Fait établi (*matter of fact*).** Un énoncé qui circule dans le réseau sans rencontrer de résistance et se comporte, en pratique, comme un fait établi, stabilisé faute de débat, jamais « vrai ». Dès qu'un autre actant le conteste, il devient **chose négociée**[^ant-latour2004] ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
 - **Fragment.** La portion exacte citée d'une inscription, localisée précisément dans le média qui la porte (passage de texte, plage d'un enregistrement, zone d'une image). Règle : **toute proposition doit pouvoir être citée. Sans fragment, elle n'est pas sourcée**. Le principe est indépendant du média, avec quatre classes symétriques (`TextFragment`, `ImageFragment`, `AudioFragment`, `VideoFragment`) sous `MediaFragment` (⊑ E73), localisées par `hasLocator` ([peupler l'ontologie](../tutoriel/peupler-ontologie.md), [module narratif](../dispositif/ontologies/nont-narrative.md)).
 
 ## H
 
-- **Humain dans la boucle (*human in the loop*).** Les agents IA proposent. L'enquêteur relit, corrige et valide. Cette validation est elle-même un acte signé, donc, à son tour, critiquable ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md), [logique système](../installation/logique-systeme.md)).
+- **Humain dans la boucle (*human in the loop*).** Les agents IA proposent. L'enquêteur relit, corrige et valide. Cette validation est elle-même un acte signé, donc, à son tour, critiquable ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md), [logique système](../dispositif/logique-systeme/logique-systeme.md)).
 
 ## I
 
@@ -60,9 +60,9 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Narragora.** Le nom du dispositif documenté ici, composé de la **narration** (les récits par lesquels un territoire se raconte et se dispute) et de l'**agora** (l'espace où ces récits s'affrontent, se traduisent et se négocient). Dans toute la documentation, « le dispositif » désigne Narragora ([accueil](../index.md), [présentation](../dispositif/presentation.md)).
 
-- **Narration.** Le fait de raconter en mobilisant des récits (*Narrative*), une activité de création qui repose sur des objets informationnels. Portée par un support physique, la narration s'inscrit à son tour dans l'ontologie et devient ainsi un récit pour les narrations ultérieures. Une vague d'enquête est un acte de création d'une narration. L'agent cherche à raconter l'enquête dans une histoire, en mobilisant des récits autour d'événements. La narration fonde le peuplement du graphe ([logique système](../installation/logique-systeme.md)).
+- **Narration.** Le fait de raconter en mobilisant des récits (*Narrative*), une activité de création qui repose sur des objets informationnels. Portée par un support physique, la narration s'inscrit à son tour dans l'ontologie et devient ainsi un récit pour les narrations ultérieures. Une vague d'enquête est un acte de création d'une narration. L'agent cherche à raconter l'enquête dans une histoire, en mobilisant des récits autour d'événements. La narration fonde le peuplement du graphe ([logique système](../dispositif/logique-systeme/logique-systeme.md)).
 
-- **Network weaving.** Le diagnostic aide à **concevoir des interventions science-société** pour agir sur le réseau identifié (connecter délibérément des acteurs ou des clusters qui gagneraient à collaborer, identifier les intermédiaires à renforcer, faire circuler des inscriptions entre des mondes qui s'ignorent). On tisse avec des non-humains autant qu'avec des humains. L'intervention entre à son tour dans le graphe, et Narragora s'analyse et se critique comme n'importe quel autre actant du réseau ([présentation du dispositif](../dispositif/presentation.md), [théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+- **Network weaving.** Le diagnostic aide à **concevoir des interventions science-société** pour agir sur le réseau identifié (connecter délibérément des acteurs ou des clusters qui gagneraient à collaborer, identifier les intermédiaires à renforcer, faire circuler des inscriptions entre des mondes qui s'ignorent). On tisse avec des non-humains autant qu'avec des humains. L'intervention entre à son tour dans le graphe, et Narragora s'analyse et se critique comme n'importe quel autre actant du réseau ([présentation du dispositif](../dispositif/presentation.md), [théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
 ## O
 
@@ -70,7 +70,7 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 ## P
 
-- **Peuplement.** Le mapping que le script `ontology_population.py` traduit en équivalence entre la narration et la base de connaissance (`individus.ttl`), ou que l'enquêteur saisit à la main dans Kumu. À partir des inscriptions identifiées, la narration ou l'enquêteur mobilise des entités qui ont des relations entre elles ([logique système](../installation/logique-systeme.md), [Kumu](../ressources/hermes-agent/graphe-sna.md)).
+- **Peuplement.** Le mapping que le script `ontology_population.py` traduit en équivalence entre la narration et la base de connaissance (`individus.ttl`), ou que l'enquêteur saisit à la main dans Kumu. À partir des inscriptions identifiées, la narration ou l'enquêteur mobilise des entités qui ont des relations entre elles ([logique système](../dispositif/logique-systeme/logique-systeme.md), [Kumu](../ressources/hermes-agent/graphe-sna.md)).
 
 - **Point de passage obligé.** Actant par lequel le réseau doit passer pour que la controverse se poursuive (étude d'impact, document d'urbanisme, réunion publique, personne ressource, instrument). La notion vient de la sociologie de la traduction[^ant-traduction]. Un point de passage est un avantage (qui le contrôle oriente la suite du débat) et une vulnérabilité. Un réseau trop centralisé sur lui s'effondre s'il se dérobe (voir le [diagnostic de structure](../dispositif/presentation.md)). La centralité d'intermédiarité (*brokerage*) de l'analyse de réseaux en repère les candidats.
 
@@ -92,17 +92,17 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Stratégie d'enquête.** La liste des requêtes web à mener pour identifier les événements du territoire liés au sujet de l'enquête. Dans la version IA, l'agent la propose. Dans la version manuelle, l'enquêteur l'établit lui-même. Dans les deux cas, l'humain corrige et arbitre. C'est la première intervention du *human in the loop* ([cas pratique](../tutoriel/cas-pratique.md)).
 
-- **Symétrie généralisée.** Suivre le réseau suppose de mettre sur un même plan analytique tous ses éléments, analysés dans les mêmes termes[^ant-traduction]. Cette symétrie se traduit jusque dans la structure du graphe. Un rapport n'y est pas une « source » rangée en annexe d'une affirmation, c'est un **nœud à part entière**, relié par des assertions signées, doté d'une position (centralité, intermédiarité) au même titre qu'un acteur humain. C'est aussi ce qui distingue l'analyse produite d'une simple analyse de réseaux sociaux entre personnes ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+- **Symétrie généralisée.** Suivre le réseau suppose de mettre sur un même plan analytique tous ses éléments, analysés dans les mêmes termes[^ant-traduction]. Cette symétrie se traduit jusque dans la structure du graphe. Un rapport n'y est pas une « source » rangée en annexe d'une affirmation, c'est un **nœud à part entière**, relié par des assertions signées, doté d'une position (centralité, intermédiarité) au même titre qu'un acteur humain. C'est aussi ce qui distingue l'analyse produite d'une simple analyse de réseaux sociaux entre personnes ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
 ## T
 
 - **Thésaurus.** Le vocabulaire des types de Narragora. Le genre d'une inscription (article, carte, entretien...) relève du thésaurus de l'enquête ([peupler l'ontologie](../tutoriel/peupler-ontologie.md)).
 
-- **Traduction.** Jamais un transport neutre. Représenter d'autres actants, c'est les déplacer et les transformer au passage[^ant-traduction]. Elle opère une **perpétuelle révision de l'existant pour créer du nouveau** (c'est le même mot que la traduction linguistique, où reprendre une inscription dans une autre langue ou un autre format, la résumer pour un autre public, produisent de la nouveauté). Une traduction réussie fait tenir un lien. Une traduction qui échoue bloque la controverse. Dans le graphe, les événements qui portent ces déplacements sont, comme tout événement, des atomes de récit. Ils peuplent les récits par les mêmes propriétés narratives ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md)).
+- **Traduction.** Jamais un transport neutre. Représenter d'autres actants, c'est les déplacer et les transformer au passage[^ant-traduction]. Elle opère une **perpétuelle révision de l'existant pour créer du nouveau** (c'est le même mot que la traduction linguistique, où reprendre une inscription dans une autre langue ou un autre format, la résumer pour un autre public, produisent de la nouveauté). Une traduction réussie fait tenir un lien. Une traduction qui échoue bloque la controverse. Dans le graphe, les événements qui portent ces déplacements sont, comme tout événement, des atomes de récit. Ils peuplent les récits par les mêmes propriétés narratives ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
 ## V
 
-- **Vague d'enquête.** Une stratégie d'enquête, des inscriptions remontées, une narration, un peuplement du graphe ([théorie de l'acteur-réseau](../dispositif/theorie-acteur-reseau.md), [logique système](../installation/logique-systeme.md)).
+- **Vague d'enquête.** Une stratégie d'enquête, des inscriptions remontées, une narration, un peuplement du graphe ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md), [logique système](../dispositif/logique-systeme/logique-systeme.md)).
 
 [^ant-traduction]: Akrich, M., Callon, M. et Latour, B. (dir.) (2006). *Sociologie de la traduction. Textes fondateurs*. Paris : Presses des Mines.
 

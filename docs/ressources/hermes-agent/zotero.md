@@ -34,4 +34,4 @@ ZOTERO_API_KEY="votre_cle"
 ZOTERO_GROUP_ID="id_du_groupe"
 ```
 
-L'essentiel à retenir : la bibliothèque partagée s'organise par vague d'enquête, chaque vague aboutit à un résultat (`individus.ttl` et sa documentation, la copie de référence vivant dans le dépôt git partagé), et elle comporte des dossiers **« Corpus LightRAG »**. Le détail de la structure : [la logique système](../../installation/logique-systeme.md). Le rôle des dossiers « Corpus LightRAG » : [LightRAG](lightrag.md).
+L'essentiel à retenir : la bibliothèque partagée s'organise par vague d'enquête, chaque vague aboutit à un résultat (`individus.ttl` et sa documentation, la copie de référence vivant dans le dépôt git partagé), et elle comporte des dossiers **« Corpus LightRAG »**. Le détail de la structure : [la logique système](../../dispositif/logique-systeme/logique-systeme.md). Le rôle des dossiers « Corpus LightRAG » : [LightRAG](lightrag.md).

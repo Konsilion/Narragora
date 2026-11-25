@@ -6,7 +6,7 @@ Dans la cartographie des controverses, il est nécessaire de raconter le territo
 
 L'objectif premier du terrain est de comprendre comment le territoire est décrit, raconté, justifié et débattu autour de la thématique choisie. Chaque démarche mobilisée produit un ensemble d'éléments descriptifs indissociables de leur contexte d'obtention (subjectivité), constituant le **matériau** de l'enquête. 
 
-Narragora conserve les traces du territoire sous forme d'**inscriptions** et de leurs fragments, enregistrés au moment dit du "peuplement" de l'ontologie. Ces enregistrements de récits, reposant sur des objets d'information, sont les **énoncés** portés par des narrations. ([peupler l'ontologie](../tutoriel/peupler-ontologie.md)).
+Narragora conserve les traces du territoire sous forme d'**inscriptions** et de leurs fragments, enregistrés au moment dit du "peuplement" de l'ontologie. Ces enregistrements de récits, reposant sur des objets d'information, sont les **énoncés** portés par des narrations. ([peupler l'ontologie](../../tutoriel/peupler-ontologie.md)).
 
 ### Comment faire parler le territoire ?
 
@@ -24,8 +24,8 @@ D'autres méthodes font appelle au carte et au sensible pour décrire le territo
 
 Ainsi, en considérant les arènes publiques comme des événements, l'ensemble des connaissances qui y sont exprimées au travers des récits sont classifiables selon l'ontologie mise en place dans le cadre de Narragora (voir le [pont ontologique](/ressources/ontologies)).
 
-- **L'enquête** se décompose en [vague d'enquête](theorie-acteur-reseau.md) et formalise la narration de l'enquêteur autour d'une inscription. Au départ il est définit une stratégie d'enquête dans le but d'identifier des événements, et leurs inscriptions, afin de peupler l'ontologie avec des individus mobilisés dans les récits ([logique système](../installation/logique-systeme.md)). Cette démarche s'inscrit dans la filiation des *digital methods* de la cartographie des controverses[^venturini12]. 
-> Dans le cadre de Narragora, le cas d'étude permettant la preuve de concept mobilise la thématique des enjeux de l'eau sur le territoire du SCoT grenoblois ([cas pratique](../tutoriel/cas-pratique.md)).
+- **L'enquête** se décompose en [vague d'enquête](../socle-epistemologique/theorie-acteur-reseau.md) et formalise la narration de l'enquêteur autour d'une inscription. Au départ il est définit une stratégie d'enquête dans le but d'identifier des événements, et leurs inscriptions, afin de peupler l'ontologie avec des individus mobilisés dans les récits ([logique système](../logique-systeme/logique-systeme.md)). Cette démarche s'inscrit dans la filiation des *digital methods* de la cartographie des controverses[^venturini12]. 
+> Dans le cadre de Narragora, le cas d'étude permettant la preuve de concept mobilise la thématique des enjeux de l'eau sur le territoire du SCoT grenoblois ([cas pratique](../../tutoriel/cas-pratique.md)).
 - **Les espaces de co-production** portent le dialogue et la négociation des savoirs. Narragora permet l'identification des concernements afin de dimensionner des événements participatifs, selon les quatre principes de co-production[^norstrom] et dans le but opérationnel de déclencher des effets sur le réel ("network weaving" [^bixler]).
 > Dans les espaces de co-production, le réseau porté par les individus de l'ontologie tient lieu d'**objet-frontière**[^vinck], un artefact assez plastique pour que des mondes qui ne se parlent pas y déposent leurs récits sans y perdre leur identité, assez structuré pour supporter leur confrontation.
 
@@ -37,7 +37,7 @@ Dans Narragora, la cartographie sensible n'est pas un moyen de collecte distinct
 
     Deux mots proches, mais deux choses différentes, qui ne se repèrent pas au même endroit. 
 
-    - Le **concernement** (*matters of concern*) est un état de l'énoncé dans le réseau ([théorie de l'acteur-réseau](theorie-acteur-reseau.md)). Un énoncé comme « la ressource en eau est suffisante » circule sans contestation comme un fait établi, et devient une chose négociée dès qu'un actant le conteste. 
+    - Le **concernement** (*matters of concern*) est un état de l'énoncé dans le réseau ([théorie de l'acteur-réseau](../socle-epistemologique/theorie-acteur-reseau.md)). Un énoncé comme « la ressource en eau est suffisante » circule sans contestation comme un fait établi, et devient une chose négociée dès qu'un actant le conteste. 
     - Le **sensible** est une exigence sur le contenu des récits, qui demande de saisir le vécu, les attachements, les perceptions des lieux. 
 
     L'un se repère dans le réseau, l'autre se juge dans le récit. Les vagues d'enquête se mènent autour des concernements des acteurs, et c'est autour de ces énoncés contestés que le vécu est recueilli.

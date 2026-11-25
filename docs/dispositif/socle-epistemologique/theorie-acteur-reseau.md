@@ -32,9 +32,9 @@ Tout événement saisi par l'enquête est donc, par inférence, un **atome de r�
 
 Les actes de l'enquête portent sur ces événements : 
 
-- une *Proposition* (triplet réifié sujet-prédicat-objet) cite des événements par *propSubject* et s'ancre dans un fragment d'inscription par *hasReference*. La triade fabula/récit/narration [^triade narrative] est détaillée dans la présentation du [module narratif](ontologies/nont-narrative.md).
+- une *Proposition* (triplet réifié sujet-prédicat-objet) cite des événements par *propSubject* et s'ancre dans un fragment d'inscription par *hasReference*. La triade fabula/récit/narration [^triade narrative] est détaillée dans la présentation du [module narratif](../ontologies/nont-narrative.md).
 
-Une vague d'enquête (suite d'événements remontés du territoire) réajuste les observations et les descriptions issues de la vague précédente, elle alimente ainsi la narration qu'est l'enquête en soi ([logique système](../installation/logique-systeme.md)). La cartographie des controverses procède de manière analogue, en un « va-et-vient entre description, analyse et collecte de données » et un ajustement récursif des observations et des descriptions d'une passe à l'autre [^ant-controverses] [^ant-venturini12].
+Une vague d'enquête (suite d'événements remontés du territoire) réajuste les observations et les descriptions issues de la vague précédente, elle alimente ainsi la narration qu'est l'enquête en soi ([logique système](../logique-systeme/logique-systeme.md)). La cartographie des controverses procède de manière analogue, en un « va-et-vient entre description, analyse et collecte de données » et un ajustement récursif des observations et des descriptions d'une passe à l'autre [^ant-controverses] [^ant-venturini12].
 
 ## Cartographie des controverses 
 

@@ -8,7 +8,7 @@ Les controverses territoriales (adaptation au changement climatique, gestion de 
 
 ## Ce que permet Narragora
 
-Narragora repose sur une **base de connaissance commune** (ontologie), couplée à la **[théorie de l'acteur-réseau](theorie-acteur-reseau.md)**[^traduction], et aux **récits**[^narrative]. Cette ontologie permet une **gestion de la connaissance par CIDOC CRM**[^crm] et une formalisation des processus de traduction qui la fabrique.
+Narragora repose sur une **base de connaissance commune** (ontologie), couplée à la **[théorie de l'acteur-réseau](socle-epistemologique/theorie-acteur-reseau.md)**[^traduction], et aux **récits**[^narrative]. Cette ontologie permet une **gestion de la connaissance par CIDOC CRM**[^crm] et une formalisation des processus de traduction qui la fabrique.
 
 Cela permet de :
 

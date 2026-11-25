@@ -12,7 +12,7 @@ L'architecture méthodologique de Narragora se déploie en trois niveaux hiérar
 |---|---|---|
 | **Collecter** | Avec quoi raconte-t-on le territoire ? | [Matériel de recherche](materiel-de-recherche.md) |
 | **Analyser** | Comment structure-t-on et étudions ces récits ? | [Moyen d'analyse](moyen-danalyse.md) |
-| **Théoriser** | Au nom de quelles sciences ? | [Socle épistémologique](socle-epistemologique.md) |
+| **Théoriser** | Au nom de quelles sciences ? | [Socle épistémologique](../socle-epistemologique/socle-epistemologique.md) |
 
 ### Synthèses des choix méthodologiques
 

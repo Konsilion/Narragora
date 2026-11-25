@@ -23,7 +23,7 @@ L'humain intervient à quatre moments clés : corriger la stratégie, relire la 
 
 ## Zotero
 
-La mémoire partagée contient les inscriptions remontées par vague, les fichiers de contexte des agents, les résultats (`individus.ttl`) et leur documentation. Un dossier par vague d'enquête. Bien ranger une inscription dans Zotero, c'est la rendre exploitable par tous les autres outils (Hindsight, Kumu). La structure de la bibliothèque vit dans [la logique système](logique-systeme.md).
+La mémoire partagée contient les inscriptions remontées par vague, les fichiers de contexte des agents, les résultats (`individus.ttl`) et leur documentation. Un dossier par vague d'enquête. Bien ranger une inscription dans Zotero, c'est la rendre exploitable par tous les autres outils (Hindsight, Kumu). La structure de la bibliothèque vit dans [la logique système](../dispositif/logique-systeme/logique-systeme.md).
 
 ## Brave Search
 

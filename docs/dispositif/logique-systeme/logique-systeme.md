@@ -45,7 +45,7 @@ Le graphe peuplé vit à deux adresses. La première est le **dépôt git partag
 
 ## Le flux d'une vague d'enquête
 
-Une vague d'enquête est un acte de **création**, dont la **narration**[^narrative-model] produit une histoire peuplable. Les trois termes (récits, narration, fabula) sont définis dans le [glossaire](../ressources/glossaire.md).
+Une vague d'enquête est un acte de **création**, dont la **narration**[^narrative-model] produit une histoire peuplable. Les trois termes (récits, narration, fabula) sont définis dans le [glossaire](../../ressources/glossaire.md).
 
 Le flux se déroule en deux boucles.
 
@@ -54,12 +54,12 @@ Le flux se déroule en deux boucles.
 1. **Requêtes web corrigées**, le prompt d'enquête amène l'agent à définir une stratégie d'enquête pour identifier les événements sur le territoire (ex. le SCoT grenoblois) qui ont traité les sujets de l'enquête. La stratégie est corrigée par l'enquêteur.
 2. **URLs automatiques**, sur la base de la stratégie, l'agent crawl et scrape le web via Crawl4ai à la recherche d'inscriptions (PDF, pages web, comptes rendus, articles, rapports, contenus média).
 3. **Fichiers Markdown automatiques**, les PDF trouvés dans les URLs sont convertis par MinerU, et les URLs sont converties en Markdown.
-4. **Entités & relations automatiques**, à partir des inscriptions identifiées, l'agent constitue une narration. Le peuplement (ce mapping vers la base de connaissance `individus.ttl`) est porté par le script `ontology_population.py` (voir [Peupler l'ontologie](../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md) et la [grille de peuplement](../tutoriel/peupler-ontologie.md)).
+4. **Entités & relations automatiques**, à partir des inscriptions identifiées, l'agent constitue une narration. Le peuplement (ce mapping vers la base de connaissance `individus.ttl`) est porté par le script `ontology_population.py` (voir [Peupler l'ontologie](../../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md) et la [grille de peuplement](../../tutoriel/peupler-ontologie.md)).
 
 ### Boucle pilotée par l'humain
 
 1. **Narration de l'enquête**, l'enquêteur relit la narration produite et la corrige.
-2. **Déclarations justificatives / Entités & relations corrigées**, chaque affirmation de la narration doit être justifiée par un fragment d'inscription et reliée à son acte de signature E13. La règle complète vit dans la skill [Peupler l'ontologie](../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md). L'enquêteur valide ou corrige les entités et relations proposées.
+2. **Déclarations justificatives / Entités & relations corrigées**, chaque affirmation de la narration doit être justifiée par un fragment d'inscription et reliée à son acte de signature E13. La règle complète vit dans la skill [Peupler l'ontologie](../../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md). L'enquêteur valide ou corrige les entités et relations proposées.
 
 3. **Export déjà vérifié vers le dépôt git**, le `.ttl` peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues), est versé dans le dépôt git partagé de Narragora, copie de référence de la base de connaissance.
 
@@ -83,6 +83,6 @@ Le flux se déroule en deux boucles.
 | Export vers le dépôt git | **Fait**, après sa propre vérification | **Valide le commit** |
 | Visualisation (Kumu) | Exporte | **Interprète, anime** |
 
-Votre poste de travail à installer est présenté dans [les prérequis](../installation/prerequis.md).
+Votre poste de travail à installer est présenté dans [les prérequis](../../installation/prerequis.md).
 
 [^narrative-model]: Modèle narratif inspiré de Bartalesi, V., Meghini, C., & Metilli, D. (2016). *Steps Towards a Formal Ontology of Narratives Based on Narratology*. CMN 2016. Narragora adapte la triade fabula/narration/plot aux besoins de l'enquête SNA (voir la présentation du [module narratif](https://cidoc-crm.org/Resources/steps-towards-a-formal-ontology-of-narratives)).

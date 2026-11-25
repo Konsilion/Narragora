@@ -1,6 +1,6 @@
 # Socle épistémologique
 
-Le montage méthodologique de collecte des récits ([matériel de recherche](materiel-de-recherche.md)) jusqu'à leur modélisation ([moyen d'analyse](moyen-danalyse.md)) s'inscrit dans un positionnement épistémologique qui est présenté dans cette partie.
+Le montage méthodologique de collecte des récits ([matériel de recherche](../cartographie-du-sociale/materiel-de-recherche.md)) jusqu'à leur modélisation ([moyen d'analyse](../cartographie-du-sociale/moyen-danalyse.md)) s'inscrit dans un positionnement épistémologique qui est présenté dans cette partie.
 
 Afin d'assurer la cohérence entre le recueil des vécus, l'analyse des négociations et leur modélisation par le réseau, Narragora s'appuie sur trois principes complémentaires : i) suivre les associations, ii) situer les savoirs et iii) articuler sans hiérarchiser.
 
@@ -39,7 +39,7 @@ La [théorie de l'acteur-réseau](theorie-acteur-reseau.md) légitime le suivi d
 
 ### Ontologies informatiques
 
-Utiliser les [ontologies informatiques](ontologies/vue-densemble.md) (CIDOC CRM et ses extensions) pour organiser l'ensemble des éléments de Narragora est un choix épistémique propre. Le manifeste pour la transdisciplinarité[^nicolescu], invite à déplacer en science la recherche en termes de « vrai ou faux », mais de « bien ou mal », selon les groupes, les intérêts et les systèmes de valeurs.
+Utiliser les [ontologies informatiques](../ontologies/vue-densemble.md) (CIDOC CRM et ses extensions) pour organiser l'ensemble des éléments de Narragora est un choix épistémique propre. Le manifeste pour la transdisciplinarité[^nicolescu], invite à déplacer en science la recherche en termes de « vrai ou faux », mais de « bien ou mal », selon les groupes, les intérêts et les systèmes de valeurs.
 
 Dans le pont ontologique de Narragora, aucune arête du graphe de connaissance n'est tacitement **vraie** ou **fausse**. Les actes d'assertion signés, traçables et critiquables, y compris ceux de Narragora (l'introspection apportée par `commits.ttl`) sont additifs et non-confrontants les uns avec les autres. Le but étant de permettre la co-habitation d'information contradictoires dans une même base de connaissance (`individus.ttl`).
 

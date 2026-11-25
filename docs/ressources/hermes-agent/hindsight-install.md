@@ -11,7 +11,7 @@ La mémoire tourne en **Docker**, sur le poste. Le fichier `docker-compose.yml` 
 | `hindsight-db` | `pgvector/pgvector:pg18` | La base de données des souvenirs (vecteurs et entités) |
 | `hindsight-app` | `ghcr.io/vectorize-io/hindsight` | Le serveur mémoire, API locale sur `127.0.0.1:8888` |
 
-Hermes pointe sur ce serveur local (mode `local_external`, API `http://localhost:8888`). La mémoire fonctionne sans autre réglage de votre part (voir la [logique système](../../installation/logique-systeme.md)).
+Hermes pointe sur ce serveur local (mode `local_external`, API `http://localhost:8888`). La mémoire fonctionne sans autre réglage de votre part (voir la [logique système](../../dispositif/logique-systeme/logique-systeme.md)).
 
 ## 2. Vérifier que la mémoire répond
 

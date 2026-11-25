@@ -36,14 +36,14 @@ Narragora à privilégier la **Social Network Analysis** comme méthode d'object
 
 ### Une SNA élargie aux non-humains
 
-Suivant le concept de [symétrie généralisée](theorie-acteur-reseau.md) (portée par l'ANT), le réseau du territoire compte des documents, des instruments et des lieux parmi ses nœuds. Ainsi, un rapport, une carte, un dispositif de mesure y ont une centralité au même titre qu'un acteur humain. On parle d'actants. C'est ce qui distingue l'analyse produite d'une analyse de réseaux sociaux centrée sur les personnes, et qui appui le choix pour utiliser la SNA. 
+Suivant le concept de [symétrie généralisée](../socle-epistemologique/theorie-acteur-reseau.md) (portée par l'ANT), le réseau du territoire compte des documents, des instruments et des lieux parmi ses nœuds. Ainsi, un rapport, une carte, un dispositif de mesure y ont une centralité au même titre qu'un acteur humain. On parle d'actants. C'est ce qui distingue l'analyse produite d'une analyse de réseaux sociaux centrée sur les personnes, et qui appui le choix pour utiliser la SNA. 
 
 > La SNA est retenue pour sa capacité à suivre les associations entre les actants, pas "uniquement" les acteurs.
 
 Deux usages de la SNA pour en déduire des `choses` :
 
-- **Situer les actants dans le réseau** : centralité de degré, d'intermédiarité (*brokerage*), position périphérique ou charnière. Chaque position raconte un rôle possible dans la controverse ([présentation](presentation.md)).
-- **Diagnostiquer la structure du réseau** : la forme du réseau est un diagnostic en soi. Par exemple, un réseau très centralisé autour d'un actant unique est fragile, alors qu'un réseau fragmenté en clusters étanches signale des communautés qui ne se parlent pas ([présentation](presentation.md)).
+- **Situer les actants dans le réseau** : centralité de degré, d'intermédiarité (*brokerage*), position périphérique ou charnière. Chaque position raconte un rôle possible dans la controverse ([présentation](../presentation.md)).
+- **Diagnostiquer la structure du réseau** : la forme du réseau est un diagnostic en soi. Par exemple, un réseau très centralisé autour d'un actant unique est fragile, alors qu'un réseau fragmenté en clusters étanches signale des communautés qui ne se parlent pas ([présentation](../presentation.md)).
 - **Identifier les arènes participatives** : Quels événements occupent une position centrale (degré d'intermédiarité) et avec une forte diversité d'acteur (degré de participation) ?
 
 ### Une SNA ancrée dans le territoire
@@ -54,9 +54,9 @@ Si pour étudier les associations entre actants l'outil d'analyse reste la SNA, 
 
 ## Moyen de coopération retenu par Narragora : le graphe de connaissances & Git
 
-Narragora a pour substrat le **graphe de connaissances**, où le formalisme des récits est porté par les [ontologies informatiques](ontologies/vue-densemble.md) qui sont assemblées par le [pont ontologique](ontologies/bridge-ontologic.md). Les données sont visualisées et manipulées dans le logiciel Kumu. Le **graphe de connaissance** est additif jamais il ne vient modifier ou supprimer les déclarations passées.
+Narragora a pour substrat le **graphe de connaissances**, où le formalisme des récits est porté par les [ontologies informatiques](../ontologies/vue-densemble.md) qui sont assemblées par le [pont ontologique](../ontologies/bridge-ontologic.md). Les données sont visualisées et manipulées dans le logiciel Kumu. Le **graphe de connaissance** est additif jamais il ne vient modifier ou supprimer les déclarations passées.
 
-La règle « aucune arête du graphe n'est tacitement vraie » (toute assertion est un acte signé) fait de l'objetivation elle-même un acte traçable et critiquable ([théorie de l'acteur-réseau](theorie-acteur-reseau.md)).
+La règle « aucune arête du graphe n'est tacitement vraie » (toute assertion est un acte signé) fait de l'objetivation elle-même un acte traçable et critiquable ([théorie de l'acteur-réseau](../socle-epistemologique/theorie-acteur-reseau.md)).
 
 Dans la suite de la documentation il est présenté plus en détail l'ensembles des informations relatives à la [logique logicielle](/installation/logique-systeme/).
 
@@ -65,7 +65,7 @@ Dans la suite de la documentation il est présenté plus en détail l'ensembles 
 
 ---
 
-> L'analyse légitime ainsi le materiaux de recherche par son association à un [socle épistémologique](socle-epistemologique.md).
+> L'analyse légitime ainsi le materiaux de recherche par son association à un [socle épistémologique](../socle-epistemologique/socle-epistemologique.md).
 
 
 

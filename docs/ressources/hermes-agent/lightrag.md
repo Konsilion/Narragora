@@ -34,4 +34,4 @@ Les fichiers à indexer ne se déposent pas dans LightRAG. Ils se déposent dans
 
 La synchronisation entre Zotero et une instance est un acte **à la demande**. On demande au profil de synchroniser son corpus avec son instance. L'agent compare le dossier Zotero et le contenu de l'instance, ingère les nouveaux fichiers, retire ceux qui ont été retirés, et rend compte. Aucune synchronisation automatique. Le corpus ingéré ne change que sur commande.
 
-La place de LightRAG dans l'architecture complète de Narragora : la [logique système](../../installation/logique-systeme.md).
+La place de LightRAG dans l'architecture complète de Narragora : la [logique système](../../dispositif/logique-systeme/logique-systeme.md).
