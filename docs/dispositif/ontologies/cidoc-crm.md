@@ -57,6 +57,8 @@ Les propriétés L spécialisent les P : L11 *had output* ⊑ P94 (ce que le pro
 
 Pour Narragora, CRMdig donne la traçabilité numérique complète. Le fichier importé, le logiciel qui l'a traité, la dérivation qui a produit une carte ou une visualisation, l'annotation posée par l'enquêteur sont des événements et des objets du graphe, soumis au même régime que le reste (signés, sourcés, critiquables). Le numérique de Narragora est dans le graphe, pas à côté.
 
+
+
 [^onto-crm]: Crofts, N., Doerr, M., Gill, T., Stead, S., & Stiff, M. (eds.) (2023). *Definition of the CIDOC Conceptual Reference Model*. CIDOC CRM Special Interest Group, ISO 21127:2023. [cidoc-crm.org](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html)
 
 [^onto-crmsci]: *CRMsci: Scientific Observation Model*. Extension du CIDOC CRM, version 3.2 (mai 2026). [cidoc-crm.org/crmsci](https://cidoc-crm.org/extensions/crmsci/html/CRMsci_v3.2.html)

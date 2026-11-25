@@ -40,59 +40,53 @@ Une vague d'enquête (suite d'événements remontés du territoire) réajuste le
 
 ### Décrire plutôt qu'expliquer
 
-La sociologie dispose d'un schème explicatif en rapportant les situations observées à des causes sociales (l'intérêt, le pouvoir, la structure, la culture) qu'elle regroupe sous la notion de « social ».
-
-L'ANT rejette cette idée du "social"[^ant-traduction], selon laquelle « le social » ne constitue pas une substance susceptible de rendre raison des comportements. Il désigne, à titre provisoire, les associations entre actants, décrites par le travail d'enquête. Il en découle une exigence méthodologique. Plutôt que d'expliquer une controverse par ce que l'on croit déjà savoir (les positions des « camps », les « intérêts » des acteurs), l'enquêteur suit les actants et consigne ce qu'ils font à mesure que se nouent leurs associations[^ant-controverses][^ant-venturini].
+La sociologie dispose d'un schème explicatif en rapportant les situations observées à des causes sociales (l'intérêt, le pouvoir, la structure, la culture) qu'elle regroupe sous la notion de « social ». L'ANT rejette cette idée du "social"[^ant-traduction]. Plutôt que d'expliquer une controverse par ce que l'on croit déjà savoir (les positions des « camps », les « intérêts » des acteurs), l'enquêteur suit les actants et consigne son enquête à mesure que se nouent leurs associations[^ant-controverses][^ant-venturini].
 
 Une controverse territoriale (la gestion de l'eau, un document d'urbanisme, un projet d'aménagement) se lit alors comme le **déploiement d'un réseau**, une succession de mesures, d'inscriptions et d'alliances qu'il s'agit de retracer sans présupposer lesquelles tiendront.
 
-### Déclarer : un acte sourcé et signé
+### Inscrire les enquêtes
 
-Décrire ne suffit pas, encore faut-il que ce qui est consigné le soit de manière traçable. Le pont entre l'ANT et le CIDOC CRM articule deux nœuds complémentaires : la classe **E13 Attribute Assignment** et la **Proposition** du module narratif. La Proposition porte la charge sémantique de l'assertion (ce qui est affirmé, par *propSubject*/*propPredicate*/*propObject*, et son ancrage dans un fragment d'inscription par *hasReference*). L'acte E13 en porte la **signature** : *P14 carried out by* (qui asserte : l'enquêteur ou l'agent IA) et *P4 has time-span* (quand : la vague d'enquête). Il n'existe pas de triplet sémantique « nu ». Toute arête est portée par un acte signé, l'acte E13 ayant pour sujet la proposition qu'il asserte (E13 ⊑ E7 ⊑ E5 satisfait la range de *propSubject*).
+Décrire ne suffit pas, encore faut-il que ce qui est consigné le soit de manière traçable et donc criticable. Le pont entre l'ANT et le CIDOC CRM articule deux nœuds complémentaires : la classe **E13 Attribute Assignment** et la **Proposition** du module narratif. 
 
-Plusieurs E13 peuvent aboutir à des valeurs contradictoires. Le modèle est conçu pour la controverse. Le graphe ne stocke ainsi jamais du vrai ou du faux, mais des **actes d'assertion**. Dans la sociologie de la traduction, un même énoncé devient davantage un fait ou davantage une fiction selon le rapport des forces entre ceux qui le reprennent[^ant-traduction]. L'ontologie en fait un acte signé et daté.
+- La **Proposition** porte la charge sémantique de l'assertion : ce qui est affirmé, par *propSubject*/*propPredicate*/*propObject*, et son ancrage dans un fragment d'inscription par *hasReference*.
+- L'acte E13 porte la **signature** de la proposition : *P14 carried out by* (qui asserte ?) et *P4 has time-span* (quand ?). Toute arête est portée par un acte signé, l'acte E13 ayant pour sujet la proposition qu'il asserte (E13 ⊑ E7 ⊑ E5 satisfait la range de *propSubject*). L'acte E13 correspond dans Narragora aux actions git switch, commit, merge ou encore fork. 
+
+Plusieurs E13 peuvent aboutir à des valeurs contradictoires mais par la **Proposition** (relation réifiée), le graphe stocke des **actes** déclaratifs mais n'assure pas leur cohérence sémantique.
 
 ??? info "Neutralité des mainteneurs"
 
-    La *scope note* de E13 précise que l'équipe qui maintient la base « is in general neutral to the validity of the respective assertion, but registers someone else's opinion and how it came about » : neutre quant à la validité de l'assertion, elle enregistre l'opinion et la manière dont elle est advenue.
+    La *scope note* de E13 précise que l'équipe qui maintient la base « is in general neutral to the validity of the respective assertion, but registers someone else's opinion and how it came about » : neutre quant à la validité de l'assertion, elle enregistre l'opinion et la manière dont elle est advenue. Dans Narragora la maintenance du dispositif se gère par les règles usuelles de coopération autour du logiciel Git. 
 
-Ce régime vaut pour **toutes** les saisies. Les assertions de l'agent IA (requêtes, entités, relations proposées) comme celles de l'équipe de maintenance et d'enquête (corrections, validations, choix de modélisation, saisies et corrections manuelles dans Kumu) sont des nœuds E13 signés. Le CIDOC CRM laisse par défaut les saisies de l'équipe de maintenance non signées. Les réifier une à une ouvrirait une régression à l'infini. Le modèle applique le principe inverse, selon lequel toute saisie est un acte signé, et la régression est bornée non par l'axiomatique mais par la pratique, car la profondeur du graphe révèle celle de la controverse. Trois conséquences en découlent :
+Ce régime vaut pour **toutes** les saisies. Les assertions de l'agent IA (requêtes, entités, relations proposées) comme celles de l'équipe de maintenance et d'enquête (corrections, validations, choix de modélisation, saisies et corrections manuelles dans Kumu) sont des nœuds E13 signés. Le CIDOC CRM laisse par défaut les saisies de l'équipe de maintenance non signées car selon eux les réifier une à une ouvrirait une régression à l'infini. Narragora applique le principe inverse, selon lequel toute saisie est un acte signé, et la régression est bornée non par l'axiomatique mais par la pratique car la profondeur du graphe révèle celle de la controverse. Dans Narragora un enquête est un repertoire Git et il est possible d'y associer des sous-enquêtes (branche), des enquêtes dérivées (fork). L'enquête mère porte les inscriptions de ses sous-enquêtes (vague) par le fichier `individus.ttl`.
 
-1. **Toute saisie est critiquable, y compris celle des concepteurs.** Une correction apportée par l'enquêteur peut être contestée par une assertion ultérieure. La base permet de critiquer le laboratoire aussi bien que le territoire.
-2. **L'humain reste dans la boucle, sans exception.** Les agents IA proposent. L'enquêteur corrige et valide, y compris en manipulant directement le graphe dans Kumu. La vérification de cohérence est portée par l'agent seul. L'humain corrige dans Kumu, sur le signalement des triplets fautifs. Cette validation est elle-même un acte signé, donc, à son tour, critiquable ([logique système](../installation/logique-systeme.md)).
-3. **Aucun énonciateur n'est privilégié.** Le graphe ne garantit aucune connaissance. Il garantit que chaque étape de la construction de la connaissance reste traçable et discutable.
+- **Toute saisie est critiquable, y compris celle des concepteurs** : une correction apportée par l'enquêteur peut être contestée par une assertion ultérieure. La base permet de critiquer le laboratoire aussi bien que le territoire.
+- **Aucun énonciateur n'est privilégié** : le graphe ne garantit aucune connaissance, il assure que chaque étape de la construction de la connaissance reste traçable et discutable.
 
-Deux familles d'assertions échappent à ce régime. L'exception est explicite :
+### Identification des *"matters of concern"*
 
-!!! info "Deux exceptions explicites"
+Ce régime de saisie des assertions donne à la controverse une traduction formelle, les "matters of concern". 
 
-    Les relations spatiales (de GeoSPARQL : *sfContains*, *sfWithin*, *sfOverlaps*) et les dates de registre officiel restent des triplets directs, non réifiées en E13. Ce choix est explicite. La réification de ces relations romprait leur transitivité, dont dépendent les requêtes spatiales. Ce sont en outre des faits de registre (administratifs, géographiques) et non des découvertes d'enquête.
+Un énoncé qui circule dans le réseau sans rencontrer de résistance se comporte, en pratique, comme un fait établi (*matter of fact*). C'est un énoncé repris sans qualification, utilisable sans contestation comme prémisse d'un raisonnement. Dès qu'un autre actant pointe vers lui en le contestant, l'énoncé devient une chose négociée (*matter of concern*)[^ant-latour2004]. Le passage est progressif et réversible. Un fait stabilisé peut redevenir un objet de discussion lorsqu'une controverse éclate[^ant-latour2004]. 
 
-## Controverses : matters of concern
+Dans le graphe, la transition est observable par le fait qu'une assertion traverse le réseau comme *matter of fact* tant qu'elle ne rencontre pas de résistance, mais elle devient *matter of concern* dès qu'un E13 signé pointe vers elle. La distinction n'est pas un jugement que porte l'enquêteur, c'est une propriété du réseau, observable en suivant les associations.
 
-Ce régime de saisie donne à la controverse une traduction formelle. Un énoncé qui circule dans le réseau sans rencontrer de résistance se comporte, en pratique, comme un fait établi (*matter of fact*). C'est un énoncé repris sans qualification, utilisable sans contestation comme prémisse d'un raisonnement. Dès qu'un autre actant pointe vers lui en le contestant, l'énoncé devient une chose négociée (*matter of concern*)[^ant-latour2004]. Le passage est progressif et réversible. Un fait stabilisé peut redevenir un objet de discussion lorsqu'une controverse éclate[^ant-latour2004]. Dans le graphe, la transition est observable. Une assertion traverse le réseau comme *matter of fact* tant qu'elle ne rencontre pas de résistance. Elle devient *matter of concern* dès qu'un E13 signé pointe vers elle. La distinction n'est pas un jugement que porte l'enquêteur. C'est une propriété du réseau, observable en suivant les associations.
+D'où la règle de saisie, selon laquelle une assertion est réputée débattue dès lors qu'une autre assertion porte sur elle ou son environnement dans le réseau.
 
-D'où la règle de saisie, selon laquelle une assertion est réputée débattue dès lors qu'une autre assertion porte sur elle, ou sur des objets similaires en des positions différentes.
-
-!!! info "Pourquoi le graphe ne tranche jamais"
+!!! danger "Pourquoi le graphe ne doit par trancher"
 
     Trancher entre deux assertions contradictoires reviendrait à substituer l'avis de l'équipe au débat territorial. Le graphe conserve donc la controverse. Une contradiction entre deux assertions n'est pas une erreur de saisie, c'est l'observable même de l'enquête.
 
-## Du diagnostic au network weaving
+## Network weaving
 
-La posture descriptive n'autorise pas une enquête contemplative. Dans Narragora, elle détermine l'action. Décrire le réseau (ses centralités, ses clusters, ses points de passage obligés) fournit des points d'entrée concrets pour agir sur lui : connecter des acteurs ou des clusters qui gagneraient à collaborer, faire circuler des inscriptions entre des mondes qui s'ignorent, resserrer les liens entre des sous-groupes mal connectés. C'est le **network weaving**, présenté avec le diagnostic dans la [présentation de Narragora](presentation.md)[^ant-bixler].
+La posture descriptive n'autorise pas une enquête contemplative, mais détermine directement l'action au sein de Narragora. Décrire le réseau (ses centralités, ses clusters, ses points de passage obligés) fournit des points d'entrée concrets pour connecter des acteurs, faire circuler des inscriptions entre des mondes qui s'ignorent ou resserrer les liens entre des sous-groupes. 
 
-Deux conséquences découlent directement de l'ANT :
+Cette démarche relève du network weaving qui fournit une méthodologie prescriptive pour catalyser les coopérations. La Théorie de l'Acteur-Réseau (ANT) apporte un cadre de réflexivité sociotechnique en invitant à décentrer le regard des seules interactions humaines pour interroger l'agentivité des médiations non-humaines qui orientent et stabilisent le réseau.
 
-- **On tisse avec des non-humains autant qu'avec des humains.** Faire circuler une inscription entre deux clusters (transmettre un rapport, introduire une carte dans un débat) est une intervention réticulaire. Les objets qui circulent entre des mondes sociaux hétérogènes y forment des ponts partiels et provisoires[^ant-objets].
-- **L'intervention entre à son tour dans le graphe.** Ateliers, mises en relation, événements de co-production organisés par Narragora sont des événements, saisis en assertions signées. Le dispositif s'analyse et se critique comme n'importe quel autre actant du réseau. Aucune observation ne peut échapper à son origine[^ant-venturini]. C'est la symétrie généralisée, appliquée à Narragora lui-même.
-
+L'intervention entre à son tour dans le graphe et les ateliers, mises en relation et événements de co-production organisés dans le cadre de Narragora sont saisis en assertions signées afin d'analyser et de critiquer le dispositif comme n'importe quel autre actant du réseau. Aucune observation ne pouvant échapper à son origine[^ant-venturini], le principe de symétrie généralisée s'applique ainsi à Narragora lui-même.
 
 | **Tout est sourcé** | **Tout est subjectif** | **Tout est criticable** |
 |---|---|---|
-| Aucune proposition ne figure dans la base sans renvoyer à un commit. | Tout énoncé procède d'un point de vue, il est proféré dans un ordre choisi et mobilise des événements. | Le graphe enregistre des actes d'assertion, jamais du vrai ou du faux. |
-
-
+| Aucune proposition ne figure dans la base sans renvoyer à un acte d'assertion. | Tout énoncé procède d'un point de vue, il est proféré dans un ordre choisi et mobilise des événements. | Le graphe enregistre des actes d'assertion, jamais du vrai ou du faux. |
 
 [^ant-traduction]: Callon, M., Akrich, M. et Latour, B. (2006). *Sociologie de la traduction. Textes fondateurs*. Paris : Presses des Mines.
 
@@ -106,7 +100,7 @@ Deux conséquences découlent directement de l'ANT :
 
 [^ant-bartalesi]: Bartalesi, V., Lenzi, E. et De Martino, C. (2024). « Using large language models to create narrative events ». *PeerJ Computer Science*, 10, e2242.
 
-[^triade narrative]: *Fabula*, suite chronologique des événements ; *Narrative*, la mise en récit, « ce qui est raconté » ; *Narration*, le fait de raconter en mobilisant des récits, une activité de création qui, portée par un support physique, s'inscrit à son tour dans l'ontologie comme récit pour les narrations ultérieures.
+[^triade narrative]: **Fabula**, suite chronologique des événements | **Narrative**, la mise en récit, « ce qui est raconté » | **Narration**, le fait de raconter en mobilisant des récits, une activité de création qui, portée par un support physique, s'inscrit à son tour dans l'ontologie comme récit pour les narrations ultérieures.
 
 [^ant-bixler]: Bixler, R. P., Atshan, S., Banner, J. L., Tremaine, D. et Mace, R. E. (2019). « Assessing integrated sustainability research: use of social network analysis to evaluate scientific integration and transdisciplinarity in research networks ». *Current Opinion in Environmental Sustainability*, 39, p. 103-113.
 

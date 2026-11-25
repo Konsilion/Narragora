@@ -68,19 +68,18 @@ markdown_extensions:
 nav:
   - Accueil: index.md
   - Présentation:
-      - Introduction: dispositif/presentation.md
+      - Narragora: dispositif/presentation.md
       - Cartographie du sociale:
           - Introduction: dispositif/cartographie-du-sociale.md
           - Matériel de recherche: dispositif/materiel-de-recherche.md
-          - Analyse & Expertise: dispositif/moyen-danalyse.md
-          - Socle épistémologique:
-              - Introduction: dispositif/socle-epistemologique.md
-              - Théorie de l'acteur-réseau: dispositif/theorie-acteur-reseau.md
-              - Ontologies informatiques:
-                  - Vue d'ensemble: dispositif/ontologies/vue-densemble.md
-                  - CIDOC CRM & Extensions: dispositif/ontologies/cidoc-crm.md
-                  - NOnt - Narrative: dispositif/ontologies/nont-narrative.md
-                  - Pont ontologique: dispositif/ontologies/bridge-ontologic.md
+          - Moyen d'analyse: dispositif/moyen-danalyse.md
+      - Socle épistémologique:
+          - Introduction: dispositif/socle-epistemologique.md
+          - Théorie de l'acteur-réseau: dispositif/theorie-acteur-reseau.md
+          - Ontologies informatiques:
+              - Pont ontologique: dispositif/ontologies/bridge-ontologic.md
+              - CIDOC CRM & Extensions: dispositif/ontologies/cidoc-crm.md
+              - NOnt - Narrative: dispositif/ontologies/nont-narrative.md
       - Logique logicielle: installation/logique-systeme.md
   - Installation:
       - Prérequis: installation/prerequis.md
