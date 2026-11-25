@@ -9,7 +9,7 @@ Narragora s'organise en **quatre zones**, à savoir le cœur du système (Hermes
 ## Vue d'ensemble
 
 <figure markdown>
-  ![Configuration logicielle de Narragora](../assets/Configuration_logicielle.gif){ loading=lazy }
+  ![Configuration logicielle de Narragora](../../assets/gifs/Configuration_logicielle.gif){ loading=lazy }
   <figcaption>Configuration logicielle de Narragora (Social Network Analysis), montrant les quatre zones du dispositif et les flux, pilotés par l'agent IA ou par l'humain (human in the loop).</figcaption>
 </figure>
 
@@ -23,12 +23,12 @@ L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **p
 
 | Service | Rôle |
 |---|---|
-| **Zotero** | La bibliothèque partagée : prompts de base, inscriptions remontées par vague, dossiers de contexte des agents, résultats (`individus.ttl`) et leur documentation |
+| **Zotero** | L'export des objets informationnels (E73) : la bibliothèque (partagée ou non) télécharge depuis les dépôts Git des enquêtes l'ensemble des E73 de `individus.ttl` |
 | **Hindsight** | La mémoire long terme de l'agent (zai-glm-5-2 + mistral-embed) : actualisation du contexte entre les sessions |
 | **LightRAG** | La gestion de la connaissance documentaire : une instance par corpus (documentation, enquêtes), alimentée depuis les dossiers « Corpus LightRAG » de Zotero |
 | **Crawl4ai** | Le crawling et le scraping du web (pages, PDF, contenus média) : l'agent l'installe à la demande dans un conteneur Docker sur le poste |
 | **ontology_population.py** | Le script de peuplement (zai-glm-5-3-flash, multimodal) : transforme les narrations en entités et relations |
-| **Ontologies CIDOC CRM** | Le formalisme : `ontologie.ttl`, le pont qui importe le CIDOC CRM, ses extensions et le module narratif, et garantit la cohérence du graphe |
+| **Ontologies CIDOC CRM** | Le formalisme : `narragora-ontologie.ttl`, le pont qui importe le CIDOC CRM, ses extensions, le module narratif, le module Git du protocole d'enquête, et garantit la cohérence du graphe |
 
 ### 3. Les services informatiques externes
 
@@ -41,7 +41,7 @@ L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **p
 
 ### 4. La base de connaissance
 
-Le graphe peuplé vit à deux adresses. La première est le **dépôt git partagé**, copie de référence du `individus.ttl` peuplé et de sa documentation (les récits `Narrative` qui justifient les assertions), source de vérité de Narragora versée après la vérification de l'agent. La seconde est le graphe dans **Kumu**, surface de visualisation et de manipulation où l'humain saisit et corrige les entités et relations.
+La base de connaissance vit dans les **dépôts Git**. Le dépôt officiel de Narragora en est le point de convergence, chaque enquête vit dans son propre dépôt, un fork du dépôt officiel. Chacun porte le pont et ses imports locaux, la documentation (`docs/`), l'ABox d'introspection `commits.ttl` et un `README.md`. Le graphe peuplé y vit dans `individus.ttl`, avec les récits `Narrative` qui justifient les assertions, source de vérité de Narragora versée après la vérification de l'agent. Le protocole d'enquête suit la grammaire Git, une saisie est un commit, une vague une branche, un territoire-thématique un fork, formalisée par le module Git du pont (voir le [pont ontologique](../../dispositif/ontologies/bridge-ontologic.md)).
 
 ## Le flux d'une vague d'enquête
 
@@ -61,11 +61,11 @@ Le flux se déroule en deux boucles.
 1. **Narration de l'enquête**, l'enquêteur relit la narration produite et la corrige.
 2. **Déclarations justificatives / Entités & relations corrigées**, chaque affirmation de la narration doit être justifiée par un fragment d'inscription et reliée à son acte de signature E13. La règle complète vit dans la skill [Peupler l'ontologie](../../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md). L'enquêteur valide ou corrige les entités et relations proposées.
 
-3. **Export déjà vérifié vers le dépôt git**, le `.ttl` peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues), est versé dans le dépôt git partagé de Narragora, copie de référence de la base de connaissance.
+3. **Export déjà vérifié vers le dépôt Git**, le `.ttl` peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues), est versé dans le dépôt Git de l'enquête, un fork du dépôt officiel de Narragora, où chaque saisie est un commit.
 
 !!! note "Rôle de Zotero dans le flux"
 
-    Zotero est le pivot, dans lequel les inscriptions remontées par vague sont stockées (un dossier par vague `<Evenement>`, avec les fichiers de contexte des agents (KVcache, Entry, Output)). Ces fichiers aboutissent au `individus.ttl` `<Resultat>`, accompagné de sa documentation `<Collection>` qui présente les récits justifiant les assertions. Zotero conserve l'archive du résultat. La copie de référence vit dans le dépôt git partagé. Zotero alimente aussi directement **Kumu** pour la visualisation du graphe, et **Hindsight** pour l'actualisation du contexte de l'agent.
+    Tout le reste du flux se passe au niveau des dépôts Git. Zotero n'intervient que pour télécharger, depuis les dépôts Git des enquêtes, l'ensemble des objets informationnels (E73) de `individus.ttl`. Cet export alimente **Kumu** (entités et relations, justification des modifications), les collections « Corpus LightRAG » et l'actualisation du contexte de l'agent.
 
 ---
 
@@ -80,7 +80,7 @@ Le flux se déroule en deux boucles.
 | Entités & relations | Propose | **Valide**, ou saisit directement dans **Kumu** |
 | Peuplement (`individus.ttl`) | Fait (`ontology_population.py`) | **Valide (entités & relations)**, ou saisit via **Kumu** |
 | Cohérence (surveillance de l'ontologie) | **Vérifie seul**, signale les triplets fautifs | **Corrige dans Kumu** (l'agent revalide l'export) |
-| Export vers le dépôt git | **Fait**, après sa propre vérification | **Valide le commit** |
+| Export vers le dépôt Git | **Fait**, après sa propre vérification | **Valide le commit** |
 | Visualisation (Kumu) | Exporte | **Interprète, anime** |
 
 Votre poste de travail à installer est présenté dans [les prérequis](../../installation/prerequis.md).
