@@ -54,7 +54,7 @@ Si pour étudier les associations entre actants l'outil d'analyse reste la SNA, 
 
 ## Moyen de coopération retenu par Narragora : le graphe de connaissances & Git
 
-Narragora a pour substrat le **graphe de connaissances**, où le formalisme des récits est porté par les [ontologies informatiques](../ontologies/vue-densemble.md) qui sont assemblées par le [pont ontologique](../ontologies/bridge-ontologic.md). Les données sont visualisées et manipulées dans le logiciel Kumu. Le **graphe de connaissance** est additif jamais il ne vient modifier ou supprimer les déclarations passées.
+Narragora a pour substrat le **graphe de connaissances**, où le formalisme des récits est porté par les [ontologies informatiques](../ontologies/bridge-ontologic.md#une-ontologie-cest-quoi) qui sont assemblées par le [pont ontologique](../ontologies/bridge-ontologic.md). Les données sont visualisées et manipulées dans le logiciel Kumu. Le **graphe de connaissance** est additif jamais il ne vient modifier ou supprimer les déclarations passées.
 
 La règle « aucune arête du graphe n'est tacitement vraie » (toute assertion est un acte signé) fait de l'objetivation elle-même un acte traçable et critiquable ([théorie de l'acteur-réseau](../socle-epistemologique/theorie-acteur-reseau.md)).
 

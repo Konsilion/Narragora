@@ -2,7 +2,7 @@
 
 Narragora construit une **base de connaissance commune**, un graphe où chaque affirmation est sourcée, située dans un récit et critiquable. Pour qu'un tel graphe s'écrive et se lise de la même façon par tous (participants, agents IA, outils tiers), ni le vocabulaire ni les règles du jeu ne peuvent être laissés à l'appréciation de chacun. C'est ce que fixent les **ontologies formelles**.
 
-Cette série de pages décrit le socle de Narragora : ce qu'est une ontologie formelle, le CIDOC CRM et ses extensions ([CRMsci, CRMinf, CRMgeo, CRMdig](cidoc-crm.md)), le [module narratif](nont-narrative.md) NOnt, les [standards externes](autres-ontologies.md) (OWL-Time, GeoSPARQL, WGS84), et le [pont](bridge-ontologic.md) qui les assemble. Narragora n'invente pas son format. Il importe des modèles publiés, dans leurs versions officielles épinglées, et les relie sans ajouter d'axiome d'intégration maison.
+Cette série de pages décrit le socle de Narragora : ce qu'est une ontologie formelle, le CIDOC CRM et ses extensions ([CRMsci, CRMinf, CRMgeo, CRMdig](cidoc-crm.md)), le [module narratif](nont-narrative.md) NOnt, les [standards externes](#une-ontologie-cest-quoi) (OWL-Time, GeoSPARQL, WGS84), et le pont qui les assemble. Narragora n'invente pas son format. Il importe des modèles publiés, dans leurs versions officielles épinglées, et les relie sans ajouter d'axiome d'intégration maison.
 
 ## Une ontologie, c'est quoi ?
 

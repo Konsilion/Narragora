@@ -54,7 +54,7 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Inscription.** Une trace écrite ou matérielle par laquelle une position, un cadrage ou un compromis est fixé et circule (article, rapport, loi, courriel, carte, enregistrement). Elle matérialise un moment de la controverse et sert de preuve aux assertions (principe « tout est sourcé », chaque proposition du graphe renvoyant à un fragment d'inscription, c'est-à-dire à un passage précisément localisé du média qui la porte). Dans le graphe, une inscription est une entité à part entière du monde modélisé, selon la symétrie généralisée. C'est le fragment qui relie chaque proposition à sa source matérielle, et le genre de l'inscription (article, carte, entretien...) relève du thésaurus de l'enquête ([peupler l'ontologie](../tutoriel/peupler-ontologie.md)).
 
-- **IRI (*Internationalized Resource Identifier*).** L'adresse unique identifiant chaque élément du modèle, comme une URL identifie une page web. C'est ce qui rend le modèle **interopérable**. Deux personnes, deux bases, deux outils qui citent le même IRI parlent rigoureusement de la même chose, aujourd'hui comme dans dix ans ([vue d'ensemble](../dispositif/ontologies/vue-densemble.md)).
+- **IRI (*Internationalized Resource Identifier*).** L'adresse unique identifiant chaque élément du modèle, comme une URL identifie une page web. C'est ce qui rend le modèle **interopérable**. Deux personnes, deux bases, deux outils qui citent le même IRI parlent rigoureusement de la même chose, aujourd'hui comme dans dix ans ([vue d'ensemble](../dispositif/ontologies/bridge-ontologic.md#une-ontologie-cest-quoi)).
 
 ## N
 
@@ -66,7 +66,7 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 ## O
 
-- **Ontologie formelle.** Un modèle conceptuel **partagé** d'un domaine de connaissance, qui tient en trois ingrédients, des **classes** nommant les types de choses du domaine, des **propriétés** typant les relations entre ces choses, et des **axiomes**, c'est-à-dire les contraintes que la machine peut vérifier ou dériver. Décrit dans un langage normalisé, le modèle devient requêtable en SPARQL et vérifiable par un raisonneur ([vue d'ensemble](../dispositif/ontologies/vue-densemble.md)).
+- **Ontologie formelle.** Un modèle conceptuel **partagé** d'un domaine de connaissance, qui tient en trois ingrédients, des **classes** nommant les types de choses du domaine, des **propriétés** typant les relations entre ces choses, et des **axiomes**, c'est-à-dire les contraintes que la machine peut vérifier ou dériver. Décrit dans un langage normalisé, le modèle devient requêtable en SPARQL et vérifiable par un raisonneur ([vue d'ensemble](../dispositif/ontologies/bridge-ontologic.md#une-ontologie-cest-quoi)).
 
 ## P
 
@@ -74,7 +74,7 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Point de passage obligé.** Actant par lequel le réseau doit passer pour que la controverse se poursuive (étude d'impact, document d'urbanisme, réunion publique, personne ressource, instrument). La notion vient de la sociologie de la traduction[^ant-traduction]. Un point de passage est un avantage (qui le contrôle oriente la suite du débat) et une vulnérabilité. Un réseau trop centralisé sur lui s'effondre s'il se dérobe (voir le [diagnostic de structure](../dispositif/presentation.md)). La centralité d'intermédiarité (*brokerage*) de l'analyse de réseaux en repère les candidats.
 
-- **Pont (ontologique).** Le fichier `ontologie.ttl`, qui importe l'ensemble des modèles (CIDOC CRM, ses extensions, le module narratif), épingle chaque version et récapitule les liens d'ancrage déjà déclarés par les spécifications, sans ajouter d'axiome d'intégration maison. Les enquêtes, les analyses et les espaces de dialogue coexistent par son biais ([vue d'ensemble](../dispositif/ontologies/vue-densemble.md), [pont ontologique](../dispositif/ontologies/bridge-ontologic.md)).
+- **Pont (ontologique).** Le fichier `ontologie.ttl`, qui importe l'ensemble des modèles (CIDOC CRM, ses extensions, le module narratif), épingle chaque version et récapitule les liens d'ancrage déjà déclarés par les spécifications, sans ajouter d'axiome d'intégration maison. Les enquêtes, les analyses et les espaces de dialogue coexistent par son biais ([vue d'ensemble](../dispositif/ontologies/bridge-ontologic.md#une-ontologie-cest-quoi), [pont ontologique](../dispositif/ontologies/bridge-ontologic.md)).
 
 - **Proposition.** Chaque affirmation du récit devient un nœud du graphe, articulé en trois propriétés : `propSubject` (range Event : l'événement dont il est question, un choix délibéré des auteurs de la NOnt), `propPredicate` (la propriété du modèle qui est affirmée) et `propObject` (ce qui est affirmé). « La réunion publique du 12 mars a eu pour participant l'association R » s'enregistre ainsi comme une proposition, non comme un fait. Le graphe note qu'un énoncé est fait à propos d'un événement, et où le vérifier, il ne l'affirme pas comme vrai ([module narratif](../dispositif/ontologies/nont-narrative.md)).
 

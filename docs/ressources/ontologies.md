@@ -110,7 +110,7 @@ Cette page regroupe les **ontologies et standards** mobilisés par Narragora : l
 
 !!! note "Pour aller plus loin"
 
-    [Ontologies informatiques](../dispositif/ontologies/vue-densemble.md) : rôle de chaque ontologie dans Narragora et les requêtes qui les traversent.
+    [Ontologies informatiques](../dispositif/ontologies/bridge-ontologic.md#une-ontologie-cest-quoi) : rôle de chaque ontologie dans Narragora et les requêtes qui les traversent.
 
 [^ref-nont]: Bartalesi, V., Meghini, C., & Metilli, D. (2016). *Steps Towards a Formal Ontology of Narratives Based on Narratology*. OASIcs, 7th Workshop on Computational Models of Narrative (CMN 2016). [DOI: 10.4230/OASIcs.CMN.2016.4](https://doi.org/10.4230/OASIcs.CMN.2016.4)
 

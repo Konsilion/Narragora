@@ -39,7 +39,7 @@ La [théorie de l'acteur-réseau](theorie-acteur-reseau.md) légitime le suivi d
 
 ### Ontologies informatiques
 
-Utiliser les [ontologies informatiques](../ontologies/vue-densemble.md) (CIDOC CRM et ses extensions) pour organiser l'ensemble des éléments de Narragora est un choix épistémique propre. Le manifeste pour la transdisciplinarité[^nicolescu], invite à déplacer en science la recherche en termes de « vrai ou faux », mais de « bien ou mal », selon les groupes, les intérêts et les systèmes de valeurs.
+Utiliser les [ontologies informatiques](../ontologies/bridge-ontologic.md#une-ontologie-cest-quoi) (CIDOC CRM et ses extensions) pour organiser l'ensemble des éléments de Narragora est un choix épistémique propre. Le manifeste pour la transdisciplinarité[^nicolescu], invite à déplacer en science la recherche en termes de « vrai ou faux », mais de « bien ou mal », selon les groupes, les intérêts et les systèmes de valeurs.
 
 Dans le pont ontologique de Narragora, aucune arête du graphe de connaissance n'est tacitement **vraie** ou **fausse**. Les actes d'assertion signés, traçables et critiquables, y compris ceux de Narragora (l'introspection apportée par `commits.ttl`) sont additifs et non-confrontants les uns avec les autres. Le but étant de permettre la co-habitation d'information contradictoires dans une même base de connaissance (`individus.ttl`).
 
