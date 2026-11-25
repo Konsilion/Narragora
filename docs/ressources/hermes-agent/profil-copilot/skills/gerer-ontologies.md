@@ -4,7 +4,7 @@ title: Gérer les ontologies
 
 # Gérer les ontologies
 
-Deuxième skill du profil Copilot : elle porte le travail sur les ontologies de Narragora (CIDOC CRM et ses extensions, module narratif, pont ontologique) dans l'éditeur Protégé et les fichiers réels.
+Deuxième skill du profil Copilot, elle porte le travail sur les ontologies de Narragora (CIDOC CRM et ses extensions, module narratif, pont ontologique) dans l'éditeur Protégé et les fichiers réels.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Hermes Agent</span>
@@ -12,9 +12,9 @@ Deuxième skill du profil Copilot : elle porte le travail sur les ontologies de 
 
 ## Ce que fait l'agent
 
-1. Il répond aux questions de modélisation : un point Protégé/OWL s'explique de façon concrète, le concept d'abord, puis un exemple tiré des ontologies de Narragora, avec les numéros de ligne des fichiers.
-2. Il vérifie toujours contre les **fichiers réels** : chaque classe, propriété ou axiome cité est lu dans le fichier actif, jamais restitué de mémoire ; une trace d'un modèle retiré n'apparaît pas.
-3. Pour un changement demandé, il identifie les fichiers concernés, propose la modification, puis la vérifie : la cohérence de l'ontologie se contrôle par raisonneur après tout changement, jamais à l'œil.
+1. Il répond aux questions de modélisation. Un point Protégé/OWL s'explique de façon concrète, le concept d'abord, puis un exemple tiré des ontologies de Narragora, avec les numéros de ligne des fichiers.
+2. Il vérifie toujours contre les **fichiers réels**. Chaque classe, propriété ou axiome cité est lu dans le fichier actif, jamais restitué de mémoire. Une trace d'un modèle retiré n'apparaît pas.
+3. Pour un changement demandé, il identifie les fichiers concernés, propose la modification, puis la vérifie. La cohérence de l'ontologie se contrôle par raisonneur après tout changement, jamais à l'œil.
 
 ## Le rôle du professionnel
 

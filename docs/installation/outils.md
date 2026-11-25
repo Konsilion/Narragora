@@ -1,6 +1,6 @@
-# Outils & usages : quand utiliser quoi
+# Outils & usages, quand utiliser quoi
 
-Aide-mémoire du poste installé : pour chaque outil de Narragora, à quoi il sert, quand il intervient et qui le pilote.
+Aide-mémoire du poste installé, indiquant pour chaque outil de Narragora à quoi il sert, quand il intervient et qui le pilote.
 
 | Outil | À quoi ça sert | Quand | Piloté par |
 |---|---|---|---|
@@ -17,52 +17,52 @@ Aide-mémoire du poste installé : pour chaque outil de Narragora, à quoi il se
 
 ## Hermes Agent
 
-Le harness orchestre tout : il formule les stratégies d'enquête, pilote les services, rédige les narrations, peuple l'ontologie et vérifie la cohérence. Narragora utilise **deux profils** qui accompagnent l'agent sur tous ces volets — le [profil Enquête](../ressources/hermes-agent/profils-enquete/soul.md) et le [profil Copilot](../ressources/hermes-agent/profil-copilot/soul.md).
+Le harness orchestre tout, en formulant les stratégies d'enquête, pilotant les services, rédigeant les narrations, peuplant l'ontologie et vérifiant la cohérence. Narragora utilise **deux profils** qui accompagnent l'agent sur tous ces volets (le [profil Enquête](../ressources/hermes-agent/profils-enquete/soul.md) et le [profil Copilot](../ressources/hermes-agent/profil-copilot/soul.md)).
 
-L'humain intervient à quatre moments clés : corriger la stratégie, relire la narration, valider le peuplement, puis corriger dans Kumu les incohérences signalées par l'agent. Le déroulé complet d'une vague : [le cas pratique](../tutoriel/cas-pratique.md).
+L'humain intervient à quatre moments clés : corriger la stratégie, relire la narration, valider le peuplement, puis corriger dans Kumu les incohérences signalées par l'agent. Le déroulé complet d'une vague vit dans [le cas pratique](../tutoriel/cas-pratique.md).
 
 ## Zotero
 
-La mémoire partagée : inscriptions remontées par vague, fichiers de contexte des agents, résultats (`individus.ttl`) et leur documentation. Un dossier par vague d'enquête : bien ranger une inscription dans Zotero, c'est la rendre exploitable par tous les autres outils (Hindsight, Kumu). La structure de la bibliothèque : [la logique système](logique-systeme.md).
+La mémoire partagée contient les inscriptions remontées par vague, les fichiers de contexte des agents, les résultats (`individus.ttl`) et leur documentation. Un dossier par vague d'enquête. Bien ranger une inscription dans Zotero, c'est la rendre exploitable par tous les autres outils (Hindsight, Kumu). La structure de la bibliothèque vit dans [la logique système](logique-systeme.md).
 
 ## Brave Search
 
-Le moteur de recherche web de l'agent : il alimente les stratégies d'enquête en identifiant les événements du territoire liés au sujet. On ne l'utilise jamais directement : l'agent formule les requêtes, l'humain les corrige, l'agent les exécute.
+Le moteur de recherche web de l'agent alimente les stratégies d'enquête en identifiant les événements du territoire liés au sujet. On ne l'utilise jamais directement, puisque l'agent formule les requêtes, l'humain les corrige, et l'agent les exécute.
 
 ## Crawl4ai
 
-Le crawling et le scraping du web : ramener les inscriptions depuis les URLs identifiées. Service auto-hébergé installé à la demande par l'agent à la première vague — le détail : [Crawl4ai](../ressources/hermes-agent/crawl4ai.md) ; son usage à l'étape de collecte : la skill [Enquêter](../ressources/hermes-agent/profils-enquete/skills/enqueter.md).
+Le crawling et le scraping du web ramènent les inscriptions depuis les URLs identifiées. Service auto-hébergé installé à la demande par l'agent à la première vague (le détail sur [Crawl4ai](../ressources/hermes-agent/crawl4ai.md), et son usage à l'étape de collecte dans la skill [Enquêter](../ressources/hermes-agent/profils-enquete/skills/enqueter.md)).
 
 ## MinerU
 
-La conversion des PDF en Markdown : rendre les documents PDF exploitables par l'agent. Aucune intervention humaine, tout passe par la clé API branchée à l'installation.
+La conversion des PDF en Markdown rend les documents PDF exploitables par l'agent. Aucune intervention humaine, tout passe par la clé API branchée à l'installation.
 
 ## Hindsight
 
-La mémoire long terme de l'agent : le [rôle détaillé du service dans Narragora](../ressources/hermes-agent/hindsight.md). Le service tourne en tâche de fond sur le poste, aucune intervention humaine.
+La mémoire long terme de l'agent, dont le [rôle détaillé du service dans Narragora](../ressources/hermes-agent/hindsight.md) est décrit dans les ressources. Le service tourne en tâche de fond sur le poste, aucune intervention humaine.
 
 ## LightRAG
 
-La gestion de la connaissance documentaire de Narragora : le [rôle détaillé du service dans Narragora](../ressources/hermes-agent/lightrag.md).
+La gestion de la connaissance documentaire de Narragora, dont le [rôle détaillé du service dans Narragora](../ressources/hermes-agent/lightrag.md) est décrit dans les ressources.
 
 ## ontology_population.py
 
-Le script de peuplement (`zai-glm-5-3-flash`, multimodal). Le détail de son rôle à l'étape de peuplement : la skill [Peupler l'ontologie](../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md).
+Le script de peuplement (`zai-glm-5-3-flash`, multimodal). Le détail de son rôle à l'étape de peuplement vit dans la skill [Peupler l'ontologie](../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md).
 
 ## Vérification ontologique
 
-La vérification de la cohérence du graphe peuplé : le [rôle détaillé](../ressources/hermes-agent/profils-enquete/skills/surveiller-ontologie.md).
+La vérification de la cohérence du graphe peuplé, dont le [rôle détaillé](../ressources/hermes-agent/profils-enquete/skills/surveiller-ontologie.md) est décrit dans les ressources.
 
 ## Kumu
 
-La visualisation et la manipulation du graphe SNA : la base de connaissance devient une carte lisible (acteurs, liens, clusters, positions). L'export Zotero → Kumu produit la carte ; le travail humain commence alors : diagnostiquer la structure, comprendre les dynamiques, situer les acteurs, et concevoir les interventions (network weaving). Voir [la présentation](../dispositif/presentation.md#le-rendu-operationnel-network-weaving).
+La visualisation et la manipulation du graphe SNA font de la base de connaissance une carte lisible (acteurs, liens, clusters, positions). L'export Zotero → Kumu produit la carte, et le travail humain commence alors. Il s'agit de diagnostiquer la structure, comprendre les dynamiques, situer les acteurs, et concevoir les interventions (network weaving). Voir [la présentation](../dispositif/presentation.md#le-rendu-operationnel-network-weaving).
 
-Kumu est aussi la **surface de saisie manuelle** de Narragora : l'enquêteur y saisit et corrige, à la main, les entités et relations du graphe, l'alternative humaine au script de peuplement. La saisie suit les mêmes exigences que le peuplement par l'agent : toute affirmation renvoie à un fragment d'inscription et à son acte de signature E13 ; la [grille de peuplement](../tutoriel/peupler-ontologie.md) s'applique à l'identique. L'agent vérifie ensuite l'export comme pour toute saisie, avant son versement au dépôt git partagé.
+Kumu est aussi la **surface de saisie manuelle** de Narragora, où l'enquêteur saisit et corrige, à la main, les entités et relations du graphe, en alternative humaine au script de peuplement. La saisie suit les mêmes exigences que le peuplement par l'agent, où toute affirmation renvoie à un fragment d'inscription et à son acte de signature E13. La [grille de peuplement](../tutoriel/peupler-ontologie.md) s'applique à l'identique. L'agent vérifie ensuite l'export comme pour toute saisie, avant son versement au dépôt git partagé.
 
 ---
 
 !!! success "Installation terminée"
 
-    Votre poste est installé, câblé et vérifié : tous les prérequis sont réunis, les services locaux déployés, les clés des services en ligne branchées dans le `.env` de Hermes. Il n'y a plus rien à installer.
+    Votre poste est installé, câblé et vérifié. Tous les prérequis sont réunis, les services locaux déployés, les clés des services en ligne branchées dans le `.env` de Hermes. Il n'y a plus rien à installer.
 
     Passez au [tutoriel](../tutoriel/cas-pratique.md) pour une première vague d'enquête complète.

@@ -1,6 +1,6 @@
 # Bibliographie
 
-Cette page recense l'ensemble des sources — académiques ou non — qui servent d'appui aux propos de cette documentation. Les références sont présentées au format **Chicago** (bibliographie), classées par type puis par ordre alphabétique d'auteur. Les documents eux-mêmes sont gérés dans la **bibliothèque Zotero partagée de Narragora**.
+Cette page recense l'ensemble des sources, académiques ou non, qui servent d'appui aux propos de cette documentation. Les références sont présentées au format **Chicago** (bibliographie), classées par type puis par ordre alphabétique d'auteur. Les documents eux-mêmes sont gérés dans la **bibliothèque Zotero partagée de Narragora**.
 
 ## Corpus documentaire
 
@@ -56,7 +56,7 @@ Cette page recense l'ensemble des sources — académiques ou non — qui serven
 
 ## Normes, standards et modèles de référence
 
-Les modèles importés par le [pont ontologique](../dispositif/ontologies/bridge-ontologic.md) sont cités ici dans les versions épinglées par Narragora ; la liste détaillée des extensions figure dans [CIDOC CRM et extensions](../dispositif/ontologies/cidoc-crm.md) et dans [Ontologies officielles](ontologies.md).
+Les modèles importés par le [pont ontologique](../dispositif/ontologies/bridge-ontologic.md) sont cités ici dans les versions épinglées par Narragora. La liste détaillée des extensions figure dans [CIDOC CRM et extensions](../dispositif/ontologies/cidoc-crm.md) et dans [Ontologies officielles](ontologies.md).
 
 - Crofts, N., M. Doerr, T. Gill, S. Stead et M. Stiff (dir.). 2023. *Definition of the CIDOC Conceptual Reference Model*. Norme ISO 21127:2023. CIDOC CRM Special Interest Group. [cidoc-crm.org](https://www.cidoc-crm.org/).
 

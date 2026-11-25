@@ -4,7 +4,7 @@ title: Recherche Web
 
 # Recherche Web : Brave Search
 
-**Brave Search** est le moteur de recherche web de l'agent — le rôle du service dans Narragora : [Outils & usages](../../installation/outils.md#brave-search).
+**Brave Search** est le moteur de recherche web de l'agent (le rôle du service dans Narragora, voir [Outils & usages](../../installation/outils.md#brave-search)).
 
 ## Créer la clé API
 
@@ -18,4 +18,4 @@ BRAVE_API_KEY="votre_cle"
 
 ??? note "Alternatives possibles"
 
-    D'autres moteurs de recherche disposant d'une API (ex. Tavily, DuckDuckGo) pourraient alimenter cette étape. Ils ne sont **pas disponibles** dans Narragora actuel : la preuve de concept (POC) est branchée sur Brave Search, seul service testé et intégré.
+    D'autres moteurs de recherche disposant d'une API (ex. Tavily, DuckDuckGo) pourraient alimenter cette étape. Ils ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur Brave Search, seul service testé et intégré.

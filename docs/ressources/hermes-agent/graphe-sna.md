@@ -4,7 +4,7 @@ title: Graphe SNA
 
 # Graphe SNA : Kumu
 
-**Kumu** est la plateforme de visualisation du graphe Social Network Analysis — le rôle du service dans Narragora : [Outils & usages](../../installation/outils.md#kumu).
+**Kumu** est la plateforme de visualisation du graphe Social Network Analysis (le rôle du service dans Narragora, voir [Outils & usages](../../installation/outils.md#kumu)).
 
 ## Créer le compte
 
@@ -13,6 +13,6 @@ title: Graphe SNA
 
 ??? note "Alternatives possibles"
 
-    D'autres outils de visualisation de réseaux (ex. Gephi, Cytoscape, Linkurious) pourraient remplacer cette brique. Ils ne sont **pas disponibles** dans Narragora actuel : la preuve de concept (POC) est branchée sur Kumu, seul service testé et intégré.
+    D'autres outils de visualisation de réseaux (ex. Gephi, Cytoscape, Linkurious) pourraient remplacer cette brique. Ils ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur Kumu, seul service testé et intégré.
 
-Le compte créé, la visualisation vous attend : [le graphe](../../graphe/) de Narragora.
+Le compte créé, la visualisation vous attend sur [le graphe](../../graphe/) de Narragora.

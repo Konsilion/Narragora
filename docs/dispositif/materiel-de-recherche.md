@@ -1,52 +1,63 @@
 # Matériel de recherche
 
-## Raconter le territoire
+Dans la cartographie des controverses, il est nécessaire de raconter le territoire autour d'inscriptions et d'événements permettant d'ancrer les propos dans le réel, et selon une perspective donnée.
 
-L'objectif premier du terrain est de comprendre comment le territoire est décrit, raconté, justifié et débattu autour de la thématique. Chaque démarche mobilisée produit un ensemble d'éléments descriptifs indissociables de leur contexte d'obtention : c'est le **matériau** de l'enquête. Narragora en conserve la trace sous forme d'**inscriptions** et leurs fragments, lus au moment du peuplement comme **énoncés** ([peupler l'ontologie](../tutoriel/peupler-ontologie.md)).
+## Le but est de raconter le territoire
 
-## Le panorama des pratiques de collecte
+L'objectif premier du terrain est de comprendre comment le territoire est décrit, raconté, justifié et débattu autour de la thématique choisie. Chaque démarche mobilisée produit un ensemble d'éléments descriptifs indissociables de leur contexte d'obtention (subjectivité), constituant le **matériau** de l'enquête. 
+
+Narragora conserve les traces du territoire sous forme d'**inscriptions** et de leurs fragments, enregistrés au moment dit du "peuplement" de l'ontologie. Ces enregistrements de récits, reposant sur des objets d'information, sont les **énoncés** portés par des narrations. ([peupler l'ontologie](../tutoriel/peupler-ontologie.md)).
+
+### Comment faire parler le territoire ?
 
 Le champ de la cartographie sociale offre plusieurs portes d'entrée pour saisir le territoire :
 
-- **L'approche statistique et socio-démographique.** Démarche descendante (top-down) fondée sur l'agrégation de données institutionnelles (recensements, indicateurs économiques) pour établir un diagnostic objectif.
-- **La cartographie critique et radicale (contre-cartographie).** Démarche militante visant à détourner les cartes officielles pour dénoncer les rapports de domination, les injustices spatiales ou défendre des droits fonciers.
-- **L'ethnographie spatiale (parcours commentés).** Observation immersive et entretiens en marchant (*go-along*) pour saisir l'expérience corporelle et quotidienne d'un espace en mouvement.
+- **L'approche statistique et socio-démographique** : démarche descendante (top-down) fondée sur l'agrégation de données institutionnelles (recensements, indicateurs économiques) pour établir un diagnostic "objectivé". Le territoire se raconte par les données quantitative ("objectives") et s'explique par l'approche épistémique du structuralisme.  
+- **La cartographie critique et radicale (contre-cartographie)** : démarche critique de la neutralité annoncée des cartes traditionnelles pour en faire des outils d'analyse politique, d'émancipation sociale et de lutte contre les injustices spatiales. Les cartes sont ce que l'on appelle alors des objets intermédiaires permettant l'expression des récits et leur négociation.
+- **L'ethnographie spatiale (parcours commentés)** : observation immersive et entretiens en marchant (*go-along*) pour saisir l'expérience sensible et les récits. Le protocole associe la marche, la perception en contexte et la verbalisation directe pour raconter la thématique dans le contexte de son territoire, de son environnement.
 
-## Les démarches retenues
+D'autres méthodes font appelle au carte et au sensible pour décrire le territoire et il serait nécessaire de voir à les caractériser les unes par rappott aux autres. Nous pouvons citer la cartographie participative, ou encore la cartographie sensible. Les démarches peuvent être cumulatives, non séquentielles. Elles peuvent être menées en parallèle ou dans n'importe quel ordre, se répéter.
 
-Pour capter à la fois le vécu intime, l'usage collectif et la conflictualité publique, la recherche s'appuie sur trois démarches complémentaires :
+## Démarche retenue pour Narragora
 
-- **La cartographie participative.** Co-construction de la donnée spatiale avec les acteurs locaux, ancrant les représentations dans leur pratique quotidienne et collective du territoire.
-- **La cartographie sensible.** Méthode de collecte qualitative (dessins, cartes mentales, récits situés) captant la dimension subjective, affective et émotionnelle des lieux — attachements, barrières symboliques, perceptions — ignorée par les données institutionnelles.
-- **La cartographie des controverses.** Enquête sociotechnique explorant les arènes publiques pour saisir les tensions, les désaccords, les régimes de justification et les jeux d'alliances qui traversent le sujet[^controverses].
+**La cartographie des controverses** : méthode d'enquête socio-technique explorant les arènes publiques pour saisir les tensions, les désaccords, les régimes de justification et les jeux d'alliances qui traversent une thématique dans un territoire[^controverses]. L'ontologie CIDOC CRM et ses extensions orientent l'expression de la connaissance autour des événements. 
 
-## Les moyens de collecte de Narragora
+Ainsi, en considérant les arènes publiques comme des événements, l'ensemble des connaissances qui y sont exprimées au travers des récits sont classifiables selon l'ontologie mise en place dans le cadre de Narragora (voir le [pont ontologique](/ressources/ontologies)).
 
-Les trois démarches sont cumulatives, non séquentielles : elles peuvent être menées en parallèle ou dans n'importe quel ordre, et se répéter. Ce qui les distingue n'est pas leur place dans un déroulé, mais leur outillage actuel par Narragora — état documenté tel quel :
+- **L'enquête** se décompose en [vague d'enquête](theorie-acteur-reseau.md) et formalise la narration de l'enquêteur autour d'une inscription. Au départ il est définit une stratégie d'enquête dans le but d'identifier des événements, et leurs inscriptions, afin de peupler l'ontologie avec des individus mobilisés dans les récits ([logique système](../installation/logique-systeme.md)). Cette démarche s'inscrit dans la filiation des *digital methods* de la cartographie des controverses[^venturini12]. 
+> Dans le cadre de Narragora, le cas d'étude permettant la preuve de concept mobilise la thématique des enjeux de l'eau sur le territoire du SCoT grenoblois ([cas pratique](../tutoriel/cas-pratique.md)).
+- **Les espaces de co-production** portent le dialogue et la négociation des savoirs. Narragora permet l'identification des concernements afin de dimensionner des événements participatifs, selon les quatre principes de co-production[^norstrom] et dans le but opérationnel de déclencher des effets sur le réel ("network weaving" [^bixler]).
+> Dans les espaces de co-production, le réseau porté par les individus de l'ontologie tient lieu d'**objet-frontière**[^vinck], un artefact assez plastique pour que des mondes qui ne se parlent pas y déposent leurs récits sans y perdre leur identité, assez structuré pour supporter leur confrontation.
 
-- **L'enquête web — outillée.** La [vague d'enquête](theorie-acteur-reseau.md) en est la traduction opérationnelle — une stratégie d'enquête, des inscriptions remontées, une narration, un peuplement du graphe ([logique système](../installation/logique-systeme.md)) — dans la filiation des *digital methods* de la cartographie des controverses[^venturini12]. Réutilisable à volonté, elle sert la cartographie des controverses. Le cas d'appui en est la mobilisation autour de l'eau sur le territoire du SCoT grenoblois ([cas pratique](../tutoriel/cas-pratique.md)).
-- **Les espaces de co-production (dialogue, négociation).** Ils portent la cartographie participative : identification des concernements, dimensionnement d'événements participatifs, négociation des savoirs — dont les quatre principes de co-production fixent la grille de dimensionnement ([accueil](../index.md)) et dont le rendu opérationnel est le *network weaving* ([présentation](presentation.md)). Ils n'ont pas d'outillage propre dans cette documentation et s'y adossent pour l'instant.
+### L'intégration du sensible
 
-Dans les espaces de co-production, le graphe tient lieu d'**objet-frontière**[^vinck] : un artefact assez plastique pour que des mondes qui ne se parlent pas y déposent leurs récits sans y perdre leur identité, assez structuré pour supporter leur confrontation — la carte-graphe y sert de support à la co-construction.
+Dans Narragora, la cartographie sensible n'est pas un moyen de collecte distinct, elle n'occupe pas une case à côté de l'enquête web ou des espaces de dialogue, mais est complémentaire. Il est nécessaire que le vécu subjectif, les attachements, les perceptions des lieux soient racontés de manière transversale et égale à tous les moyens de collecte. Un entretien en marchant, un atelier participatif ou une vague d'enquête web portent cette exigence d'inclure le sensible en des niveaux différents et doivent donc être menés de concert pour une cartographie de controverse aussi inclusive que possible.
 
-## Le sensible : une exigence, pas un moyen
+??? info "Distinction entre concernements et sensible"
 
-La cartographie sensible n'occupe pas une case à côté de l'enquête web ou des espaces de dialogue : dans Narragora, elle n'est pas un moyen de collecte distinct. C'est une **exigence sur le contenu recueilli** — que le vécu subjectif, les attachements, les perceptions des lieux soient racontés — transversale à tous les moyens de collecte. Un entretien en marchant, un atelier participatif ou une vague d'enquête web peuvent ou non satisfaire cette exigence ; l'enquête web, à elle seule, ne la remplit évidemment pas. Les dessins, cartes mentales et récits situés restent les matériaux types du sensible ([démarches retenues](#les-demarches-retenues)) ; ils entrent dans Narragora par le même canal que toute autre matière : inscriptions, récits, peuplement.
+    Deux mots proches, mais deux choses différentes, qui ne se repèrent pas au même endroit. 
 
-??? note "Concerne-ments et sensible : deux lignées distinctes"
+    - Le **concernement** (*matters of concern*) est un état de l'énoncé dans le réseau ([théorie de l'acteur-réseau](theorie-acteur-reseau.md)). Un énoncé comme « la ressource en eau est suffisante » circule sans contestation comme un fait établi, et devient une chose négociée dès qu'un actant le conteste. 
+    - Le **sensible** est une exigence sur le contenu des récits, qui demande de saisir le vécu, les attachements, les perceptions des lieux. 
 
-    Le sensible (vécu, attachement aux lieux) ne se confond pas avec les *matters of concern* : le concernement est l'état d'un énoncé contesté dans le réseau ([théorie de l'acteur-réseau](theorie-acteur-reseau.md)), le sensible une qualité demandée aux récits. Les deux se croisent — les vagues d'enquête se mènent autour des concernements des acteurs ([accueil](../index.md)) — sans se réduire l'un à l'autre.
+    L'un se repère dans le réseau, l'autre se juge dans le récit. Les vagues d'enquête se mènent autour des concernements des acteurs, et c'est autour de ces énoncés contestés que le vécu est recueilli.
 
-## Le point de convergence : tout récit peuple le graphe
+### Les matériaux de recherche produits par la collecte
 
-Quel que soit le moyen de collecte, le débouché est unique : **raconter l'enquête et peupler l'ontologie**. La narration de l'enquête — une stratégie, des inscriptions, une histoire produite ([logique système](../installation/logique-systeme.md)) — fonde le peuplement du graphe, seul moyen de formaliser et de stocker les récits. Et l'enquête elle-même est racontée : elle entre à son tour dans la base de connaissance (`individus.ttl`) comme événement au même titre que les événements qu'elle a enquêtés — la boucle réflexive de Narragora ([théorie de l'acteur-réseau](theorie-acteur-reseau.md)) s'applique à sa propre collecte.
+Ce que la collecte produit, ce sont des **registre d'inscriptions** associées à des événements. Ces inscription sont porteuses d'objets informationnels (E73 du CIDOC CRM), par lesquels une position, un cadrage ou un compromis se fixe par écrit puis circule. Une **inscription se compose de fragments**, portions de l'inscription elles-mêmes citables, qui ancrent chaque déclaration dans son support. 
 
-## La matière produite par la collecte
+Un fragment est lui-même un objet informationnel. Dans le module narratif, la classe MediaFragment est déclarée sous-classe de E73. **Tout ce qui vaut pour une inscription vaut donc pour son fragment**. Les sous-classes (TextFragment, ImageFragment, AudioFragment, VideoFragment) ne précisent que le type de média[^a reprendre].
 
-Ce que la collecte produit, ce sont des **inscriptions** — traces écrites ou matérielles par lesquelles une position, un cadrage ou un compromis est fixé et circule — et leurs **fragments**, portions citables qui ancrent chaque proposition dans son source ([peupler l'ontologie](../tutoriel/peupler-ontologie.md), [glossaire](../ressources/glossaire.md)). C'est cette matière, riche mais hétérogène, qui entre au niveau suivant : le [moyen d'analyse](moyen-danalyse.md).
+En face de cette matière riche mais hétérogène que sont les récits, nous proposons différents [moyen d'analyse](moyen-danalyse.md).
 
 [^controverses]: Seurat, C. et Tari, T. (dir.), préface de Latour, B. (2021). *Controverses mode d'emploi*. Paris : Presses de Sciences Po.
 
 [^venturini12]: Venturini, T. (2012). « Building on faults: How to represent controversies with digital methods ». *Public Understanding of Science*, 21(7), p. 796-812.
 
+[^norstrom]: Norström, A. V., Cvitanovic, C., Löf, M. F., West, S. et al. (2020). « Principles for knowledge co-production in sustainability research ». *Nature Sustainability*, 3(3), p. 182-190. [DOI : 10.1038/s41893-019-0448-2](https://doi.org/10.1038/s41893-019-0448-2).
+
+[^bixler]: Bixler, R. P., Atshan, S., Banner, J. L., Tremaine, D. et Mace, R. E. (2019). « Assessing integrated sustainability research: use of social network analysis to evaluate scientific integration and transdisciplinarity in research networks ». Current Opinion in Environmental Sustainability, 39, p. 103-113.
+
 [^vinck]: Vinck, D. (2009). « De l'objet intermédiaire à l'objet-frontière : vers la prise en compte du travail d'équipement ». *Revue d'anthropologie des connaissances*, 3(1), p. 51-72 ; voir aussi Trompette, P. et Vinck, D. (2009). « Retour sur la notion d'objet-frontière ». *Revue d'anthropologie des connaissances*, 3(1), p. 5-27.
+
+[^a reprendre]: Afin de ne pas alourdir le pont ontologique, le "Type" de media sera détaillé autour de la classe E55 de l'ontologie CIDOC CRM et non comme une sous-classe de "MediaFragment".

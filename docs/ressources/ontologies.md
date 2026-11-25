@@ -14,7 +14,7 @@ Cette page regroupe les **ontologies et standards** mobilisés par Narragora : l
 
     ---
 
-    Le fichier d'assemblage de Narragora (namespace `sna-onto-bridge`) : il importe le CIDOC CRM 7.1.3 et ses quatre extensions, le module NOnt et OWL-Time avec des **versions épinglées**, et ancre explicitement chaque classe et propriété d'extension sur le CRM de base — zéro axiome d'intégration maison.
+    Le fichier d'assemblage de Narragora (namespace `sna-onto-bridge`) importe le CIDOC CRM 7.1.3 et ses quatre extensions, le module NOnt et OWL-Time avec des **versions épinglées**, et ancre explicitement chaque classe et propriété d'extension sur le CRM de base (zéro axiome d'intégration maison).
 
     :material-download: [Télécharger `sna-bridge-v1.ttl`](../assets/ontologies/sna-bridge-v1.ttl){ target=_blank }
 
@@ -80,7 +80,7 @@ Cette page regroupe les **ontologies et standards** mobilisés par Narragora : l
 
 !!! abstract "Le travail local sur la Narrative Ontology"
 
-    La Narrative Ontology vient d'un papier académique : Bartalesi, Meghini & Metilli (2016), *Steps Towards a Formal Ontology of Narratives Based on Narratology*, CMN 2016[^ref-nont]. La formalisation publiée a vieilli : ancres sur un miroir CRM non officiel (Erlangen), ancrage textuel unique. Narragora l'a reprise au minimum, sans rien inventer : ancrage sur le CIDOC CRM 7.1.3 officiel importé, généralisation des fragments à tous les médias, et publication du fichier `.ttl` remis au format des autres ontologies.
+    La Narrative Ontology vient d'un papier académique, Bartalesi, Meghini & Metilli (2016), *Steps Towards a Formal Ontology of Narratives Based on Narratology*, CMN 2016[^ref-nont]. La formalisation publiée a vieilli, avec des ancres sur un miroir CRM non officiel (Erlangen) et un ancrage textuel unique. Narragora l'a reprise au minimum, sans rien inventer : ancrage sur le CIDOC CRM 7.1.3 officiel importé, généralisation des fragments à tous les médias, et publication du fichier `.ttl` remis au format des autres ontologies.
 
     Ontologie initiale : [dlnarratives.eu/ontology.html](https://dlnarratives.eu/ontology.html)[^ref-nont-doc]
 

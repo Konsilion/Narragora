@@ -1,43 +1,47 @@
 # Socle épistémologique
 
-## Justifier le regard
+Le montage méthodologique de collecte des récits ([matériel de recherche](materiel-de-recherche.md)) jusqu'à leur modélisation ([moyen d'analyse](moyen-danalyse.md)) s'inscrit dans un positionnement épistémologique qui est présenté dans cette partie.
 
-Ce montage méthodologique — de la collecte incarnée des récits ([matériel de recherche](materiel-de-recherche.md)) jusqu'à leur modélisation réticulaire ([moyen d'analyse](moyen-danalyse.md)) — ne relève pas d'un simple assemblage technique : il répond à un positionnement épistémologique précis au sein des théories de l'espace et du social.
+Afin d'assurer la cohérence entre le recueil des vécus, l'analyse des négociations et leur modélisation par le réseau, Narragora s'appuie sur trois principes complémentaires : i) suivre les associations, ii) situer les savoirs et iii) articuler sans hiérarchiser.
 
-## Le panorama des cadres théoriques
+## La transdisciplinarité comme paradigme
 
-Les différentes pratiques cartographiques s'enracinent généralement dans l'un des courants suivants :
+La transdisciplinarité constitue l'horizon global de la démarche Narragora, nécessaire pour dépacer les frontières académiques et articuler i) le recueil de l'expérience vécue, ii) l'analyse des processus de traduction et iii) la formalisation mathématique de l'ensemble dans un réseau.
 
-- **Le positivisme et l'analyse spatiale quantitative.** Approche objectiviste cherchant à dégager des lois générales d'organisation de l'espace à partir de données mesurables (fondement des SIG et de la cartographie statistique).
-- **La géographie critique et radicale.** Héritée du marxisme et du postcolonialisme (Harvey, Lefebvre), elle analyse l'espace comme un produit des rapports de pouvoir et du capitalisme (fondement de la contre-cartographie).
-- **La phénoménologie et la géographie humaniste.** Centrée sur l'expérience vécue, la perception corporelle et l'attachement aux lieux (Tuan, Merleau-Ponty) (fondement des parcours commentés et d'une partie de la cartographie sensible).
-- **La sociologie pragmatique.** Analyse de la façon dont les acteurs justifient leurs actes et construisent des accords ou des critiques en situation (Boltanski, Thévenot).
+Là où la transdisciplinarité s'énonce le plus souvent comme un paradigme, Narragora propose sont opérationalisation par le pont ontologique : 
 
-## Les trois piliers du protocole
+1. l'expérience vécue y est un récit d'événements, 
+2. le processus de traduction un acte d'assertions signées, 
+3. le réseau le graphe de connaissance de l'ensemble. 
 
-Pour assurer la cohérence entre le recueil des vécus, l'analyse des débats et la modélisation des réseaux, la démarche s'appuie sur trois fondements complémentaires, dans un ordre qui est une progression : suivre les associations, légitimer les savoirs, articuler sans hiérarchiser.
+Les trois registres coexistent dans un même formalisme, sans que l'un soit transposé dans les termes d'un autre. Chacun garde son identité propre, les passerelles sémantiques étant explicites (pont ontologique).
 
-### 1. La théorie de l'acteur-réseau
+??? success "La co-production comme processus organisateur de la Transdisciplinarité"
 
-La [théorie de l'acteur-réseau](theorie-acteur-reseau.md) légitime le suivi des associations entre acteurs humains et entités non-humaines (infrastructures, normes, éléments naturels, dispositifs techniques) pour comprendre comment le territoire se fait et se défait à travers les controverses, et justifie l'usage de la [SNA]. Elle fait l'objet d'une page propre : posture descriptive (décrire plutôt qu'expliquer), événement comme atome de récit, assertion sourcée et signée, controverse comme chose négociée (*matter of concern*).
+    La **co-production** s'inscrit dans les approches participatives et sensibles, en reconnaissant que les savoirs citoyens et profanes possèdent une légitimité analytique égale aux savoirs experts dans la description du réel. La co-production doit être i) contextualisée, ii) pluraliste, iii) orienté vers des objectifs et iv) interactive [^norstrom]. 
 
-### 2. La co-production des connaissances
+    Ces quatre principes servent une grille possible de dimensionnement des démarches participatives et de base à leur caractérisation selon leur intensité de co-production. De Carvalho Silva et al. (2026) appellent à placer la co-production comme principe organisateur de transdisciplinarité et pouvant accompagner l'opérationalisation de cette dernière. 
 
-La co-production fonde éthiquement et méthodologiquement le recours aux approches participatives et sensibles, en reconnaissant que les savoirs citoyens et profanes possèdent une légitimité analytique égale aux savoirs experts dans la description du réel. Ses principes — basé sur le contexte, pluraliste, orienté vers les concernements, interactif — servent de grille de dimensionnement des démarches participatives et de base à leur classification selon leur intensité de co-production[^norstrom].
 
-### 3. La transdisciplinarité
+## Cadres épistémiques retenus pour Narragora
 
-La transdisciplinarité constitue l'horizon global de la démarche, indispensable pour déplacer les frontières académiques et articuler, sans les hiérarchiser, le recueil de l'expérience vécue, l'analyse sociopolitique des débats et la formalisation mathématique des réseaux[^nicolescu].
+??? example "Un *bref* panorama épistémique de la cartographie sociale"
+    Les différentes pratiques de cartographie sociale se situe dans des courants épistémologiques différents :
+    
+    - **Le positivisme et l'analyse spatiale quantitative** : Approche objectiviste cherchant à dégager des lois générales d'organisation de l'espace à partir de données mesurables (SIG et cartographie statistique).
+    - **La géographie critique et radicale** : Héritée du marxisme et du postcolonialisme, elle analyse l'espace comme un produit des rapports de pouvoir et du capitalisme (fondement de la contre-cartographie).
+    - **La phénoménologie et la géographie humaniste** : Centrée sur l'expérience vécue, la perception corporelle et l'attachement aux lieux (parcours commentés et cartographie sensible).
 
-!!! info "L'articulation n'est pas proclamée : elle est réalisée"
+### La théorie de l'acteur-réseau
 
-    Là où la transdisciplinarité s'énonce le plus souvent comme un programme, Narragora en fournit une réalisation concrète : par le pont ontologique, l'expérience vécue y est un récit d'événements, le débat un acte d'assertion signé, le réseau un triplet requêtable. Les trois registres coexistent dans un même formalisme, sans que l'un soit traduit dans les termes d'un autre — chacun garde son identité propre, les passerelles sémantiques étant explicites.
+La [théorie de l'acteur-réseau](theorie-acteur-reseau.md) légitime le suivi des associations entre actants humains et actants non-humaines (infrastructures, normes, éléments naturels, dispositifs techniques, etc.) pour comprendre comment le territoire se fait et se défait à travers les controverses. Ce socle épistémique appui l'usage de la [SNA]. L'ANT appelle à une posture descriptive, plutôt qu'expliquative.
 
-## Ce que le formalisme fait au socle
 
-C'est ce qui justifie la place des [ontologies informatiques](ontologies/vue-densemble.md) sous ce socle : la formalisation CIDOC CRM et module narratif n'est pas une technique de rang 2, c'est un choix épistémologique. Sa traduction formelle tient en une phrase : **aucune arête du graphe n'est tacitement vraie** ([théorie de l'acteur-réseau](theorie-acteur-reseau.md)) — le graphe ne stocke pas du vrai ou du faux, mais des actes d'assertion signés, traçables et critiquables, y compris ceux de Narragora lui-même.
+### Ontologies informatiques
 
-Le protocole ainsi fondé devient instrument : voir le bloc [Cartographie du sociale](cartographie-du-sociale.md) et la [présentation de Narragora](presentation.md).
+Utiliser les [ontologies informatiques](ontologies/vue-densemble.md) (CIDOC CRM et ses extensions) pour organiser l'ensemble des éléments de Narragora est un choix épistémique propre. Le manifeste pour la transdisciplinarité[^nicolescu], invite à déplacer en science la recherche en termes de « vrai ou faux », mais de « bien ou mal », selon les groupes, les intérêts et les systèmes de valeurs.
+
+Dans le pont ontologique de Narragora, aucune arête du graphe de connaissance n'est tacitement **vraie** ou **fausse**. Les actes d'assertion signés, traçables et critiquables, y compris ceux de Narragora (l'introspection apportée par `commits.ttl`) sont additifs et non-confrontants les uns avec les autres. Le but étant de permettre la co-habitation d'information contradictoires dans une même base de connaissance (`individus.ttl`).
 
 [^norstrom]: Norström, A. V., Cvitanovic, C., Löf, M. F., West, S. et al. (2020). « Principles for knowledge co-production in sustainability research ». *Nature Sustainability*, 3(3), p. 182-190. [DOI : 10.1038/s41893-019-0448-2](https://doi.org/10.1038/s41893-019-0448-2).
 

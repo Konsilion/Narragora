@@ -4,7 +4,7 @@ title: Enquêter
 
 # Enquêter
 
-Deuxième skill du profil : elle couvre l'[étape 1 du cas pratique](../../../../tutoriel/cas-pratique.md#etape-1-enqueter-sur-le-web), la collecte des inscriptions sur le web.
+Deuxième skill du profil, elle couvre l'[étape 1 du cas pratique](../../../../tutoriel/cas-pratique.md#etape-1-enqueter-sur-le-web), la collecte des inscriptions sur le web.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Brave Search</span>
@@ -24,6 +24,6 @@ Deuxième skill du profil : elle couvre l'[étape 1 du cas pratique](../../../..
 
 ## Le rôle de l'enquêteur
 
-Pour cette étape, l'humain valide le lancement du conteneur Crawl4ai quand l'agent le propose à la première vague (comportement attendu) ; la collecte elle-même est entièrement portée par l'agent.
+Pour cette étape, l'humain valide le lancement du conteneur Crawl4ai quand l'agent le propose à la première vague (comportement attendu). La collecte elle-même est entièrement portée par l'agent.
 
-Une **inscription** est une trace écrite ou matérielle par laquelle une position, un cadrage ou un compromis est fixé et circule ; les inscriptions remontées alimentent la skill [Mettre en récit](mettre-en-recit.md).
+Une **inscription** est une trace écrite ou matérielle par laquelle une position, un cadrage ou un compromis est fixé et circule. Les inscriptions remontées alimentent la skill [Mettre en récit](mettre-en-recit.md).

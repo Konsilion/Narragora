@@ -34,8 +34,8 @@
 }
 /* ---------- Hiérarchie des titres ----------
    Le variant modern rend h1/h2/h3 très proches (poids 300/400). Pour les
-   différencier nettement : taille décroissante, poids décroissant, et couleur
-   de plus en plus discrète du h1 au h3. */
+   différencier nettement : taille décroissante, poids décroissant ; h2 et h3
+   partagent la couleur primaire (bleu), le h1 reste en couleur de texte. */
 .md-typeset h1 {
   font-weight: 800;
   font-size: 2.2em;
@@ -56,7 +56,7 @@
   font-weight: 400;
   font-size: 1.25em;
   letter-spacing: -0.01em;
-  color: var(--md-default-fg-color--light);
+  color: var(--md-primary-fg-color);
 }
 
 /* ---------- Couleur primaire : bleu marine clair ----------

@@ -1,6 +1,6 @@
 # Installer Hermes Desktop
 
-Narragora s'utilise via **Hermes Desktop**, l'application graphique officielle de Hermes Agent. Le paquet Desktop **embarque l'agent complet** (même moteur, même configuration, mêmes sessions et compétences que l'interface en ligne de commande) ainsi que Python et les dépendances : rien d'autre à installer.
+Narragora s'utilise via **Hermes Desktop**, l'application graphique officielle de Hermes Agent. Le paquet Desktop **embarque l'agent complet** (même moteur, même configuration, mêmes sessions et compétences que l'interface en ligne de commande) ainsi que Python et les dépendances. Rien d'autre à installer.
 
 Les instructions sont tirées de la [documentation officielle](https://hermes-agent.nousresearch.com/docs/getting-started/installation){: target="_blank"}. En cas de divergence, la documentation officielle fait foi.
 
@@ -10,7 +10,7 @@ Téléchargez le paquet correspondant à votre plateforme depuis le [site offici
 
 === "Windows"
 
-    Ouvrez le fichier `.appinstaller` avec Windows App Installer (MSIX signé ; nécessite **Windows 11 22H2 ou plus récent**).
+    Ouvrez le fichier `.appinstaller` avec Windows App Installer (MSIX signé, nécessite **Windows 11 22H2 ou plus récent**).
 
 === "macOS"
 
@@ -22,7 +22,7 @@ Téléchargez le paquet correspondant à votre plateforme depuis le [site offici
 
 === "Linux / WSL2"
 
-    Il n'existe pas de paquet Desktop pour Linux : l'installation officielle passe par le script en ligne de commande, puis l'application graphique s'installe avec `hermes desktop`.
+    Il n'existe pas de paquet Desktop pour Linux. L'installation officielle passe par le script en ligne de commande, puis l'application graphique s'installe avec `hermes desktop`.
 
     ```bash
     curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
@@ -38,12 +38,12 @@ Téléchargez le paquet correspondant à votre plateforme depuis le [site offici
     !!! info "Linux : à savoir"
 
         - Le script a besoin de `git`, `curl`, `tar` et des utilitaires SHA-256.
-        - Sur glibc Linux, le Node.js géré a besoin de `libatomic.so.1` ; l'installateur installe le paquet de votre distribution (`libatomic1` sur apt/zypper, `gcc-libs` sur pacman), il peut demander votre mot de passe sudo une seule fois.
+        - Sur glibc Linux, le Node.js géré a besoin de `libatomic.so.1`. L'installateur installe le paquet de votre distribution (`libatomic1` sur apt/zypper, `gcc-libs` sur pacman), il peut demander votre mot de passe sudo une seule fois.
         - L'installation atterrit dans `~/.hermes/hermes-agent/`, le lanceur dans `~/.local/bin/hermes`, les données dans `~/.hermes/`.
 
 !!! note "Ce que le paquet Desktop embarque"
 
-    Les paquets Desktop contiennent l'agent, Python et les dépendances prêts à l'emploi : le premier lancement ne construit rien. L'accès aux fournisseurs de modèles et aux services externes (clés API) nécessite toujours le réseau.
+    Les paquets Desktop contiennent l'agent, Python et les dépendances prêts à l'emploi, si bien que le premier lancement ne construit rien. L'accès aux fournisseurs de modèles et aux services externes (clés API) nécessite toujours le réseau.
 
 !!! failure "Méthodes non supportées"
 
@@ -62,11 +62,11 @@ Au premier lancement, choisissez le fournisseur et le modèle dans **Settings �
 
 ## 3. Importer les profils de Narragora
 
-Importez les **deux profils Hermes** fournis (le profil Enquête et le profil Copilot) dans le dossier des profils (`~/.hermes/profiles/` sous Linux/macOS, `%LOCALAPPDATA%\hermes\profiles\` sous Windows), puis vérifiez qu'ils apparaissent dans la liste des profils de Hermes Desktop. Le rôle de chaque profil : [les profils de Narragora](../ressources/hermes-agent/profils-install.md).
+Importez les **deux profils Hermes** fournis (le profil Enquête et le profil Copilot) dans le dossier des profils (`~/.hermes/profiles/` sous Linux/macOS, `%LOCALAPPDATA%\hermes\profiles\` sous Windows), puis vérifiez qu'ils apparaissent dans la liste des profils de Hermes Desktop, et consultez le rôle de chaque profil dans [les profils de Narragora](../ressources/hermes-agent/profils-install.md).
 
 ## 4. Lancer l'installation de Narragora
 
-Le profil Enquête, importé et actif, gère toute l'installation (services locaux et branchement des clés des services en ligne), en s'appuyant sur les pages de la section [Ressources : Hermes Agent](../ressources/hermes-agent/profils-install.md) — le détail de ce que fait le profil à chaque étape y vit, une seule fois. La façon recommandée est de **confier l'installation à l'agent** : collez le prompt ci-dessous dans une session de conversation.
+Le profil Enquête, importé et actif, gère toute l'installation (services locaux et branchement des clés des services en ligne), en s'appuyant sur les pages de la section [Ressources : Hermes Agent](../ressources/hermes-agent/profils-install.md), où vit une seule fois le détail de ce que fait le profil à chaque étape. La façon recommandée est de **confier l'installation à l'agent**, en collant le prompt ci-dessous dans une session de conversation.
 
 ```text title="Prompt d'installation de Narragora"
 Installe Narragora, le dispositif d'enquête semi-automatique, en suivant la documentation à ta disposition (section Ressources de la documentation) : déploie la stack Hindsight (Docker, modèle officiel external-pg, à conserver dans ~/hindsight-migration/, puis vérifie que l'API répond sur 127.0.0.1:8888), déploie la stack LightRAG (Docker, à conserver dans ~/lightrags/, puis vérifie que l'API répond sur 127.0.0.1:9621), vérifie que Docker est prêt pour Crawl4ai (installé à la demande à la première vague), et branche les clés des services en ligne (Brave Search, MinerU, Zotero) dans le .env de Hermes. Demande-moi les clés et identifiants quand tu en as besoin, et installe service après service en me rendant compte à chaque étape.
@@ -74,4 +74,4 @@ Installe Narragora, le dispositif d'enquête semi-automatique, en suivant la doc
 
 !!! tip "Une consigne, toute l'installation"
 
-    Le prompt est auto-porteur : le profil lit la documentation (section [Ressources](../ressources/hermes-agent/profils-install.md)), installe et vérifie chaque service, et explique ce qu'il fait. L'installation manuelle reste possible de bout en bout : les mêmes pages décrivent chaque brique, pour l'humain qui préfère installer lui-même.
+    Le prompt est auto-porteur, puisque le profil lit la documentation (section [Ressources](../ressources/hermes-agent/profils-install.md)), installe et vérifie chaque service, et explique ce qu'il fait. L'installation manuelle reste possible de bout en bout, les mêmes pages décrivant chaque brique, pour l'humain qui préfère installer lui-même.

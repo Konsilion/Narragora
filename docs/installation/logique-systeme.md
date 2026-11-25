@@ -4,20 +4,20 @@ title: Logique système
 
 # Comment s'organise Narragora
 
-Narragora s'organise en **quatre zones** : le cœur du système (Hermes Agent), les services informatiques auto-hébergés, les services externes, et la base de connaissances. Les flux distinguent ce qui est **piloté par l'agent IA** de ce qui est **piloté par l'humain** (human in the loop).
+Narragora s'organise en **quatre zones**, à savoir le cœur du système (Hermes Agent), les services informatiques auto-hébergés, les services externes, et la base de connaissances. Les flux distinguent ce qui est **piloté par l'agent IA** de ce qui est **piloté par l'humain** (human in the loop).
 
 ## Vue d'ensemble
 
 <figure markdown>
   ![Configuration logicielle de Narragora](../assets/Configuration_logicielle.gif){ loading=lazy }
-  <figcaption>Configuration logicielle — Narragora, Social Network Analysis : les quatre zones du dispositif et les flux, pilotés par l'agent IA ou par l'humain (human in the loop).</figcaption>
+  <figcaption>Configuration logicielle de Narragora (Social Network Analysis), montrant les quatre zones du dispositif et les flux, pilotés par l'agent IA ou par l'humain (human in the loop).</figcaption>
 </figure>
 
 ## Les quatre zones
 
-### 1. Le cœur : le harness Hermes Agent
+### 1. Le cœur, le harness Hermes Agent
 
-L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **profils de Narragora** — le profil Enquête et le profil Copilot —, qui l'accompagnent autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). C'est lui qui pilote les autres services, formule les stratégies d'enquête et rédige les narrations.
+L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **profils de Narragora** (le profil Enquête et le profil Copilot), qui l'accompagnent autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). C'est lui qui pilote les autres services, formule les stratégies d'enquête et rédige les narrations.
 
 ### 2. Les services informatiques auto-hébergés
 
@@ -41,35 +41,35 @@ L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **p
 
 ### 4. La base de connaissance
 
-Le graphe peuplé vit à deux adresses : le **dépôt git partagé**, copie de référence du `individus.ttl` peuplé et de sa documentation (les récits `Narrative` qui justifient les assertions), source de vérité de Narragora versée après la vérification de l’agent ; et le graphe dans **Kumu**, surface de visualisation et de manipulation où l’humain saisit et corrige les entités et relations.
+Le graphe peuplé vit à deux adresses. La première est le **dépôt git partagé**, copie de référence du `individus.ttl` peuplé et de sa documentation (les récits `Narrative` qui justifient les assertions), source de vérité de Narragora versée après la vérification de l'agent. La seconde est le graphe dans **Kumu**, surface de visualisation et de manipulation où l'humain saisit et corrige les entités et relations.
 
 ## Le flux d'une vague d'enquête
 
-Une vague d'enquête est un acte de **création** : sa **narration**[^narrative-model] produit une histoire peuplable. Les trois termes — récits, narration, fabula — sont définis dans le [glossaire](../ressources/glossaire.md).
+Une vague d'enquête est un acte de **création**, dont la **narration**[^narrative-model] produit une histoire peuplable. Les trois termes (récits, narration, fabula) sont définis dans le [glossaire](../ressources/glossaire.md).
 
-Le flux en deux boucles :
+Le flux se déroule en deux boucles.
 
 ### Boucle pilotée par l'agent IA
 
 1. **Requêtes web corrigées**, le prompt d'enquête amène l'agent à définir une stratégie d'enquête pour identifier les événements sur le territoire (ex. le SCoT grenoblois) qui ont traité les sujets de l'enquête. La stratégie est corrigée par l'enquêteur.
 2. **URLs automatiques**, sur la base de la stratégie, l'agent crawl et scrape le web via Crawl4ai à la recherche d'inscriptions (PDF, pages web, comptes rendus, articles, rapports, contenus média).
-3. **Fichiers Markdown automatiques**, les PDF trouvés dans les URLs sont convertis par MinerU ; les URLs sont converties en Markdown.
-4. **Entités & relations automatiques**, à partir des inscriptions identifiées, l'agent constitue une narration ; le peuplement — ce mapping vers la base de connaissance (`individus.ttl`) — est porté par le script `ontology_population.py` (voir [Peupler l'ontologie](../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md) et la [grille de peuplement](../tutoriel/peupler-ontologie.md)).
+3. **Fichiers Markdown automatiques**, les PDF trouvés dans les URLs sont convertis par MinerU, et les URLs sont converties en Markdown.
+4. **Entités & relations automatiques**, à partir des inscriptions identifiées, l'agent constitue une narration. Le peuplement (ce mapping vers la base de connaissance `individus.ttl`) est porté par le script `ontology_population.py` (voir [Peupler l'ontologie](../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md) et la [grille de peuplement](../tutoriel/peupler-ontologie.md)).
 
 ### Boucle pilotée par l'humain
 
 1. **Narration de l'enquête**, l'enquêteur relit la narration produite et la corrige.
-2. **Déclarations justificatives / Entités & relations corrigées**, chaque affirmation de la narration doit être justifiée par un fragment d'inscription et reliée à son acte de signature E13 — la règle complète vit dans la skill [Peupler l'ontologie](../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md) ; l'enquêteur valide ou corrige les entités et relations proposées.
+2. **Déclarations justificatives / Entités & relations corrigées**, chaque affirmation de la narration doit être justifiée par un fragment d'inscription et reliée à son acte de signature E13. La règle complète vit dans la skill [Peupler l'ontologie](../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md). L'enquêteur valide ou corrige les entités et relations proposées.
 
 3. **Export déjà vérifié vers le dépôt git**, le `.ttl` peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues), est versé dans le dépôt git partagé de Narragora, copie de référence de la base de connaissance.
 
 !!! note "Rôle de Zotero dans le flux"
 
-    Zotero est le pivot : les inscriptions remontées par vague y sont stockées (un dossier par vague `<Evenement>`, avec les fichiers de contexte des agents (KVcache, Entry, Output)). Ces fichiers aboutissent au `individus.ttl` `<Resultat>`, accompagné de sa documentation `<Collection>` qui présente les récits justifiant les assertions. Zotero conserve l'archive du résultat ; la copie de référence vit dans le dépôt git partagé. Zotero alimente aussi directement **Kumu** pour la visualisation du graphe, et **Hindsight** pour l'actualisation du contexte de l'agent.
+    Zotero est le pivot, dans lequel les inscriptions remontées par vague sont stockées (un dossier par vague `<Evenement>`, avec les fichiers de contexte des agents (KVcache, Entry, Output)). Ces fichiers aboutissent au `individus.ttl` `<Resultat>`, accompagné de sa documentation `<Collection>` qui présente les récits justifiant les assertions. Zotero conserve l'archive du résultat. La copie de référence vit dans le dépôt git partagé. Zotero alimente aussi directement **Kumu** pour la visualisation du graphe, et **Hindsight** pour l'actualisation du contexte de l'agent.
 
 ---
 
-## Rôles : qui fait quoi ?
+## Rôles, qui fait quoi ?
 
 | Étape | Agent IA | Humain |
 |---|---|---|
@@ -83,6 +83,6 @@ Le flux en deux boucles :
 | Export vers le dépôt git | **Fait**, après sa propre vérification | **Valide le commit** |
 | Visualisation (Kumu) | Exporte | **Interprète, anime** |
 
-Votre poste de travail à installer : [les prérequis](../installation/prerequis.md).
+Votre poste de travail à installer est présenté dans [les prérequis](../installation/prerequis.md).
 
-[^narrative-model]: Modèle narratif inspiré de Bartalesi, V., Meghini, C., & Metilli, D. (2016). *Steps Towards a Formal Ontology of Narratives Based on Narratology*. CMN 2016. Narragora adapte la triade fabula/narration/plot aux besoins de l'enquête SNA : voir la présentation du [module narratif](https://cidoc-crm.org/Resources/steps-towards-a-formal-ontology-of-narratives).
+[^narrative-model]: Modèle narratif inspiré de Bartalesi, V., Meghini, C., & Metilli, D. (2016). *Steps Towards a Formal Ontology of Narratives Based on Narratology*. CMN 2016. Narragora adapte la triade fabula/narration/plot aux besoins de l'enquête SNA (voir la présentation du [module narratif](https://cidoc-crm.org/Resources/steps-towards-a-formal-ontology-of-narratives)).

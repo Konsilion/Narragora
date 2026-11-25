@@ -1,17 +1,17 @@
 # LightRAG : installation du service
 
-LightRAG est le service de **gestion de la connaissance** de Narragora — le rôle du service et la règle des instances : [LightRAG](lightrag.md). Sa page est la référence conceptuelle ; celle-ci ne couvre que l'installation.
+LightRAG est le service de **gestion de la connaissance** de Narragora (le rôle du service et la règle des instances, voir [LightRAG](lightrag.md)). Sa page est la référence conceptuelle. Celle-ci ne couvre que l'installation.
 
 ## 1. Rien à installer à la main
 
-Le service tourne en **Docker**, sur le poste : la stack LightRAG (fichier `docker-compose.yml` documenté à partir de l'[image officielle](https://ghcr.io/hkuds/lightrag){: target="_blank"}, à conserver par ex. dans `~/lightrags/`) démarre deux services.
+Le service tourne en **Docker**, sur le poste. La stack LightRAG (fichier `docker-compose.yml` documenté à partir de l'[image officielle](https://ghcr.io/hkuds/lightrag){: target="_blank"}, à conserver par ex. dans `~/lightrags/`) démarre deux services.
 
 | Service | Image | Rôle |
 |---|---|---|
 | `lightrag` | `ghcr.io/hkuds/lightrag` | Le serveur LightRAG, API locale |
 | `lightrag-postgres` | `pgvector/pgvector:pg18` | La base du corpus : documents, index vectoriels, graphe |
 
-Narragora compte **une instance LightRAG par corpus** (voir [LightRAG](lightrag.md)). Seule l'instance de la documentation est déployée à l'installation du poste (`127.0.0.1:9621`) ; les instances d'enquête le sont à l'ouverture de chaque enquête.
+Narragora compte **une instance LightRAG par corpus** (voir [LightRAG](lightrag.md)). Seule l'instance de la documentation est déployée à l'installation du poste (`127.0.0.1:9621`). Les instances d'enquête le sont à l'ouverture de chaque enquête.
 
 La clé API du service, générée au déploiement, prend place dans le `.env` de Hermes :
 

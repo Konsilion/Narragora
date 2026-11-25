@@ -4,7 +4,7 @@ title: Zotero
 
 # Zotero : la mémoire partagée de Narragora
 
-Zotero est la **mémoire partagée de Narragora** : bibliothèque d'inscriptions, fichiers de contexte des agents, résultats d'enquête. Toutes les vagues d'enquête s'y déposent — le rôle du service dans Narragora : [Outils & usages](../../installation/outils.md#zotero).
+Zotero est la **mémoire partagée de Narragora** : bibliothèque d'inscriptions, fichiers de contexte des agents, résultats d'enquête. Toutes les vagues d'enquête s'y déposent (le rôle du service dans Narragora, voir [Outils & usages](../../installation/outils.md#zotero)).
 
 ## 1. Rejoindre le groupe Zotero
 
@@ -20,7 +20,7 @@ La clé API permet à Hermes d'accéder à la bibliothèque partagée sans conne
 2. Cliquez sur **Créer une nouvelle clé privée**.
 3. Autorisez :
 
-    - **Accès à la bibliothèque** : lecture/écriture sur le groupe de Narragora ;
+    - **Accès à la bibliothèque** : lecture/écriture sur le groupe de Narragora.
     - **Autoriser l'accès à la bibliothèque** : coché.
 
 4. Copiez la clé générée, elle ne sera affichée qu'une fois.
@@ -34,4 +34,4 @@ ZOTERO_API_KEY="votre_cle"
 ZOTERO_GROUP_ID="id_du_groupe"
 ```
 
-L'essentiel à retenir : la bibliothèque partagée s'organise par vague d'enquête, chaque vague aboutit à un résultat (`individus.ttl` et sa documentation, la copie de référence vivant dans le dépôt git partagé), et elle comporte des dossiers **« Corpus LightRAG »**. Le détail de la structure : [la logique système](../../installation/logique-systeme.md) ; le rôle des dossiers « Corpus LightRAG » : [LightRAG](lightrag.md).
+L'essentiel à retenir : la bibliothèque partagée s'organise par vague d'enquête, chaque vague aboutit à un résultat (`individus.ttl` et sa documentation, la copie de référence vivant dans le dépôt git partagé), et elle comporte des dossiers **« Corpus LightRAG »**. Le détail de la structure : [la logique système](../../installation/logique-systeme.md). Le rôle des dossiers « Corpus LightRAG » : [LightRAG](lightrag.md).
