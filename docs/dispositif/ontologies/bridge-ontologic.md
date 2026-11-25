@@ -43,10 +43,10 @@ Le pont comporte enfin une section de **stubs de déclaration** (les classes E, 
 Ces capacités outillent les principes de la [présentation de Narragora](../presentation.md), selon lesquels « tout est sourcé » et « tout est situé dans un récit » ne reposent pas sur la seule discipline des enquêteurs, mais sur le socle lui-même.
 
 ??? question "Autres ontologies : les standards externes"
-    Trois standards externes complètent la pile. Ils ne sont pas importés pour eux-mêmes, mais parce que le CIDOC CRM et ses extensions s'en servent. Chacun est importé par un modèle de la pile (CRMgeo pour les deux premiers, le module narratif pour le troisième), jamais directement par Narragora.
+    Trois standards externes complètent la pile. Ils ne sont pas importés pour eux-mêmes, mais parce que le CIDOC CRM et ses extensions s'en servent. Chacun est importé par un modèle de la pile (CRMgeo pour GeoSPARQL et WGS84), à l'exception d'OWL-Time, importé directement par le pont ci-dessus.
     
     | Standard | Importé par | Rôle dans Narragora |
     |---|---|---|
-    | [OWL-Time](https://www.w3.org/TR/owl-time/){ target=_blank } | Module narratif NOnt | instants et intervalles temporels, fondement des relations d'Allen |
+    | [OWL-Time](https://www.w3.org/TR/owl-time/){ target=_blank } | Pont (`ontologie.ttl`) | instants et intervalles temporels, fondement des relations d'Allen |
     | [GeoSPARQL](https://ogc.org/standard/geosparql/){ target=_blank } | CRMgeo (2.0.1, avec WGS84) | géométries, entités spatiales, sérialisation des périmètres |
     | [WGS84 pos](https://www.w3.org/2003/01/geo/wgs84_pos){ target=_blank } | CRMgeo | points géolocalisés (lat/long) |

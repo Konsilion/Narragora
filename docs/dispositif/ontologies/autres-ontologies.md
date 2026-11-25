@@ -1,6 +1,6 @@
 # Autres ontologies : les standards externes
 
-Trois standards externes complètent la pile. Ils ne sont pas importés pour eux-mêmes, mais parce que le CIDOC CRM et ses extensions s'en servent. Chacun est importé par un modèle de la pile (CRMgeo pour les deux premiers, le pont pour le troisième). Seul OWL-Time est importé directement par Narragora, pour donner un référent temporel aux équivalences `nar:after`/`nar:before` du module narratif.
+Trois standards externes complètent la pile. Ils ne sont pas importés pour eux-mêmes, mais parce que le CIDOC CRM et ses extensions s'en servent. Seul OWL-Time est importé directement par Narragora (par le pont `ontologie.ttl`), pour donner un référent temporel aux équivalences `nar:after`/`nar:before` du module narratif. GeoSPARQL et WGS84 arrivent via CRMgeo, jamais directement par Narragora.
 
 | Standard | Importé par | Rôle dans Narragora |
 |---|---|---|
