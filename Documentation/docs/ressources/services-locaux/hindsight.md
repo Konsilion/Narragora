@@ -23,7 +23,7 @@ Là où `MEMORY.md` porte les règles stables du profil, toujours dans le contex
 
 ## Installation & vérification
 
-Rien à installer à la main. Hindsight tourne en Docker, sur le poste, dans la [stack Docker unique de Narragora](docker-compose.md) déployée par le profil Enquête à l'installation. Hermes pointe sur ce serveur local (mode `local_external`). La mémoire fonctionne sans autre réglage de votre part. Le gestuel complet de vérification vit sur [Docker compose](docker-compose.md#4-verifier-les-services), la probe propre au service :
+Rien à installer à la main. Hindsight tourne en Docker, sur le poste, dans la [stack Docker unique de Narragora](docker-compose.md) déployée par le profil Copilot à l'installation. Hermes pointe sur ce serveur local (mode `local_external`). La mémoire fonctionne sans autre réglage de votre part. Le gestuel complet de vérification vit sur [Docker compose](docker-compose.md#4-verifier-les-services), la probe propre au service :
 
 ```bash
 curl -s http://localhost:8888/health

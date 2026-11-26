@@ -4,7 +4,7 @@ title: Maintenir la documentation
 
 # Maintenir la documentation
 
-Première skill du profil Copilot, elle porte l'écriture, la retouche et la vérification des pages du site de documentation de Narragora.
+Deuxième skill du profil Copilot, elle porte l'écriture, la retouche et la vérification des pages du site de documentation de Narragora.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Hermes Agent</span>

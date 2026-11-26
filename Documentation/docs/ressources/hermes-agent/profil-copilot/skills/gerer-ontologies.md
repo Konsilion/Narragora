@@ -4,7 +4,7 @@ title: Gérer les ontologies
 
 # Gérer les ontologies
 
-Deuxième skill du profil Copilot, elle porte le travail sur les ontologies de Narragora (CIDOC CRM et ses extensions, module narratif, module Git du protocole d'enquête, pont ontologique) dans l'éditeur Protégé et les fichiers réels.
+Troisième skill du profil Copilot, elle porte le travail sur les ontologies de Narragora (CIDOC CRM et ses extensions, module narratif, module Git du protocole d'enquête, pont ontologique) dans l'éditeur Protégé et les fichiers réels.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Hermes Agent</span>

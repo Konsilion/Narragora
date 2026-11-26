@@ -1,13 +1,13 @@
 # La stack Docker de Narragora
 
-Les services locaux de Narragora (Hindsight, LightRAG, Crawl4ai) tournent dans **une seule stack Docker**, sur le poste. Elle est déployée par le profil Enquête à l'installation, service après service. Cette page est le point d'entrée unique de la stack et de son paramétrage, chaque service gardant sa page de présentation propre ([Hindsight](hindsight.md), [LightRAG](lightrag.md), [Crawl4ai](crawl4ai.md)).
+Les services locaux de Narragora (Hindsight, LightRAG, Crawl4ai) tournent dans **une seule stack Docker**, sur le poste. Elle est déployée par le profil Copilot à l'installation, service après service. Cette page est le point d'entrée unique de la stack et de son paramétrage, chaque service gardant sa page de présentation propre ([Hindsight](hindsight.md), [LightRAG](lightrag.md), [Crawl4ai](crawl4ai.md)).
 
 ## 1. Le dossier de la stack
 
-La stack vit dans un dossier unique, `~/narragora/` :
+La stack vit dans un dossier unique, `~/.narragora/` :
 
 ```text
-~/narragora/
+~/.narragora/
 ├── docker-compose.yml     # le compose unique des trois services
 ├── .env                   # variables utilisateur (clés API, réglages LLM), jamais versionné
 ├── .env.example           # gabarit des variables utilisateur, versionné et complété au déploiement
@@ -16,7 +16,7 @@ La stack vit dans un dossier unique, `~/narragora/` :
     └── .env.crawl4ai
 ```
 
-Le corpus d'une instance LightRAG ne vit pas dans la stack, il vit dans **le dépôt** (le dossier `LightRAG/` du clone local, voir plus bas). La stack y accède par bind mount, le chemin du clone de chaque instance étant porté par une variable du `.env` de la stack (`LIGHTRAG_DOCUMENT`, et son équivalent par enquête à l'ouverture d'un fork).
+Le dossier est caché (le point initial du nom), la stack y est à l'abri des manipulations accidentelles, le gestuel de déploiement appartenant au profil Copilot. Le corpus d'une instance LightRAG ne vit pas dans la stack, il vit dans **le dépôt** (le dossier `LightRAG/` du clone local, voir plus bas). La stack y accède par bind mount, le chemin du clone de chaque instance étant porté par une variable du `.env` de la stack (`LIGHTRAG_DOCUMENT`, et son équivalent par enquête à l'ouverture d'un fork).
 
 Le `docker-compose.yml` est rédigé par l'agent à partir des modèles officiels de chaque service (compose `external-pg` de [Hindsight](https://github.com/vectorize-io/hindsight){: target="_blank"}, [image officielle LightRAG](https://ghcr.io/hkuds/lightrag){: target="_blank"}, image officielle `qdrant/qdrant`, image officielle `unclecode/crawl4ai`). Il démarre cinq conteneurs :
 
@@ -65,7 +65,7 @@ Cette clé est celle de l'instance du **dépôt local**, pas une clé partagée 
 
 ## 3. Qui déploie quoi, dans quel ordre
 
-C'est le profil Enquête qui gère l'installation des services locaux, service après service, en suivant cette documentation (le récap de chaque service, avec son pilote, voir [Outils & usages](../../installation/outils.md)) :
+C'est le profil Copilot qui déploie la stack Docker du poste à l'installation, service après service, en suivant cette documentation (le récap de chaque service, avec son pilote, voir [Outils & usages](../../installation/outils.md)) :
 
 1. Il déploie **la stack Docker unique** de Narragora, avec Hindsight, la mémoire long terme (voir [Hindsight](hindsight.md)).
 2. Il y déploie **LightRAG**, la gestion de la connaissance (voir [LightRAG](lightrag.md)).
@@ -76,9 +76,9 @@ C'est le profil Enquête qui gère l'installation des services locaux, service a
 
     D'autres configurations de l'agent (un profil vierge, installé et réglé à la main) pourraient piloter l'installation. Elles ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur les profils de Narragora, seuls profils fournis et testés.
 
-Le détail de chaque profil (le profil Enquête, qui conduit les vagues d'enquête, le profil Copilot, qui accompagne le travail autour de Narragora) vit dans [Profils Enquête](../hermes-agent/profils-enquete/soul.md) et [Profil Copilot](../hermes-agent/profil-copilot/soul.md).
+Le détail de chaque profil (le profil Enquête, qui conduit les vagues d'enquête, le profil Copilot, qui déploie la stack et accompagne le travail autour de Narragora) vit dans [Profils Enquête](../hermes-agent/profils-enquete/soul.md) et [Profil Copilot](../hermes-agent/profil-copilot/soul.md).
 
-Les services locaux peuvent être installés par l'humain. Chaque page de cette section porte ses instructions, rien n'est caché. Il est toutefois recommandé de **confier l'installation au profil Enquête**. On lui donne la consigne, il installe, déploie, vérifie et câble l'ensemble, service après service, en suivant cette documentation. Pour lancer l'installation, suivre le prompt de fin de page [Hermes Desktop, §4](../../installation/hermes.md#4-lancer-linstallation-de-narragora).
+Les services locaux peuvent être installés par l'humain. Chaque page de cette section porte ses instructions, rien n'est caché. Il est toutefois recommandé de **confier l'installation au profil Copilot**. On lui donne la consigne, il déploie, vérifie et câble l'ensemble, service après service, en suivant cette documentation. Pour lancer l'installation, suivre le prompt de fin de page [Hermes Desktop, §4](../../installation/hermes.md#4-lancer-linstallation-de-narragora).
 
 ## 4. Vérifier les services
 
@@ -94,7 +94,7 @@ curl -s http://localhost:11235/health                # Crawl4ai
 Pour l'état de la stack elle-même :
 
 ```bash
-docker compose -f ~/narragora/docker-compose.yml ps        # état des conteneurs
-docker compose -f ~/narragora/docker-compose.yml up -d     # démarrer les services
-docker compose -f ~/narragora/docker-compose.yml logs -f   # suivre les journaux
+docker compose -f ~/.narragora/docker-compose.yml ps        # état des conteneurs
+docker compose -f ~/.narragora/docker-compose.yml up -d     # démarrer les services
+docker compose -f ~/.narragora/docker-compose.yml logs -f   # suivre les journaux
 ```

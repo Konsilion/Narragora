@@ -17,15 +17,15 @@ Narragora s'organise en **quatre zones**, à savoir le cœur du système (Hermes
 
 ### 1. Le cœur, le harness Hermes Agent
 
-L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **profils de Narragora** (le profil Enquête et le profil Copilot), qui l'accompagnent autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). C'est lui qui pilote les autres services, formule les stratégies d'enquête et rédige les narrations.
+L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **profils de Narragora** (le profil Enquête et le profil Copilot), qui l'accompagnent autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). Le profil Copilot déploie la stack des services locaux à l'installation, le profil Enquête ouvre et conduit les enquêtes. C'est lui qui pilote les autres services, formule les stratégies d'enquête et rédige les narrations.
 
 ### 2. Les services informatiques auto-hébergés
 
 | Service | Rôle |
 |---|---|
-| **Zotero** | L'export des objets informationnels (E73) : la bibliothèque (partagée ou non) télécharge depuis les dépôts Git des enquêtes l'ensemble des E73 de `individus.ttl` |
+| **Zotero** | L'export des objets informationnels (E73) : une bibliothèque de groupe par enquête télécharge depuis les dépôts Git des enquêtes l'ensemble des E73 de `individus.ttl` |
 | **Hindsight** | La mémoire long terme de l'agent (zai-glm-5-2 + mistral-embed) : actualisation du contexte entre les sessions |
-| **LightRAG** | La gestion de la connaissance documentaire : une instance par corpus (documentation, enquêtes), corpus mutualisé dans le dossier `LightRAG/` du dépôt (documents, graphe, index vectoriel local au poste), alimenté depuis les dossiers « Corpus LightRAG » de Zotero |
+| **LightRAG** | La gestion de la connaissance documentaire : une instance par profil (une pour le profil Copilot, une par profil Enquête), corpus mutualisé dans le dossier `LightRAG/` du dépôt (documents, graphe, index vectoriel local au poste), alimenté depuis les dossiers « Corpus LightRAG » de Zotero |
 | **Crawl4ai** | Le crawling et le scraping du web (pages, PDF, contenus média) : l'agent le déploie dans un conteneur Docker sur le poste, avec le reste de la stack |
 | **ontology_population.py** | Le script de peuplement (zai-glm-5-3-flash, multimodal) : transforme les narrations en entités et relations |
 | **Ontologies CIDOC CRM** | Le formalisme : `narragora-ontologie.ttl`, le pont qui importe le CIDOC CRM, ses extensions, le module narratif, le module Git du protocole d'enquête, et garantit la cohérence du graphe |
@@ -41,7 +41,7 @@ L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **p
 
 ### 4. La base de connaissance
 
-La base de connaissance vit dans les **dépôts Git**. Le dépôt officiel de Narragora en est le point de convergence, chaque enquête vit dans son propre dépôt, un fork du dépôt officiel. Chacun porte le pont et ses imports locaux, la documentation (`docs/`), l'ABox d'introspection `commits.ttl` et un `README.md`. Le graphe peuplé y vit dans `individus.ttl`, avec les récits `Narrative` qui justifient les assertions, source de vérité de Narragora versée après la vérification de l'agent. Le protocole d'enquête suit la grammaire Git, une saisie est un commit, une vague une branche, un territoire-thématique un fork, formalisée par le module Git du pont (voir le [pont ontologique](../../dispositif/ontologies/bridge-ontologic.md)). Chaque enquête correspond à un profil Enquête, qui n'agit que dans ce périmètre ([SOUL.md du profil Enquête](../../ressources/hermes-agent/profils-enquete/soul.md)).
+La base de connaissance vit dans les **dépôts Git**. Le dépôt officiel de Narragora en est le point de convergence, chaque enquête vit dans son propre dépôt, un fork du dépôt officiel. Chacun porte le pont et ses imports locaux, la documentation (`docs/`), l'ABox d'introspection `commits.ttl` et un `README.md`. Le graphe peuplé y vit dans `individus.ttl`, avec les récits `Narrative` qui justifient les assertions, source de vérité de Narragora versée après la vérification de l'agent. Le protocole d'enquête suit la grammaire Git, une saisie est un commit, une vague une branche, un territoire-thématique un fork, formalisée par le module Git du pont (voir le [pont ontologique](../../dispositif/ontologies/bridge-ontologic.md)). Chaque enquête correspond à un profil Enquête, dont le dossier de travail est le dépôt Git de l'enquête, et qui n'agit que dans ce périmètre ([SOUL.md du profil Enquête](../../ressources/hermes-agent/profils-enquete/soul.md), la procédure d'ouverture dans [Ouvrir une enquête](../../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md)).
 
 ## Le flux d'une vague d'enquête
 
@@ -65,7 +65,7 @@ Le flux se déroule en deux boucles.
 
 !!! note "Rôle de Zotero dans le flux"
 
-    Tout le reste du flux se passe au niveau des dépôts Git. Zotero n'intervient que pour télécharger, depuis les dépôts Git des enquêtes, l'ensemble des objets informationnels (E73) de `individus.ttl`. Cet export alimente **Kumu** (entités et relations, justification des modifications), les collections « Corpus LightRAG » et l'actualisation du contexte de l'agent.
+    Tout le reste du flux se passe au niveau des dépôts Git. Zotero n'intervient que pour télécharger, depuis les dépôts Git des enquêtes, l'ensemble des objets informationnels (E73) de `individus.ttl`. Cet export alimente **Kumu** (entités et relations, justification des modifications), les collections « Corpus LightRAG » de la bibliothèque de groupe de l'enquête et l'actualisation du contexte de l'agent.
 
 ---
 

@@ -8,8 +8,10 @@ Zotero est la **mémoire partagée de Narragora** : bibliothèque d'inscriptions
 
 ## 1. Rejoindre le groupe Zotero
 
+Chaque enquête a **sa bibliothèque de groupe Zotero**, créée pour elle (ou existante), jamais une bibliothèque personnelle. Le profil Enquête demande cette bibliothèque à l'ouverture de l'enquête (voir [Ouvrir une enquête](../hermes-agent/profils-enquete/ouvrir-enquete.md)).
+
 1. Créez un compte sur [zotero.org](https://www.zotero.org/user/register/) si nécessaire.
-2. Demandez l'accès au **groupe Zotero de Narragora** auprès de l'équipe (un administrateur vous y invitera).
+2. Rejoignez le groupe Zotero de votre enquête (un administrateur vous y invitera).
 3. Vérifiez que le groupe apparaît dans votre Zotero (client web ou application de bureau).
 
 ## 2. Créer une clé API Zotero
@@ -20,7 +22,7 @@ La clé API permet à Hermes d'accéder à la bibliothèque partagée sans conne
 2. Cliquez sur **Créer une nouvelle clé privée**.
 3. Autorisez :
 
-    - **Accès à la bibliothèque** : lecture/écriture sur le groupe de Narragora.
+    - **Accès à la bibliothèque** : lecture/écriture sur le groupe de l'enquête.
     - **Autoriser l'accès à la bibliothèque** : coché.
 
 4. Copiez la clé générée, elle ne sera affichée qu'une fois.
@@ -34,4 +36,4 @@ ZOTERO_API_KEY="votre_cle"
 ZOTERO_GROUP_ID="id_du_groupe"
 ```
 
-L'essentiel à retenir : la bibliothèque partagée s'organise par vague d'enquête, chaque vague aboutit à un résultat (`individus.ttl` et sa documentation, la copie de référence vivant dans le dépôt git partagé), et elle comporte des dossiers **« Corpus LightRAG »**. Le détail de la structure : [la logique système](../../dispositif/logique-systeme/logique-systeme.md). Le rôle des dossiers « Corpus LightRAG » : [LightRAG](../services-locaux/lightrag.md).
+La bibliothèque partagée s'organise par vague d'enquête. Chaque vague aboutit à un résultat (`individus.ttl` et sa documentation, la copie de référence vivant dans le dépôt git partagé). La bibliothèque comporte aussi des dossiers **« Corpus LightRAG »**. Le détail de la structure vit dans [la logique système](../../dispositif/logique-systeme/logique-systeme.md). Le rôle des dossiers « Corpus LightRAG » vit dans [LightRAG](../services-locaux/lightrag.md).

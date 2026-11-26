@@ -14,10 +14,11 @@ Aide-mémoire du poste installé, indiquant pour chaque outil de Narragora à qu
 | [ontology_population.py](#ontology_populationpy) | Peuplement | Étape peuplement | Agent, validé par l'humain |
 | [Vérification ontologique](#verification-ontologique) | Cohérence | Étape vérification (+ continu) | Agent seul (signalement), humain corrige dans Kumu |
 | [Kumu](#kumu) | Visualisation et manipulation du graphe (saisie et correction manuelles) | Étapes peuplement (alternative humaine) et analyse | Humain |
+| [Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md) | Câbler le périmètre d'une enquête | Ouverture d'une enquête | Agent (profil Enquête), arbitré par l'humain |
 
 ## Hermes Agent
 
-Le harness orchestre tout, en formulant les stratégies d'enquête, pilotant les services, rédigeant les narrations, peuplant l'ontologie et vérifiant la cohérence. Narragora utilise **deux profils** qui accompagnent l'agent sur tous ces volets (le [profil Enquête](../ressources/hermes-agent/profils-enquete/soul.md) et le [profil Copilot](../ressources/hermes-agent/profil-copilot/soul.md)).
+Le harness orchestre tout, en formulant les stratégies d'enquête, pilotant les services, rédigeant les narrations, peuplant l'ontologie et vérifiant la cohérence. Narragora utilise **deux profils** qui accompagnent l'agent sur tous ces volets (le [profil Enquête](../ressources/hermes-agent/profils-enquete/soul.md) et le [profil Copilot](../ressources/hermes-agent/profil-copilot/soul.md)). Le profil Copilot déploie la stack des services locaux à l'installation, le profil Enquête ouvre et conduit les enquêtes.
 
 L'humain intervient à quatre moments clés : corriger la stratégie, relire la narration, valider le peuplement, puis corriger dans Kumu les incohérences signalées par l'agent. Le déroulé complet d'une vague vit dans [le cas pratique](../tutoriel/cas-pratique.md).
 
@@ -63,6 +64,6 @@ Kumu est aussi la **surface de saisie manuelle** de Narragora, où l'enquêteur 
 
 !!! success "Installation terminée"
 
-    Votre poste est installé, câblé et vérifié. Tous les prérequis sont réunis, les services locaux déployés, les clés des services en ligne branchées dans le `.env` de Hermes. Il n'y a plus rien à installer.
+    Votre poste est installé, câblé et vérifié. Tous les prérequis sont réunis, les services locaux déployés, les clés des services en ligne branchées dans le `.env` de Hermes. Il n'y a plus rien à installer. La suite appartient aux enquêtes, le câblage du périmètre d'une enquête vit dans [Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md).
 
     Passez au [tutoriel](../tutoriel/cas-pratique.md) pour une première vague d'enquête complète.
