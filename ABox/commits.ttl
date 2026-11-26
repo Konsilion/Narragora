@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (67), synchronisés depuis git log
+# Commits (69), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -780,4 +780,26 @@ nar:commitefd525275c07 a git:Commit ;
 nar:ts-commitefd525275c07 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-26T14:28:42+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-26T14:28:42+01:00"^^xsd:dateTime .
+
+nar:commit45156d9714fa a git:Commit ;
+    rdfs:label "ABox : régénération commits.ttl"@fr ;
+    git:hash "45156d9714fa8131f10b83aa0bed2154c65a0962"^^xsd:string ;
+    crm:P3_has_note "ABox : régénération commits.ttl"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit45156d9714fa ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit45156d9714fa a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T14:28:45+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T14:28:45+01:00"^^xsd:dateTime .
+
+nar:commit42eb1971223c a git:Commit ;
+    rdfs:label "Déplacement des stacks Docker dans les dossiers profils et recâblage des liens d"@fr ;
+    git:hash "42eb1971223c0f80c9aa6be2e9c8fedfb2cec2fe"^^xsd:string ;
+    crm:P3_has_note "Déplacement des stacks Docker dans les dossiers profils et recâblage des liens de la doc"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit42eb1971223c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit42eb1971223c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T15:27:10+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T15:27:10+01:00"^^xsd:dateTime .
 
