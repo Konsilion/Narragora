@@ -18,13 +18,14 @@ La stack vit dans un dossier unique, `~/narragora/` :
 
 Le corpus d'une instance LightRAG ne vit pas dans la stack, il vit dans **le dépôt** (le dossier `LightRAG/` du clone local, voir plus bas). La stack y accède par bind mount, le chemin du clone de chaque instance étant porté par une variable du `.env` de la stack (`LIGHTRAG_DOCUMENT`, et son équivalent par enquête à l'ouverture d'un fork).
 
-Le `docker-compose.yml` est rédigé par l'agent à partir des modèles officiels de chaque service (compose `external-pg` de [Hindsight](https://github.com/vectorize-io/hindsight){: target="_blank"}, [image officielle LightRAG](https://ghcr.io/hkuds/lightrag){: target="_blank"}, image officielle `unclecode/crawl4ai`). Il démarre quatre conteneurs :
+Le `docker-compose.yml` est rédigé par l'agent à partir des modèles officiels de chaque service (compose `external-pg` de [Hindsight](https://github.com/vectorize-io/hindsight){: target="_blank"}, [image officielle LightRAG](https://ghcr.io/hkuds/lightrag){: target="_blank"}, image officielle `qdrant/qdrant`, image officielle `unclecode/crawl4ai`). Il démarre cinq conteneurs :
 
 | Conteneur | Image | Rôle |
 |---|---|---|
 | `hindsight-db` | `pgvector/pgvector:pg18` | La base de données des souvenirs (vecteurs et entités) |
 | `hindsight-app` | `ghcr.io/vectorize-io/hindsight` | Le serveur mémoire, API locale sur `127.0.0.1:8888` |
 | `lightrag` | `ghcr.io/hkuds/lightrag` | Le serveur LightRAG, API locale sur `127.0.0.1:9621`, corpus monté depuis le dépôt |
+| `qdrant` | `qdrant/qdrant` (version épinglée `v1.20.2`) | L'index vectoriel de production du poste, API locale sur `127.0.0.1:6333` |
 | `crawl4ai` | `unclecode/crawl4ai` | Le serveur de crawling, port `11235`, démarré à la demande |
 
 Deux doctrines de Narragora s'y reflètent. Crawl4ai est déclaré sous un **profil Docker Compose** (`crawl4ai`). Le conteneur n'existe pas tant que le profil n'est pas invoqué, ce qui tient la doctrine de l'installation à la demande (première vague d'enquête). LightRAG compte **une instance par corpus** (voir [LightRAG](lightrag.md)). Seul le bloc de l'instance Documentation est présent dans le compose initial, chaque enquête ouverte ajoute son bloc service (même image, même mécanique de montage du dossier `LightRAG/` de son dépôt, port distinct).
@@ -33,13 +34,15 @@ Chaque bloc service LightRAG monte le dossier `LightRAG/` du dépôt corresponda
 
 ```text
 <clone du dépôt>/LightRAG/
-├── data/                  # le corpus indexé (documents, graphe, index vectoriels), versionné
+├── data/                  # le corpus mutualisé (documents, graphe d'entités, statut d'indexation), versionné
 ├── env/.env.lightrag     # variables officielles de l'instance, épinglées, versionnées, zéro secret
 ├── .env.example           # gabarit des variables privées du poste, copié en .env local, jamais versionné
 └── README.md              # le gestuel de mutualisation du corpus
 ```
 
-Le conteneur charge `env/.env.lightrag` par `env_file` et monte `data/` en bind mount (stockage fichiers natif de LightRAG, JSON + NetworkX + NanoVectorDB, c'est un dossier versionnable, à la différence d'un volume PostgreSQL). Les secrets (clé `LIGHTRAG_API_KEY` de l'instance, clés du LLM et de l'embedding) restent dans le `.env` du poste. C'est la doctrine de la **mutualisation** : un document importé par un membre du dépôt, une fois committé et poussé, arrive déjà indexé chez tous, sans répayer l'extraction LLM. Les réglages qui définissent l'identité du corpus (embedding, dimensions, taille de chunk) sont épinglés dans `env/.env.lightrag`, versionné, pour que l'index partagé reste cohérent d'un poste à l'autre.
+Le conteneur charge `env/.env.lightrag` par `env_file` et monte `data/` en bind mount. Le KV, le graphe d'entités et le statut d'indexation y vivent en fichiers JSON versionnés. Les **vecteurs**, eux, ne sont pas mutualisés, ils vivent dans le conteneur Qdrant du poste, chaque instance isolée par son `WORKSPACE` (la variable officielle d'isolation, `documentation` pour ce dépôt, `enquête-<nom>` dans un fork, portée par le `.env` du poste). L'index Qdrant, HNSW persistant, ne charge pas le corpus en RAM comme le stockage natif, c'est le niveau production.
+
+C'est la doctrine de la **mutualisation** : un document importé par un membre du dépôt, une fois committé et poussé, arrive chez tous avec son graphe et ses chunks, sans que personne repaye l'extraction LLM. Seuls les vecteurs se reconstruisent localement, avec l'outil officiel `lightrag-rebuild-vdb` lancé après un pull (le gestuel complet vit dans le `README.md` du dossier `LightRAG/`). Les réglages qui définissent l'identité du corpus (embedding, dimensions, taille de chunk) sont épinglés dans `env/.env.lightrag`, versionné, pour que l'index partagé reste cohérent d'un poste à l'autre.
 
 ## 2. Les deux couches de variables
 
@@ -84,6 +87,7 @@ Chaque service de la stack expose une probe de santé sur son API locale :
 ```bash
 curl -s http://localhost:8888/health                 # Hindsight
 curl -s http://127.0.0.1:9621/health                 # LightRAG
+curl -s http://127.0.0.1:6333/readyz                 # Qdrant
 curl -s http://localhost:11235/health                # Crawl4ai
 ```
 
