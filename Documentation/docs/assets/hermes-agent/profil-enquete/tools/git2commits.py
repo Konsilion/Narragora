@@ -15,7 +15,7 @@ Idempotent : le fichier est régénéré intégralement à chaque exécution, l'
 chaque individu est stable (dérivé du hash Git), un re-run ne duplique rien.
 Sans argument : dépôt officiel de Narragora par défaut, sortie dans `ABox/commits.ttl` à la racine du dépôt.
 """
-import subprocess, sys, datetime
+import subprocess, sys, os, datetime
 
 DEPOT_DEFAUT = "/home/bremonni/Bureau/Narragora"
 SORTIE_DEFAUT = "/home/bremonni/Bureau/Narragora/ABox/commits.ttl"
@@ -58,6 +58,19 @@ def ttl_escape(s): return s.replace("\\", "\\\\").replace('"', '\\"')
 def main():
     depot = sys.argv[1] if len(sys.argv) > 1 else DEPOT_DEFAUT
     sortie = sys.argv[2] if len(sys.argv) > 2 else SORTIE_DEFAUT
+    # garde anti-écrasement : ce script régénère le fichier en mode « w »,
+    # il ne doit jamais effacer des clôtures de vague consignées par
+    # commits_population.py (blocs « VAGUE », git:Branch, git:Merge, P9i)
+    if os.path.exists(sortie):
+        with open(sortie, encoding="utf-8") as f:
+            deja = f.read()
+        if ("VAGUE" in deja or "git:Branch" in deja
+                or "git:Merge" in deja or "P9i_forms_part_of" in deja):
+            sys.exit(f"REFUS : {sortie} contient déjà des clôtures de vague "
+                     "(blocs VAGUE, git:Branch/git:Merge ou rattachements P9i) "
+                     "consignées par commits_population.py. Ce script les "
+                     "écraserait. Si c'est vraiment voulu, régénérer "
+                     "commits.ttl ailleurs puis réutiliser commits_population.py.")
     r = subprocess.run(
         ["git", "-C", depot, "log", "--reverse",
          "--format=%H%x1f%an%x1f%ae%x1f%cI%x1f%s"],

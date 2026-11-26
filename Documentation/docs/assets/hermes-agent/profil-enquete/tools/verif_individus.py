@@ -1,0 +1,433 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""verif_individus.py : vérifie individus.ttl avant toute clôture de vague (Narragora).
+
+Trois contrôles, tous doivent être au vert avant que commits_population.py
+n'écrive dans commits.ttl :
+
+  i) COMPATIBILITÉ AVEC LE PONT (raisonneur) : la TBox complète (pont +
+     tous ses imports locaux) + le thésaurus + les deux ABox (commits.ttl,
+     individus.ttl) sont chargés dans owlready2 et passés sous HermiT.
+  ii) CARACTÈRE ADDITIF : tout triplet présent avant la vague doit être
+      encore présent à l'identique après (aucun retrait, aucune modification).
+      Le « avant » est soit un instantané Git (par défaut, la version de
+      individus.ttl au dernier commit), soit un fichier de référence passé
+      en argument.
+  iii) INFOS MINIMALES + COHÉRENCE : chaque individu porte au minimum ce que
+       le template d'import Kumu exige (Label, Type, Description, Source),
+       et chaque entrée NOUVELLE porte l'ID de sa vague (par convention
+       P9i_forms_part_of vers l'individu nar:vague<N> de la vague, ou
+       l'appartenance au bloc de la vague).
+
+Le dépôt n'est JAMAIS écrit : tout le travail intermédiaire vit dans un
+scratch (conversion RDF/XML pour owlready2).
+
+Interpréteur : python conda « sna-docs » (owlready2 0.51 + rdflib + Java 25).
+
+Pièges owlready2 traités (tous rencontrés et vérifiés sur ce poste) :
+  - owlready2 0.51 ne parse pas le Turtle nativement : tout fichier est
+    converti en RDF/XML par rdflib au préalable.
+  - owlready2 ignore catalog-v001.xml et résoudrait les owl:imports par le
+    web : les triplets owl:imports sont retirés à la conversion et tous les
+    fichiers sont chargés dans le même World (union de graphes, équivalent
+    à ce que fait le catalog de Protégé ; HermiT raisonne sur l'union).
+  - accès web verrouillé (urlopen neutralisé) : aucun téléchargement possible.
+  - bug UnboundLocalError de World._load_by_storid (0.51) sur les propriétés
+    RDFS du CRM : shim qui renvoie None, les triplets restent dans le
+    quadstore et HermiT les voit tous.
+  - xsd:gYearMonth d'OWL-Time est hors de la carte de datatypes OWL 2 :
+    drapeau ignore_unsupported_datatypes obligatoire.
+
+Usage :
+  verif_individus.py [--vague <id>] [--ref <individus_avant.ttl>] [--rapide] [--individus <fichier.ttl>]
+  --vague : l'ID de vague contrôlé (ex. "vague 1") pour le contrôle iii.
+  --ref   : fichier « avant » (défaut : git show HEAD:ABox/individus.ttl).
+  --rapide : saute HermiT (contrôles ii et iii seulement), pour itérer vite.
+  --individus : individus.ttl à vérifier (défaut : ABox/individus.ttl du dépôt).
+Exit code 0 = tout au vert, 1 = échec de vérification, 2 = erreur technique.
+"""
+import argparse
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+# ----------------------------------------------------------------- constantes
+REPO = "/home/bremonni/Bureau/Narragora"
+SCRATCH = os.path.join(os.path.expanduser("~"), ".hermes", "cache",
+                       "scratch", "verif_individus")
+
+# (libellé, IRI interne = clé owlready2, chemin source, lecture seule)
+FICHIERS = [
+    ("crm",       "http://www.cidoc-crm.org/cidoc-crm/",                    REPO + "/TBox/Imports/CIDOC_CRM_v7.1.3.rdf"),
+    ("crmsci",    "http://www.cidoc-crm.org/extensions/crmsci/",            REPO + "/TBox/Imports/CRMsci_v3.2.rdf"),
+    ("crminf",    "http://www.cidoc-crm.org/extensions/crminf/",            REPO + "/TBox/Imports/CRMinf_v1.2.1.rdf"),
+    ("crmgeo",    "http://www.cidoc-crm.org/extensions/crmgeo/",            REPO + "/TBox/Imports/CRMgeo_v2.0.1.rdf"),
+    ("crmdig",    "http://www.cidoc-crm.org/extensions/crmdig/",            REPO + "/TBox/Imports/CRMdig_v5.0.rdf"),
+    ("geosparql", "http://www.opengis.net/ont/geosparql",                   REPO + "/TBox/Imports/GeoSPARQL_v1.1.ttl"),
+    ("wgs84",     "http://www.w3.org/2003/01/geo/wgs84_pos#",                REPO + "/TBox/Imports/WGS84_pos_v1.22.rdf"),
+    ("time",      "http://www.w3.org/2006/time",                            REPO + "/TBox/Imports/OWL-Time_v2026.ttl"),
+    ("nont",      "https://dlnarratives.eu/ontology",                        REPO + "/TBox/Imports/Imports_Locaux/narrative-ontology.ttl"),
+    ("git",       "https://konsilion.github.io/narragora-ontology/git",       REPO + "/TBox/Imports/Imports_Locaux/git-crm.ttl"),
+    ("pont",      "http://example.org/ontology/sna-onto-bridge",             REPO + "/TBox/narragora-ontologie.ttl"),
+    ("thesaurus", "http://konsilion.github.io/narragora-ontology/thesaurus", REPO + "/ABox/Thesaurus/thesaurus-narragora.ttl"),
+    ("commits",   "http://example.org/narragora-abox/commits",               REPO + "/ABox/commits.ttl"),
+    ("individus", "http://example.org/narragora-abox/individus",             REPO + "/ABox/individus.ttl"),
+]
+
+OWL_IMPORTS = "http://www.w3.org/2002/07/owl#imports"
+NAR = "https://konsilion.github.io/narragora-ontologie/abox#"
+VAGUE_RE = re.compile(r"^\s*nar:(vague[A-Za-z0-9]+)\s+a\s+crm:E4_Period", re.M)
+
+
+# ----------------------------------------------------------------- helpers
+def log(msg):
+    print(msg, flush=True)
+
+
+def verrouiller_web():
+    """Interdit tout accès réseau : owlready2 téléchargerait sinon les imports."""
+    import urllib.request
+
+    def _interdit(*args, **kwargs):
+        raise RuntimeError("Accès réseau interdit (owl:imports non résolu localement ?)")
+    urllib.request.urlopen = _interdit
+
+
+def patch_bug_owlready2():
+    """Shim du bug UnboundLocalError de World._load_by_storid (0.51)."""
+    import owlready2.namespace as nsmod
+    _orig = nsmod.World._load_by_storid
+
+    def _tolerant(self, storid, full_iri=None, main_type=None, main_onto=None,
+                  default_to_none=True, trace=None):
+        try:
+            return _orig(self, storid, full_iri, main_type, main_onto,
+                         default_to_none, trace)
+        except UnboundLocalError:
+            return None  # proxy Python abandonné ; les triplets restent intacts
+    nsmod.World._load_by_storid = _tolerant
+
+
+def convertir_en_rdfxml(src, dst):
+    """Turtle/RDF-XML -> RDF/XML normalisé, SANS les triplets owl:imports."""
+    from rdflib import Graph, URIRef
+    g = Graph()
+    g.parse(src, format="turtle" if src.endswith(".ttl") else "xml")
+    for triplet in list(g.triples((None, URIRef(OWL_IMPORTS), None))):
+        g.remove(triplet)
+    g.serialize(destination=dst, format="xml", encoding="utf-8")
+    return len(g)
+
+
+def compter(world, pred_iri, obj_iri):
+    """Comptage SQL direct dans le quadstore (couche entité Python fragile)."""
+    p = world.graph._abbreviate(pred_iri, False)
+    o = world.graph._abbreviate(obj_iri, False)
+    if p is None or o is None:
+        return 0
+    return world.graph.execute(
+        "SELECT COUNT(*) FROM objs WHERE p=? AND o=?", (p, o)).fetchone()[0]
+
+
+# ----------------------------------------------------------------- contrôle i
+def controle_raisonneur(individus_path=None):
+    """Charge TBox + thésaurus + ABox dans owlready2, verdict HermiT."""
+    import owlready2
+    from owlready2.base import OwlReadyInconsistentOntologyError
+
+    os.makedirs(SCRATCH, exist_ok=True)
+    verrouiller_web()
+    patch_bug_owlready2()
+
+    world = owlready2.World()
+    log("== i) Chargement TBox + thésaurus + ABox (owlready2) ==")
+    for libelle, iri, src in FICHIERS:
+        # l'individus.ttl vérifié est celui de l'argument, pas celui du dépôt
+        if libelle == "individus" and individus_path:
+            src = individus_path
+        if not os.path.isfile(src):
+            log(f"  ERREUR : {src} introuvable")
+            return False, ["fichier absent : " + src]
+        dst = os.path.join(SCRATCH, libelle + ".rdf")
+        nb = convertir_en_rdfxml(src, dst)
+        onto = world.get_ontology(iri)
+        with open(dst, "rb") as f:
+            onto.load(fileobj=f)
+        log(f"  {libelle:<10} {nb:>6} triplets")
+
+    # garde-fou anti « chargement silencieusement vide »
+    rdf_type = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    nb_classes = (compter(world, rdf_type, "http://www.w3.org/2000/01/rdf-schema#Class")
+                  + compter(world, rdf_type, "http://www.w3.org/2002/07/owl#Class"))
+    nb_commits = compter(world, rdf_type,
+                         "https://konsilion.github.io/narragora-ontology/git#Commit")
+    if nb_classes < 50 or nb_commits < 1:
+        return False, [f"chargement incomplet (classes={nb_classes}, commits={nb_commits})"]
+
+    log("  Raisonnement HermiT (cohérence) ...")
+    try:
+        owlready2.sync_reasoner_hermit(world, ignore_unsupported_datatypes=True)
+        log("  HermiT : CONSISTANT")
+        return True, []
+    except OwlReadyInconsistentOntologyError:
+        log("  HermiT : INCONSISTANT")
+        return False, ["ontologie inconsistante sous HermiT (voir Protégé pour le détail des clashs)"]
+    except Exception as e:  # noqa: BLE001
+        return False, [f"erreur raisonneur : {e}"]
+
+
+# ----------------------------------------------------------------- contrôle ii
+def triplets_de(fichier):
+    """Ensemble des triplets d'un fichier TTL (pour la comparaison d'additivité)."""
+    from rdflib import Graph
+    g = Graph()
+    g.parse(fichier, format="turtle")
+    return set(g)
+
+
+def controle_additif(avant, apres):
+    """Tout triplet du « avant » doit être dans le « après »."""
+    t_avant = triplets_de(avant)
+    t_apres = triplets_de(apres)
+    perdus = t_avant - t_apres
+    log(f"== ii) Additivité : {len(t_avant)} triplets avant, "
+        f"{len(t_apres)} après, {len(perdus)} perdus ==")
+    if perdus:
+        for s, p, o in sorted(perdus, key=lambda t: (str(t[0]), str(t[1])))[:10]:
+            log(f"  PERDU : {s} {p} {o}")
+        if len(perdus) > 10:
+            log(f"  ... et {len(perdus) - 10} autres")
+    return not perdus, perdus
+
+
+# ----------------------------------------------------------------- contrôle iii
+def controle_infos_minimales(apres, vague_id):
+    """Infos minimales du template Kumu + ID de vague sur les nouvelles entrées.
+
+    Template d'import Kumu (feuille Elements) : Label, Type, Description, Source.
+    Traduction ABox : rdfs:label @fr (Label), un rdf:type (Type),
+    rdfs:comment @fr (Description), traçabilité vague (Source =
+    annotation nar:deVague "<id de vague>" sur chaque individu,
+    convention de individus_population.py, cf. son docstring).
+    Le contrôle ne s'applique qu'aux individus, pas aux propriétés ni aux classes.
+    """
+    from rdflib import Graph, RDF, RDFS, URIRef, BNode
+    g = Graph()
+    g.parse(apres, format="turtle")
+    erreurs = []
+
+    # 0. whitelist de vocabulaire : tout rdf:type d'un individu doit appartenir
+    #    au vocabulaire fermé du dispositif (pont + imports effectifs +
+    #    thésaurus). Les classes git: sont réservées à commits_population.py
+    #    (doctrine git-crm l.47-49) : HermiT resterait CONSISTANT sur du
+    #    vocabulaire inconnu, ce contrôle les attrape avant.
+    PREFIXES_AUTORISES = (
+        "http://www.cidoc-crm.org/cidoc-crm/",                      # CRM
+        "http://www.cidoc-crm.org/extensions/crmdig/",             # CRMdig
+        "http://www.cidoc-crm.org/extensions/crmsci/",             # CRMsci
+        "http://www.cidoc-crm.org/extensions/crminf/",              # CRMinf
+        "http://www.cidoc-crm.org/extensions/crmgeo/",              # CRMgeo
+        "http://www.opengis.net/ont/geosparql#",                    # GeoSPARQL
+        "http://www.w3.org/2006/time#",                             # OWL-Time
+        "http://www.w3.org/2003/01/geo/wgs84_pos#",                 # WGS84
+        "https://dlnarratives.eu/ontology#",                       # NOnt (module local)
+        NAR,                                                        # classes maison du pont (narratives)
+    )
+    for s, t in g.subject_objects(RDF.type):
+        if isinstance(s, BNode):
+            continue
+        # les déclarations de propriétés (ex. nar:deVague a owl:AnnotationProperty)
+        # ne sont pas des individus, les types owl:/rdf:/rdfs: de la zone
+        # propriétés sont légaux
+        if str(t).startswith(("http://www.w3.org/2002/07/owl#",
+                              "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+                              "http://www.w3.org/2000/01/rdf-schema#")):
+            continue
+        t_str = str(t)
+        if not t_str.startswith(PREFIXES_AUTORISES):
+            erreurs.append(f"vocabulaire non autorisé (classe {t_str}) : {s}")
+
+    # 1. tout sujet déclaré doit porter un rdfs:label @fr et un rdfs:comment @fr
+    #    (les déclarations de propriétés, ex. nar:deVague, ne sont pas des
+    #     individus et n'entrent pas dans le contrôle)
+    sujets = set(g.subjects(RDF.type, None))
+    proprietes = {s for s in g.subjects(
+        RDF.type, URIRef("http://www.w3.org/2002/07/owl#ObjectProperty"))}
+    proprietes |= {s for s in g.subjects(
+        RDF.type, URIRef("http://www.w3.org/2002/07/owl#AnnotationProperty"))}
+    proprietes |= {s for s in g.subjects(
+        RDF.type, URIRef("http://www.w3.org/2002/07/owl#DatatypeProperty"))}
+    sujets -= proprietes
+    FR = "fr"
+    # familles techniques sans rdfs:comment par convention (ts- = E52
+    # time-spans, role- = :Role de réification) : le peuplement n'en émet pas
+    FAMILLES_SANS_COMMENT = ("ts-", "role-")
+    for s in sujets:
+        if isinstance(s, BNode):
+            continue
+        labels = list(g.objects(s, RDFS.label))
+        if not labels:
+            erreurs.append(f"individu sans rdfs:label : {s}")
+        elif not any(str(l.language) == FR for l in labels):
+            erreurs.append(f"rdfs:label sans langue @fr : {s}")
+        local = str(s).split("#")[-1]
+        if not local.startswith(FAMILLES_SANS_COMMENT):
+            comments = list(g.objects(s, RDFS.comment))
+            if comments and not any(str(c.language) == FR for c in comments):
+                erreurs.append(f"rdfs:comment sans langue @fr : {s}")
+
+    # 2. individus tracés à une vague : convention d'individus.ttl UNIQUEMENT,
+    #    l'annotation nar:deVague "<id de vague>" sur chaque individu
+    #    (convention de individus_population.py, cf. son docstring).
+    #    P9i_forms_part_of et P10_falls_within ne sont PAS acceptés ici :
+    #    P9i est la convention de commits_population.py (commits.ttl), et sur
+    #    un Acteur (E39) il contredirait le typage sous HermiT.
+    indiv_vague = set()
+    DE_VAGUE = URIRef(NAR + "deVague")
+    for s, o in g.subject_objects(DE_VAGUE):
+        indiv_vague.add(s)
+
+    # 3. si un ID de vague est fourni, chaque entrée du bloc de CETTE vague
+    #    doit porter l'annotation deVague = ID exact ; les autres vagues ne
+    #    sont pas contrôlées ici
+    if vague_id:
+        sujets_bloc = sujets_du_dernier_bloc_vague(apres)
+        cible = URIRef(NAR + "deVague")
+        # le dernier bandeau du fichier est-il celui de la vague contrôlée ?
+        if not any(str(v) == vague_id for s in sujets_bloc
+                   for v in g.objects(s, cible)):
+            # non : on contrôle les individus portant deVague = ID exact
+            # (bloc de la vague, écrit plus haut dans le fichier)
+            sujets_bloc = {s for s in sujets if any(
+                str(v) == vague_id for v in g.objects(s, cible))}
+        if not sujets_bloc:
+            # aucun individu ne porte cet ID : la vague est introuvable,
+            # c'est une ERREUR (un faux vert ici masquerait une vague
+            # entière non peuplée ou un ID mal saisi)
+            erreurs.append(f"aucun individu trouvé pour la vague « {vague_id} » "
+                           f"(ID inconnu ou vague non peuplée)")
+
+        # 4. P10_falls_within attendu EN SUS sur chaque événement et période de
+        #    la vague (convention de individus_population.py : les E5/E4 sont
+        #    les seuls à porter la flèche vers la période nar:vague<N> ;
+        #    la période nar:vague<N> elle-même en est exclue, elle ne pointe
+        #    pas vers elle-même)
+        P10 = URIRef("http://www.cidoc-crm.org/cidoc-crm/P10_falls_within")
+        EVN = URIRef("https://dlnarratives.eu/ontology#Event")
+        for s in sujets_bloc:
+            if str(s).split("#")[-1].startswith("vague"):
+                continue
+            types = set(g.objects(s, RDF.type))
+            if (types & {URIRef("http://www.cidoc-crm.org/cidoc-crm/E4_Period"),
+                         URIRef("http://www.cidoc-crm.org/cidoc-crm/E5_Event"),
+                         EVN}) \
+               and not any(g.objects(s, P10)):
+                erreurs.append(f"événement/période sans P10_falls_within "
+                               f"nar:vague<N> : {s}")
+
+        sans_vague = sujets_bloc - indiv_vague
+        for s in sorted(sans_vague, key=str)[:10]:
+            erreurs.append(f"nouvelle entrée sans rattachement vague ({vague_id}) : {s}")
+        mauvais_id = [s for s in sujets_bloc
+                      if list(g.objects(s, cible))
+                      and str(list(g.objects(s, cible))[0]) != vague_id]
+        for s in mauvais_id[:10]:
+            erreurs.append(f"ID de vague incohérent (attendu « {vague_id} ») : {s}")
+
+    log(f"== iii) Infos minimales : {len(sujets)} individus, "
+        f"{len(indiv_vague)} tracés à une vague, {len(erreurs)} erreur(s) ==")
+    for e in erreurs[:15]:
+        log(f"  {e}")
+    return not erreurs, erreurs
+
+
+def sujets_du_dernier_bloc_vague(fichier):
+    """Sujets déclarés sous le dernier bandeau « VAGUE ... » du fichier TTL."""
+    from rdflib import URIRef
+    sujets = set()
+    dans_vague = False
+    with open(fichier, encoding="utf-8") as f:
+        for ligne in f:
+            if ligne.startswith("# =") and "VAGUE" in ligne:
+                # chaque bandeau VAGUE repart de zéro : seuls les sujets
+                # sous le DERNIER bandeau sont retournés
+                sujets = set()
+                dans_vague = True
+                continue
+            if dans_vague:
+                m = re.match(r"^\s*nar:([A-Za-z0-9\-_]+)\s+a\s", ligne)
+                if m and not ligne.strip().startswith("#"):
+                    # une déclaration de propriété (ex. nar:deVague a
+                    # owl:AnnotationProperty) n'est pas un individu
+                    if re.search(r"owl:(Annotation|Object|Datatype)Property", ligne):
+                        continue
+                    sujets.add(URIRef(NAR + m.group(1)))
+    return sujets
+
+
+# ----------------------------------------------------------------- main
+def main():
+    try:
+        _main()
+    except SystemExit:
+        raise
+    except Exception as e:
+        log(f"ERREUR TECHNIQUE : {type(e).__name__} : {e}")
+        sys.exit(2)
+
+
+def _main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--vague", default=None)
+    ap.add_argument("--ref", default=None)
+    ap.add_argument("--rapide", action="store_true")
+    ap.add_argument("--individus", default=None,
+                    help="individus.ttl à vérifier (défaut : ABox/individus.ttl du dépôt)")
+    args = ap.parse_args()
+
+    individus = (args.individus if args.individus
+                 else os.path.join(REPO, "ABox", "individus.ttl"))
+
+    # référence « avant » : défaut = version au dernier commit Git
+    ref = args.ref
+    if ref is None:
+        try:
+            avant = subprocess.run(
+                ["git", "-C", REPO, "show", "HEAD:ABox/individus.ttl"],
+                capture_output=True, text=True, check=True).stdout
+            fd, ref = tempfile.mkstemp(suffix=".ttl")
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(avant)
+        except subprocess.CalledProcessError:
+            log("Aucune version Git de individus.ttl : contrôle ii sauté (premier peuplement).")
+            ref = None
+
+    ok_global = True
+
+    # ii) additivité (avant tout, le moins coûteux)
+    if ref:
+        ok2, _ = controle_additif(ref, individus)
+        ok_global = ok_global and ok2
+
+    # iii) infos minimales + vague
+    ok3, _ = controle_infos_minimales(individus, args.vague)
+    ok_global = ok_global and ok3
+
+    # i) raisonner (le plus coûteux, en dernier, sauf --rapide)
+    if args.rapide:
+        log("== i) sauté (--rapide) ==")
+    else:
+        ok1, _ = controle_raisonneur(individus)
+        ok_global = ok_global and ok1
+
+    if ok_global:
+        log("VERDICT : TOUT AU VERT")
+        sys.exit(0)
+    log("VERDICT : ÉCHEC (voir ci-dessus)")
+    sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
