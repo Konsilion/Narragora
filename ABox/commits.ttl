@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (74), synchronisés depuis git log
+# Commits (76), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -857,4 +857,26 @@ nar:commitedd74519e8b8 a git:Commit ;
 nar:ts-commitedd74519e8b8 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-26T17:53:40+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-26T17:53:40+01:00"^^xsd:dateTime .
+
+nar:commit097df3cc9bdf a git:Commit ;
+    rdfs:label "ABox : régénération commits.ttl"@fr ;
+    git:hash "097df3cc9bdf4bf03b46d98cab32be6546593273"^^xsd:string ;
+    crm:P3_has_note "ABox : régénération commits.ttl"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit097df3cc9bdf ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit097df3cc9bdf a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T17:53:45+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T17:53:45+01:00"^^xsd:dateTime .
+
+nar:commitf4c9fd64f368 a git:Commit ;
+    rdfs:label "Documentation : le script de peuplement devient individus_population.py (nom du "@fr ;
+    git:hash "f4c9fd64f368f77addf73eb37fa047ed421cae9a"^^xsd:string ;
+    crm:P3_has_note "Documentation : le script de peuplement devient individus_population.py (nom du diagramme)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitf4c9fd64f368 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitf4c9fd64f368 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T17:57:54+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T17:57:54+01:00"^^xsd:dateTime .
 
