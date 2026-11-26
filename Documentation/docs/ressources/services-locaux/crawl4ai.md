@@ -14,6 +14,8 @@ Rien à installer à la main. Crawl4AI est déployé **avec le reste de la stack
 curl -s http://localhost:11235/health
 ```
 
+Le serveur exige un jeton depuis sa version 0.9. Sans jeton configuré, il écoute uniquement à l'intérieur de son conteneur et le port publié reste muet (« connection reset »), bien que le conteneur paraisse sain. Le jeton est une valeur privée du poste, générée au déploiement dans le `.env` de la stack (`CRAWL4AI_API_TOKEN`). Toute requête au-delà de la probe de santé le porte en en-tête `Authorization: Bearer <jeton>`.
+
 ## Alternatives potentielles
 
 D'autres outils de crawling (ex. Scrapy, Playwright, Firecrawl) pourraient alimenter l'étape de collecte. Ils ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur Crawl4AI, seul service testé et intégré.
