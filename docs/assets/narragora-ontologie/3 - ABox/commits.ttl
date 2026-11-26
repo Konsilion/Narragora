@@ -33,7 +33,7 @@ git:hash a owl:DatatypeProperty ;
 # ---------------------------------------------------------------------------
 nar:depotNarragora a crmdig:D1_Digital_Object ;
     rdfs:label "Depot Git de la documentation Narragora"@fr ;
-    rdfs:comment "Le depot Git /home/bremonni/Bureau/Ontologie SNA/Documentation, generé par git2commits.py le 2026-11-25."@fr .
+    rdfs:comment "Le depot Git /home/bremonni/Bureau/Ontologie SNA/Documentation, generé par git2commits.py le 2026-11-26."@fr .
 
 # ---------------------------------------------------------------------------
 # Acteurs (E39)
@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (32), synchronisés depuis git log
+# Commits (40), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -395,4 +395,92 @@ nar:commit6cecc3fe6631 a git:Commit ;
 nar:ts-commit6cecc3fe6631 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-25T16:26:05+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-25T16:26:05+01:00"^^xsd:dateTime .
+
+nar:commitc9d5f0555a60 a git:Commit ;
+    rdfs:label "Logique système alignée sur le fonctionnement Git : la base de connaissance vit "@fr ;
+    git:hash "c9d5f0555a6012e1dc1906a710cb9bf2be6977fd"^^xsd:string ;
+    crm:P3_has_note "Logique système alignée sur le fonctionnement Git : la base de connaissance vit dans les dépôts Git (dépôt officiel de Narragora, un fork par enquête, grammaire commit/branche/fork du module Git), Zotero réduit à l'export des E73 de individus.ttl vers Kumu, corpus LightRAG et actualisation du contexte"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitc9d5f0555a60 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitc9d5f0555a60 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-25T21:09:46+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-25T21:09:46+01:00"^^xsd:dateTime .
+
+nar:commitcb13dd3e4129 a git:Commit ;
+    rdfs:label "Un profil Enquête correspond à une enquête et agit dans le seul périmètre de son"@fr ;
+    git:hash "cb13dd3e4129aa138d701b97218803e6e9fc2683"^^xsd:string ;
+    crm:P3_has_note "Un profil Enquête correspond à une enquête et agit dans le seul périmètre de son dépôt Git (fork du dépôt officiel), renvois croisés entre la page des profils et la base de connaissance"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitcb13dd3e4129 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitcb13dd3e4129 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-25T21:59:38+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-25T21:59:38+01:00"^^xsd:dateTime .
+
+nar:commit83e5d380606b a git:Commit ;
+    rdfs:label "Stack Docker unique de Narragora : page Docker compose (référence de la structur"@fr ;
+    git:hash "83e5d380606bc190a357f759e7d59777eb834a3e"^^xsd:string ;
+    crm:P3_has_note "Stack Docker unique de Narragora : page Docker compose (référence de la structure et des deux couches de variables), recâblage des pages d'installation et du prompt d'installation vers ~/narragora/"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit83e5d380606b ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit83e5d380606b a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T10:16:06+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T10:16:06+01:00"^^xsd:dateTime .
+
+nar:commit23c29ab11694 a git:Commit ;
+    rdfs:label "Assets réorganisés en sous-dossiers (gifs/, drawio/, apps/) et paquet narragora-"@fr ;
+    git:hash "23c29ab116940ffa053b8105cb56e7483510381f"^^xsd:string ;
+    crm:P3_has_note "Assets réorganisés en sous-dossiers (gifs/, drawio/, apps/) et paquet narragora-ontologie livré (pont narragora-ontologie.ttl, imports locaux, thésaurus narrative, ABox commits.ttl, git2commits.py, app ttl_to_graph_html), pages recâblées vers le nouveau nom du pont et le module Git v2, cadre CSS du graphe interactif"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit23c29ab11694 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit23c29ab11694 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T10:31:10+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T10:31:10+01:00"^^xsd:dateTime .
+
+nar:commita5d7534b1f00 a git:Commit ;
+    rdfs:label "Retrait du fichier temporaire drawio .dtmp du dépôt, ignore *.dtmp"@fr ;
+    git:hash "a5d7534b1f0060702f44193ef47843289496f99e"^^xsd:string ;
+    crm:P3_has_note "Retrait du fichier temporaire drawio .dtmp du dépôt, ignore *.dtmp"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commita5d7534b1f00 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commita5d7534b1f00 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T10:31:15+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T10:31:15+01:00"^^xsd:dateTime .
+
+nar:commit90b872db0a7b a git:Commit ;
+    rdfs:label "TBox de Narragora livrée dans le paquet (0 - TBox/sna-ant.ttl), extraite de la d"@fr ;
+    git:hash "90b872db0a7b979f5aba744b17dc61905061eb5d"^^xsd:string ;
+    crm:P3_has_note "TBox de Narragora livrée dans le paquet (0 - TBox/sna-ant.ttl), extraite de la dernière version source auditée (16/11), individus d'exemple retirés, Pellet Consistent, thésaurus sna-ant recâblé vers le nouveau chemin"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit90b872db0a7b ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit90b872db0a7b a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T10:31:15+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T10:31:15+01:00"^^xsd:dateTime .
+
+nar:commita045f82f87c2 a git:Commit ;
+    rdfs:label "Retrait du fichier temporaire drawio (dtmp) du suivi git, protégé par .gitignore"@fr ;
+    git:hash "a045f82f87c279c353500ebb3c1d50b1ee40b890"^^xsd:string ;
+    crm:P3_has_note "Retrait du fichier temporaire drawio (dtmp) du suivi git, protégé par .gitignore"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commita045f82f87c2 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commita045f82f87c2 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T10:31:21+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T10:31:21+01:00"^^xsd:dateTime .
+
+nar:commitd0486bf26015 a git:Commit ;
+    rdfs:label "README.md du dépôt officiel : présente Narragora, la structure du paquet ontolog"@fr ;
+    git:hash "d0486bf26015f0640416f2a2f8d8559dd2d8252d"^^xsd:string ;
+    crm:P3_has_note "README.md du dépôt officiel : présente Narragora, la structure du paquet ontologique (pont, TBox, imports, thésaurus, ABox, catalog) et renvoie vers les pages d'entrée de la documentation sans dupliquer son apport"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitd0486bf26015 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitd0486bf26015 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T10:31:21+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T10:31:21+01:00"^^xsd:dateTime .
 
