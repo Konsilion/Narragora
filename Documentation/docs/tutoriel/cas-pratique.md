@@ -50,7 +50,7 @@ La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée 
 
     1. L'agent exécute les requêtes web corrigées (Brave Search) et collecte les URLs.
     2. Il crawl et scrape le web (Crawl4ai), en collectant des pages, PDF, comptes rendus, articles, rapports, contenus média.
-    3. Les PDF trouvés sont convertis en Markdown (MinerU).
+    3. Les PDF sont convertis en Markdown (MinerU), qu'ils viennent du crawl ou du corpus initial déposé dans Zotero.
 
     **Résultat : un ensemble d'inscriptions** déposées dans le dossier de la vague, dans Zotero.
 
