@@ -1,0 +1,594 @@
+# =============================================================================
+#  TBox de Narragora, le schéma de l'ontologie d'enquête sna-ant.
+#  Source : « 0 - Archives ontologie/0 - Archives/sna-ant.ttl », version la plus
+#  récente (16/11/2026, import NOnt déjà repris sur konsilion.github.io).
+#  La partie schéma (préfixes, déclaration, propriétés, classes, annotations de
+#  propriétés) est conservée à l'identique. Seule retouche : les individus
+#  d'exemple de la source (alice, bob, entretien12, etc.) sont retirés, l'ABox du
+#  paquet vit dans « 3 - ABox/commits.ttl ».
+#  Le thésaurus « 2 - Thesaurus/thesaurus-sna-ant.ttl » sert cette ontologie, il
+#  se charge À CÔTÉ dans Protégé, jamais importé.
+#  Le pont (narragora-ontologie.ttl) n'importe pas cette ontologie à ce jour.
+#  Les imports ci-dessous suivent la version source (CRM 7.1.1, CRMgeo FORTH
+#  historique, PROV-O, NOnt). Le catalog-v001 ne résout aujourd'hui ni le CRM
+#  7.1.1, ni le CRMgeo FORTH, ni PROV-O : toute reprise se décide explicitement.
+# =============================================================================
+
+@prefix : <http://example.org/sna-ant#> .
+@prefix ex: <http://example.org/sna-ant#> .
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix crmgeo: <http://www.ics.forth.gr/isl/CRMext/CRMgeo.owl#> .
+@prefix schema: <http://schema.org/> .
+@prefix crm-nar: <https://dlnarratives.eu/ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@base <http://example.org/sna-ant#> .
+
+<http://example.org/sna-ant> rdf:type owl:Ontology ;
+                              owl:imports <http://www.cidoc-crm.org/cidoc-crm/7.1.1/> ,
+                                          <http://www.ics.forth.gr/isl/CRMext/CRMgeo.owl/> ,
+                                          prov: ,
+                                          <https://konsilion.github.io/narrative-ontology/narrative-ontology.ttl> ;
+                              rdfs:label "Ontologie d'enquête SNA-ANT"@fr ;
+                              rdfs:comment "TBox du paquet narragora-ontologie : le schéma de l'ontologie d'enquête SNA-ANT, aligné sur le CIDOC CRM, le module narratif NOnt et PROV-O. Version la plus récente de la source (16/11/2026), les individus d'exemple sont retirés, l'ABox du paquet vit dans « 3 - ABox/commits.ttl »."@fr .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/description
+dcterms:description rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.opengis.net/ont/geosparql#wktLiteral
+geo:wktLiteral rdf:type rdfs:Datatype .
+
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.org/sna-ant#aPourActeur
+ex:aPourActeur rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf crm:P11_had_participant ,
+                                  prov:wasAssociatedWith ;
+               rdfs:domain crm:E5_Event ;
+               rdfs:range crm:E39_Actor ;
+               rdfs:comment "Participation d'un acteur à un événement (P11, domaine E5) et association PROV. On n'utilise pas P14 : son domaine est E7 Activity, plus étroit que E5."@fr .
+
+
+###  http://example.org/sna-ant#aPourLieu
+ex:aPourLieu rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf crm:P7_took_place_at ;
+             rdfs:domain crm:E5_Event ;
+             rdfs:range ex:Lieu .
+
+
+###  http://example.org/sna-ant#aPourObjet
+ex:aPourObjet rdf:type owl:ObjectProperty ;
+              rdfs:domain ex:Assertion ;
+              rdfs:range ex:Element ;
+              rdfs:label "a pour objet"@fr .
+
+
+###  http://example.org/sna-ant#aPourPredicat
+ex:aPourPredicat rdf:type owl:ObjectProperty ;
+                 rdfs:domain ex:Assertion ;
+                 rdfs:range owl:ObjectProperty ;
+                 rdfs:comment "La valeur est elle-même une propriété d'objet OWL (ex. ex:connait). Ce patron place cet axiome en OWL Full : voir la note dans le message."@fr ;
+                 rdfs:label "a pour prédicat"@fr .
+
+
+###  http://example.org/sna-ant#aPourSujet
+ex:aPourSujet rdf:type owl:ObjectProperty ;
+              rdfs:domain ex:Assertion ;
+              rdfs:range ex:Element ;
+              rdfs:label "a pour sujet"@fr .
+
+
+###  http://example.org/sna-ant#confirme
+ex:confirme rdf:type owl:ObjectProperty ;
+            rdfs:subPropertyOf ex:conforte ;
+            rdfs:comment "Dit la même chose que la cible, de façon indépendante."@fr ;
+            rdfs:label "confirme"@fr .
+
+
+###  http://example.org/sna-ant#conforte
+ex:conforte rdf:type owl:ObjectProperty ;
+            rdfs:subPropertyOf ex:polarise ;
+            owl:propertyDisjointWith ex:conteste ;
+            rdfs:comment "Accord (valence positive). Regroupe confirme, corrobore, reprend."@fr ;
+            rdfs:label "conforte"@fr .
+
+
+###  http://example.org/sna-ant#connait
+ex:connait rdf:type owl:ObjectProperty ;
+           rdfs:domain ex:Personne ;
+           rdfs:range ex:Personne .
+
+
+###  http://example.org/sna-ant#conteste
+ex:conteste rdf:type owl:ObjectProperty ;
+            rdfs:subPropertyOf ex:polarise ;
+            rdfs:comment "Désaccord (valence négative)."@fr ;
+            rdfs:label "conteste"@fr .
+
+
+###  http://example.org/sna-ant#contredit
+ex:contredit rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf ex:conteste .
+
+
+###  http://example.org/sna-ant#corrobore
+ex:corrobore rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf ex:conforte .
+
+
+###  http://example.org/sna-ant#estAncreeDans
+ex:estAncreeDans rdf:type owl:ObjectProperty ;
+                 rdfs:domain ex:Inscription ;
+                 rdfs:range ex:Inscription .
+
+
+###  http://example.org/sna-ant#estNegocieeDans
+ex:estNegocieeDans rdf:type owl:ObjectProperty ;
+                   rdfs:domain ex:Assertion ;
+                   rdfs:range ex:Traduction ;
+                   rdfs:label "est négociée dans"@fr .
+
+
+###  http://example.org/sna-ant#mobilise
+ex:mobilise rdf:type owl:ObjectProperty ;
+            rdfs:subPropertyOf prov:used ;
+            rdfs:domain ex:Evenement ;
+            rdfs:range ex:Inscription ;
+            rdfs:comment "L'activité utilise l'inscription comme source (ex. : relire un graphe ou un texte antérieur)."@fr .
+
+
+###  http://example.org/sna-ant#morceleEn
+ex:morceleEn rdf:type owl:ObjectProperty ;
+             rdfs:domain ex:ContenuSymbolique ;
+             rdfs:range ex:ContenuSymbolique ;
+             rdfs:comment "Un contenu est morcelé en sous-contenus (fragments), récursivement. C'est à ce niveau que se règle la finesse de la polarité."@fr ;
+             rdfs:label "morcelé en"@fr .
+
+
+###  http://example.org/sna-ant#polarise
+ex:polarise rdf:type owl:ObjectProperty ;
+            rdfs:domain ex:Assertion ;
+            rdfs:range [ rdf:type owl:Class ;
+                         owl:unionOf ( ex:Assertion
+                                       ex:ContenuSymbolique
+                                     )
+                       ] ;
+            rdfs:comment "Racine de la polarité. Le sujet est l'assertion qui prend position ; l'objet est ce sur quoi elle porte : une autre assertion, ou un contenu symbolique (le texte entier ou l'un de ses fragments, à n'importe quelle finesse). Relation dirigée (qui réagit à qui), non symétrique. Convention : un fragment est l'unité à l'intérieur de laquelle la position est homogène ; si elle ne l'est pas, on morcelle davantage."@fr ;
+            rdfs:label "prend position sur"@fr .
+
+
+###  http://example.org/sna-ant#porte
+ex:porte rdf:type owl:ObjectProperty ,
+                  owl:FunctionalProperty ;
+         rdfs:domain ex:Inscription ;
+         rdfs:range ex:ContenuSymbolique ;
+         rdfs:comment "Une inscription porte un (unique) contenu symbolique. Alignement CRM à faire dans le module d'alignement : P165 (incorporates) si l'inscription est immatérielle (E73), P128 (carries) si c'est un support physique (E24)."@fr .
+
+
+###  http://example.org/sna-ant#raconte
+ex:raconte rdf:type owl:ObjectProperty ;
+           rdfs:subPropertyOf crm:P129_is_about ;
+           rdfs:domain crm:E90_Symbolic_Object ;
+           rdfs:range ex:ContenuSymbolique .
+
+
+###  http://example.org/sna-ant#reprend
+ex:reprend rdf:type owl:ObjectProperty ;
+           rdfs:subPropertyOf ex:conforte ;
+           rdfs:comment "Répète ou cite la cible : accord par reprise, donc non indépendant. À distinguer de ex:confirme pour ne pas compter deux fois une même source."@fr ;
+           rdfs:label "reprend"@fr .
+
+
+###  http://example.org/sna-ant#sourceUne
+ex:sourceUne rdf:type owl:ObjectProperty ;
+             owl:inverseOf prov:wasDerivedFrom ;
+             rdfs:domain ex:Fragment ;
+             rdfs:range ex:Assertion ;
+             rdfs:comment "Un fragment du contenu est la source d'une assertion (l'assertion en est dérivée au sens PROV)."@fr ;
+             rdfs:label "source une"@fr .
+
+
+###  http://www.opengis.net/ont/geosparql#hasGeometry
+geo:hasGeometry rdf:type owl:ObjectProperty ;
+                rdfs:domain geo:Feature ;
+                rdfs:range geo:Geometry .
+
+
+###  http://www.w3.org/ns/prov#used
+prov:used rdf:type owl:ObjectProperty .
+
+
+###  http://www.w3.org/ns/prov#wasAssociatedWith
+prov:wasAssociatedWith rdf:type owl:ObjectProperty .
+
+
+###  http://www.w3.org/ns/prov#wasAttributedTo
+prov:wasAttributedTo rdf:type owl:ObjectProperty .
+
+
+###  http://www.w3.org/ns/prov#wasDerivedFrom
+prov:wasDerivedFrom rdf:type owl:ObjectProperty .
+
+
+###  http://www.w3.org/ns/prov#wasGeneratedBy
+prov:wasGeneratedBy rdf:type owl:ObjectProperty .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/sna-ant#dateCreation
+ex:dateCreation rdf:type owl:DatatypeProperty ;
+                rdfs:subPropertyOf prov:generatedAtTime ;
+                rdfs:domain ex:Inscription ;
+                rdfs:range xsd:dateTime ;
+                rdfs:comment "Date de création de l'inscription (équivalent Dublin Core : dcterms:created)."@fr ;
+                rdfs:seeAlso dcterms:created .
+
+
+###  http://example.org/sna-ant#dateDebut
+ex:dateDebut rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf prov:startedAtTime ;
+             rdfs:domain ex:Evenement ;
+             rdfs:range xsd:dateTime ;
+             rdfs:comment "Début de l'événement (équivalent CRM : P82a, E61 Time Primitive)."@fr ;
+             rdfs:seeAlso crm:P82a_begin_of_the_begin .
+
+
+###  http://example.org/sna-ant#dateFin
+ex:dateFin rdf:type owl:DatatypeProperty ;
+           rdfs:subPropertyOf prov:endedAtTime ;
+           rdfs:domain ex:Evenement ;
+           rdfs:range xsd:dateTime ;
+           rdfs:comment "Fin de l'événement (équivalent CRM : P82b, E61 Time Primitive)."@fr ;
+           rdfs:seeAlso crm:P82b_end_of_the_end .
+
+
+###  http://example.org/sna-ant#dateFondation
+ex:dateFondation rdf:type owl:DatatypeProperty ;
+                 rdfs:subPropertyOf schema:foundingDate ;
+                 rdfs:domain ex:Organisation ;
+                 rdfs:range xsd:date .
+
+
+###  http://example.org/sna-ant#dateNaissance
+ex:dateNaissance rdf:type owl:DatatypeProperty ;
+                 rdfs:subPropertyOf schema:birthDate ;
+                 rdfs:domain ex:Personne ;
+                 rdfs:range xsd:date .
+
+
+###  http://example.org/sna-ant#email
+ex:email rdf:type owl:DatatypeProperty ;
+         rdfs:subPropertyOf schema:email ;
+         rdfs:domain ex:Acteur ;
+         rdfs:range xsd:string ;
+         rdfs:comment "Adresse e-mail."@fr .
+
+
+###  http://example.org/sna-ant#format
+ex:format rdf:type owl:DatatypeProperty ;
+          rdfs:domain ex:Inscription ;
+          rdfs:range xsd:string ;
+          rdfs:comment "Format (type MIME, ex. \"text/plain\")."@fr ;
+          rdfs:seeAlso dcterms:format .
+
+
+###  http://example.org/sna-ant#id
+ex:id rdf:type owl:DatatypeProperty ;
+      rdfs:domain ex:Element ;
+      rdfs:range xsd:string ;
+      rdfs:comment "Identifiant unique géré par vous. Valeur sans @fr (xsd:string)."@fr ;
+      rdfs:seeAlso dcterms:identifier .
+
+
+###  http://example.org/sna-ant#langue
+ex:langue rdf:type owl:DatatypeProperty ;
+          rdfs:domain ex:Entite ;
+          rdfs:range xsd:string ;
+          rdfs:comment "Langue (code ISO 639, ex. \"fr\")."@fr ;
+          rdfs:seeAlso dcterms:language ,
+                       crm:P72_has_language .
+
+
+###  http://example.org/sna-ant#nom
+ex:nom rdf:type owl:DatatypeProperty ;
+       rdfs:subPropertyOf schema:familyName ;
+       rdfs:domain ex:Personne ;
+       rdfs:range xsd:string .
+
+
+###  http://example.org/sna-ant#prenom
+ex:prenom rdf:type owl:DatatypeProperty ;
+          rdfs:subPropertyOf schema:givenName ;
+          rdfs:domain ex:Personne ;
+          rdfs:range xsd:string .
+
+
+###  http://example.org/sna-ant#vagueCreation
+ex:vagueCreation rdf:type owl:DatatypeProperty ;
+                 rdfs:domain ex:Element ;
+                 rdfs:range xsd:integer ;
+                 rdfs:comment "Numéro de vague (lot) de création. Ex. : 2024, 20240315."@fr .
+
+
+###  http://example.org/sna-ant#valeur
+ex:valeur rdf:type owl:DatatypeProperty ;
+          rdfs:subPropertyOf prov:value ;
+          rdfs:domain ex:Entite ;
+          rdfs:range xsd:string ;
+          rdfs:comment "Valeur littérale (équivalent CRM : P90 has value, E60 Number)."@fr ;
+          rdfs:seeAlso crm:P90_has_value .
+
+
+###  http://schema.org/birthDate
+schema:birthDate rdf:type owl:DatatypeProperty .
+
+
+###  http://schema.org/email
+schema:email rdf:type owl:DatatypeProperty .
+
+
+###  http://schema.org/familyName
+schema:familyName rdf:type owl:DatatypeProperty .
+
+
+###  http://schema.org/foundingDate
+schema:foundingDate rdf:type owl:DatatypeProperty .
+
+
+###  http://schema.org/givenName
+schema:givenName rdf:type owl:DatatypeProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#asWKT
+geo:asWKT rdf:type owl:DatatypeProperty ;
+          rdfs:domain geo:Geometry ;
+          rdfs:range geo:wktLiteral .
+
+
+###  http://www.w3.org/ns/prov#endedAtTime
+prov:endedAtTime rdf:type owl:DatatypeProperty .
+
+
+###  http://www.w3.org/ns/prov#generatedAtTime
+prov:generatedAtTime rdf:type owl:DatatypeProperty .
+
+
+###  http://www.w3.org/ns/prov#startedAtTime
+prov:startedAtTime rdf:type owl:DatatypeProperty .
+
+
+###  http://www.w3.org/ns/prov#value
+prov:value rdf:type owl:DatatypeProperty .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/sna-ant#Acteur
+ex:Acteur rdf:type owl:Class ;
+          rdfs:subClassOf ex:Entite ,
+                          crm:E39_Actor ,
+                          prov:Agent ;
+          rdfs:label "Acteur"@fr .
+
+
+###  http://example.org/sna-ant#ActeurAcademique
+ex:ActeurAcademique rdf:type owl:Class ;
+                    rdfs:subClassOf ex:Acteur .
+
+
+###  http://example.org/sna-ant#ActeurNonAcademique
+ex:ActeurNonAcademique rdf:type owl:Class ;
+                       rdfs:subClassOf ex:Acteur .
+
+
+###  http://example.org/sna-ant#Artefact
+ex:Artefact rdf:type owl:Class ;
+            rdfs:subClassOf ex:Inscription ,
+                            crm:E71_Human-Made_Thing ;
+            rdfs:label "Artefact"@fr .
+
+
+###  http://example.org/sna-ant#ArtefactConceptuel
+ex:ArtefactConceptuel rdf:type owl:Class ;
+                      rdfs:subClassOf ex:Artefact ,
+                                      crm:E28_Conceptual_Object .
+
+
+###  http://example.org/sna-ant#ArtefactPhysique
+ex:ArtefactPhysique rdf:type owl:Class ;
+                    rdfs:subClassOf ex:Artefact ,
+                                    crm:E24_Physical_Human-Made_Thing .
+
+
+###  http://example.org/sna-ant#Assertion
+ex:Assertion rdf:type owl:Class ;
+             rdfs:subClassOf ex:Entite ,
+                             crm:E89_Propositional_Object ,
+                             prov:Entity ,
+                             crm-nar:Proposition ;
+             rdfs:comment "Ce qui est AFFIRMÉ À PROPOS d'un récit, par un agent identifié (personne, outil), à partir d'un fragment. À ne pas confondre avec ce que le récit lui-même raconte (ex:ContenuSymbolique, via ex:raconte). Exemple : « Alice connaît Bob », extrait d'un entretien."@fr ;
+             rdfs:label "Assertion"@fr .
+
+
+###  http://example.org/sna-ant#ContenuSymbolique
+ex:ContenuSymbolique rdf:type owl:Class ;
+                     rdfs:subClassOf ex:Entite ,
+                                     crm:E90_Symbolic_Object ;
+                     rdfs:comment "Ce que le récit dit : le texte même de la transcription, et ce qu'il raconte. Ce n'est pas le support physique qui est l'Inscription."@fr ;
+                     rdfs:label "Contenu symbolique"@fr .
+
+
+###  http://example.org/sna-ant#Element
+ex:Element rdf:type owl:Class ;
+           rdfs:subClassOf owl:Thing ;
+           rdfs:label "Chose"@fr .
+
+
+###  http://example.org/sna-ant#Entite
+ex:Entite rdf:type owl:Class ;
+          rdfs:subClassOf ex:Element ;
+          rdfs:label "Entité"@fr .
+
+
+###  http://example.org/sna-ant#Evenement
+ex:Evenement rdf:type owl:Class ;
+             rdfs:subClassOf ex:Entite ,
+                             crm:E5_Event ,
+                             prov:Activity ;
+             rdfs:label "Événement"@fr .
+
+
+###  http://example.org/sna-ant#Fragment
+ex:Fragment rdf:type owl:Class ;
+            rdfs:subClassOf ex:Inscription ;
+            rdfs:comment "Partie d'une inscription. Porte toujours un contenu symbolique (le passage correspondant de l'original) : c'est ce contenu, et non le fragment, que l'on polarise."@fr .
+
+
+###  http://example.org/sna-ant#Inscription
+ex:Inscription rdf:type owl:Class ;
+               rdfs:subClassOf ex:Entite ,
+                               crm:E71_Human-Made_Thing ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty ex:porte ;
+                                 owl:someValuesFrom ex:ContenuSymbolique
+                               ] ;
+               rdfs:comment "Exemple : la transcription d'entretien, le PDF de l'article, le billet de forum."@fr ;
+               rdfs:label "Objet d'information"@fr .
+
+
+###  http://example.org/sna-ant#Lieu
+ex:Lieu rdf:type owl:Class ;
+        rdfs:subClassOf ex:Entite ,
+                        crm:E53_Place ,
+                        geo:Feature ;
+        rdfs:label "Lieu"@fr .
+
+
+###  http://example.org/sna-ant#Organisation
+ex:Organisation rdf:type owl:Class ;
+                rdfs:subClassOf ex:ActeurAcademique ,
+                                ex:ActeurNonAcademique ,
+                                schema:Organization ,
+                                crm:E74_Group ,
+                                prov:Organization ;
+                rdfs:label "Organisation"@fr .
+
+
+###  http://example.org/sna-ant#Personne
+ex:Personne rdf:type owl:Class ;
+            rdfs:subClassOf ex:ActeurAcademique ,
+                            ex:ActeurNonAcademique ,
+                            schema:Person ,
+                            crm:E21_Person ,
+                            prov:Person ;
+            rdfs:label "Personne"@fr .
+
+
+###  http://example.org/sna-ant#Polarisation
+ex:Polarisation rdf:type owl:Class ;
+                rdfs:subClassOf ex:Assertion ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty ex:aPourObjet ;
+                                  owl:allValuesFrom [ rdf:type owl:Class ;
+                                                      owl:unionOf ( ex:Assertion
+                                                                    ex:ContenuSymbolique
+                                                                  )
+                                                    ]
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty ex:aPourSujet ;
+                                  owl:allValuesFrom ex:Assertion
+                                ] ;
+                rdfs:comment "Version réifiée d'une prise de position : une assertion sur la relation entre une assertion (sujet) et sa cible (objet), dont le prédicat est un sous-type de ex:polarise. Permet d'attacher une provenance (qui a jugé, par quel événement). Comme c'est une assertion, elle peut elle-même être polarisée (contestation du jugement). Le triplet direct (sujet prédicat objet) s'obtient par CONSTRUCT."@fr ;
+                rdfs:label "Polarisation"@fr .
+
+
+###  http://example.org/sna-ant#Traduction
+ex:Traduction rdf:type owl:Class ;
+              rdfs:subClassOf ex:Evenement .
+
+
+###  http://schema.org/Organization
+schema:Organization rdf:type owl:Class .
+
+
+###  http://schema.org/Person
+schema:Person rdf:type owl:Class .
+
+
+###  http://www.opengis.net/ont/geosparql#Feature
+geo:Feature rdf:type owl:Class .
+
+
+###  http://www.opengis.net/ont/geosparql#Geometry
+geo:Geometry rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Activity
+prov:Activity rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Agent
+prov:Agent rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Entity
+prov:Entity rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Organization
+prov:Organization rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Person
+prov:Person rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#SoftwareAgent
+prov:SoftwareAgent rdf:type owl:Class .
+
+
+#################################################################
+#    Annotations
+#################################################################
+
+ex:connait rdfs:comment "Exemple de prédicat utilisable dans une assertion."@fr ;
+           rdfs:label "connaît"@fr .
+
+
+ex:contredit rdfs:comment "Désaccord sur le contenu : incompatible avec ce que dit la cible."@fr ;
+             rdfs:label "contredit"@fr .
+
+
+ex:corrobore rdfs:comment "Apporte un élément qui va dans le sens de la cible sans dire la même chose (indice, témoignage convergent)."@fr ;
+             rdfs:label "corrobore"@fr .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

@@ -1,0 +1,191 @@
+@prefix crm:   <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix thsna: <http://example.org/sna-ant/thesaurus/sna-ant#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+
+# THÉSAURUS DE L'ONTOLOGIE D'ENQUÊTE SNA-ANT — fichier de DONNÉES, pas d'ontologie.
+# Un thésaurus par ontologie : celui-ci sert l'ontologie d'enquête sna-ant
+# (« 0 - TBox/sna-ant.ttl »). Namespace de niveau : .../thesaurus/sna-ant#.
+# Un arbre par domaine : une racine E55 + ses descendants P127_has_broader_term.
+# Ce fichier se charge À CÔTÉ des ontologies dans Protégé (File → Add),
+# jamais importé par elles.
+#
+# ARBRE « TYPE D'INSCRIPTION » — migration de la classification de ontologie-v27.ttl
+# (sous-classes de kh4c:Inscription) en individus E55_Type, valeurs possibles de
+# crm:P42_assigned (E17 Type Assignment). Hiérarchie v27 conservée via P127
+# (du terme étroit VERS le terme générique), y compris le niveau intermédiaire
+# « Inscription normative ».
+
+<http://example.org/sna-ant/thesaurus/sna-ant> a owl:Ontology ;
+    rdfs:label "Thésaurus de l'ontologie d'enquête sna-ant (kNOW-HOW)"@fr .
+
+# ---- Racine de l'arbre ----
+
+thsna:TypeInscription a crm:E55_Type ;
+    rdfs:label "type d'inscription"@fr .
+
+# ---- Niveau intermédiaire (v27 : InscriptionNormative) ----
+
+thsna:InscriptionNormative a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "inscription normative"@fr .
+
+# ---- Types directs (v27 : sous-classes directes de Inscription) ----
+
+thsna:Artwork a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "œuvre d'art ou inscription visuelle"@fr .
+
+thsna:Attachment a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "fichier joint"@fr .
+
+thsna:AudioRecording a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "enregistrement audio"@fr .
+
+thsna:BlogPost a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "billet de blog"@fr .
+
+thsna:Book a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "livre"@fr .
+
+thsna:BookSection a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "chapitre d'ouvrage"@fr .
+
+thsna:ConferencePaper a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "communication (acte de colloque)"@fr .
+
+thsna:Dataset a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "jeu de données"@fr .
+
+thsna:DictionaryEntry a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "entrée de dictionnaire"@fr .
+
+thsna:Document a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "inscription générique"@fr .
+
+thsna:Email a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "courriel"@fr .
+
+thsna:EncyclopediaArticle a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "article d'encyclopédie"@fr .
+
+thsna:Film a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "film"@fr .
+
+thsna:ForumPost a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "message de forum"@fr .
+
+thsna:Hearing a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "audition"@fr .
+
+thsna:InstantMessage a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "message instantané"@fr .
+
+thsna:Interview a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "entretien"@fr .
+
+thsna:JournalArticle a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "article de revue"@fr .
+
+thsna:Letter a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "lettre"@fr .
+
+thsna:MagazineArticle a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "article de magazine"@fr .
+
+thsna:Manuscript a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "manuscrit"@fr .
+
+thsna:Map a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "carte"@fr .
+
+thsna:NewspaperArticle a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "article de presse"@fr .
+
+thsna:Note a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "note autonome"@fr .
+
+thsna:Patent a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "brevet"@fr .
+
+thsna:Podcast a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "podcast"@fr .
+
+thsna:Preprint a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "prépublication"@fr .
+
+thsna:Presentation a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "présentation orale"@fr .
+
+thsna:RadioBroadcast a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "émission de radio"@fr .
+
+thsna:Report a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "rapport"@fr .
+
+thsna:Software a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "logiciel"@fr .
+
+thsna:TVBroadcast a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "émission de télévision"@fr .
+
+thsna:Thesis a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "thèse"@fr .
+
+thsna:VideoRecording a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "enregistrement vidéo"@fr .
+
+thsna:Webpage a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeInscription ;
+    rdfs:label "page web"@fr .
+
+# ---- Types normatifs (v27 : sous-classes de InscriptionNormative) ----
+
+thsna:Bill a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:InscriptionNormative ;
+    rdfs:label "projet de loi"@fr .
+
+thsna:Case a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:InscriptionNormative ;
+    rdfs:label "décision de justice"@fr .
+
+thsna:Standard a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:InscriptionNormative ;
+    rdfs:label "norme"@fr .
+
+thsna:Statute a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:InscriptionNormative ;
+    rdfs:label "texte de loi"@fr .
