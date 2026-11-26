@@ -94,8 +94,8 @@ nav:
       - Glossaire: ressources/glossaire.md
       - Hermes Agent:
           - Profils Enquête:
-              - SOUL.md: ressources/hermes-agent/profils-enquete/soul.md
               - Ouvrir une enquête: ressources/hermes-agent/profils-enquete/ouvrir-enquete.md
+              - SOUL.md: ressources/hermes-agent/profils-enquete/soul.md
               - MEMORY.md: ressources/hermes-agent/profils-enquete/memory.md
               - USER.md: ressources/hermes-agent/profils-enquete/user.md
               - Skills:
@@ -120,6 +120,7 @@ nav:
           - Crawl4AI: ressources/services-locaux/crawl4ai.md
       - Services en ligne:
           - Recherche Web: ressources/services-en-ligne/brave-search.md
+          - Fournisseur LLM: ressources/services-en-ligne/fournisseur-llm.md
           - Parsing PDF: ressources/services-en-ligne/mineru.md
           - Graphe SNA: ressources/services-en-ligne/graphe-sna.md
           - Zotero: ressources/services-en-ligne/zotero.md

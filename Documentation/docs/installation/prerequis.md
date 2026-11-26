@@ -23,6 +23,7 @@ Avant de commencer, réunissez les **logiciels** et les **comptes et clés** ci-
 - [ ] **Compte Zotero + clé API** (lecture/écriture sur le groupe), à créer sur [zotero.org](https://www.zotero.org/user/register/) puis [zotero.org/settings/keys](https://www.zotero.org/settings/keys) (le détail sur [Zotero](../ressources/services-en-ligne/zotero.md)).
 - [ ] **Clé API Brave Search** (plan Free, 2 000 requêtes/mois), à créer sur [brave.com/search/api](https://brave.com/search/api/) (le détail sur [Brave Search](../ressources/services-en-ligne/brave-search.md)).
 - [ ] **Clé API MinerU**, à créer sur [mineru.net](https://mineru.net) (le détail sur [MinerU](../ressources/services-en-ligne/mineru.md)).
+- [ ] **Clé API du fournisseur LLM** (Mistral AI), fournie par l'équipe avec l'accès à l'instance CNRS Emmy du projet (le détail sur le [Fournisseur LLM](../ressources/services-en-ligne/fournisseur-llm.md)).
 - [ ] **Compte Kumu** (gratuit), à créer sur [kumu.io](https://kumu.io/) (le détail sur [Kumu](../ressources/services-en-ligne/graphe-sna.md)).
 - [ ] **Accès au dépôt git partagé** de Narragora (demandez-le à l'équipe), qui reçoit les exports `.ttl` du graphe (voir [la logique système](../dispositif/logique-systeme/logique-systeme.md)).
 

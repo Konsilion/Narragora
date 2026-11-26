@@ -37,3 +37,5 @@ ZOTERO_GROUP_ID="id_du_groupe"
 ```
 
 La bibliothèque partagée s'organise par vague d'enquête. Chaque vague aboutit à un résultat (`individus.ttl` et sa documentation, la copie de référence vivant dans le dépôt git partagé). La bibliothèque comporte aussi des dossiers **« Corpus LightRAG »**. Le détail de la structure vit dans [la logique système](../../dispositif/logique-systeme/logique-systeme.md). Le rôle des dossiers « Corpus LightRAG » vit dans [LightRAG](../services-locaux/lightrag.md).
+
+Le branchement des clés des services en ligne est terminé. La POC est rivée sur ses quatre services (Brave Search, Fournisseur LLM, MinerU, Zotero), les alternatives possibles vivent dans les encadrés de chaque page.

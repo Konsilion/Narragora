@@ -61,6 +61,8 @@ LIGHTRAG_API_KEY="cle_generee_au_deploiement"
 LIGHTRAG_API_URL="http://127.0.0.1:9621"
 ```
 
+Un même réglage relie la clé du LLM appelé par **Hindsight pour la consolidation et par LightRAG pour l'extraction**, portée par la section [Fournisseur LLM](../services-en-ligne/fournisseur-llm.md).
+
 Cette clé est celle de l'instance du **dépôt local**, pas une clé partagée entre membres. Elle n'authentifie que les requêtes du poste, chacun génère la sienne dans son `.env` du dossier `LightRAG/`. La mutualisation porte sur le corpus (`data/` versionné), jamais sur les secrets.
 
 ## 3. Qui déploie quoi, dans quel ordre

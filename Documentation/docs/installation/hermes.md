@@ -51,7 +51,7 @@ Téléchargez le paquet correspondant à votre plateforme depuis le [site offici
 
 ## 2. Configurer le modèle
 
-Au premier lancement, choisissez le fournisseur et le modèle dans **Settings → Model → Main model**, puis cliquez sur **Apply**. Narragora utilise le modèle **zai-glm-5-3** comme modèle principal.
+Au premier lancement, choisissez le fournisseur et le modèle dans **Settings → Model → Main model**, puis cliquez sur **Apply**. Narragora utilise le modèle **zai-glm-5-3** comme modèle principal, servi par le fournisseur Mistral AI (le détail sur le [Fournisseur LLM](../ressources/services-en-ligne/fournisseur-llm.md)).
 
 ??? note "En ligne de commande (installation Linux)"
 
@@ -69,7 +69,7 @@ Le dépôt officiel de Narragora (cloné par votre agent, voir le §4) fournit l
 Le profil Copilot, importé et actif, déploie les services locaux du poste et câble ce qui doit l'être, en s'appuyant sur les pages de la section [Services locaux](../ressources/services-locaux/docker-compose.md), où vit une seule fois le détail de ce que fait le profil à chaque étape. La façon recommandée est de **confier l'installation à l'agent**, en collant le prompt ci-dessous dans une session de conversation.
 
 ```text title="Prompt de déploiement de Narragora"
-Déploie Narragora, le dispositif d'enquête semi-automatique, en suivant la documentation à ta disposition (section Ressources de la documentation) : clone le dépôt officiel de Narragora si ce n'est pas déjà fait, puis déploie la stack Docker unique dans ~/.narragora/ (compose des services locaux Hindsight, LightRAG, Crawl4ai, modèles officiels, à conserver dans ~/.narragora/, l'instance LightRAG montant le dossier LightRAG/ du clone du dépôt officiel, voir la page Docker compose), vérifie que l'API Hindsight répond sur 127.0.0.1:8888, l'API LightRAG sur 127.0.0.1:9621 et l'API Crawl4ai sur 127.0.0.1:11235, et branche les clés des services en ligne (Brave Search, MinerU, Zotero) dans le .env de Hermes. Demande-moi les clés et identifiants quand tu en as besoin, et déploie service après service en me rendant compte à chaque étape. Une fois la stack en place, propose-moi de créer un profil Enquête pour ouvrir une enquête.
+Déploie Narragora, le dispositif d'enquête semi-automatique, en suivant la documentation à ta disposition (section Ressources de la documentation) : clone le dépôt officiel de Narragora si ce n'est pas déjà fait, puis déploie la stack Docker unique dans ~/.narragora/ (compose des services locaux Hindsight, LightRAG, Crawl4ai, modèles officiels, à conserver dans ~/.narragora/, l'instance LightRAG montant le dossier LightRAG/ du clone du dépôt officiel, voir la page Docker compose), vérifie que l'API Hindsight répond sur 127.0.0.1:8888, l'API LightRAG sur 127.0.0.1:9621 et l'API Crawl4ai sur 127.0.0.1:11235, et branche les clés des services en ligne (Brave Search, MinerU, Zotero, et le fournisseur LLM) dans le .env de Hermes. Demande-moi les clés et identifiants quand tu en as besoin, et déploie service après service en me rendant compte à chaque étape. Une fois la stack en place, propose-moi de créer un profil Enquête pour ouvrir une enquête.
 ```
 
 !!! tip "Une consigne, toute l'installation"
