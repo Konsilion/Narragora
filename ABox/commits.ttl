@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (60), synchronisés depuis git log
+# Commits (62), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -703,4 +703,26 @@ nar:commit886a3d15bd62 a git:Commit ;
 nar:ts-commit886a3d15bd62 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-26T13:28:25+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-26T13:28:25+01:00"^^xsd:dateTime .
+
+nar:commit05ffc5d8041c a git:Commit ;
+    rdfs:label "ABox : régénération commits.ttl"@fr ;
+    git:hash "05ffc5d8041cfb4c3dcdb9fee2d9927e3b407a67"^^xsd:string ;
+    crm:P3_has_note "ABox : régénération commits.ttl"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit05ffc5d8041c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit05ffc5d8041c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T13:28:25+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T13:28:25+01:00"^^xsd:dateTime .
+
+nar:commitb147912baf98 a git:Commit ;
+    rdfs:label "Ajout du service Fournisseur LLM (Mistral AI, CNRS Emmy) dans Services en ligne"@fr ;
+    git:hash "b147912baf9891dfe56137aa76353af1fb659840"^^xsd:string ;
+    crm:P3_has_note "Ajout du service Fournisseur LLM (Mistral AI, CNRS Emmy) dans Services en ligne"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitb147912baf98 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitb147912baf98 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T13:45:23+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T13:45:23+01:00"^^xsd:dateTime .
 
