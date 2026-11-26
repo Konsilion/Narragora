@@ -27,8 +27,8 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 Le profil importé embarque des notes de départ :
 
 ```markdown
-Zotero est le pivot de Narragora : un dossier par vague d'enquête, avec les
-inscriptions, les contextes, les résultats (individus.ttl) et leur documentation.
+Zotero est le lieu de travail de la vague : chaque vague d'enquête s'y
+déroule de bout en bout, le merge de sa branche Git la ramène sur le dépôt.
 §
 Les cinq skills du profil couvrent les étapes 0 à 4 de la vague : elles sont
 verrouillées, l'agent ne les modifie ni ne les remplace.

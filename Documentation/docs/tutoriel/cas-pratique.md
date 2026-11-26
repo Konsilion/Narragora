@@ -1,6 +1,6 @@
 # Cas pratique : une vague d'enquête de bout en bout
 
-Ce tutoriel suit une vague d'enquête complète avec Narragora, du prompt initial au graphe visualisé. Le cas d'illustration, Narragora valant pour tout couple territoire/thématique confié à une vague d'enquête, est la question **« Quels acteurs se sont mobilisés autour de la gestion de l'eau sur le territoire du SCoT grenoblois ? »**
+Ce tutoriel suit une vague d'enquête complète avec Narragora, du prompt initial au graphe visualisé. La vague d'enquête se déroule dans la bibliothèque Zotero de l'enquête, étape par étape, et le merge de sa branche Git ramène le tout sur le dépôt à la clôture (la doctrine complète vit dans [la logique système](../dispositif/logique-systeme/logique-systeme.md)). Le cas d'illustration, Narragora valant pour tout couple territoire/thématique confié à une vague d'enquête, est la question **« Quels acteurs se sont mobilisés autour de la gestion de l'eau sur le territoire du SCoT grenoblois ? »**
 
 Les étapes 0 à 3 existent en deux versions, **pilotée par l'agent** ou **pilotée par l'humain**. Choisissez la version avec les onglets de chaque étape.
 
@@ -168,10 +168,10 @@ L'export vers Kumu produit la carte du réseau (les acteurs, leurs liens, les cl
 | Narration | Hermes (IA) ou carnet de l'enquêteur | Agent, **relu par l'humain**, ou Humain |
 | Peuplement | ontology_population.py (IA) ou Kumu (saisie manuelle) | Agent, **validé par l'humain**, ou Humain |
 | Surveillance de la cohérence | Vérification ontologique, pilotée par l'agent | L'agent **vérifie seul** et signale les triplets fautifs. L'**humain corrige dans Kumu**, puis l'agent revalide l'export |
-| Export `.ttl` → dépôt git | L’agent verse et committe | Agent, **après sa vérification**. Commit validé par l'humain |
+| Merge de la vague | L'agent ramène le tout sur Git par le merge de la branche | Agent, **après sa vérification**. Merge validé par l'humain |
 | Visualisation | Kumu | Humain |
 | Mémoire entre sessions | Hindsight | Agent |
-| Stockage partagé | Zotero | Les deux |
+| Lieu de travail de la vague | Zotero | Les deux |
 
 ---
 

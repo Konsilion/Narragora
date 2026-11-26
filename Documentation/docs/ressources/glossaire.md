@@ -102,7 +102,7 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 ## V
 
-- **Vague d'enquête.** Une stratégie d'enquête, des inscriptions remontées, une narration, un peuplement du graphe ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md), [logique système](../dispositif/logique-systeme/logique-systeme.md)).
+- **Vague d'enquête.** Une nouvelle branche Git de l'enquête, qui se déroule de bout en bout dans la bibliothèque Zotero (une stratégie d'enquête, des inscriptions remontées, une narration, un peuplement du graphe), avec l'humain dedans. À la clôture, le merge de la branche ramène le tout sur Git, la vague devient négociable en retour uniquement par les vagues suivantes ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md), [logique système](../dispositif/logique-systeme/logique-systeme.md)).
 
 [^ant-traduction]: Akrich, M., Callon, M. et Latour, B. (dir.) (2006). *Sociologie de la traduction. Textes fondateurs*. Paris : Presses des Mines.
 

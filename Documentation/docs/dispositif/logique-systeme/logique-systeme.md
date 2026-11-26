@@ -23,7 +23,7 @@ L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **p
 
 | Service | Rôle |
 |---|---|
-| **Zotero** | L'export des objets informationnels (E73) : une bibliothèque de groupe par enquête télécharge depuis les dépôts Git des enquêtes l'ensemble des E73 de `individus.ttl` |
+| **Zotero** | Le lieu de travail de la vague d'enquête : une bibliothèque de groupe par enquête, où chaque vague se déroule de bout en bout (inscriptions, corpus, narrations), avec l'humain dedans, le merge de sa branche Git ramenant le tout sur le dépôt à la clôture |
 | **Hindsight** | La mémoire long terme de l'agent (zai-glm-5-2 + mistral-embed) : actualisation du contexte entre les sessions |
 | **LightRAG** | La gestion de la connaissance documentaire : une instance par profil (une pour le profil Copilot, une par profil Enquête), corpus mutualisé dans le dossier `LightRAG/` du dépôt (documents, graphe, index vectoriel local au poste), alimenté depuis les dossiers « Corpus LightRAG » de Zotero |
 | **Crawl4ai** | Le crawling et le scraping du web (pages, PDF, contenus média) : l'agent le déploie dans un conteneur Docker sur le poste, avec le reste de la stack |
@@ -61,11 +61,11 @@ Le flux se déroule en deux boucles.
 1. **Narration de l'enquête**, l'enquêteur relit la narration produite et la corrige.
 2. **Déclarations justificatives / Entités & relations corrigées**, chaque affirmation de la narration doit être justifiée par un fragment d'inscription et reliée à son acte de signature E13. La règle complète vit dans la skill [Peupler l'ontologie](../../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md). L'enquêteur valide ou corrige les entités et relations proposées.
 
-3. **Export déjà vérifié vers le dépôt Git**, le `.ttl` peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues), est versé dans le dépôt Git de l'enquête, un fork du dépôt officiel de Narragora, où chaque saisie est un commit.
+3. **Merge de la vague vers le dépôt Git**, le `.ttl` peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues), la vague est ramenée sur le dépôt Git de l'enquête, un fork du dépôt officiel de Narragora, par le **merge de sa branche**. La vague vit dans Zotero pendant toute sa durée, le merge la consigne sur Git.
 
 !!! note "Rôle de Zotero dans le flux"
 
-    Tout le reste du flux se passe au niveau des dépôts Git. Zotero n'intervient que pour télécharger, depuis les dépôts Git des enquêtes, l'ensemble des objets informationnels (E73) de `individus.ttl`. Cet export alimente **Kumu** (entités et relations, justification des modifications), les collections « Corpus LightRAG » de la bibliothèque de groupe de l'enquête et l'actualisation du contexte de l'agent.
+    Toute la vague se déroule dans la bibliothèque Zotero de l'enquête, étape par étape, avec l'humain dedans. Les étapes 1 à 3 y déposent leurs résultats dans le dossier de la vague (collections de phase « 1 - Strategie & Corpus initial », « 2 - Enquete & Corpus final », « 3 - Narration & Graphe »). Une distinction majeure, les dossiers racines « en cours » et « terminées », les vagues en construction et de négociation d'un côté, les vagues mergées de l'autre, qui ne peuvent plus être négociées. Seules les inscriptions intermédiaires portent de l'information sur le processus de traduction en cours, il n'est pas suivi dans l'ontologie pendant la vague. L'export des objets informationnels (E73) de `individus.ttl` depuis les dépôts Git alimente **Kumu** (entités et relations, justification des modifications), les collections « Corpus LightRAG » de la bibliothèque de groupe de l'enquête et l'actualisation du contexte de l'agent. Le merge de la branche ramène enfin la vague sur le dépôt.
 
 ---
 
@@ -80,7 +80,7 @@ Le flux se déroule en deux boucles.
 | Entités & relations | Propose | **Valide**, ou saisit directement dans **Kumu** |
 | Peuplement (`individus.ttl`) | Fait (`ontology_population.py`) | **Valide (entités & relations)**, ou saisit via **Kumu** |
 | Cohérence (surveillance de l'ontologie) | **Vérifie seul**, signale les triplets fautifs | **Corrige dans Kumu** (l'agent revalide l'export) |
-| Export vers le dépôt Git | **Fait**, après sa propre vérification | **Valide le commit** |
+| Merge de la vague (dépôt Git) | **Fait** (merge de la branche), après sa propre vérification | **Valide le merge** |
 | Visualisation (Kumu) | Exporte | **Interprète, anime** |
 
 Votre poste de travail à installer est présenté dans [les prérequis](../../installation/prerequis.md).

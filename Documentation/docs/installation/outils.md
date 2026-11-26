@@ -29,7 +29,7 @@ Le service en ligne qui sert le modèle principal de l'agent, l'extraction de Li
 
 ## Zotero
 
-La mémoire partagée contient les inscriptions remontées par vague, les fichiers de contexte des agents, les résultats (`individus.ttl`) et leur documentation. Un dossier par vague d'enquête. Bien ranger une inscription dans Zotero, c'est la rendre exploitable par tous les autres outils (Hindsight, Kumu). La structure de la bibliothèque vit dans [la logique système](../dispositif/logique-systeme/logique-systeme.md).
+La mémoire partagée de Narragora. La vague d'enquête s'y déroule de bout en bout (inscriptions remontées, fichiers de contexte des agents, narrations, corpus), avec l'humain dedans, jusqu'à ce que le merge de sa branche la ramène sur Git. Bien ranger une inscription dans Zotero, c'est la rendre exploitable par tous les autres outils (Hindsight, Kumu). La structure de la bibliothèque vit dans [la logique système](../dispositif/logique-systeme/logique-systeme.md).
 
 ## Brave Search
 
@@ -63,7 +63,7 @@ La vérification de la cohérence du graphe peuplé, dont le [rôle détaillé](
 
 La visualisation et la manipulation du graphe SNA font de la base de connaissance une carte lisible (acteurs, liens, clusters, positions). L'export Zotero → Kumu produit la carte, et le travail humain commence alors. Il s'agit de diagnostiquer la structure, comprendre les dynamiques, situer les acteurs, et concevoir les interventions (network weaving). Voir [la présentation](../dispositif/presentation.md#le-rendu-operationnel-network-weaving).
 
-Kumu est aussi la **surface de saisie manuelle** de Narragora, où l'enquêteur saisit et corrige, à la main, les entités et relations du graphe, en alternative humaine au script de peuplement. La saisie suit les mêmes exigences que le peuplement par l'agent, où toute affirmation renvoie à un fragment d'inscription et à son acte de signature E13. La [grille de peuplement](../tutoriel/peupler-ontologie.md) s'applique à l'identique. L'agent vérifie ensuite l'export comme pour toute saisie, avant son versement au dépôt git partagé.
+Kumu est aussi la **surface de saisie manuelle** de Narragora, où l'enquêteur saisit et corrige, à la main, les entités et relations du graphe, en alternative humaine au script de peuplement. La saisie suit les mêmes exigences que le peuplement par l'agent, où toute affirmation renvoie à un fragment d'inscription et à son acte de signature E13. La [grille de peuplement](../tutoriel/peupler-ontologie.md) s'applique à l'identique. L'agent vérifie ensuite l'export comme pour toute saisie, avant que le merge de la vague ne ramène le résultat sur Git.
 
 ---
 

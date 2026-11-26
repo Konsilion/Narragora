@@ -21,7 +21,7 @@ La localisation du clone est libre, chaque membre clone où il veut. Le dossier 
 
 ## Connecter la bibliothèque Zotero
 
-Le profil demande à l'utilisateur la bibliothèque de groupe Zotero de l'enquête. Chaque enquête compte **une bibliothèque de groupe**, jamais une bibliothèque personnelle. Le gestuel complet (création de la clé API, branchement de la bibliothèque) vit dans [Zotero](../../services-en-ligne/zotero.md), cette page ne le répète pas.
+Le profil demande à l'utilisateur la bibliothèque de groupe Zotero de l'enquête. Chaque enquête compte **une bibliothèque de groupe**, jamais une bibliothèque personnelle. Le gestuel complet (création de la clé API, branchement de la bibliothèque) vit dans [Zotero](../../services-en-ligne/zotero.md), cette page ne le répète pas. C'est dans cette bibliothèque que les vagues de l'enquête se déroulent de bout en bout. La place de Zotero dans le flux se lit dans la [logique système](../../../dispositif/logique-systeme/logique-systeme.md).
 
 ## Brancher les clés des services en ligne
 

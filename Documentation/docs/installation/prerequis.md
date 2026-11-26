@@ -25,6 +25,6 @@ Avant de commencer, réunissez les **logiciels** et les **comptes et clés** ci-
 - [ ] **Clé API MinerU**, à créer sur [mineru.net](https://mineru.net) (le détail sur [MinerU](../ressources/services-en-ligne/mineru.md)).
 - [ ] **Clé API du fournisseur LLM** (Mistral AI), fournie par l'équipe avec l'accès à l'instance CNRS Emmy du projet (le détail sur le [Fournisseur LLM](../ressources/services-en-ligne/fournisseur-llm.md)).
 - [ ] **Compte Kumu** (gratuit), à créer sur [kumu.io](https://kumu.io/) (le détail sur [Kumu](../ressources/services-en-ligne/graphe-sna.md)).
-- [ ] **Accès au dépôt git partagé** de Narragora (demandez-le à l'équipe), qui reçoit les exports `.ttl` du graphe (voir [la logique système](../dispositif/logique-systeme/logique-systeme.md)).
+- [ ] **Accès au dépôt git partagé** de Narragora (demandez-le à l'équipe), qui reçoit le résultat des vagues d'enquête, ramené par le merge de leur branche (voir [la logique système](../dispositif/logique-systeme/logique-systeme.md)).
 
 Commencez par [installer Hermes Desktop](hermes.md).

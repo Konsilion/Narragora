@@ -4,7 +4,7 @@ title: Zotero
 
 # Zotero : la mémoire partagée de Narragora
 
-Zotero est la **mémoire partagée de Narragora** : bibliothèque d'inscriptions, fichiers de contexte des agents, résultats d'enquête. Toutes les vagues d'enquête s'y déposent (le rôle du service dans Narragora, voir [Outils & usages](../../installation/outils.md#zotero)).
+Zotero est la **mémoire partagée de Narragora** : bibliothèque d'inscriptions, fichiers de contexte des agents, narrations et corpus des vagues. Chaque vague d'enquête s'y déroule de bout en bout, avec l'humain, avant d'être ramenée sur Git par le merge de sa branche (le rôle du service dans Narragora, voir [Outils & usages](../../installation/outils.md#zotero)).
 
 ## 1. Rejoindre le groupe Zotero
 
@@ -36,6 +36,6 @@ ZOTERO_API_KEY="votre_cle"
 ZOTERO_GROUP_ID="id_du_groupe"
 ```
 
-La bibliothèque partagée s'organise par vague d'enquête. Chaque vague aboutit à un résultat (`individus.ttl` et sa documentation, la copie de référence vivant dans le dépôt git partagé). La bibliothèque comporte aussi des dossiers **« Corpus LightRAG »**. Le détail de la structure vit dans [la logique système](../../dispositif/logique-systeme/logique-systeme.md). Le rôle des dossiers « Corpus LightRAG » vit dans [LightRAG](../services-locaux/lightrag.md).
+La bibliothèque partagée compte un dossier « en cours » (les vagues en construction, un dossier par vague avec ses collections de phase « 1 - Strategie & Corpus initial », « 2 - Enquete & Corpus final », « 3 - Narration & Graphe ») et un dossier « terminées » (les vagues mergées, qui ne peuvent plus être négociées). La bibliothèque comporte aussi des dossiers **« Corpus LightRAG »**. Le détail de la structure vit dans [la logique système](../../dispositif/logique-systeme/logique-systeme.md). Le rôle des dossiers « Corpus LightRAG » vit dans [LightRAG](../services-locaux/lightrag.md).
 
 Le branchement des clés des services en ligne est terminé. La POC est rivée sur ses quatre services (Brave Search, Fournisseur LLM, MinerU, Zotero), les alternatives possibles vivent dans les encadrés de chaque page.
