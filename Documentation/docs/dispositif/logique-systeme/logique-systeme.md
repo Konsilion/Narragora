@@ -25,7 +25,7 @@ L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **p
 |---|---|
 | **Zotero** | L'export des objets informationnels (E73) : la bibliothèque (partagée ou non) télécharge depuis les dépôts Git des enquêtes l'ensemble des E73 de `individus.ttl` |
 | **Hindsight** | La mémoire long terme de l'agent (zai-glm-5-2 + mistral-embed) : actualisation du contexte entre les sessions |
-| **LightRAG** | La gestion de la connaissance documentaire : une instance par corpus (documentation, enquêtes), alimentée depuis les dossiers « Corpus LightRAG » de Zotero |
+| **LightRAG** | La gestion de la connaissance documentaire : une instance par corpus (documentation, enquêtes), mutualisée dans le dossier `LightRAG/` du dépôt, alimentée depuis les dossiers « Corpus LightRAG » de Zotero |
 | **Crawl4ai** | Le crawling et le scraping du web (pages, PDF, contenus média) : l'agent l'installe à la demande dans un conteneur Docker sur le poste |
 | **ontology_population.py** | Le script de peuplement (zai-glm-5-3-flash, multimodal) : transforme les narrations en entités et relations |
 | **Ontologies CIDOC CRM** | Le formalisme : `narragora-ontologie.ttl`, le pont qui importe le CIDOC CRM, ses extensions, le module narratif, le module Git du protocole d'enquête, et garantit la cohérence du graphe |

@@ -6,14 +6,16 @@ LightRAG est la **gestion de la connaissance documentaire** de Narragora. Le ser
 
 LightRAG est un moteur de *retrieval-augmented generation* (RAG). Chaque document ingéré est découpé, indexé et relié dans un graphe d'entités et de relations. À chaque requête, le service retrouve les passages pertinents du corpus et génère une réponse qui cite ses sources. Le corpus ingéré fait foi. LightRAG ne répond que depuis les documents réellement ingérés. Un texte absent du corpus ne peut être ni retrouvé ni cité.
 
-Narragora compte **une instance LightRAG par corpus**, déployée sur le poste :
+Narragora compte **une instance LightRAG par corpus**, et le corpus vit dans **le dépôt** :
 
-| Instance | Corpus |
-|---|---|
-| Documentation | la documentation de Narragora |
-| Enquête | le dossier « Corpus LightRAG » de chaque enquête |
+| Instance | Corpus | Dépôt |
+|---|---|---|
+| Documentation | la documentation de Narragora | le dépôt officiel, dossier `LightRAG/` |
+| Enquête | le dossier « Corpus LightRAG » de l'enquête | le fork de l'enquête, dossier `LightRAG/` |
 
 L'instance de la Documentation gère la connaissance de Narragora lui-même, le corpus documentaire de Narragora, ses pages et sa littérature. L'instance d'une enquête est déployée à l'ouverture de cette enquête. Elle gère le corpus qui lui est propre.
+
+C'est la doctrine de la **mutualisation**. Le dossier `LightRAG/` du dépôt porte l'index du corpus (`data/`, stockage fichiers natif), les variables officielles épinglées (`env/.env.lightrag`) et le gabarit des variables privées (`.env.example`, les clés API du poste ne quittent jamais le poste). Un document importé par un membre, une fois committé et poussé, arrive chez tous déjà indexé, sans que personne repaye l'extraction LLM. Le gestuel complet (pull, import, commit, push, résolution d'un conflit d'ingestion) vit dans le `README.md` du dossier `LightRAG/` du dépôt.
 
 Les fichiers à indexer ne se déposent pas dans LightRAG. Ils se déposent dans [Zotero](../services-en-ligne/zotero.md), dans un dossier **« Corpus LightRAG »**, un par instance (celui de la Documentation, ceux de chaque enquête). Chaque fiche porte son texte en pièce jointe. La pièce jointe fait foi. C'est le **fichier réellement ingéré** (`.md`), jamais le PDF binaire (un PDF passe d'abord par la conversion [MinerU](../services-en-ligne/mineru.md)). La nomenclature des fichiers suit le gabarit `Auteur(s) Année - Titre.md`.
 
