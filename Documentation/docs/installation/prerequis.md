@@ -1,0 +1,29 @@
+---
+title: Prérequis
+---
+
+# Prérequis
+
+Avant de commencer, réunissez les **logiciels** et les **comptes et clés** ci-dessous. Toutes les informations nécessaires à l'installation du poste vivent dans la section [Ressources](../ressources/services-locaux/docker-compose.md) de la documentation, et l'installation proprement dite (Hermes Desktop, puis le déploiement des services) peut être confiée à l'agent par un prompt unique (voir [Hermes Desktop, §4](hermes.md#4-lancer-linstallation-de-narragora)).
+
+## Fourni par l'équipe
+
+- [ ] **Cette documentation.** C'est la seule chose fournie par l'équipe, et toutes les informations utiles et nécessaires à l'installation et au fonctionnement de Narragora se trouvent dans la section [Ressources](../ressources/services-locaux/docker-compose.md) du site.
+
+## Pré-requis
+
+### Logiciels à préparer
+
+- [ ] **Docker** (20.10 ou plus récent) et **docker compose** (v2.24 ou plus récent, généralement inclus avec Docker), via [docs.docker.com](https://docs.docker.com/desktop/){: target="_blank"}. Les services auto-hébergés (Hindsight, LightRAG, Crawl4ai) tournent dans Docker sur le poste.
+- [ ] **git**, pour cloner des dépôts et pousser les exports `.ttl` vers le dépôt partagé (voir [la logique système](../dispositif/logique-systeme/logique-systeme.md)).
+- [ ] **Hermes Desktop**, l'application de Narragora, à installer page [Hermes Desktop](hermes.md).
+
+### Comptes et clés à créer
+
+- [ ] **Compte Zotero + clé API** (lecture/écriture sur le groupe), à créer sur [zotero.org](https://www.zotero.org/user/register/) puis [zotero.org/settings/keys](https://www.zotero.org/settings/keys) (le détail sur [Zotero](../ressources/services-en-ligne/zotero.md)).
+- [ ] **Clé API Brave Search** (plan Free, 2 000 requêtes/mois), à créer sur [brave.com/search/api](https://brave.com/search/api/) (le détail sur [Brave Search](../ressources/services-en-ligne/brave-search.md)).
+- [ ] **Clé API MinerU**, à créer sur [mineru.net](https://mineru.net) (le détail sur [MinerU](../ressources/services-en-ligne/mineru.md)).
+- [ ] **Compte Kumu** (gratuit), à créer sur [kumu.io](https://kumu.io/) (le détail sur [Kumu](../ressources/services-en-ligne/graphe-sna.md)).
+- [ ] **Accès au dépôt git partagé** de Narragora (demandez-le à l'équipe), qui reçoit les exports `.ttl` du graphe (voir [la logique système](../dispositif/logique-systeme/logique-systeme.md)).
+
+Commencez par [installer Hermes Desktop](hermes.md).

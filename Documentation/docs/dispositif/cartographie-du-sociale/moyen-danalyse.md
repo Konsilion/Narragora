@@ -58,7 +58,7 @@ Narragora a pour substrat le **graphe de connaissances**, où le formalisme des 
 
 La règle « aucune arête du graphe n'est tacitement vraie » (toute assertion est un acte signé) fait de l'objetivation elle-même un acte traçable et critiquable ([théorie de l'acteur-réseau](../socle-epistemologique/theorie-acteur-reseau.md)).
 
-Dans la suite de la documentation il est présenté plus en détail l'ensembles des informations relatives à la [logique logicielle](/installation/logique-systeme/).
+Dans la suite de la documentation il est présenté plus en détail l'ensembles des informations relatives à la [logique logicielle](../logique-systeme/logique-systeme.md).
 
 ??? warning "Détruire de la connaissance"
     Il peut arriver que des enqueteurs soit en désaccord avec l'ontologie même de Narragora ou bien avec l'héritage des enquêtes passées (`individus.ttl`). Ainsi afin de séparer la gestion de la destruction de connaissance, un fork du `repertoire Git` doit être effectué.

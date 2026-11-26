@@ -62,11 +62,11 @@ Au premier lancement, choisissez le fournisseur et le modèle dans **Settings �
 
 ## 3. Importer les profils de Narragora
 
-Importez les **deux profils Hermes** fournis (le profil Enquête et le profil Copilot) dans le dossier des profils (`~/.hermes/profiles/` sous Linux/macOS, `%LOCALAPPDATA%\hermes\profiles\` sous Windows), puis vérifiez qu'ils apparaissent dans la liste des profils de Hermes Desktop, et consultez le rôle de chaque profil dans [les profils de Narragora](../ressources/hermes-agent/profils-install.md).
+Importez les **deux profils Hermes** fournis (le profil Enquête et le profil Copilot) dans le dossier des profils (`~/.hermes/profiles/` sous Linux/macOS, `%LOCALAPPDATA%\hermes\profiles\` sous Windows), puis vérifiez qu'ils apparaissent dans la liste des profils de Hermes Desktop, et consultez le rôle de chaque profil dans [les profils de Narragora](../ressources/services-locaux/docker-compose.md).
 
 ## 4. Lancer l'installation de Narragora
 
-Le profil Enquête, importé et actif, gère toute l'installation (services locaux et branchement des clés des services en ligne), en s'appuyant sur les pages de la section [Ressources : Hermes Agent](../ressources/hermes-agent/profils-install.md), où vit une seule fois le détail de ce que fait le profil à chaque étape. La façon recommandée est de **confier l'installation à l'agent**, en collant le prompt ci-dessous dans une session de conversation.
+Le profil Enquête, importé et actif, gère toute l'installation (services locaux et branchement des clés des services en ligne), en s'appuyant sur les pages de la section [Services locaux](../ressources/services-locaux/docker-compose.md), où vit une seule fois le détail de ce que fait le profil à chaque étape. La façon recommandée est de **confier l'installation à l'agent**, en collant le prompt ci-dessous dans une session de conversation.
 
 ```text title="Prompt d'installation de Narragora"
 Installe Narragora, le dispositif d'enquête semi-automatique, en suivant la documentation à ta disposition (section Ressources de la documentation) : déploie la stack Docker unique dans ~/narragora/ (compose des services locaux Hindsight, LightRAG, Crawl4ai, modèles officiels, à conserver dans ~/narragora/, voir la page Docker compose), puis vérifie que l'API Hindsight répond sur 127.0.0.1:8888 et l'API LightRAG sur 127.0.0.1:9621, vérifie que Docker est prêt pour Crawl4ai (conteneur profil compose, démarré à la demande à la première vague d'enquête), et branche les clés des services en ligne (Brave Search, MinerU, Zotero) dans le .env de Hermes. Demande-moi les clés et identifiants quand tu en as besoin, et installe service après service en me rendant compte à chaque étape.
@@ -74,4 +74,4 @@ Installe Narragora, le dispositif d'enquête semi-automatique, en suivant la doc
 
 !!! tip "Une consigne, toute l'installation"
 
-    Le prompt est auto-porteur, puisque le profil lit la documentation (section [Ressources](../ressources/hermes-agent/profils-install.md)), installe et vérifie chaque service, et explique ce qu'il fait. L'installation manuelle reste possible de bout en bout, les mêmes pages décrivant chaque brique, pour l'humain qui préfère installer lui-même.
+    Le prompt est auto-porteur, puisque le profil lit la documentation (section [Ressources](../ressources/services-locaux/docker-compose.md)), installe et vérifie chaque service, et explique ce qu'il fait. L'installation manuelle reste possible de bout en bout, les mêmes pages décrivant chaque brique, pour l'humain qui préfère installer lui-même.

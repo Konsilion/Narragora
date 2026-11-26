@@ -31,7 +31,7 @@ Le moteur de recherche web de l'agent alimente les stratégies d'enquête en ide
 
 ## Crawl4ai
 
-Le crawling et le scraping du web ramènent les inscriptions depuis les URLs identifiées. Service auto-hébergé installé à la demande par l'agent à la première vague (le détail sur [Crawl4ai](../ressources/hermes-agent/crawl4ai.md), et son usage à l'étape de collecte dans la skill [Enquêter](../ressources/hermes-agent/profils-enquete/skills/enqueter.md)).
+Le crawling et le scraping du web ramènent les inscriptions depuis les URLs identifiées. Service auto-hébergé installé à la demande par l'agent à la première vague (le détail sur [Crawl4ai](../ressources/services-locaux/crawl4ai.md), et son usage à l'étape de collecte dans la skill [Enquêter](../ressources/hermes-agent/profils-enquete/skills/enqueter.md)).
 
 ## MinerU
 
@@ -39,11 +39,11 @@ La conversion des PDF en Markdown rend les documents PDF exploitables par l'agen
 
 ## Hindsight
 
-La mémoire long terme de l'agent, dont le [rôle détaillé du service dans Narragora](../ressources/hermes-agent/hindsight.md) est décrit dans les ressources. Le service tourne en tâche de fond sur le poste, aucune intervention humaine.
+La mémoire long terme de l'agent, dont le [rôle détaillé du service dans Narragora](../ressources/services-locaux/hindsight.md) est décrit dans les ressources. Le service tourne en tâche de fond sur le poste, aucune intervention humaine.
 
 ## LightRAG
 
-La gestion de la connaissance documentaire de Narragora, dont le [rôle détaillé du service dans Narragora](../ressources/hermes-agent/lightrag.md) est décrit dans les ressources.
+La gestion de la connaissance documentaire de Narragora, dont le [rôle détaillé du service dans Narragora](../ressources/services-locaux/lightrag.md) est décrit dans les ressources.
 
 ## ontology_population.py
 
