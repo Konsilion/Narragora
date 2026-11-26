@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (50), synchronisés depuis git log
+# Commits (52), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -593,4 +593,26 @@ nar:commit3064ab4df296 a git:Commit ;
 nar:ts-commit3064ab4df296 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-26T11:48:35+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-26T11:48:35+01:00"^^xsd:dateTime .
+
+nar:commit837dfcc7daba a git:Commit ;
+    rdfs:label "Dossier racine renommé Ontologie SNA en Narragora, chemins absolus de git2commit"@fr ;
+    git:hash "837dfcc7daba291afce606068473700fbd6d58b0"^^xsd:string ;
+    crm:P3_has_note "Dossier racine renommé Ontologie SNA en Narragora, chemins absolus de git2commits.py recâblés, ABox resynchronisée (50 commits)."@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit837dfcc7daba ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit837dfcc7daba a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T12:01:33+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T12:01:33+01:00"^^xsd:dateTime .
+
+nar:commitca71094a1029 a git:Commit ;
+    rdfs:label "LightRAG : dossier du dépôt mutualisé (corpus versionné, secrets par poste) + re"@fr ;
+    git:hash "ca71094a102955393b9aa1a09aecd8e397f93315"^^xsd:string ;
+    crm:P3_has_note "LightRAG : dossier du dépôt mutualisé (corpus versionné, secrets par poste) + recâblage doc"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitca71094a1029 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitca71094a1029 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T12:11:32+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T12:11:32+01:00"^^xsd:dateTime .
 
