@@ -67,7 +67,7 @@ markdown_extensions:
 
 nav:
   - Accueil: index.md
-  - Présentation:
+  - Le dispositif:
       - Narragora: dispositif/presentation.md
       - Cartographie du sociale:
           - Introduction: dispositif/cartographie-du-sociale/cartographie-du-sociale.md
@@ -91,6 +91,7 @@ nav:
   - Résultat:
       - "Cas d'illustration Narragora : SCoT Grenoblois & enjeux de l'eau": resultat/index.md
   - Ressources:
+      - Glossaire: ressources/glossaire.md
       - Hermes Agent:
           - Profils Enquête:
               - SOUL.md: ressources/hermes-agent/profils-enquete/soul.md
@@ -113,6 +114,7 @@ nav:
           - Hindsight: ressources/hermes-agent/hindsight.md
           - LightRAG: ressources/hermes-agent/lightrag.md
           - Services du poste:
+              - Docker compose: ressources/hermes-agent/docker-compose.md
               - Profils & services: ressources/hermes-agent/profils-install.md
               - Hindsight (installation): ressources/hermes-agent/hindsight-install.md
               - LightRAG (installation): ressources/hermes-agent/lightrag-install.md
@@ -127,4 +129,3 @@ nav:
           - Maintenance du pont: ressources/ontologies/maintenance-pont.md
           - Rapport d'intégration du narratif: ressources/ontologies/rapport-narratif.md
       - Bibliographie: ressources/bibliographie.md
-      - Glossaire: ressources/glossaire.md

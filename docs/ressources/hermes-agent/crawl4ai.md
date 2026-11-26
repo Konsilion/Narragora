@@ -4,7 +4,7 @@ Crawl4ai est le serveur de crawling et de scraping du web (le rôle du service d
 
 ## Rien à installer à la main
 
-L'agent l'installe à la demande lors de la première vague d'enquête, sous forme de serveur **auto-hébergé dans un conteneur Docker** (image officielle `unclecode/crawl4ai`, port `11235`). Le seul prérequis est d'avoir **Docker** et **docker compose** installés sur le poste (voir [les prérequis](../../installation/prerequis.md)).
+L'agent l'installe à la demande lors de la première vague d'enquête, sous forme de serveur **auto-hébergé dans un conteneur Docker** (image officielle `unclecode/crawl4ai`, port `11235`). Le conteneur vit dans la [stack Docker unique de Narragora](docker-compose.md), déclaré sous un profil Docker Compose qui n'est activé qu'à la demande. Le seul prérequis est d'avoir **Docker** et **docker compose** installés sur le poste (voir [les prérequis](../../installation/prerequis.md)).
 
 Validez le lancement du conteneur quand l'agent le propose. C'est le comportement attendu. Rien d'autre à faire, l'agent fait le reste.
 

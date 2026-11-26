@@ -10,8 +10,8 @@ Narragora compte **deux profils Hermes** : le **profil Enquête**, qui conduit l
 
 C'est le profil Enquête qui gère toute l'installation des services locaux, service après service, en suivant cette documentation (le récap de chaque service, avec son pilote, voir [Outils & usages](../../installation/outils.md)) :
 
-1. Il déploie **Hindsight**, la mémoire long terme (voir [Hindsight : installation](hindsight-install.md)).
-2. Il déploie **LightRAG**, la gestion de la connaissance (voir [LightRAG : installation](lightrag-install.md)).
+1. Il déploie **la stack Docker unique** de Narragora (voir [Docker compose](docker-compose.md)), avec Hindsight, la mémoire long terme (voir [Hindsight : installation](hindsight-install.md)).
+2. Il y déploie **LightRAG**, la gestion de la connaissance (voir [LightRAG : installation](lightrag-install.md)).
 3. Il installe **Crawl4ai** à la demande, à la première vague d'enquête (voir [Crawl4ai](crawl4ai.md)).
 4. Il branche les **services en ligne**, les clés API prenant place dans le `.env` de Hermes (voir [Brave Search](brave-search.md), première page du branchement des services).
 
@@ -21,6 +21,6 @@ C'est le profil Enquête qui gère toute l'installation des services locaux, ser
 
 ## Recommandation : laisser faire les profils
 
-Les services locaux peuvent être installés par l'humain. Chaque page ([Hindsight](hindsight-install.md), [LightRAG](lightrag-install.md), [Crawl4ai](crawl4ai.md)) porte des instructions complètes, rien n'est caché. Il est toutefois recommandé de **confier l'installation au profil Enquête**. On lui donne la consigne, il installe, déploie, vérifie et câble l'ensemble, service après service, en suivant cette documentation.
+Les services locaux peuvent être installés par l'humain. Chaque page ([Docker compose](docker-compose.md), [Hindsight](hindsight-install.md), [LightRAG](lightrag-install.md), [Crawl4ai](crawl4ai.md)) porte des instructions complètes, rien n'est caché. Il est toutefois recommandé de **confier l'installation au profil Enquête**. On lui donne la consigne, il installe, déploie, vérifie et câble l'ensemble, service après service, en suivant cette documentation.
 
 Lancer l'installation : le prompt de fin de page [Hermes Desktop](../../installation/hermes.md).
