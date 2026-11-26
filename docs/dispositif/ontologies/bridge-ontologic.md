@@ -84,7 +84,7 @@ Le pont comporte enfin une section de **stubs de déclaration** (les classes E, 
 
 **Des affirmations sourcées, situées, critiquables.** « Tout est sourcé » est outillé. Chaque proposition porte son fragment, localisé au fragment de média près (RFC 5147, W3C Media Fragments). « Tout est situé dans un récit » l'est aussi. Chaque événement tient sa place dans un récit (partOfNarrative), avec son ordre causal et son ordre de présentation. Et tout reste critiquable. Deux propositions contradictoires coexistent sur le même événement, chacune traçable jusqu'à son fragment et à son énonciateur. Le graphe n'arbitre pas, il rend le désaccord documenté.
 
-**Des vocabulaires contrôlés (thesaurus).** Deux thesaurus de données, chargés à côté des ontologies dans Protégé et jamais importés par elles, fournissent les individus E55_Type : le thésaurus narratif (rôles des acteurs d'un récit) et le thésaurus de l'enquête (types d'inscriptions, valeurs de confiance pour le contournement I6, artefacts territoriaux...). Ils complètent les ontologies sans les modifier.
+**Des vocabulaires contrôlés (thesaurus).** Le thésaurus de données de Narragora (`thesaurus-narragora.ttl`), chargé à côté des ontologies dans Protégé et jamais importé par elles, fournit les individus E55_Type : les rôles des acteurs d'un récit, les types d'inscriptions, les valeurs de confiance pour le contournement I6, les artefacts territoriaux... Il complète les ontologies sans les modifier.
 
 Ces capacités outillent les principes de la [présentation de Narragora](../presentation.md), selon lesquels « tout est sourcé » et « tout est situé dans un récit » ne reposent pas sur la seule discipline des enquêteurs, mais sur le socle lui-même.
 

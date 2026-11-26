@@ -96,7 +96,7 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 ## T
 
-- **Thésaurus.** Le vocabulaire des types de Narragora. Le genre d'une inscription (article, carte, entretien...) relève du thésaurus de l'enquête ([peupler l'ontologie](../tutoriel/peupler-ontologie.md)).
+- **Thésaurus.** Le vocabulaire des types de Narragora, `thesaurus-narragora.ttl`, qui se charge à côté du pont dans Protégé (jamais importé). Le genre d'une inscription (article, carte, entretien...) en relève, comme les rôles narratifs et les valeurs de confiance ([peupler l'ontologie](../tutoriel/peupler-ontologie.md)).
 
 - **Traduction.** Jamais un transport neutre. Représenter d'autres actants, c'est les déplacer et les transformer au passage[^ant-traduction]. Elle opère une **perpétuelle révision de l'existant pour créer du nouveau** (c'est le même mot que la traduction linguistique, où reprendre une inscription dans une autre langue ou un autre format, la résumer pour un autre public, produisent de la nouveauté). Une traduction réussie fait tenir un lien. Une traduction qui échoue bloque la controverse. Dans le graphe, les événements qui portent ces déplacements sont, comme tout événement, des atomes de récit. Ils peuplent les récits par les mêmes propriétés narratives ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 

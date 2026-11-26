@@ -1,23 +1,66 @@
 @prefix crm:   <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix thnar: <http://example.org/sna-ant/thesaurus/narratif#> .
 @prefix thsna: <http://example.org/sna-ant/thesaurus/sna-ant#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
 
-# THÉSAURUS DE L'ONTOLOGIE D'ENQUÊTE SNA-ANT — fichier de DONNÉES, pas d'ontologie.
-# Un thésaurus par ontologie : celui-ci sert l'ontologie d'enquête sna-ant
-# (« 0 - TBox/sna-ant.ttl »). Namespace de niveau : .../thesaurus/sna-ant#.
-# Un arbre par domaine : une racine E55 + ses descendants P127_has_broader_term.
-# Ce fichier se charge À CÔTÉ des ontologies dans Protégé (File → Add),
-# jamais importé par elles.
+# =============================================================================
+#  THÉSAURUS DE NARRAGORA — fichier de DONNÉES, pas d'ontologie.
+#  Le thésaurus unique de Narragora, fusion des deux thésaurus historiques
+#  (thesaurus-narrative.ttl et thesaurus-sna-ant.ttl, 25/11/2026). Il sert
+#  le pont narragora-ontologie.ttl (la TBox de Narragora), qui ne déclare
+#  aucun type : tout type de Narragora vit ici, chargé À CÔTÉ des ontologies
+#  dans Protégé (File → Add), jamais importé par elles.
+#  Un arbre par domaine : une racine E55_Type + ses descendants P127_has_broader_term
+#  (du terme étroit VERS le terme générique).
 #
-# ARBRE « TYPE D'INSCRIPTION » — migration de la classification de ontologie-v27.ttl
-# (sous-classes de kh4c:Inscription) en individus E55_Type, valeurs possibles de
-# crm:P42_assigned (E17 Type Assignment). Hiérarchie v27 conservée via P127
-# (du terme étroit VERS le terme générique), y compris le niveau intermédiaire
-# « Inscription normative ».
+#  ARBRE 1 « RÔLE NARRATIF » (ex-thésaurus narratif) : les rôles des acteurs
+#  d'un récit. Les individus Role de la NOnt (range de hasRole) sont typés
+#  via P2_has_type. Le média n'est pas ici, il vit dans les classes du module
+#  (TextFragment, ImageFragment, AudioFragment, VideoFragment ⊑ MediaFragment).
+#
+#  ARBRE 2 « TYPE D'INSCRIPTION » (ex-thésaurus de l'enquête) : le genre des
+#  inscriptions, migration de la classification de ontologie-v27.ttl (sous-classes
+#  de kh4c:Inscription), valeurs possibles de crm:P42_assigned (E17 Type
+#  Assignment), le niveau intermédiaire « Inscription normative » compris.
+#
+#  ARBRE 3 « VALEUR DE CONFIANCE » : les valeurs de confiance de la croyance
+#  (I2 Belief). Le pont contourne l'absence d'URI officielle de I6 (CRMinf 1.2.1)
+#  en typant la valeur par P2_has_type vers un E55_Type d'ici (contournement
+#  documenté en commentaire dans le pont, pattern de repli que la spec CRMinf
+#  utilise elle-même sur I7). Migration triviale vers J5 le jour où I6
+#  obtiendra une URI officielle.
+# =============================================================================
 
-<http://example.org/sna-ant/thesaurus/sna-ant> a owl:Ontology ;
-    rdfs:label "Thésaurus de l'ontologie d'enquête sna-ant (kNOW-HOW)"@fr .
+<http://konsilion.github.io/narragora-ontology/thesaurus> a owl:Ontology ;
+    rdfs:label "Thésaurus de Narragora"@fr .
+
+# =============================================================================
+#  ARBRE 1 — RÔLE NARRATIF
+# =============================================================================
+
+thnar:RoleNarratif a crm:E55_Type ;
+    rdfs:label "Rôle narratif"@fr , "Narrative role"@en ;
+    rdfs:comment "Racine du thésaurus : type d'un rôle joué par un acteur dans un événement du récit."@fr .
+
+thnar:Organisateur a crm:E55_Type ;
+    crm:P127_has_broader_term thnar:RoleNarratif ;
+    rdfs:label "Organisateur"@fr , "Organizer"@en ;
+    rdfs:comment "Acteur qui organise l'événement de traduction (réunion, entretien, réunion publique)"@fr .
+
+thnar:Scribe a crm:E55_Type ;
+    crm:P127_has_broader_term thnar:RoleNarratif ;
+    rdfs:label "Scribe"@fr ;
+    rdfs:comment "Acteur qui relate l'événement, dans un média ou en entretien."@fr .
+
+thnar:Expert a crm:E55_Type ;
+    crm:P127_has_broader_term thnar:RoleNarratif ;
+    rdfs:label "Expert"@fr , "Expert"@en ;
+    rdfs:comment "Acteur dont l'autorité est invoquée sur un sujet de l'événement."@fr .
+
+# =============================================================================
+#  ARBRE 2 — TYPE D'INSCRIPTION
+# =============================================================================
 
 # ---- Racine de l'arbre ----
 
@@ -189,3 +232,23 @@ thsna:Standard a crm:E55_Type ;
 thsna:Statute a crm:E55_Type ;
     crm:P127_has_broader_term thsna:InscriptionNormative ;
     rdfs:label "texte de loi"@fr .
+
+# =============================================================================
+#  ARBRE 3 — VALEUR DE CONFIANCE
+# =============================================================================
+
+thsna:TypeValeurConfiance a crm:E55_Type ;
+    rdfs:label "valeur de confiance"@fr ;
+    rdfs:comment "Racine du thésaurus : type de la valeur de confiance d'une croyance (I2 Belief), saisi par P2_has_type, contournement documenté de l'absence d'URI officielle de I6 dans CRMinf 1.2.1."@fr .
+
+thsna:ConfianceHaute a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeValeurConfiance ;
+    rdfs:label "confiance haute"@fr .
+
+thsna:Incertain a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeValeurConfiance ;
+    rdfs:label "incertain"@fr .
+
+thsna:Nie a crm:E55_Type ;
+    crm:P127_has_broader_term thsna:TypeValeurConfiance ;
+    rdfs:label "nié"@fr .

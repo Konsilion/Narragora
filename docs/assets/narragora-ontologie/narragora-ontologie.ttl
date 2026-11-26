@@ -405,8 +405,8 @@ crmdig:L61i_has_value_set_representation a rdf:Property ; rdfs:label "L61i has v
 #   Migration prevue : le jour ou I6 obtient une URI officielle, remplacer P2 par
 #   J5 (migration triviale).
 #
-#   Le thesaurus E55 des valeurs de confiance vit dans thesaurus-narrative.ttl /
-#   thesaurus-sna-ant.ttl, PAS dans ce pont.
+#   Le thesaurus E55 des valeurs de confiance vit dans thesaurus-narragora.ttl,
+#   PAS dans ce pont.
 
 # ---------------------------------------------------------------------------
 # A. Ancrage de chaque classe et propriete d'extension sur le CRM de base (SubClassOf / subPropertyOf)
