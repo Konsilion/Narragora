@@ -1,0 +1,398 @@
+@prefix git:  <https://konsilion.github.io/narragora-ontology/git#> .
+@prefix nar:  <https://konsilion.github.io/narragora-ontologie/abox#> .
+@prefix crm:  <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------------------
+# Proprietes maison de l'ABox (sous-proprietes des P officielles du CRM,
+# aucune contrainte sur les termes officiels, cf. regle anti-hijacking)
+# ---------------------------------------------------------------------------
+git:auteur a owl:ObjectProperty ;
+    rdfs:subPropertyOf crm:P14_carried_out_by ;
+    rdfs:domain git:Commit ;
+    rdfs:comment "L'auteur du commit, acteur de la saisie"@fr .
+
+git:le a owl:ObjectProperty ;
+    rdfs:subPropertyOf crm:P4_has_time-span ;
+    rdfs:domain git:Commit ;
+    rdfs:comment "La date de prise du commit"@fr .
+
+git:dansDepot a owl:ObjectProperty ;
+    rdfs:subPropertyOf crm:P12_occurred_in_the_presence_of ;
+    rdfs:comment "Le depot Git dans lequel le commit a ete pris"@fr .
+
+git:hash a owl:DatatypeProperty ;
+    rdfs:comment "L'empreinte SHA-1 du commit, identifiant natif Git"@fr .
+
+
+# ---------------------------------------------------------------------------
+# Depot Narragora (crmdig:D1, aucune classe git, cf. module git-crm)
+# ---------------------------------------------------------------------------
+nar:depotNarragora a crmdig:D1_Digital_Object ;
+    rdfs:label "Depot Git de la documentation Narragora"@fr ;
+    rdfs:comment "Le depot Git /home/bremonni/Bureau/Ontologie SNA/Documentation, generé par git2commits.py le 2026-11-25."@fr .
+
+# ---------------------------------------------------------------------------
+# Acteurs (E39)
+# ---------------------------------------------------------------------------
+nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
+    rdfs:label "Nicolas Brémond"@fr .
+
+# ---------------------------------------------------------------------------
+# Commits (32), synchronisés depuis git log
+# ---------------------------------------------------------------------------
+nar:commit8c5aacd2f434 a git:Commit ;
+    rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
+    git:hash "8c5aacd2f434fbb32011f052ff07e54be8b0f0e3"^^xsd:string ;
+    crm:P3_has_note "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit8c5aacd2f434 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit8c5aacd2f434 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-17T19:33:55+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-17T19:33:55+01:00"^^xsd:dateTime .
+
+nar:commit880072fe484b a git:Commit ;
+    rdfs:label "Bouton edit local (zed://), lisibilité 17px, halo retiré"@fr ;
+    git:hash "880072fe484b1d542f1a4f53f0db0ee1c8e83941"^^xsd:string ;
+    crm:P3_has_note "Bouton edit local (zed://), lisibilité 17px, halo retiré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit880072fe484b ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit880072fe484b a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-17T19:42:55+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-17T19:42:55+01:00"^^xsd:dateTime .
+
+nar:commitf2b053150e21 a git:Commit ;
+    rdfs:label "Nettoyage des tirets cadratins (52 remplacements + titres en deux-points)"@fr ;
+    git:hash "f2b053150e2139c3537c34fe8033d84f4de0b89c"^^xsd:string ;
+    crm:P3_has_note "Nettoyage des tirets cadratins (52 remplacements + titres en deux-points)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitf2b053150e21 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitf2b053150e21 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-17T19:44:32+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-17T19:44:32+01:00"^^xsd:dateTime .
+
+nar:commitf33a6ff6d198 a git:Commit ;
+    rdfs:label "Audit parcours : accroche + CTA accueil, lien mineru cassé, étapes réalignées, b"@fr ;
+    git:hash "f33a6ff6d1988dfc4d7408e895f8200ad01d1359"^^xsd:string ;
+    crm:P3_has_note "Audit parcours : accroche + CTA accueil, lien mineru cassé, étapes réalignées, blocs repliés, services numéroté"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitf33a6ff6d198 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitf33a6ff6d198 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-17T19:46:06+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-17T19:46:06+01:00"^^xsd:dateTime .
+
+nar:commitcde974322f45 a git:Commit ;
+    rdfs:label "UI : largeur pleine (90%), masquer sidebars accueil, une seule barre blockquote,"@fr ;
+    git:hash "cde974322f45b9a73fefbab271662513e1ecfc26"^^xsd:string ;
+    crm:P3_has_note "UI : largeur pleine (90%), masquer sidebars accueil, une seule barre blockquote, retirer lien repo GitHub du header et le remote git"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitcde974322f45 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitcde974322f45 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-17T19:52:30+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-17T19:52:30+01:00"^^xsd:dateTime .
+
+nar:commitc12b8f866c66 a git:Commit ;
+    rdfs:label "UI : largeur 80%, cards Pour-qui, icônes pymdownx.emoji, couleur bleu marine (pr"@fr ;
+    git:hash "c12b8f866c6615f0d8d3476ece5146af2b37c472"^^xsd:string ;
+    crm:P3_has_note "UI : largeur 80%, cards Pour-qui, icônes pymdownx.emoji, couleur bleu marine (primary custom), repo GitHub supprimé"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitc12b8f866c66 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitc12b8f866c66 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-17T19:59:46+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-17T19:59:46+01:00"^^xsd:dateTime .
+
+nar:commitecd5d36b15b2 a git:Commit ;
+    rdfs:label "UI : hover cartes en marine, lien GitHub retiré du drawer mobile, cards Par-où-c"@fr ;
+    git:hash "ecd5d36b15b297f36bfef8ad23d2dd2a1490b198"^^xsd:string ;
+    crm:P3_has_note "UI : hover cartes en marine, lien GitHub retiré du drawer mobile, cards Par-où-commencer remplacées par liens, hiérarchie h1/h2/h3 marquée"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitecd5d36b15b2 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitecd5d36b15b2 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-17T20:04:23+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-17T20:04:23+01:00"^^xsd:dateTime .
+
+nar:commit7d33fa10529c a git:Commit ;
+    rdfs:label "UI : h2 en couleur primaire, h3 sans gras"@fr ;
+    git:hash "7d33fa10529cbd3155a89d1d01337300e0cd049a"^^xsd:string ;
+    crm:P3_has_note "UI : h2 en couleur primaire, h3 sans gras"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit7d33fa10529c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit7d33fa10529c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-17T20:05:52+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-17T20:05:52+01:00"^^xsd:dateTime .
+
+nar:commit194fa405433a a git:Commit ;
+    rdfs:label "Titre du site raccourci en « kNOW-HOW +4°C »"@fr ;
+    git:hash "194fa405433afa9cdf05da7a561dd3868425a1bc"^^xsd:string ;
+    crm:P3_has_note "Titre du site raccourci en « kNOW-HOW +4°C »"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit194fa405433a ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit194fa405433a a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-17T20:06:32+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-17T20:06:32+01:00"^^xsd:dateTime .
+
+nar:commit227679c04405 a git:Commit ;
+    rdfs:label "Front-matter title (minuscule) reconnu : page Organisation → « Logique système »"@fr ;
+    git:hash "227679c04405ad7e47bea59442ce3a95efcc8344"^^xsd:string ;
+    crm:P3_has_note "Front-matter title (minuscule) reconnu : page Organisation → « Logique système »"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit227679c04405 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit227679c04405 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-17T20:36:14+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-17T20:36:14+01:00"^^xsd:dateTime .
+
+nar:commit75711a292d83 a git:Commit ;
+    rdfs:label "Nav : « Organisation » → « Logique système »"@fr ;
+    git:hash "75711a292d83b9b32a34b5c58ebd97930df32852"^^xsd:string ;
+    crm:P3_has_note "Nav : « Organisation » → « Logique système »"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit75711a292d83 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit75711a292d83 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-17T20:37:00+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-17T20:37:00+01:00"^^xsd:dateTime .
+
+nar:commit1552e49306dc a git:Commit ;
+    rdfs:label "Renommage : organisation.md → logique-systeme.md (nav, liens entrants mis à jour"@fr ;
+    git:hash "1552e49306dc1589577ac3c4140cf2abbea2c880"^^xsd:string ;
+    crm:P3_has_note "Renommage : organisation.md → logique-systeme.md (nav, liens entrants mis à jour)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit1552e49306dc ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit1552e49306dc a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-17T20:38:05+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-17T20:38:05+01:00"^^xsd:dateTime .
+
+nar:commit346a7ea38662 a git:Commit ;
+    rdfs:label "Cartes : bordure plus marquée (--lightest → --lighter)"@fr ;
+    git:hash "346a7ea38662e7315f8bc8d4fa85db5640ccce61"^^xsd:string ;
+    crm:P3_has_note "Cartes : bordure plus marquée (--lightest → --lighter)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit346a7ea38662 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit346a7ea38662 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-17T20:46:44+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-17T20:46:44+01:00"^^xsd:dateTime .
+
+nar:commit94527909e4ab a git:Commit ;
+    rdfs:label "Cartes : bordure discrète au repos + ombre de suspension permanente"@fr ;
+    git:hash "94527909e4ab5b86bdff2c97d625f9cc7291ca1c"^^xsd:string ;
+    crm:P3_has_note "Cartes : bordure discrète au repos + ombre de suspension permanente"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit94527909e4ab ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit94527909e4ab a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-17T20:47:37+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-17T20:47:37+01:00"^^xsd:dateTime .
+
+nar:commite0b08add5458 a git:Commit ;
+    rdfs:label "Cartes : survol allégé (seul transform animé, ombre/bordure sans transition)"@fr ;
+    git:hash "e0b08add5458c14e62af8fa7d8cac1e8233ffd2f"^^xsd:string ;
+    crm:P3_has_note "Cartes : survol allégé (seul transform animé, ombre/bordure sans transition)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commite0b08add5458 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commite0b08add5458 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-17T20:48:37+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-17T20:48:37+01:00"^^xsd:dateTime .
+
+nar:commit47fce60314d9 a git:Commit ;
+    rdfs:label "Sauvegarde avant dé-branding kNOW-HOW (état avant refactor générique)"@fr ;
+    git:hash "47fce60314d9f76c8a392b118d1db554b7d6df68"^^xsd:string ;
+    crm:P3_has_note "Sauvegarde avant dé-branding kNOW-HOW (état avant refactor générique)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit47fce60314d9 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit47fce60314d9 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-23T15:29:45+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-23T15:29:45+01:00"^^xsd:dateTime .
+
+nar:commitb387afeec768 a git:Commit ;
+    rdfs:label "Dé-branding : documentation générique du dispositif d'enquête semi-automatique ("@fr ;
+    git:hash "b387afeec768c8ec0f523f4e99db2f19b5468cc1"^^xsd:string ;
+    crm:P3_has_note "Dé-branding : documentation générique du dispositif d'enquête semi-automatique (récits, SNA, ontologie)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitb387afeec768 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitb387afeec768 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-23T15:32:52+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-23T15:32:52+01:00"^^xsd:dateTime .
+
+nar:commit9bc1c57f4638 a git:Commit ;
+    rdfs:label "Nom du dispositif : Narragora (identité du site, profils, prompt, cas d'illustra"@fr ;
+    git:hash "9bc1c57f46388e7a048cd6aef4907c7d3ad8741f"^^xsd:string ;
+    crm:P3_has_note "Nom du dispositif : Narragora (identité du site, profils, prompt, cas d'illustration)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit9bc1c57f4638 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit9bc1c57f4638 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-23T15:39:07+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-23T15:39:07+01:00"^^xsd:dateTime .
+
+nar:commita6c8a002f297 a git:Commit ;
+    rdfs:label "Narragora présenté à l'accueil ; parallèle nom/dispositif établi aux pages d'ent"@fr ;
+    git:hash "a6c8a002f297b1a5f3f16e2df8f7ca431aaae447"^^xsd:string ;
+    crm:P3_has_note "Narragora présenté à l'accueil ; parallèle nom/dispositif établi aux pages d'entrée (présentation, logique système, tutoriel, glossaire)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commita6c8a002f297 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commita6c8a002f297 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-23T15:42:52+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-23T15:42:52+01:00"^^xsd:dateTime .
+
+nar:commite759602d017f a git:Commit ;
+    rdfs:label "Narragora remplace « le dispositif » sur tout le site (~166 remplacements) ; « l"@fr ;
+    git:hash "e759602d017f07a7a47eac3c42525dee3a329e68"^^xsd:string ;
+    crm:P3_has_note "Narragora remplace « le dispositif » sur tout le site (~166 remplacements) ; « le dispositif » ne survit que pour éviter la répétition dans une phrase"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commite759602d017f ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commite759602d017f a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-23T15:55:02+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-23T15:55:02+01:00"^^xsd:dateTime .
+
+nar:commit3387a9135f48 a git:Commit ;
+    rdfs:label "Réparation des 4 ancres renommées (profils/installation de Narragora) ; build st"@fr ;
+    git:hash "3387a9135f48065056fc79431b57675f35202864"^^xsd:string ;
+    crm:P3_has_note "Réparation des 4 ancres renommées (profils/installation de Narragora) ; build strict OK"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit3387a9135f48 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit3387a9135f48 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-23T15:55:17+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-23T15:55:17+01:00"^^xsd:dateTime .
+
+nar:commit341ee5fd9378 a git:Commit ;
+    rdfs:label "Style de la documentation : plus aucun tiret cadratin, point-virgule ou deux-poi"@fr ;
+    git:hash "341ee5fd937824a489ff3bad01099787c6520d1c"^^xsd:string ;
+    crm:P3_has_note "Style de la documentation : plus aucun tiret cadratin, point-virgule ou deux-points rhétorique en prose ; ton académique mesuré ; coquilles corrigées (build strict OK)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit341ee5fd9378 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit341ee5fd9378 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-25T12:19:46+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-25T12:19:46+01:00"^^xsd:dateTime .
+
+nar:commit464a2ec94069 a git:Commit ;
+    rdfs:label "Incohérence OWL-Time résolue : le pont ontologie.ttl importe OWL-Time directemen"@fr ;
+    git:hash "464a2ec94069537ccfa2d5e02448b59bab910c70"^^xsd:string ;
+    crm:P3_has_note "Incohérence OWL-Time résolue : le pont ontologie.ttl importe OWL-Time directement (vérifié dans ontologie.ttl l.36), pages bridge et autres-ontologies alignées"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit464a2ec94069 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit464a2ec94069 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-25T12:27:17+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-25T12:27:17+01:00"^^xsd:dateTime .
+
+nar:commit658361f45f64 a git:Commit ;
+    rdfs:label "site/ et .cache/ retirés du suivi git (sortie de build, ajoutés au .gitignore)"@fr ;
+    git:hash "658361f45f640a896a275f131ffd487d84e567b4"^^xsd:string ;
+    crm:P3_has_note "site/ et .cache/ retirés du suivi git (sortie de build, ajoutés au .gitignore)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit658361f45f64 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit658361f45f64 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-25T12:30:50+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-25T12:30:50+01:00"^^xsd:dateTime .
+
+nar:commita81a1b06b4c1 a git:Commit ;
+    rdfs:label "site/ et .cache/ retirés du suivi git (sortie de build), ajoutés au .gitignore"@fr ;
+    git:hash "a81a1b06b4c11e51c4046ea8ecd898d16b2a8085"^^xsd:string ;
+    crm:P3_has_note "site/ et .cache/ retirés du suivi git (sortie de build), ajoutés au .gitignore"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commita81a1b06b4c1 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commita81a1b06b4c1 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-25T12:30:56+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-25T12:30:56+01:00"^^xsd:dateTime .
+
+nar:commit70b5748d76a5 a git:Commit ;
+    rdfs:label "Snapshot avant réorganisation docs/dispositif"@fr ;
+    git:hash "70b5748d76a57be9d6d8041ff66f768052325828"^^xsd:string ;
+    crm:P3_has_note "Snapshot avant réorganisation docs/dispositif"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit70b5748d76a5 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit70b5748d76a5 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-25T14:56:57+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-25T14:56:57+01:00"^^xsd:dateTime .
+
+nar:commitcc4d57465170 a git:Commit ;
+    rdfs:label "Réorganisation docs/dispositif : un sous-dossier par groupe de la nav, nav à jou"@fr ;
+    git:hash "cc4d5746517062efc73f5e0807cedb4071e47c56"^^xsd:string ;
+    crm:P3_has_note "Réorganisation docs/dispositif : un sous-dossier par groupe de la nav, nav à jour, liens rebasés"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitcc4d57465170 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitcc4d57465170 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-25T14:58:06+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-25T14:58:06+01:00"^^xsd:dateTime .
+
+nar:commite4e4b2453cc5 a git:Commit ;
+    rdfs:label "Renommage docs/graphe en docs/resultat (alignement nav Résultat), lien recâblé"@fr ;
+    git:hash "e4e4b2453cc5cb5770a1d3b5eee95b109e46b985"^^xsd:string ;
+    crm:P3_has_note "Renommage docs/graphe en docs/resultat (alignement nav Résultat), lien recâblé"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commite4e4b2453cc5 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commite4e4b2453cc5 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-25T15:04:43+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-25T15:04:43+01:00"^^xsd:dateTime .
+
+nar:commit728867f38ef7 a git:Commit ;
+    rdfs:label "Restauration de vue-densemble.md et autres-ontologies.md (supprimés du disque pa"@fr ;
+    git:hash "728867f38ef7463000b2069e1703151118b4a6be"^^xsd:string ;
+    crm:P3_has_note "Restauration de vue-densemble.md et autres-ontologies.md (supprimés du disque par erreur, récupérés depuis 341ee5f)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit728867f38ef7 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit728867f38ef7 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-25T15:05:44+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-25T15:05:44+01:00"^^xsd:dateTime .
+
+nar:commit2070acda5872 a git:Commit ;
+    rdfs:label "Retrait définitif de vue-densemble.md et autres-ontologies (contenu redistribué "@fr ;
+    git:hash "2070acda5872fb0b429d2a0982e6ae4afa5a48a5"^^xsd:string ;
+    crm:P3_has_note "Retrait définitif de vue-densemble.md et autres-ontologies (contenu redistribué vers bridge-ontologic) : fichiers supprimés, 6 liens recâblés, ancre interne corrigée"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit2070acda5872 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit2070acda5872 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-25T15:14:09+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-25T15:14:09+01:00"^^xsd:dateTime .
+
+nar:commit186d06e6cbd0 a git:Commit ;
+    rdfs:label "Ressources > Ontologies devient un groupe de 3 pages : Ontologies mobilisées (ex"@fr ;
+    git:hash "186d06e6cbd088c7964b77aecafe0a1f8a676421"^^xsd:string ;
+    crm:P3_has_note "Ressources > Ontologies devient un groupe de 3 pages : Ontologies mobilisées (ex-ontologies.md), Maintenance du pont et Rapport d'intégration du narratif (deux documents importés depuis Narragora - Officiel/0 - Documentation), 3 liens entrants recâblés"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit186d06e6cbd0 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit186d06e6cbd0 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-25T16:15:05+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-25T16:15:05+01:00"^^xsd:dateTime .
+
+nar:commit6cecc3fe6631 a git:Commit ;
+    rdfs:label "Reprise des pages Maintenance du pont et Rapport d'intégration du narratif dans "@fr ;
+    git:hash "6cecc3fe663103c4a3a19b74dd54d19460168955"^^xsd:string ;
+    crm:P3_has_note "Reprise des pages Maintenance du pont et Rapport d'intégration du narratif dans le style du site (ponctuation, titres, liens internes), faits alignés sur l'état réel (pont ontologie.ttl, import NOnt konsilion.github.io)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit6cecc3fe6631 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit6cecc3fe6631 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-25T16:26:05+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-25T16:26:05+01:00"^^xsd:dateTime .
+

@@ -264,3 +264,32 @@ body[data-md-color-scheme="slate"] {
 .md-typeset > .step-tools {
   margin-block: 0.2em 1em;
 }
+
+/* ---------- Cadre du graphe interactif (page Ontologies mobilisées) ----------
+   L'application ttl_to_graph_html est intégrée en iframe. Même carte que la
+   grille (bordure discrète, coins arrondis, ombre douce) pour la continuité
+   visuelle avec les fiches de la page. Hauteur calée sur le rendu par défaut
+   de l'application (titre, légende, deux menus, graphe) : les sélections qui
+   dessinent plus haut défilent dans le cadre.
+   color-scheme sur l'élément iframe propage le schéma de couleurs du site au
+   document intégré, dont le mode sombre suivrait sinon le réglage du système
+   et non la palette de la page. */
+.md-typeset .graph-frame {
+  margin-block: 0.6em 1.2em;
+  border: 1px solid var(--md-default-fg-color--lightest, rgba(120, 120, 130, 0.18));
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+.md-typeset .graph-frame iframe {
+  display: block;
+  width: 100%;
+  height: 700px;
+  border: 0;
+}
+body[data-md-color-scheme="default"] .md-typeset .graph-frame iframe {
+  color-scheme: light;
+}
+body[data-md-color-scheme="slate"] .md-typeset .graph-frame iframe {
+  color-scheme: dark;
+}

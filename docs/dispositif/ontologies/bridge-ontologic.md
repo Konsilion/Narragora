@@ -2,7 +2,7 @@
 
 Narragora construit une **base de connaissance commune**, un graphe où chaque affirmation est sourcée, située dans un récit et critiquable. Pour qu'un tel graphe s'écrive et se lise de la même façon par tous (participants, agents IA, outils tiers), ni le vocabulaire ni les règles du jeu ne peuvent être laissés à l'appréciation de chacun. C'est ce que fixent les **ontologies formelles**.
 
-Cette série de pages décrit le socle de Narragora : ce qu'est une ontologie formelle, le CIDOC CRM et ses extensions ([CRMsci, CRMinf, CRMgeo, CRMdig](cidoc-crm.md)), le [module narratif](nont-narrative.md) NOnt, les [standards externes](#une-ontologie-cest-quoi) (OWL-Time, GeoSPARQL, WGS84), et le pont qui les assemble. Narragora n'invente pas son format. Il importe des modèles publiés, dans leurs versions officielles épinglées, et les relie sans ajouter d'axiome d'intégration maison.
+Cette série de pages décrit le socle de Narragora : ce qu'est une ontologie formelle, le CIDOC CRM et ses extensions ([CRMsci, CRMinf, CRMgeo, CRMdig](cidoc-crm.md)), le [module narratif](nont-narrative.md) NOnt, le module Git du protocole d'enquête, les [standards externes](#une-ontologie-cest-quoi) (OWL-Time, GeoSPARQL, WGS84), et le pont qui les assemble. Narragora n'invente pas son format. Il importe des modèles publiés, dans leurs versions officielles épinglées, et les relie sans ajouter d'axiome d'intégration maison. Le module Git fait exception assumée, construction propre de Narragora, qui vit dans son propre fichier.
 
 ## Une ontologie, c'est quoi ?
 
@@ -11,7 +11,7 @@ Cette série de pages décrit le socle de Narragora : ce qu'est une ontologie fo
     1. Le **CIDOC CRM** (ISO 21127:2023, implémentation RDFS 7.1.3) fournit le socle : l'événement **E5** comme pivot, et l'attribution **E13**, neutre quant à la validité de ce qu'elle enregistre. Les positions contradictoires des acteurs s'y saisissent sans que le modèle arbitre.
     2. Quatre extensions officielles ancrent leurs vocabulaires sur ce socle : **CRMsci** (observation scientifique), **CRMinf** (argumentation et croyances), **CRMgeo** (spatiotemporalité), **CRMdig** (objets et processus numériques). Elles importent elles-mêmes les standards externes qu'elles mobilisent (GeoSPARQL, WGS84 pour CRMgeo). OWL-Time est importé par le pont, le module narratif s'y référant sans l'importer.
     3. Le **module narratif** (NOnt, dlnarratives.eu) formalise le récit sur le CRM : `Event ≡ E5_Event` et `Entity ≡ E1_CRM_Entity`, chaîne causale et ordre du discours, propositions réifiées ancrées dans des fragments.
-    4. Le **pont** (`ontologie.ttl`) importe l'ensemble, épingle chaque version, et récapitule les liens d'ancrage déjà déclarés par les spécifications. Cohérence vérifiée par raisonneur, interrogation en SPARQL, et l'humain reste dans la boucle. Les agents IA proposent, l'enquêteur relit, corrige et valide, ou manipule directement le graphe dans Kumu.
+    4. Le **pont** (`narragora-ontologie.ttl`) importe l'ensemble, épingle chaque version, et récapitule les liens d'ancrage déjà déclarés par les spécifications. Le **module Git** (construction propre de Narragora) fournit le vocabulaire du protocole d'enquête par dépôts Git, aligné sur le même socle. Cohérence vérifiée par raisonneur, interrogation en SPARQL, et l'humain reste dans la boucle. Les agents IA proposent, l'enquêteur relit, corrige et valide, ou manipule directement le graphe dans Kumu.
 
 Une **ontologie formelle** est un modèle conceptuel **partagé** d'un domaine de connaissance. Elle tient en trois ingrédients :
 
@@ -26,7 +26,7 @@ La formalisation tient dans les **IRI** (*Internationalized Resource Identifier*
     - `A ⊑ B` : tout A est un B (A est une sous-classe de B). L'inférence ne remonte jamais la chaîne. Affirmer un A donne un B, jamais l'inverse.
     - `A ≡ B` : A et B couvrent exactement les mêmes individus. C'est une seule et même chose sous deux noms.
 
-Narragora mobilise neuf modèles, tous publiés et entretenus (le CIDOC CRM, ses quatre extensions, le module narratif, et trois standards externes importés par eux) :
+Narragora mobilise dix modèles, dont neuf publiés et entretenus (le CIDOC CRM, ses quatre extensions, le module narratif, et trois standards externes importés par eux), plus le module Git propre à Narragora :
 
 | Modèle | Version chargée | Rôle dans Narragora |
 |---|---|---|
@@ -36,6 +36,7 @@ Narragora mobilise neuf modèles, tous publiés et entretenus (le CIDOC CRM, ses
 | [CRMgeo](https://cidoc-crm.org/extensions/crmgeo/html/CRMgeo_v2.0.1.html){ target=_blank } | 2.0.1 (mai 2026) | volumes spatiotemporels, lieux déclaratifs, projections |
 | [CRMdig](https://cidoc-crm.org/extensions/crmdig/html/CRMdig_v5.0.html){ target=_blank } | 5.0 (octobre 2025) | objets numériques, dérivation formelle, transfert de données |
 | [Module narratif NOnt](https://konsilion.github.io/narrative-ontology/narrative-ontology.ttl){ target=_blank } | module local (CRM 7.1.x) | récits, fabula, propositions, fragments |
+| Module Git | v2 (construction Narragora) | protocole d'enquête : commit, branche, merge, fork |
 | [OWL-Time](https://www.w3.org/TR/owl-time/){ target=_blank } | W3C, copie locale 2026 | instants temporels, relations d'Allen |
 | [GeoSPARQL](https://ogc.org/standard/geosparql/){ target=_blank } | 1.1 (OGC) | géométries, entités spatiales |
 | [WGS84 pos](https://www.w3.org/2003/01/geo/wgs84_pos){ target=_blank } | 1.22 (W3C) | points géolocalisés |
@@ -44,14 +45,14 @@ Les pages qui suivent détaillent chaque modèle, chacune dans son rôle.
 
 ## Pont ontologique
 
-Le fichier `ontologie.ttl` est l'acte d'assemblage de Narragora. Il importe tous les modèles décrits dans cette série de pages et les relie en un seul graphe cohérent. Cette page expose le **pont** (comment tout est assemblé) et ce que le socle rend possible. Le [module narratif NOnt](nont-narrative.md), qui vit sur ce socle, a sa page propre.
+Le fichier `narragora-ontologie.ttl` est l'acte d'assemblage de Narragora. Il importe tous les modèles décrits dans cette série de pages et les relie en un seul graphe cohérent. Cette page expose le **pont** (comment tout est assemblé) et ce que le socle rend possible. Le [module narratif NOnt](nont-narrative.md), qui vit sur ce socle, a sa page propre.
 
 ### Le pont : comment tout est assemblé
 
-Le fichier `ontologie.ttl` (namespace `sna-onto-bridge`) est le sommet de la pile. Il importe CIDOC CRM 7.1.3, CRMsci 3.2, CRMinf 1.2.1, CRMgeo 2.0.1, CRMdig 5.0, le module NOnt et OWL-Time, et reprend tous les liens d'ancrage dans quatre sections :
+Le fichier `narragora-ontologie.ttl` (namespace `sna-onto-bridge`) est le sommet de la pile. Il importe CIDOC CRM 7.1.3, CRMsci 3.2, CRMinf 1.2.1, CRMgeo 2.0.1, CRMdig 5.0, le module NOnt, le module Git et OWL-Time, et reprend tous les liens d'ancrage dans quatre sections :
 
 ```text
-ontologie.ttl (pont)
+narragora-ontologie.ttl (pont)
 ├── owl:imports, versions ÉPINGLÉES
 │   ├── CIDOC CRM 7.1.3  (implémentation RDFS, février 2024)
 │   ├── CRMsci 3.2  (mai 2026)
@@ -59,6 +60,7 @@ ontologie.ttl (pont)
 │   ├── CRMgeo 2.0.1  (mai 2026)  →  importe GeoSPARQL 1.1 + WGS84 1.22
 │   ├── CRMdig 5.0  (octobre 2025)
 │   ├── Module NOnt  (konsilion.github.io)  →  résolu catalog → copie locale
+│   ├── Module Git  (konsilion.github.io)  →  résolu catalog → copie locale
 │   └── OWL-Time  (W3C 2006)  → résolu catalog → copie locale
 ├── A. Ancrages extension → CRM de base   (subClassOf / subPropertyOf)
 ├── B. Liens inter-extensions            (CRMsci → CRMinf, CRMdig → CRMsci)
@@ -86,11 +88,14 @@ Le pont comporte enfin une section de **stubs de déclaration** (les classes E, 
 
 Ces capacités outillent les principes de la [présentation de Narragora](../presentation.md), selon lesquels « tout est sourcé » et « tout est situé dans un récit » ne reposent pas sur la seule discipline des enquêteurs, mais sur le socle lui-même.
 
+??? question "Autres ontologies : le module Git du protocole d'enquête"
+    Le protocole d'enquête de Narragora vit dans des dépôts Git (une saisie est un commit, une vague une branche, un territoire-thématique un fork). Le module Git en fournit le vocabulaire, quatre classes alignées sur le CRM de base par des propriétés officielles, aucune propriété maison. Il vit dans son propre fichier, importé par le pont comme le module NOnt. Un dépôt Git cité dans une enquête ne relève pas de ce module, il est un objet numérique CRMdig (D1).
+
 ??? question "Autres ontologies : les standards externes"
     Trois standards externes complètent la pile. Ils ne sont pas importés pour eux-mêmes, mais parce que le CIDOC CRM et ses extensions s'en servent. Chacun est importé par un modèle de la pile (CRMgeo pour GeoSPARQL et WGS84), à l'exception d'OWL-Time, importé directement par le pont ci-dessus.
-    
+
     | Standard | Importé par | Rôle dans Narragora |
     |---|---|---|
-    | [OWL-Time](https://www.w3.org/TR/owl-time/){ target=_blank } | Pont (`ontologie.ttl`) | instants et intervalles temporels, fondement des relations d'Allen |
+    | [OWL-Time](https://www.w3.org/TR/owl-time/){ target=_blank } | Pont (`narragora-ontologie.ttl`) | instants et intervalles temporels, fondement des relations d'Allen |
     | [GeoSPARQL](https://ogc.org/standard/geosparql/){ target=_blank } | CRMgeo (2.0.1, avec WGS84) | géométries, entités spatiales, sérialisation des périmètres |
     | [WGS84 pos](https://www.w3.org/2003/01/geo/wgs84_pos){ target=_blank } | CRMgeo | points géolocalisés (lat/long) |

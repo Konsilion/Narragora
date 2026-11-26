@@ -10,9 +10,9 @@ En juxtaposant les récits de territoire, il est possible d'analyser la structur
 
 Narragora proposes de :
 
-1. structurer les récits en les formalisant autour d'un pont ontologique (`ontologie.ttl`)
+1. structurer les récits en les formalisant autour d'un pont ontologique (`narragora-ontologie.ttl`)
 2. déduire de la connaissance par le réseau des récits (`individus.ttl`)
-3. enregistrer l'enquête comme objet introspectif d'elle-même (`commits.ttl` ; `ontologie.ttl import cidoc_crmgit.ttl`)
+3. enregistrer l'enquête comme objet introspectif d'elle-même (`commits.ttl` ; `narragora-ontologie.ttl import cidoc_crmgit.ttl`)
 4. stocker le registre des récits et gérer les enquêtes (`repertoire Git & Fork`) 
 
 > Et finalement en **analysant** les récits au travers de l'objet conceptuel qu'est le **graphe de connaissance**, il est possible d'en déduire des types d'arènes et d'en designer de nouvelles.

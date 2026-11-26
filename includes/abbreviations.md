@@ -26,6 +26,7 @@
 
 *[P2]: has type (a pour type, classe l'entité dans le thésaurus (via E55))
 *[P4]: has time-span (quand, la période couverte par l'événement (la vague d'enquête pour un E13))
+*[P9]: consists of (comprend, l'emboîtement d'une période dans une autre, une vague fait partie de l'enquête (le module Git emploie l'inverse P9i, transitif et asymétrique))
 *[P12]: occurred in the presence of (a eu lieu en présence de, ce qui était présent quand l'événement est advenu)
 *[P14]: carried out by (qui, l'acteur qui a réalisé l'activité (la « signature » de l'assertion E13))
 *[P16]: used specific object (a mobilisé, la chose concrète employée dans l'activité)
@@ -33,6 +34,7 @@
 *[P94]: has created (a créé, ce que l'événement de création a produit)
 *[P128]: carries (porte, ce qu'un support (fichier, papier) porte comme contenu symbolique)
 *[P129]: is about (porte sur, le sujet d'un objet propositionnel)
+*[P134]: continued (a continué, la suite intentionnelle d'une activité E7 par une autre, du merge vers ses commits parents)
 *[P140]: assigned attribute to (a attribué un attribut à, ce que l'acte E13 qualifie)
 *[P141]: assigned (a assigné, la valeur assignée par l'acte E13)
 *[P175]: starts before or with the start of (commence avant ou avec, la relation temporelle entre deux time-spans)

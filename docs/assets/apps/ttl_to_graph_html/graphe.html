@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pont Narragora, ontologies alignées sur CIDOC CRM</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1f1f1e; --muted:#73726c; --line:#9c9a92; color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1f1f1e; --fg:#e8e6df; --muted:#a3a198; --line:#73726c; color-scheme: dark; }
+  }
+  /* Fond du corps transparent : l'application est intégrée en iframe dans la
+     page Narragora, la carte hôte fournit le fond et la palette clair/sombre
+     arrive par color-scheme. --bg reste la surface pleine des menus et de la
+     pastille de clic (lisibilité au-dessus des traits et du fond de page). */
+  body { font:14px system-ui,sans-serif; background:transparent; color:var(--fg); margin:0; padding:16px; }
+  h1 { font-size:16px; font-weight:500; margin:0 0 10px; text-align:center; }
+  .controls { position:relative; width:100%; min-height:36px; margin-bottom:28px; }
+  .controls > label, .controls > span { position:absolute; top:0; white-space:nowrap; }
+  .switch { display:flex; justify-content:center; align-items:center; gap:7px;
+            font-size:12px; color:var(--muted); user-select:none; cursor:pointer; margin:0 0 10px; }
+  .switch:hover { color:var(--fg); }
+  .switch input { accent-color:#378ADD; width:13px; height:13px; margin:0; cursor:pointer; }
+  select { background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:5px 8px; font-size:13px; max-width:min(240px, 40vw);
+           white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .legend { display:flex; flex-direction:column; gap:6px; align-items:center; font-size:12px; color:var(--muted); padding:2px 0 26px; }
+  .legend > .grp { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+  .legend .sep { color:var(--line); align-self:center; }
+  .legend .lgi { cursor:pointer; user-select:none; }
+  .legend .lgi:hover { color:var(--fg); }
+  .legend .lgi.off { opacity:.45; }
+  .legend .lgi.off .txt { text-decoration:line-through; }
+  .legend .lgi .box { display:inline-flex; align-items:center; justify-content:center; width:12px; height:12px; margin:0 2px; border:1.4px solid var(--muted); border-radius:3px; vertical-align:-2px; }
+  .legend .lgi .box::after { content:'✓'; font-size:11px; font-weight:700; line-height:1; color:#378ADD; }
+  .legend .lgi.off .box::after { content:none; }
+  #wrap { overflow-x:auto; }
+  #g { display:block; width:100%; height:auto; margin:0 auto; }
+</style>
+</head>
+<body>
+<h1>Pont Narragora, ontologies alignées sur CIDOC CRM</h1>
+<label class="switch" title="Enclenché : trois ontologies (ontologie de gauche, CIDOC CRM au centre, ontologie de droite). Déclenché : deux ontologies (ontologie de gauche et CIDOC CRM), les deux colonnes s'étalent sur toute la largeur, la colonne de droite et son menu disparaissent"><input type="checkbox" id="tri" checked><span>trois ontologies</span></label>
+<div class="legend">
+  <span class="grp">
+    <span class="lgi" data-kind="sub" title="Cliquer pour afficher ou masquer ce type de liens"><span class="box"></span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--muted)" stroke-width="1.6"/></svg> <span class="txt">sous-classe de (rdfs:subClassOf)</span></span>
+    <span class="lgi" data-kind="equiv" title="Cliquer pour afficher ou masquer ce type de liens"><span class="box"></span><svg width="26" height="10"><line x1="0" y1="3" x2="26" y2="3" stroke="var(--muted)" stroke-width="1.3"/><line x1="0" y1="6.5" x2="26" y2="6.5" stroke="var(--muted)" stroke-width="1.3"/></svg> <span class="txt">équivalence (owl:equivalentClass)</span></span>
+  </span>
+  <span class="grp">
+    <span class="lgi" data-kind="prop" title="Cliquer pour afficher ou masquer ce type de liens"><span class="box"></span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="2 3"/></svg> <span class="txt">restriction existentielle (∃ P. B)</span></span>
+    <span class="lgi" data-kind="psig" title="Axiome rdfs:domain / rdfs:range d'une propriété traverseant deux ontologies : la flèche va de la classe du domaine à la classe du range (ex. S4 --O16--> E1). Cliquer pour afficher ou masquer."><span class="box"></span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="6 3"/></svg> <span class="txt">signature de propriété (rdfs:domain → rdfs:range)</span></span>
+  </span>
+  <span class="grp">
+    <span class="lgi" data-kind="cross" title="Axiome rdfs:subClassOf ou owl:equivalentClass reliant deux ontologies latérales, sans classe du CIDOC CRM (dessiné en brun). Cliquer pour afficher ou masquer."><span class="box"></span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="#B08968" stroke-width="1.4" stroke-dasharray="3 4"/></svg> <span class="txt">lien direct entre ontologies latérales (hors CIDOC CRM)</span></span>
+  </span>
+</div>
+<div class="controls">
+  <label><select id="selL"></select></label>
+  <span id="center"></span>
+  <label><select id="selR"></select></label>
+</div>
+<div id="wrap"><svg id="g" role="img" aria-label="Graphe entre ontologies et CIDOC CRM"></svg></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+const D = {"center": {"id": "http://www.cidoc-crm.org/cidoc-crm/", "name": "CIDOC CRM (base)"}, "ontologies": [{"id": "http://www.cidoc-crm.org/extensions/crmsci/", "name": "crmsci", "count": 28, "indirect": false}, {"id": "http://www.cidoc-crm.org/extensions/crminf/", "name": "crminf", "count": 14, "indirect": false}, {"id": "http://www.cidoc-crm.org/extensions/crmdig/", "name": "crmdig", "count": 14, "indirect": false}, {"id": "https://dlnarratives.eu/ontology#", "name": "DL Narratives (module local)", "count": 11, "indirect": false}, {"id": "http://www.cidoc-crm.org/extensions/crmgeo/", "name": "crmgeo", "count": 9, "indirect": false}, {"id": "https://konsilion.github.io/narragora-ontology/git#", "name": "Vocabulaire Git (module Narragora)", "count": 4, "indirect": false}, {"id": "http://www.opengis.net/ont/geosparql#", "name": "geosparql", "count": 2, "indirect": false}, {"id": "http://www.w3.org/2006/time#", "name": "OWL-Time", "count": 2, "indirect": true}, {"id": "http://www.w3.org/2003/01/geo/wgs84_pos#", "name": "wgs84_pos", "count": 1, "indirect": true}], "nodes": [{"id": "n0", "label": "E11 Modification", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n1", "label": "S18 Alteration", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n2", "label": "E12 Production", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n3", "label": "S17 Physical Genesis", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n4", "label": "E13 Attribute Assignment", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n5", "label": "I17 One-Proposition Set", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n6", "label": "I1 Argumentation", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n7", "label": "E16 Measurement", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n8", "label": "S21 Measurement", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n9", "label": "S4 Single Observation", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n10", "label": "E18 Physical Thing", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n11", "label": "D2 Digitization Process", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n12", "label": "SP1 Phenomenal Spacetime Volume", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n13", "label": "SP3 Reference Space", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n14", "label": "S10 Material Substantial", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n15", "label": "S19 Encounter Event", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n16", "label": "Feature (GeoSPARQL)", "o": "http://www.opengis.net/ont/geosparql#"}, {"id": "n17", "label": "E1 CRM Entity", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n18", "label": "D29 Annotation Object", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n19", "label": "I4 Proposition Set", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n20", "label": "E26 Physical Feature", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n21", "label": "SP4 Spatial Coordinate Reference System", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n22", "label": "E27 Site", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n23", "label": "S20 Rigid Physical Feature", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n24", "label": "E4 Period", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n25", "label": "E52 Time-Span", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n26", "label": "I11 Situation", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n27", "label": "S23 Position Determination", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n28", "label": "E53 Place", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n29", "label": "S2 Sample Taking", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n30", "label": "E54 Dimension", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n31", "label": "D9 Data Object", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n32", "label": "S15 Observable Entity", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n33", "label": "S6 Data Evaluation", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n34", "label": "E55 Type", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n35", "label": "E5 Event", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n36", "label": "SP11 Temporal Reference System", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n37", "label": "E70 Thing", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n38", "label": "I10 Provenance Statement", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n39", "label": "E73 Information Object", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n40", "label": "I12 Adopted Belief", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n41", "label": "I13 Intended Meaning Belief", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n42", "label": "I16 Meaning Comprehension", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n43", "label": "I2 Belief", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n44", "label": "I7 Belief Adoption", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n45", "label": "Entity", "o": "https://dlnarratives.eu/ontology#"}, {"id": "n46", "label": "MediaFragment", "o": "https://dlnarratives.eu/ontology#"}, {"id": "n47", "label": "E80 Part Removal", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n48", "label": "S1 Matter Removal", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n49", "label": "E92 Spacetime Volume", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n50", "label": "S22 Segment of Matter", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n51", "label": "has produced", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n52", "label": "O17 generated", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n53", "label": "was produced by", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n54", "label": "O17i was generated by", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n55", "label": "diminished", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n56", "label": "O1 diminished", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n57", "label": "was diminished by", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n58", "label": "O1i was diminished by", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n59", "label": "occupies", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n60", "label": "O15 occupied", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n61", "label": "is occupied by", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n62", "label": "O15i was occupied by", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n63", "label": "has modified", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n64", "label": "O18 altered", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n65", "label": "was modified by", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n66", "label": "O18i was altered by", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n67", "label": "measured", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n68", "label": "O24 measured", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n69", "label": "O8 observed", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n70", "label": "was measured by", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n71", "label": "O24i was measured by", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n72", "label": "O8i was observed by", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n73", "label": "observed dimension", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n74", "label": "O16 observed value", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n75", "label": "O39 observed dimension", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n76", "label": "was observed in", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n77", "label": "O16i value was observed by", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n78", "label": "O39i was observed in", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n79", "label": "is composed of", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n80", "label": "O25 contains", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n81", "label": "forms part of", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n82", "label": "O25i is contained in", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n83", "label": "D10 Software Execution", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n84", "label": "E7 Activity", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n85", "label": "D11 Digital Measurement Event", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n86", "label": "D12 Data Transfer Event", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n87", "label": "D13 Digital Information Carrier", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n88", "label": "E22 Human-Made Object", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n89", "label": "D14 Software", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n90", "label": "D1 Digital Object", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n91", "label": "E89 Propositional Object", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n92", "label": "D30 Annotation Event", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n93", "label": "E65 Creation", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n94", "label": "D35 Area", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n95", "label": "D3 Formal Derivation", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n96", "label": "D7 Digital Machine Event", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n97", "label": "D8 Digital Device", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n98", "label": "E31 Document", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n99", "label": "L10 had input", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n100", "label": "used specific object", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n101", "label": "L10i was input of", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n102", "label": "was used for", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n103", "label": "L11 had output", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n104", "label": "has created", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n105", "label": "L11i was output of", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n106", "label": "was created by", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n107", "label": "L12 happened on device", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n108", "label": "occurred in the presence of", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n109", "label": "L12i was device for", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n110", "label": "was present at", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n111", "label": "L18 has modified", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n112", "label": "L18i was modified by", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n113", "label": "L19 stores", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n114", "label": "carries", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n115", "label": "L19i is stored on", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n116", "label": "is carried by", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n117", "label": "L1 digitized", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n118", "label": "L1i was digitized by", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n119", "label": "L23 used software or firmware", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n120", "label": "L23i was software or firmware used by", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n121", "label": "L43 annotates", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n122", "label": "is about", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n123", "label": "L43i is annotated by", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n124", "label": "is subject of", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n125", "label": "L48 created annotation", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n126", "label": "L48i was annotation created by", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n127", "label": "L49 is primary area of", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n128", "label": "is composed of", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n129", "label": "L49i has primary area", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n130", "label": "forms part of", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n131", "label": "L50 is propagated area", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n132", "label": "L50i has propagated area", "o": "http://www.cidoc-crm.org/extensions/crmdig/"}, {"id": "n133", "label": "Q10 place is defined by", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n134", "label": "place is defined by", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n135", "label": "Q11 approximates place", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n136", "label": "approximates", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n137", "label": "Q11i place is approximated by", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n138", "label": "is approximated by", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n139", "label": "Q14i time is defined by", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n140", "label": "time is defined by", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n141", "label": "Q16i spacetime volume is defined by", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n142", "label": "spacetime volume is defined by", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n143", "label": "Q2 occupied", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n144", "label": "defines", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n145", "label": "Q2i is occupied by", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n146", "label": "is defined by", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n147", "label": "Q3 has temporal projection", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n148", "label": "has temporal projection", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n149", "label": "Q3i is temporal projection of", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n150", "label": "is temporal projection of", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n151", "label": "Q4 has spatial projection", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n152", "label": "has spatial projection", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n153", "label": "Q4i is spatial projection of", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n154", "label": "is spatial projection of", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n155", "label": "SP10 Declarative Time-Span", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n156", "label": "E29 Design or Procedure", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n157", "label": "SP13 Phenomenal Time-Span", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n158", "label": "SP2 Phenomenal Place", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n159", "label": "SP6 Declarative Place", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n160", "label": "Geometry (GeoSPARQL)", "o": "http://www.opengis.net/ont/geosparql#"}, {"id": "n161", "label": "SP7 Declarative Spacetime Volume", "o": "http://www.cidoc-crm.org/extensions/crmgeo/"}, {"id": "n162", "label": "E2 Temporal Entity", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n163", "label": "I14 Provenance Belief", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n164", "label": "I15 Provenance Assessment", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n165", "label": "I3 Inference Logic", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n166", "label": "I5 Inference Making", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n167", "label": "J18 assumed provenance", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n168", "label": "was motivated by", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n169", "label": "J18i was assumed by", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n170", "label": "motivated", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n171", "label": "J1 used as premise", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n172", "label": "J1i was premise for", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n173", "label": "J20 is about the provenance of", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n174", "label": "J20i has provenance claim", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n175", "label": "J22 interpreted meaning of", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n176", "label": "J22i was interpreted by", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n177", "label": "J26 has unambiguous description", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n178", "label": "J26i describes the formal meaning of", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n179", "label": "J28 contains entity reference", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n180", "label": "refers to", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n181", "label": "J28i is referred to in", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n182", "label": "is referred to by", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n183", "label": "J29 contains property type", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n184", "label": "J29i is property type in", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n185", "label": "J2 concluded that", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n186", "label": "starts before or with the start of", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n187", "label": "starts after or with the start of", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n188", "label": "ends before the end of", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n189", "label": "J2i was concluded by", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n190", "label": "ends after the end of", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n191", "label": "J3 applied", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n192", "label": "J3i was applied by", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n193", "label": "J7 is based on evidence from", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n194", "label": "J7i is evidence for", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n195", "label": "assigned", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n196", "label": "was assigned by", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n197", "label": "O19 encountered object", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n198", "label": "O19i was object encountered through", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n199", "label": "O31 has validity time-span", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n200", "label": "has time-span", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n201", "label": "O31i is time-span validity for", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n202", "label": "is time-span of", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n203", "label": "O37 expressed the observed as observable proposition", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n204", "label": "J33 assigned propositions", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n205", "label": "O37i was observable proposition characterized by", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n206", "label": "J33i is assigned by", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n207", "label": "O38 has domain", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n208", "label": "J30 has domain", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n209", "label": "O38i is domain of", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n210", "label": "J30i is domain of", "o": "http://www.cidoc-crm.org/extensions/crminf/"}, {"id": "n211", "label": "O40 refers to observable entity", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n212", "label": "O40i is referred to in", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n213", "label": "assigned attribute to", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n214", "label": "was attributed by", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n215", "label": "O9 observed property type", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n216", "label": "assigned property of type", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n217", "label": "O9i property type was observed by", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n218", "label": "is type of property assigned", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n219", "label": "S11 Amount of Matter", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n220", "label": "S12 Amount of Fluid", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n221", "label": "S13 Sample", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n222", "label": "S14 Fluid Body", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n223", "label": "E63 Beginning of Existence", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n224", "label": "S24 Sample Splitting", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n225", "label": "S25 Relative Dimension", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n226", "label": "S26 Angle", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n227", "label": "S27 Observation", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n228", "label": "S28 Observable Situation", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n229", "label": "S29 Observable Proposition", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n230", "label": "S3 Measurement by Sampling", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n231", "label": "S5 Inference Making", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n232", "label": "S7 Simulation or Prediction", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n233", "label": "S8 Categorical Hypothesis Building", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n234", "label": "S9 Property Type", "o": "http://www.cidoc-crm.org/extensions/crmsci/"}, {"id": "n235", "label": "Point (WGS84)", "o": "http://www.w3.org/2003/01/geo/wgs84_pos#"}, {"id": "n236", "label": "location", "o": "http://www.w3.org/2003/01/geo/wgs84_pos#"}, {"id": "n237", "label": "based near", "o": "http://xmlns.com/foaf/0.1/"}, {"id": "n238", "label": "ActorWithRole", "o": "https://dlnarratives.eu/ontology#"}, {"id": "n239", "label": "Actor", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n240", "label": "Event", "o": "https://dlnarratives.eu/ontology#"}, {"id": "n241", "label": "Fabula", "o": "https://dlnarratives.eu/ontology#"}, {"id": "n242", "label": "ImageFragment", "o": "https://dlnarratives.eu/ontology#"}, {"id": "n243", "label": "Visual Item", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n244", "label": "Narration", "o": "https://dlnarratives.eu/ontology#"}, {"id": "n245", "label": "Narrative", "o": "https://dlnarratives.eu/ontology#"}, {"id": "n246", "label": "Symbolic Object", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n247", "label": "TextFragment", "o": "https://dlnarratives.eu/ontology#"}, {"id": "n248", "label": "Linguistic Object", "o": "http://www.cidoc-crm.org/cidoc-crm/"}, {"id": "n249", "label": "after", "o": "https://dlnarratives.eu/ontology#"}, {"id": "n250", "label": "is after", "o": "http://www.w3.org/2006/time#"}, {"id": "n251", "label": "before", "o": "https://dlnarratives.eu/ontology#"}, {"id": "n252", "label": "is before", "o": "http://www.w3.org/2006/time#"}, {"id": "n253", "label": "is about country", "o": "https://dlnarratives.eu/ontology#"}, {"id": "n254", "label": "is about LAU", "o": "https://dlnarratives.eu/ontology#"}, {"id": "n255", "label": "Branch", "o": "https://konsilion.github.io/narragora-ontology/git#"}, {"id": "n256", "label": "Commit", "o": "https://konsilion.github.io/narragora-ontology/git#"}, {"id": "n257", "label": "Fork", "o": "https://konsilion.github.io/narragora-ontology/git#"}, {"id": "n258", "label": "Merge", "o": "https://konsilion.github.io/narragora-ontology/git#"}], "edges": [{"s": "n0", "t": "n1", "kind": "sub", "label": "rdfs:subClassOf", "status": "official-reverse"}, {"s": "n2", "t": "n3", "kind": "sub", "label": "rdfs:subClassOf", "status": "official-reverse"}, {"s": "n4", "t": "n5", "kind": "psig", "label": "domaine→range de J33 assigned propositions", "status": ""}, {"s": "n4", "t": "n6", "kind": "sub", "label": "rdfs:subClassOf", "status": "official-reverse"}, {"s": "n7", "t": "n8", "kind": "sub", "label": "rdfs:subClassOf", "status": "official-reverse"}, {"s": "n7", "t": "n9", "kind": "sub", "label": "rdfs:subClassOf", "status": "official-reverse"}, {"s": "n10", "t": "n11", "kind": "psig", "label": "domaine→range de L1i was digitized by", "status": ""}, {"s": "n10", "t": "n12", "kind": "psig", "label": "domaine→range de Q2 occupied", "status": ""}, {"s": "n10", "t": "n13", "kind": "psig", "label": "domaine→range de Q6i rests in relation to", "status": ""}, {"s": "n10", "t": "n14", "kind": "sub", "label": "rdfs:subClassOf", "status": "official-reverse"}, {"s": "n10", "t": "n3", "kind": "psig", "label": "domaine→range de O17i was generated by", "status": ""}, {"s": "n10", "t": "n1", "kind": "psig", "label": "domaine→range de O18i was altered by", "status": ""}, {"s": "n10", "t": "n15", "kind": "psig", "label": "domaine→range de O19i was object encountered through", "status": ""}, {"s": "n10", "t": "n16", "kind": "sub", "label": "rdfs:subClassOf", "status": "official-reverse"}, {"s": "n17", "t": "n18", "kind": "psig", "label": "domaine→range de L43i is annotated by", "status": ""}, {"s": "n17", "t": "n5", "kind": "psig", "label": "domaine→range de J30i is domain of", "status": ""}, {"s": "n17", "t": "n5", "kind": "psig", "label": "domaine→range de J31i is range of", "status": ""}, {"s": "n17", "t": "n19", "kind": "psig", "label": "domaine→range de J28i is referred to in", "status": ""}, {"s": "n17", "t": "n9", "kind": "psig", "label": "domaine→range de O16i value was observed by", "status": ""}, {"s": "n20", "t": "n21", "kind": "psig", "label": "domaine→range de Q8i fixes", "status": ""}, {"s": "n22", "t": "n23", "kind": "sub", "label": "rdfs:subClassOf", "status": "official-reverse"}, {"s": "n24", "t": "n12", "kind": "sub", "label": "rdfs:subClassOf", "status": "official-reverse"}, {"s": "n24", "t": "n16", "kind": "sub", "label": "rdfs:subClassOf", "status": "official-reverse"}, {"s": "n25", "t": "n26", "kind": "psig", "label": "domaine→range de J24i is at least validity of", "status": ""}, {"s": "n25", "t": "n27", "kind": "psig", "label": "domaine→range de O31i is time-span validity for", "status": ""}, {"s": "n28", "t": "n13", "kind": "psig", "label": "domaine→range de Q5 defined in", "status": ""}, {"s": "n28", "t": "n14", "kind": "psig", "label": "domaine→range de O15i was occupied by", "status": ""}, {"s": "n28", "t": "n15", "kind": "psig", "label": "domaine→range de O21i witnessed encounter", "status": ""}, {"s": "n28", "t": "n29", "kind": "psig", "label": "domaine→range de O4i was sampling location of", "status": ""}, {"s": "n30", "t": "n31", "kind": "psig", "label": "domaine→range de L61i has value set representation", "status": ""}, {"s": "n30", "t": "n32", "kind": "psig", "label": "domaine→range de O12i is dimension of", "status": ""}, {"s": "n30", "t": "n8", "kind": "psig", "label": "domaine→range de O39i was observed in", "status": ""}, {"s": "n30", "t": "n33", "kind": "psig", "label": "domaine→range de O10i dimension was assigned by", "status": ""}, {"s": "n34", "t": "n5", "kind": "psig", "label": "domaine→range de J32i is property type of", "status": ""}, {"s": "n34", "t": "n19", "kind": "psig", "label": "domaine→range de J29i is property type in", "status": ""}, {"s": "n34", "t": "n29", "kind": "psig", "label": "domaine→range de O20i type of part was sampled by", "status": ""}, {"s": "n35", "t": "n36", "kind": "psig", "label": "domaine→range de Q19i is reference event of", "status": ""}, {"s": "n35", "t": "n32", "kind": "sub", "label": "rdfs:subClassOf", "status": "official-reverse"}, {"s": "n37", "t": "n38", "kind": "psig", "label": "domaine→range de J20i has provenance claim", "status": ""}, {"s": "n39", "t": "n40", "kind": "psig", "label": "domaine→range de J14i has adopted interpretation", "status": ""}, {"s": "n39", "t": "n41", "kind": "psig", "label": "domaine→range de J17i has interpretation", "status": ""}, {"s": "n39", "t": "n42", "kind": "psig", "label": "domaine→range de J22i was interpreted by", "status": ""}, {"s": "n39", "t": "n43", "kind": "psig", "label": "domaine→range de J27i has a meaning belief", "status": ""}, {"s": "n39", "t": "n19", "kind": "psig", "label": "domaine→range de J26i describes the formal meaning of", "status": ""}, {"s": "n39", "t": "n44", "kind": "psig", "label": "domaine→range de J7i is evidence for", "status": ""}, {"s": "n39", "t": "n45", "kind": "psig", "label": "domaine→range de hasSource", "status": ""}, {"s": "n39", "t": "n46", "kind": "psig", "label": "domaine→range de hasFragment", "status": ""}, {"s": "n47", "t": "n48", "kind": "sub", "label": "rdfs:subClassOf", "status": "official-reverse"}, {"s": "n49", "t": "n50", "kind": "psig", "label": "domaine→range de O23i defines", "status": ""}, {"s": "n51", "t": "n52", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n53", "t": "n54", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n55", "t": "n56", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n57", "t": "n58", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n59", "t": "n60", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n61", "t": "n62", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n63", "t": "n64", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n65", "t": "n66", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n67", "t": "n68", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n67", "t": "n69", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n70", "t": "n71", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n70", "t": "n72", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n73", "t": "n74", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n73", "t": "n75", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n76", "t": "n77", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n76", "t": "n78", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n79", "t": "n80", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n81", "t": "n82", "kind": "psub", "label": "rdfs:subPropertyOf", "status": "official-reverse"}, {"s": "n83", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n85", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n85", "t": "n8", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n86", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n87", "t": "n88", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n89", "t": "n39", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n90", "t": "n39", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n18", "t": "n17", "kind": "psig", "label": "domaine→range de L43 annotates", "status": ""}, {"s": "n18", "t": "n91", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n11", "t": "n10", "kind": "psig", "label": "domaine→range de L1 digitized", "status": ""}, {"s": "n11", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n92", "t": "n93", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n92", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n94", "t": "n39", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n95", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n96", "t": "n0", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n96", "t": "n93", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n97", "t": "n88", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n31", "t": "n98", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n31", "t": "n30", "kind": "psig", "label": "domaine→range de L61 contains value set of", "status": ""}, {"s": "n31", "t": "n39", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n99", "t": "n100", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n101", "t": "n102", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n103", "t": "n104", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n105", "t": "n106", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n107", "t": "n108", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n109", "t": "n110", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n111", "t": "n63", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n112", "t": "n65", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n113", "t": "n114", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n115", "t": "n116", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n117", "t": "n68", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n118", "t": "n71", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n119", "t": "n100", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n120", "t": "n102", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n121", "t": "n122", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n123", "t": "n124", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n125", "t": "n104", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n126", "t": "n106", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n127", "t": "n128", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n129", "t": "n130", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n131", "t": "n128", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n132", "t": "n130", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n133", "t": "n134", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n135", "t": "n136", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n137", "t": "n138", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n139", "t": "n140", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n141", "t": "n142", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n143", "t": "n144", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n145", "t": "n146", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n147", "t": "n148", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n149", "t": "n150", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n151", "t": "n152", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n153", "t": "n154", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n155", "t": "n25", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n36", "t": "n156", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n36", "t": "n35", "kind": "psig", "label": "domaine→range de Q19 has reference event", "status": ""}, {"s": "n157", "t": "n25", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n12", "t": "n10", "kind": "psig", "label": "domaine→range de Q2i is occupied by", "status": ""}, {"s": "n12", "t": "n49", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n158", "t": "n28", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n13", "t": "n10", "kind": "psig", "label": "domaine→range de Q6 is at rest in relation to", "status": ""}, {"s": "n13", "t": "n17", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n13", "t": "n28", "kind": "psig", "label": "domaine→range de Q5i is reference space for", "status": ""}, {"s": "n21", "t": "n20", "kind": "psig", "label": "domaine→range de Q8 is fixed on", "status": ""}, {"s": "n21", "t": "n156", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n159", "t": "n28", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n159", "t": "n160", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n161", "t": "n49", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n161", "t": "n160", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n38", "t": "n37", "kind": "psig", "label": "domaine→range de J20 is about the provenance of", "status": ""}, {"s": "n38", "t": "n91", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n26", "t": "n25", "kind": "psig", "label": "domaine→range de J24 held at least for", "status": ""}, {"s": "n26", "t": "n91", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n40", "t": "n162", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n40", "t": "n39", "kind": "psig", "label": "domaine→range de J14 adopted interpretation of", "status": ""}, {"s": "n41", "t": "n162", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n41", "t": "n39", "kind": "psig", "label": "domaine→range de J17 about", "status": ""}, {"s": "n163", "t": "n162", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n164", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n42", "t": "n39", "kind": "psig", "label": "domaine→range de J22 interpreted meaning of", "status": ""}, {"s": "n42", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n5", "t": "n4", "kind": "psig", "label": "domaine→range de J33i is assigned by", "status": ""}, {"s": "n5", "t": "n17", "kind": "psig", "label": "domaine→range de J30 has domain", "status": ""}, {"s": "n5", "t": "n17", "kind": "psig", "label": "domaine→range de J31 has range", "status": ""}, {"s": "n5", "t": "n34", "kind": "psig", "label": "domaine→range de J32 has property type", "status": ""}, {"s": "n5", "t": "n91", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n6", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n43", "t": "n162", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n43", "t": "n39", "kind": "psig", "label": "domaine→range de J27 that the formal meaning of", "status": ""}, {"s": "n165", "t": "n91", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n19", "t": "n17", "kind": "psig", "label": "domaine→range de J28 contains entity reference", "status": ""}, {"s": "n19", "t": "n34", "kind": "psig", "label": "domaine→range de J29 contains property type", "status": ""}, {"s": "n19", "t": "n39", "kind": "psig", "label": "domaine→range de J26 has unambiguous description", "status": ""}, {"s": "n19", "t": "n91", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n166", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n44", "t": "n39", "kind": "psig", "label": "domaine→range de J7 is based on evidence from", "status": ""}, {"s": "n44", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n167", "t": "n168", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n169", "t": "n170", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n171", "t": "n168", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n172", "t": "n170", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n173", "t": "n122", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n174", "t": "n124", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n175", "t": "n100", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n176", "t": "n102", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n177", "t": "n124", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n178", "t": "n122", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n179", "t": "n180", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n181", "t": "n182", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n183", "t": "n180", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n184", "t": "n182", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n185", "t": "n186", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n185", "t": "n187", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n185", "t": "n188", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n189", "t": "n186", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n189", "t": "n187", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n189", "t": "n190", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n191", "t": "n100", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n192", "t": "n102", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n193", "t": "n100", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n194", "t": "n102", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n74", "t": "n195", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n77", "t": "n196", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n197", "t": "n108", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n198", "t": "n110", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n199", "t": "n200", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n201", "t": "n202", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n203", "t": "n204", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n205", "t": "n206", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n207", "t": "n208", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n209", "t": "n210", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n211", "t": "n179", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n212", "t": "n181", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n69", "t": "n213", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n72", "t": "n214", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n215", "t": "n216", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n217", "t": "n218", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n14", "t": "n28", "kind": "psig", "label": "domaine→range de O15 occupied", "status": ""}, {"s": "n14", "t": "n37", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n219", "t": "n37", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n220", "t": "n37", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n221", "t": "n37", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n222", "t": "n37", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n32", "t": "n17", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n32", "t": "n30", "kind": "psig", "label": "domaine→range de O12 has dimension", "status": ""}, {"s": "n3", "t": "n10", "kind": "psig", "label": "domaine→range de O17 generated", "status": ""}, {"s": "n3", "t": "n223", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n1", "t": "n10", "kind": "psig", "label": "domaine→range de O18 altered", "status": ""}, {"s": "n1", "t": "n35", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n15", "t": "n10", "kind": "psig", "label": "domaine→range de O19 encountered object", "status": ""}, {"s": "n15", "t": "n28", "kind": "psig", "label": "domaine→range de O21 encountered at", "status": ""}, {"s": "n15", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n48", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n23", "t": "n20", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n23", "t": "n28", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n8", "t": "n30", "kind": "psig", "label": "domaine→range de O39 observed dimension", "status": ""}, {"s": "n8", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n50", "t": "n20", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n50", "t": "n28", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n50", "t": "n49", "kind": "psig", "label": "domaine→range de O23 is defined by", "status": ""}, {"s": "n27", "t": "n25", "kind": "psig", "label": "domaine→range de O31 has validity time-span", "status": ""}, {"s": "n27", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n224", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n225", "t": "n30", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n226", "t": "n30", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n227", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n227", "t": "n6", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n228", "t": "n91", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n228", "t": "n26", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n229", "t": "n91", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n229", "t": "n5", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n29", "t": "n28", "kind": "psig", "label": "domaine→range de O4 sampled at", "status": ""}, {"s": "n29", "t": "n34", "kind": "psig", "label": "domaine→range de O20 sampled from type of part", "status": ""}, {"s": "n29", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n230", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n9", "t": "n4", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n9", "t": "n17", "kind": "psig", "label": "domaine→range de O16 observed value", "status": ""}, {"s": "n231", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n231", "t": "n6", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n33", "t": "n30", "kind": "psig", "label": "domaine→range de O10 assigned dimension", "status": ""}, {"s": "n33", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n232", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n233", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n234", "t": "n34", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n235", "t": "n159", "kind": "sub", "label": "rdfs:subClassOf", "status": "official-reverse"}, {"s": "n236", "t": "n237", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n238", "t": "n239", "kind": "psig", "label": "domaine→range de hasSubject", "status": ""}, {"s": "n45", "t": "n17", "kind": "equiv", "label": "owl:equivalentClass", "status": ""}, {"s": "n240", "t": "n35", "kind": "equiv", "label": "owl:equivalentClass", "status": ""}, {"s": "n241", "t": "n24", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n242", "t": "n243", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n46", "t": "n39", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n244", "t": "n91", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n245", "t": "n28", "kind": "psig", "label": "domaine→range de isAboutCountry", "status": ""}, {"s": "n245", "t": "n39", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n245", "t": "n246", "kind": "psig", "label": "domaine→range de hasText", "status": ""}, {"s": "n247", "t": "n248", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n249", "t": "n250", "kind": "equiv", "label": "owl:equivalentProperty", "status": ""}, {"s": "n251", "t": "n252", "kind": "equiv", "label": "owl:equivalentProperty", "status": ""}, {"s": "n253", "t": "n122", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n254", "t": "n122", "kind": "psub", "label": "rdfs:subPropertyOf", "status": ""}, {"s": "n255", "t": "n24", "kind": "prop", "label": "P9i forms part of", "status": ""}, {"s": "n255", "t": "n24", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n256", "t": "n239", "kind": "prop", "label": "P14 carried out by", "status": ""}, {"s": "n256", "t": "n25", "kind": "prop", "label": "P4 has time-span", "status": ""}, {"s": "n256", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n257", "t": "n24", "kind": "prop", "label": "P9i forms part of", "status": ""}, {"s": "n257", "t": "n24", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}, {"s": "n258", "t": "n239", "kind": "prop", "label": "P14 carried out by", "status": ""}, {"s": "n258", "t": "n84", "kind": "prop", "label": "P134 continued", "status": ""}, {"s": "n258", "t": "n84", "kind": "sub", "label": "rdfs:subClassOf", "status": ""}]};
+const C = D.center.id, NS = 'http://www.w3.org/2000/svg';
+const COLORS = ['#D85A30', '#7F77DD', '#1D9E75'];
+const nodeById = Object.fromEntries(D.nodes.map(n => [n.id, n]));
+// Noeuds-propriétés (extremites d'axiomes rdfs:subPropertyOf, jamais dessines) :
+// ce ne sont pas des classes, ils ne doivent jamais apparaitre comme boites,
+// ni dans le repli CRM ni dans le bouton « (tout afficher) ».
+const PNODES = new Set(D.edges.filter(e => e.kind === 'psub').flatMap(e => [e.s, e.t]));
+// Ontologies deployees par le bouton « (tout afficher) » (Persiste entre rendus).
+const expandedNS = new Set();
+// Sélecteur « trois ontologies » (arbitrage 25/11/26) : sous le titre, enclenché
+// par défaut, trois colonnes (l'affichage de départ reste celui d'aujourd'hui).
+// Déclenché, deux ontologies seulement : l'ontologie de gauche et le CIDOC CRM
+// s'étalent sur toute la largeur du cadre, la colonne de droite et son menu
+// disparaissent. La colonne centrale reste toujours dessinée (principe du graphe).
+const tri = document.getElementById('tri');
+const selL = document.getElementById('selL'), selR = document.getElementById('selR');
+const svg = document.getElementById('g');
+const wrap = document.getElementById('wrap');
+wrap.addEventListener('scroll', () => wrap._place && wrap._place());
+window.addEventListener('resize', () => wrap._place && wrap._place());
+document.getElementById('center').textContent = '⟷ ' + D.center.name + ' ⟷';
+const ctx = document.createElement('canvas').getContext ? document.createElement('canvas').getContext('2d') : null;
+if (ctx) ctx.font = '12px system-ui, sans-serif';
+const textWidth = s => ctx ? ctx.measureText(s).width : s.length * 6.6;
+const mk = (tag, attrs, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+
+function fill(sel, def) {
+  const none = document.createElement('option'); none.value = ''; none.textContent = '(aucune)'; sel.appendChild(none);
+  D.ontologies.forEach(o => {
+    const op = document.createElement('option'); op.value = o.id;
+    op.textContent = o.name + ' (' + o.count + (o.indirect ? ' classes, ancrage indirect' : ' classes') + ')'; sel.appendChild(op);
+  });
+  sel.value = def;
+}
+// Couple par defaut (arbitrage 25/11/26) : DL Narrative a gauche, Vocabulaire
+// Git a droite, le CRM au centre. Repli sur les deux premieres ontologies si
+// l'une manque dans les donnees.
+const preferred = [
+  D.ontologies.find(o => /DL Narratives/i.test(o.name)),
+  D.ontologies.find(o => /Vocabulaire Git/i.test(o.name))
+];
+fill(selL, (preferred[0] || D.ontologies[0] || {}).id || '');
+fill(selR, (preferred[1] || D.ontologies[1] || {}).id || '');
+function syncTitle() {   // le nom se tronque dans le menu ferme, le nom complet reste en info-bulle
+  [selL, selR].forEach(s => {
+    const o = s.selectedIndex >= 0 ? s.options[s.selectedIndex] : null;
+    s.title = (s.value && o) ? o.textContent : '';
+  });
+}
+syncTitle();
+selL.onchange = () => { if (selL.value && selL.value === selR.value) selR.value = ''; syncTitle(); render(); };
+selR.onchange = () => { if (selR.value && selR.value === selL.value) selL.value = ''; syncTitle(); render(); };
+// Bascule « trois ontologies » : déclenché, la colonne de droite disparaît
+// (son choix est conservé dans le menu, rétabli tel quel au ré-enclenchement).
+// Le déploiement « (tout afficher) » de l'ontologie de droite se rétracte pour
+// ne pas déborder du nouvel affichage.
+tri.onchange = () => {
+  if (!tri.checked) { expandedNS.delete(selR.value); }
+  render();
+};
+
+// Legend : clic = show/hide the corresponding link category (state persists across render()).
+// Defaults : quatre categories affichees au depart, le lien direct entre ontologies
+// laterales reste masque (choix utilisateur 25/11/26, entree isolee sur sa propre ligne).
+const onKind = {sub: true, equiv: true, prop: true, psig: true, cross: false};
+document.querySelectorAll('.legend .lgi').forEach(el => {
+  el.classList.toggle('off', !onKind[el.dataset.kind]);   // etat initial coherent avec onKind
+  el.addEventListener('click', ev => { ev.stopPropagation();
+    const k = el.dataset.kind;
+    onKind[k] = !onKind[k];
+    el.classList.toggle('off', !onKind[k]);
+    render();
+  });
+});
+
+function render() {
+  const L = selL.value, R = tri.checked ? selR.value : '';
+  const colOf = o => o === C ? 1 : (o === L ? 0 : (o === R ? 2 : -1));
+  const vis = D.edges.filter(e => {
+    const a = colOf(nodeById[e.s].o), b = colOf(nodeById[e.t].o);
+    return onKind[e.kind] && a >= 0 && b >= 0 && (a === 1) !== (b === 1);
+  });
+  const cross = D.edges.filter(e => {
+    const a = colOf(nodeById[e.s].o), b = colOf(nodeById[e.t].o);
+    // bord a bord : soit l'entree « lien direct » (toute categorie dessinable),
+    // soit l'entree « signature » pour une psig laterale, sinon elle serait invisible.
+    // psub (sous-proprietes) reste exclus : ses noeuds sont des proprietes, jamais dessinees.
+    return e.kind !== 'psub' && (onKind.cross || (e.kind === 'psig' && onKind.psig)) && a >= 0 && b >= 0 && a !== 1 && b !== 1 && a !== b;
+  });
+  const ids = new Set(); vis.forEach(e => { ids.add(e.s); ids.add(e.t); });
+  cross.forEach(e => { ids.add(e.s); ids.add(e.t); });
+  // Bouton « (tout afficher) » (arbitrage 25/11/26) : sous la derniere boite de
+  // chaque colonne laterale dont l'ontologie selectionnee a des classes cachees
+  // (sans arete visible, elles ne seraient jamais dessinees). Le bouton deploie
+  // TOUTES les classes cachees de cette ontologie ; cliquer n'importe laquelle
+  // des boites deploiees reetablit l'affichage filtre (retraction du deploiement).
+  const selNS = {0: L, 2: R};
+  [0, 2].forEach(c => {
+    const ns = selNS[c];
+    if (!ns || !expandedNS.has(ns)) return;
+    D.nodes.forEach(n => {
+      if (n.o === ns && !PNODES.has(n.id)) ids.add(n.id);
+    });
+  });
+  // Arbitrage 25/11/26 : les classes CIDOC CRM (base) restent TOUJOURS au milieu,
+  // quelle que soit la selection ou les filtres de la legende (option « (aucune) »
+  // d'un cote ou des deux, filtres tous masques, vue « lien direct » seule...) :
+  // si aucune classe CRM ne ressort des aretes visibles, la colonne centrale est
+  // quand meme dessinee avec toutes les classes CRM presentes dans les donnees.
+  if (![...ids].some(id => nodeById[id].o === C))
+    D.nodes.forEach(n => { if (n.o === C && !PNODES.has(n.id)) ids.add(n.id); });
+  // Ensemble des extremites d'aretes affichees : sert a marquer les boites
+  // deployees par « (tout afficher) » (elles n'ont aucun trait a elles)
+  const edgeIds = new Set(); vis.forEach(e => { edgeIds.add(e.s); edgeIds.add(e.t); });
+  cross.forEach(e => { edgeIds.add(e.s); edgeIds.add(e.t); });
+  const nodes = [...ids].map(id => {
+    const base = nodeById[id];
+    // marque les boites issues du deploiement « (tout afficher) » : leur clic retracte
+    return {...base, col: colOf(base.o),
+            exp: (base.o === L || base.o === R) && !edgeIds.has(id) && expandedNS.has(base.o)};
+  });
+  const present = [0, 1, 2].filter(c => nodes.some(n => n.col === c));
+  const width = {}, count = {};
+  present.forEach(c => {
+    const ns = nodes.filter(n => n.col === c);
+    width[c] = Math.max(...ns.map(n => textWidth(n.label))) + 24; count[c] = ns.length;
+  });
+  // Slots réservés (arbitrage 25/11/26) : en trois colonnes, chaque colonne garde
+  // toujours un emplacement, meme absente a l'ecran (une colonne absente recoit
+  // la largeur de son menu, le canevas garde les trois zones). En deux colonnes
+  // (sélecteur déclenché), le troisième slot disparait : l'excédent de largeur
+  // visible passe dans les écarts, les colonnes présentes s'écartent sur toute
+  // la largeur du cadre (boîtes à leur largeur naturelle, traits plus longs).
+  // Jamais de rétrécissement : si les largeurs naturelles dépassent déjà le
+  // cadre, le défilement horizontal reprend.
+  const NOM = {0: selL.parentElement.offsetWidth, 1: document.getElementById('center').offsetWidth,
+              2: selR.parentElement.offsetWidth};
+  const cols = tri.checked ? [0, 1, 2] : [0, 1];
+  const wd = {};
+  cols.forEach(c => { wd[c] = present.includes(c) ? width[c] : Math.max(60, NOM[c] || 0); });
+  let gap = 120;
+  if (!tri.checked) {
+    const avail = wrap.clientWidth;
+    const natW = 16 + cols.reduce((s, c) => s + wd[c], 0) + gap * (cols.length - 1);
+    gap += Math.max(0, avail - natW);
+  }
+  let x = 8; const xl = {}, xr = {};
+  cols.forEach(c => { xl[c] = x; xr[c] = x + wd[c]; x += wd[c] + gap; });
+  const W = Math.max(nodes.length ? 160 : 360, x - gap + 8);   // plancher : canvas d'accueil quand rien n'est affiche
+  const ROW = 32;   // ecart vertical entre centres : boite 24px + 8px d'air, compact et aéré
+  // Bouton « (tout afficher) » : reserve la place sous la colonne la plus haute
+  // quand au moins un bouton sera pose (colonnes laterales avec classes cachees)
+  const btnSpace = [0, 2].some(c => present.includes(c) && selNS[c] && D.nodes.some(n => n.o === selNS[c] && !PNODES.has(n.id))) ? 44 : 0;
+  const H = 20 + Math.max(0, ...present.map(c => count[c] - 1)) * ROW + 20 + btnSpace;
+  nodes.forEach((n, i) => { n.w = width[n.col]; n.x = (xl[n.col] + xr[n.col]) / 2; n.y = 20 + (i % 50) * 32; });
+  const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const links = vis.map(e => ({source: e.s, target: e.t, e}));
+
+  const sim = d3.forceSimulation(nodes)
+    .force('link', d3.forceLink(links).id(d => d.id).distance(80).strength(0.15))
+    .force('x', d3.forceX(d => (xl[d.col] + xr[d.col]) / 2).strength(1))
+    .force('y', d3.forceY(H / 2).strength(0.02))
+    .force('col', d3.forceCollide(15)).stop();
+  for (let i = 0; i < 400; i++) sim.tick();
+  // Compacite maximale : chaque colonne garde l'ordre vertical trouve par la
+  // simulation (les classes liees restent voisines), puis les boites sont
+  // recollees a pas fixe. Ni etirement, ni chevauchement, ecart uniforme.
+  present.forEach(c => {
+    const ns = nodes.filter(n => n.col === c).sort((a, b) => a.y - b.y);
+    ns.forEach((n, j) => { n.y = 20 + j * ROW; });
+  });
+  nodes.forEach(n => { n.x = (xl[n.col] + xr[n.col]) / 2; });
+
+  svg.replaceChildren();
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+  svg.style.maxWidth = W + 'px';   // jamais agrandi au-dela du 1:1, sinon ajuste a la largeur
+  // Place chaque menu deroulant au-dessus de sa colonne (centre du menu = centre de colonne).
+  // Le quadrillage des cas (arbitrage 25/11/26) : chaque colonne garde TOUJOURS son
+  // slot reserve (slots ci-dessus), qu'elle soit affichee ou absente. Un element
+  // flanc sans colonne se centre donc exactement sur son slot, a sa place
+  // habituelle d'ecran normal. Ordre gauche / centre / droite immuable, c'est
+  // le slot qui le garantit. Les menus restent TOUJOURS affiches et cliquables,
+  // meme si leur colonne n'existe pas a l'ecran (option « (aucune) » ou filtres
+  // tout masques). Le libelle central reste affiche en permanence. Largeur fixe
+  // (CSS) ; si deux elements risquent de se chevaucher ils s'ecartent de 12 px
+  // minimum en poussant vers la droite, sans jamais sortir de la zone.
+  // Sélecteur « trois ontologies » (arbitrage 25/11/26) : sous le titre, coché
+  // par défaut, trois colonnes (l'affichage de départ reste celui d'aujourd'hui).
+  // Décoché, deux ontologies seulement : l'ontologie de gauche et le CIDOC CRM
+  // s'étalent sur toute la largeur du cadre, la colonne de droite et son menu
+  // disparaissent (la colonne centrale reste toujours dessinée, principe du
+  // graphe). Le choix du menu droit est conservé, rétabli tel quel au
+  // ré-enclenchement.
+  function place() {
+    selR.parentElement.style.display = tri.checked ? '' : 'none';
+    // disposition d'une rangée d'elements centres sur leur slot (algorithme
+    // historique : tri gauche puis poussee a droite, ecart minimum 12 px)
+    const placeRow = (els) => {
+      const wr = wrap.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+      const scale = W ? sr.width / W : 1;   // le viewBox peut etre reduit pour tenir dans la largeur
+      const wrW = wr.right - wr.left;
+      const want = els.map(([c, el]) => {
+        el.style.display = '';
+        const w = el.offsetWidth;
+        const left = sr.left - wr.left + scale * (xl[c] + xr[c]) / 2 - w / 2;
+        return {el, w, left};
+      }).sort((a, b) => a.left - b.left);
+      let prev = null;
+      want.forEach(p => {
+        let left = Math.max(p.left, prev ? prev.left + prev.w + 12 : 0);
+        left = Math.max(0, Math.min(left, wrW - p.w));
+        p.el.style.left = Math.round(left) + 'px';
+        prev = {left, w: p.w};
+      });
+    };
+    // rangée unique : menu gauche, libellé central, menu droit si trois ontologies
+    placeRow(tri.checked
+      ? [[0, selL.parentElement], [1, document.getElementById('center')], [2, selR.parentElement]]
+      : [[0, selL.parentElement], [1, document.getElementById('center')]]);
+  }
+  wrap._place = place; place();
+  const defs = mk('defs', {}, svg);
+  [['a', 'var(--line)'], ['ah', '#378ADD']].forEach(([id, color]) => {
+    const m = mk('marker', {id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto'}, defs);
+    mk('path', {d: 'M0,0 L10,5 L0,10 z'}, m).style.fill = color;
+  });
+  // Arbitrage 25/11/26 : plus de rappel du nom d'ontologie dans le SVG, les menus
+  // déroulants au-dessus de chaque colonne portent déjà l'information. La bande de
+  // tête (44 px) qu'elle réservait est récupérée, la première classe démarre en haut.
+  if (!nodes.length) {
+    // rien a l'ecran (option « (aucune) » des deux cotes ou filtres tout masques) :
+    // un message discret, les menus restent disponibles pour relancer l'affichage
+    const th = mk('text', {x: W / 2, y: 36, 'text-anchor': 'middle'}, svg);
+    th.textContent = 'rien à afficher pour ces filtres ou cette sélection';
+    th.style.fill = 'var(--muted)'; th.style.fontSize = '12px';
+  }
+  const lines = links.map(l => {
+    const a = byId[l.e.s], b = byId[l.e.t];
+    const x1 = a.col < b.col ? xr[a.col] : xl[a.col], x2 = a.col < b.col ? xl[b.col] : xr[b.col];
+    // Rendu selon le type officiel : equivalence = double trait, subClassOf simple
+    // (la fleche porte le sens, ext vers base ou l'inverse), restriction = pointille.
+    const el = mk('line', {x1: x1 + (l.e.kind === 'equiv' ? 3 : 0), y1: a.y - (l.e.kind === 'equiv' ? 1.6 : 0),
+      x2: x2 - (l.e.kind === 'equiv' ? 3 : 0), y2: b.y - (l.e.kind === 'equiv' ? 1.6 : 0),
+      'stroke-width': l.e.kind === 'equiv' ? 1.3 : (l.e.kind === 'sub' ? 1.5 : 1.2),
+      'stroke-dasharray': l.e.kind === 'psig' ? '6 3' : (l.e.kind === 'prop' ? '2 3' : '')}, svg);
+    if (l.e.kind === 'equiv') {
+      // deuxieme trait du double trait, meme style que le premier
+      const el2 = mk('line', {x1: x1 + 3, y1: a.y + 1.6, x2: x2 - 3, y2: b.y + 1.6, 'stroke-width': 1.3}, svg);
+      el2.style.stroke = 'var(--line)'; el2.style.opacity = 0.75;
+      el._el2 = el2;   // reference pour dimmer/surligner les deux traits ensemble
+    }
+    if (l.e.kind !== 'equiv') el.setAttribute('marker-end', 'url(#a)');
+    el.style.stroke = 'var(--line)'; el.style.opacity = 0.75;
+    return {el, e: l.e, a, b, base: 'var(--line)', dim: 0.75};
+  });
+  const crossLines = cross.map(e => {
+    const a = byId[e.s], b = byId[e.t];
+    const x1 = a.col < b.col ? xr[a.col] : xl[a.col], x2 = a.col < b.col ? xl[b.col] : xr[b.col];
+    const el = mk('line', {x1, y1: a.y, x2, y2: b.y,
+      'stroke-width': e.kind === 'prop' ? 1.2 : 1.5,
+      'stroke-dasharray': e.kind === 'psig' ? '6 3' : (e.kind === 'prop' ? '2 3' : '3 4')}, svg);
+    el.style.stroke = e.kind === 'psig' ? '#3E7CB1' : '#B08968'; el.style.opacity = 0.5;
+    el.setAttribute('marker-end', 'url(#a)');
+    return {el, e, a, b, base: e.kind === 'psig' ? '#3E7CB1' : '#B08968', dim: 0.5};
+  });
+  const all = lines.concat(crossLines);
+  // Zone de clic invisible au-dessus de chaque lien : le trait dessine reste fin,
+  // la bande de 12 px transparente rend le lien facile a cliquer. Pour l'equivalence
+  // (double trait), une bande unique centree entre les deux segments.
+  const hit = all.map(o => {
+    const a = o.a, b = o.b;
+    const hx1 = (a.col < b.col ? xr[a.col] : xl[a.col]) + (o.e.kind === 'equiv' ? 3 : 0);
+    const hx2 = (a.col < b.col ? xl[b.col] : xr[b.col]) - (o.e.kind === 'equiv' ? 3 : 0);
+    const el = mk('line', {x1: hx1, y1: a.y, x2: hx2, y2: b.y, 'stroke-width': 12,
+      'pointer-events': 'stroke', class: 'hit'}, svg);
+    el.style.stroke = 'transparent'; el.style.cursor = 'pointer';
+    const ti = mk('title', {}, el);
+    ti.textContent = a.label + '  —  ' + o.e.label + '  →  ' + b.label;
+    el.addEventListener('click', ev => { ev.stopPropagation(); pickEdge(o); });
+    return el;
+  });
+  const groups = nodes.map(n => {
+    const g = mk('g', {}, svg); g.style.cursor = 'pointer';
+    const r = mk('rect', {x: n.x - n.w / 2, y: n.y - 12, width: n.w, height: 24, rx: 5,
+      fill: COLORS[n.col], 'fill-opacity': 0.16, stroke: COLORS[n.col], 'stroke-width': 1}, g);
+    const t = mk('text', {x: n.x, y: n.y, 'text-anchor': 'middle', 'dominant-baseline': 'central'}, g);
+    t.textContent = n.label; t.style.fill = 'var(--fg)'; t.style.fontSize = '12px';
+    if (n.exp) {   // boite deployee par « (tout afficher) » : contour pointille, la teinte marque le deploiement
+      r.setAttribute('stroke-dasharray', '4 2');
+      r.setAttribute('fill-opacity', '0.10');
+    }
+    g.addEventListener('click', ev => { ev.stopPropagation();
+      if (n.exp) { expandedNS.delete(n.o); render(); return; }   // retraction par le clic
+      pick(n.id);
+    });
+    return {g, n};
+  });
+  // Bouton « (tout afficher) » sous la derniere boite de chaque colonne laterale
+  // qui cache des classes de l'ontologie selectionnee, ou deja deployee (le
+  // bouton devient alors « (réduire) », seul moyen visible de retracter :
+  // apres un deploiement complet hidden tombe a 0, sans cette clause le bouton
+  // disparaitrait et l'affichage resterait bloque en mode deploye). La teinte
+  // coloree + le contour pointille, comme les boites deployees. Un clic deploie
+  // ou retracte, le rendu suit. Sous le CRM central, jamais de bouton : la
+  // colonne est de principe non filtree.
+  present.forEach(c => {
+    if (c === 1) return;
+    const ns = selNS[c];
+    if (!ns) return;
+    const inCol = nodes.filter(n => n.col === c);
+    if (!inCol.length) return;
+    const hidden = D.nodes.filter(n => n.o === ns && !PNODES.has(n.id)
+      && !inCol.some(m => m.id === n.id)).length;
+    const isExp = expandedNS.has(ns);
+    if (!hidden && !isExp) return;   // rien a deplouer ni retracter
+    const lastY = Math.max(...inCol.map(n => n.y));
+    const cw = Math.max(100, textWidth(isExp ? '(réduire)' : '(tout afficher)') + 10);
+    const rect = mk('rect', {x: (xl[c] + xr[c]) / 2 - cw / 2, y: lastY + 20, width: cw, height: 18, rx: 5,
+      fill: COLORS[c], 'fill-opacity': 0.10, stroke: COLORS[c], 'stroke-width': 1,
+      'stroke-dasharray': '4 2'}, svg);
+    rect.style.cursor = 'pointer';
+    const bt = mk('text', {x: (xl[c] + xr[c]) / 2, y: lastY + 29, 'text-anchor': 'middle',
+      'dominant-baseline': 'central'}, svg);
+    bt.textContent = isExp ? '(réduire)' : '(tout afficher)';
+    bt.style.fill = 'var(--muted)'; bt.style.fontSize = '11px'; bt.style.cursor = 'pointer';
+    [rect, bt].forEach(el => el.addEventListener('click', ev => { ev.stopPropagation();
+      if (expandedNS.has(ns)) expandedNS.delete(ns); else expandedNS.add(ns);
+      render();
+    }));
+  });
+  let tag = null;   // pastille d'intitule posee sur le trait clique (une seule a la fois)
+  function clearTag() { if (tag) { tag.remove(); tag = null; } }
+  function pickEdge(o) {
+    clearTag();
+    all.forEach(p => {
+      const hot = p === o;
+      p.el.style.opacity = hot ? 1 : 0.06;
+      p.el.style.stroke = hot ? '#378ADD' : p.base;
+      if (p.el._el2) { p.el._el2.style.opacity = hot ? 1 : 0.06; p.el._el2.style.stroke = hot ? '#378ADD' : p.base; }
+      if (p.e.kind !== 'equiv') p.el.setAttribute('marker-end', hot ? 'url(#ah)' : 'url(#a)');
+    });
+    const on = new Set([o.a.id, o.b.id]);
+    groups.forEach(g => g.g.style.opacity = on.has(g.n.id) ? 1 : 0.22);
+    // intitule officiel de la relation, directement sur le trait, au milieu
+    const mx = (parseFloat(o.el.getAttribute('x1')) + parseFloat(o.el.getAttribute('x2'))) / 2;
+    const my = (parseFloat(o.el.getAttribute('y1')) + parseFloat(o.el.getAttribute('y2'))) / 2;
+    const tw = Math.max(64, textWidth(o.e.label) + 14);
+    tag = mk('g', {}, svg);
+    mk('rect', {x: mx - tw / 2, y: my - 9, width: tw, height: 18, rx: 5,
+      fill: 'var(--bg)', 'fill-opacity': 0.95, stroke: '#378ADD', 'stroke-width': 1}, tag);
+    const t = mk('text', {x: mx, y: my, 'text-anchor': 'middle', 'dominant-baseline': 'central'}, tag);
+    t.textContent = o.e.label; t.style.fill = 'var(--fg)'; t.style.fontSize = '11px';
+  }
+  function reset() {
+    clearTag();
+    all.forEach(o => { o.el.style.opacity = o.dim; o.el.style.stroke = o.base;
+      if (o.el._el2) { o.el._el2.style.opacity = o.dim; o.el._el2.style.stroke = o.base; }
+      if (o.e.kind !== 'equiv') o.el.setAttribute('marker-end', 'url(#a)'); });
+    groups.forEach(o => o.g.style.opacity = 1);
+  }
+  function pick(id) {
+    clearTag();
+    const on = new Set([id]);
+    all.forEach(o => {
+      const hit = o.e.s === id || o.e.t === id;
+      if (hit) { on.add(o.e.s); on.add(o.e.t); }
+      o.el.style.opacity = hit ? 1 : 0.06;
+      o.el.style.stroke = hit ? '#378ADD' : o.base;
+      if (o.el._el2) {
+        o.el._el2.style.opacity = hit ? 1 : 0.06;
+        o.el._el2.style.stroke = hit ? '#378ADD' : o.base;
+      }
+      if (o.e.kind !== 'equiv') o.el.setAttribute('marker-end', hit ? 'url(#ah)' : 'url(#a)');
+    });
+    groups.forEach(o => o.g.style.opacity = on.has(o.n.id) ? 1 : 0.22);
+  }
+  svg.onclick = reset;
+  reset();
+}
+render();
+</script>
+</body>
+</html>

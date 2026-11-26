@@ -6,7 +6,7 @@ title: Maintenance du pont
 
 Cette page s'adresse à celui qui doit modifier le pont, humain ou agent. Elle documente chaque spécificité du fichier et sa justification, pour que toute intervention future reste cohérente avec les décisions déjà prises, sans les re-litiger ni les contredire.
 
-Le pont `ontologie.ttl` assemble la pile ontologique de Narragora (le [rôle de chaque modèle](../../dispositif/ontologies/bridge-ontologic.md) fait l'objet d'une autre série de pages). C'est un **pont d'intégration** entre le CIDOC CRM 7.1.3, ses extensions CRMsci 3.2, CRMinf 1.2.1, CRMgeo 2.0.1 et CRMdig 5.0, le module narratif NOnt et OWL-Time. Il importe les officiels et reprend explicitement tous les liens de subsomption qu'ils déclarent entre eux (ancres extension vers base, liens inter-extensions, généralisations inverses), pour que le raisonneur dispose de toute la famille CRM dans un seul espace de noms fusionné.
+Le pont `narragora-ontologie.ttl` assemble la pile ontologique de Narragora (le [rôle de chaque modèle](../../dispositif/ontologies/bridge-ontologic.md) fait l'objet d'une autre série de pages). C'est un **pont d'intégration** entre le CIDOC CRM 7.1.3, ses extensions CRMsci 3.2, CRMinf 1.2.1, CRMgeo 2.0.1 et CRMdig 5.0, le module narratif NOnt, le module Git du protocole d'enquête et OWL-Time. Il importe les officiels et reprend explicitement tous les liens de subsomption qu'ils déclarent entre eux (ancres extension vers base, liens inter-extensions, généralisations inverses), pour que le raisonneur dispose de toute la famille CRM dans un seul espace de noms fusionné. Le module Git ne fait pas partie de la famille CRM, il est aligné dessus, et le pont n'asserte rien de Git.
 
 Le pont ne définit aucune classe métier, aucune propriété métier, aucun axiome d'intégration maison. Ce n'est pas une ontologie de domaine, c'est une **colle officielle**.
 
@@ -59,6 +59,7 @@ owl:imports <http://www.cidoc-crm.org/cidoc-crm/7.1.3/> ,
             <http://www.cidoc-crm.org/extensions/crmgeo/2.0.1/> ,
             <http://www.cidoc-crm.org/extensions/crmdig/5.0/> ,
             <https://konsilion.github.io/narrative-ontology/narrative-ontology.ttl> ,
+            <https://konsilion.github.io/narragora-ontology/git> ,
             <http://www.w3.org/2006/time> .
 ```
 
@@ -67,6 +68,8 @@ owl:imports <http://www.cidoc-crm.org/cidoc-crm/7.1.3/> ,
 Deux pièges catalog. Les espaces des chemins sont encodés `%20` dans l'attribut `uri`, un espace brut fait rejeter TOUT le catalog par le parseur XML Catalog de Protégé (incident du 15/11, corrigé, `catalog-backup-0.xml` en est la trace, à ne pas restaurer). Et après tout déplacement ou renommage de fichier, vérifier tous les catalogs de l'arborescence, une entrée périmée fait retomber Protégé sur le web. Pour NOnt, l'.owl publié avec son CRM Erlangen embarqué serait alors téléchargé, ce qui est interdit (voir les Interdits).
 
 **L'intégration du narratif, coexistence d'IRIs et zéro axiome.** Le module NOnt partage ses 12 IRIs CRM avec le CRM 7.1.3 officiel (E1, E2, E4, E5, E33, E36, E39, E53, E73, E89, E90, P129) et porte lui-même `Entity ≡ E1`, `Event ≡ E5`, `after ≡ time:after`, `before ≡ time:before`. Le pont n'asserte rien de narratif, l'intégration opère par la fusion automatique des IRIs identiques au chargement. OWL-Time est importé pour donner un référent aux équivalences after et before du module.
+
+**L'intégration du module Git, même doctrine que le narratif.** Le module Git (construction propre de Narragora, quatre classes du protocole d'enquête) est importé par le pont et vit dans son propre fichier, comme le module NOnt. Tout ce qu'il ancre sur le CRM (P14, P4, P9i, P134) vit chez lui. Le pont n'asserte rien de Git, et le dépôt Git lui-même relève de CRMdig (D1), aucune classe dédiée.
 
 ## Le bloc 0, des stubs pour la visibilité
 
@@ -81,6 +84,16 @@ Le pont asserte **tout ce que les officiels déclarent**, classes et propriété
 Ses chiffres exacts, pour vérifier une future édition. **129 stubs** au bloc 0 (77 O et 52 J, libellés officiels préfixés du code). **34 ancres** de propriétés O et J sur les P de la base en section A, dont J2 et J2i qui ont chacune trois super-propriétés officielles (P175, P175i, P185), c'est l'officiel, ne pas « simplifier ». **6 liens** O vers J en section B (O37, O38, O40 vers J33, J30, J28 et inverses). **18 généralisations inverses** P vers O en section C, réifiées `official-reverse` (P31→O18, P39→O24+O8, P40→O16+O39, P46→O25, P108→O17, P112→O1, P156→O15 et inverses), dont P39 et P40 qui pointent chacune vers deux O différents, officiel, asserter les deux.
 
 Arithmétique de référence. 947 triples au total. 90 `subClassOf` et 91 `subPropertyOf`, soit **181 axiomes d'alignement**. 31 réifications en section C (13 classes et 18 propriétés).
+
+## Le rendez-vous d'inspection, l'ABox commits.ttl
+
+L'en-tête du module Git promet l'introspection : « Son ABox est commits.ttl, synchronisé par script avec git log ». Les deux existent. Le dossier **`3 - ABox/`** du repo unique contient `commits.ttl`, régénéré par le script `git2commits.py` installé à côté du pont. Le script lit `git log` du dépôt de la documentation et fabrique un individu `git:Commit` par commit, avec son message en `P3_has_note`, son auteur (`git:auteur`, sous-propriété de `P14_carried_out_by`) vers un individu `E39_Actor`, sa date de prise (`git:le`, sous-propriété de `P4_has_time-span`) vers un `E52_Time-Span` en `xsd:dateTime`, et son dépôt (`git:dansDepot`, sous-propriété de `P12_occurred_in_the_presence_of`) vers un `crmdig:D1_Digital_Object` (le dépôt n'a pas de classe git, cf. note de conception du module). Les IRIs des individus sont dérivés du hash Git, un re-run ne duplique rien. Les sous-propriétés maison vivent dans l'ABox, pas dans le module ni dans le pont, et ne contraignent aucun terme officiel.
+
+```bash
+/home/bremonni/venvs/enquete-eau/bin/python docs/assets/narragora-ontologie/git2commits.py
+```
+
+Le 25/11/2026 : 32 commits, 1 acteur, banc Pellet sur pile + ABox **`Consistent: Yes`** (9 245 triples), le realize place chaque commit dans la co-branche `git#Commit` sous `E7_Activity`.
 
 ## Anomalies officielles, ne pas « corriger »
 
@@ -142,5 +155,6 @@ Restent l'intégrité du périmètre (checksums et dates de modification, rien h
 | 15/11/2026 | Audit complet (trois sous-agents et contrôles parent), zéro invention, zéro IRI fantôme, Pellet Consistent |
 | 15/11/2026 | Couverture symétrique complète des propriétés O et J (option b), 129 stubs, 34 ancres, 6 liens, 18 inverses réifiés |
 | 15/11/2026 | Entailment final 181/181, Pellet sur la pile (8 876 triples), Consistent: Yes |
+| 25/11/2026 | Module Git v2 importé dans le pont, audit 181/181 + Pellet Consistent sur pile + ABox commits.ttl (32 commits), git2commits.py livré |
 
 *Toute future décision structurante doit être ajoutée au journal avec sa justification.*
