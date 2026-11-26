@@ -167,8 +167,8 @@ L'export vers Kumu produit la carte du réseau (les acteurs, leurs liens, les cl
 | Conversion PDF | MinerU (IA) ou extraction manuelle | Agent ou Humain |
 | Narration | Hermes (IA) ou carnet de l'enquêteur | Agent, **relu par l'humain**, ou Humain |
 | Peuplement | individus_population.py (IA) ou Kumu (saisie manuelle) | Agent, **validé par l'humain**, ou Humain |
-| Surveillance de la cohérence | Vérification ontologique, pilotée par l'agent | L'agent **vérifie seul** et signale les triplets fautifs. L'**humain corrige dans Kumu**, puis l'agent revalide l'export |
-| Merge de la vague | L'agent ramène le tout sur Git par le merge de la branche | Agent, **après sa vérification**. Merge validé par l'humain |
+| Surveillance de la cohérence | verif_individus.py (raisonneur HermiT, additivité, infos minimales) | L'agent **vérifie seul** et signale les triplets fautifs. L'**humain corrige dans Kumu**, puis l'agent revalide l'export |
+| Merge de la vague | Merge de la branche, consigné dans `commits.ttl` par commits_population.py | Agent, **après sa vérification**. Merge validé par l'humain |
 | Visualisation | Kumu | Humain |
 | Mémoire entre sessions | Hindsight | Agent |
 | Lieu de travail de la vague | Zotero | Les deux |

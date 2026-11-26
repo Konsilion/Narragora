@@ -13,7 +13,8 @@ Aide-mémoire du poste installé, indiquant pour chaque outil de Narragora à qu
 | [Hindsight](#hindsight) | Mémoire long terme | Entre sessions | Agent |
 | [LightRAG](#lightrag) | Gestion de la connaissance | Requêtes corpus, synchronisation sur demande | Agent, déclenché par l'humain |
 | [individus_population.py](#individus_populationpy) | Peuplement | Étape peuplement | Agent, validé par l'humain |
-| [Vérification ontologique](#verification-ontologique) | Cohérence | Étape vérification (+ continu) | Agent seul (signalement), humain corrige dans Kumu |
+| [verif_individus.py](#verif_individuspy) | Vérification (raisonneur, additivité, infos minimales) | Étape vérification (+ continu) | Agent seul (signalement), humain corrige dans Kumu |
+| [commits_population.py](#commits_populationpy) | Clôture de la vague dans `commits.ttl` | Clôture de la vague (merge) | Agent, après sa vérification, merge validé par l'humain |
 | [Kumu](#kumu) | Visualisation et manipulation du graphe (saisie et correction manuelles) | Étapes peuplement (alternative humaine) et analyse | Humain |
 | [Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md) | Câbler le périmètre d'une enquête | Ouverture d'une enquête | Agent (profil Enquête), arbitré par l'humain |
 
@@ -53,11 +54,15 @@ La gestion de la connaissance documentaire de Narragora, dont le [rôle détaill
 
 ## individus_population.py
 
-Le script de peuplement (`zai-glm-5-3-Flash`, multimodal). Le détail de son rôle vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md).
+Le script de peuplement (`zai-glm-5-3-Flash`, multimodal). Il extrait les entités et relations de la narration, les écrit à la suite de `individus.ttl` en mode strictement additif (aucune modification ni suppression de l'existant), puis produit l'équivalence exacte du fichier au format d'import Kumu (xlsx, feuilles `Elements` et `Connections`). Le détail de son rôle vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md).
 
-## Vérification ontologique
+## verif_individus.py
 
-La vérification de la cohérence du graphe peuplé, dont le [rôle détaillé](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md) est décrit dans les ressources.
+Le script de vérification (raisonneur HermiT sur le pont ontologique complet). Trois contrôles, tous au vert avant toute clôture de vague : i) la compatibilité de `individus.ttl` avec le pont ontologique (raisonneur), ii) le caractère strictement additif (aucun individu ni triplet existant modifié ou retiré), iii) les informations minimales du template d'import Kumu (label, type, description, source) et l'ID de vague renseigné sur chaque nouvelle entrée. En cas d'échec, l'agent signale les triplets fautifs, il ne modifie jamais le fichier : la correction se fait dans Kumu, puis l'export est revérifié jusqu'au vert.
+
+## commits_population.py
+
+Le script de clôture (`ABox/commits.ttl`). Utilisé uniquement à la clôture d'une vague, quand `verif_individus.py` est au vert, et seul script à écrire dans `commits.ttl`. Il enregistre ce que la vague apporte à la branche principale : la vague (`git:Branch`), un commit par apport propre de la vague (`git:Commit`), et le merge s'il est effectué (`git:Merge`). Le travail interne à la vague (réunions, allers-retours du groupe) n'y est pas consigné, seules les actions finales de regroupement vers la branche principale le sont.
 
 ## Kumu
 

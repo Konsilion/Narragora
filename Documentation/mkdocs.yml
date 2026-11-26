@@ -129,6 +129,7 @@ nav:
           - Zotero: ressources/services-en-ligne/zotero.md
       - Ontologies:
           - Pont & Ontologies: ressources/ontologies/pont-ontologies.md
+          - Thésaurus: ressources/ontologies/thesaurus.md
           - Maintenance: ressources/ontologies/maintenance.md
           - Intégration locale:
               - NOnt: ressources/ontologies/integration-locale/nont.md

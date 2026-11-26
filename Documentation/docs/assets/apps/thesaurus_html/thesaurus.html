@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thésaurus de Narragora</title>
+<style>
+:root { --fg:#1f1f1e; --muted:#73726c; --bleu:#4a7ba6; --bord:rgba(120,120,130,.25); color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg:#e8e6df; --muted:#a3a198; --bleu:#6b9cc7; --bord:rgba(163,161,152,.3); color-scheme: dark; }
+}
+body { font:14px/1.65 system-ui,sans-serif; background:transparent; color:var(--fg); margin:0; padding:20px 24px; }
+h1 { font-size:17px; font-weight:700; margin:0 0 4px; color:var(--bleu); }
+.soustitre { font-size:12px; color:var(--muted); margin:0 0 20px; }
+h2 { font-size:14px; font-weight:700; color:var(--bleu); margin:22px 0 6px; }
+.pastille { display:inline-block; min-width:18px; padding:1px 6px; margin-right:6px;
+            border:1px solid var(--bord); border-radius:9px; font-size:11px; text-align:center; }
+.descr { font-size:12.5px; color:var(--muted); margin:0 0 8px; }
+ul { list-style:none; margin:0; padding-left:0; }
+ul.branche { padding-left:20px; }
+li.terme { margin:2px 0; }
+details { display:block; }
+summary { cursor:pointer; list-style:none; padding:1px 4px; border-radius:6px; }
+summary::-webkit-details-marker { display:none; }
+summary::before { content:"▸"; display:inline-block; width:14px; color:var(--muted); transition:transform .15s; }
+details[open] > summary::before { transform:rotate(90deg); }
+li.feuille::before { content:"·"; display:inline-block; width:14px; color:var(--muted); text-align:center; }
+details[open] > summary { color:var(--bleu); }
+.alt { font-size:12px; color:var(--muted); font-style:italic; }
+.def { display:block; font-size:12px; color:var(--muted); margin:1px 0 3px 18px; }
+.foot { margin-top:26px; padding-top:10px; border-top:1px solid var(--bord);
+        font-size:11px; color:var(--muted); }
+</style>
+</head>
+<body>
+<h1>Thésaurus de Narragora</h1>
+<p class="soustitre">50 termes (crm:E55_Type) organisés par crm:P127_has_broader_term.
+Cliquez sur un terme pour déplier ses termes étroits.</p>
+<section class="arbre">
+<h2><span class="pastille">1</span> Role</h2><p class="descr">Racine du thésaurus : type d&#x27;un rôle joué par un acteur dans un événement du récit.</p>
+<ul class="tronc">
+<li class="terme feuille">Expert <span class="alt">Expert</span><span class="def">Acteur dont l&#x27;autorité est invoquée sur un sujet de l&#x27;événement.</span></li>
+<li class="terme feuille">Organisateur <span class="alt">Organizer</span><span class="def">Acteur qui organise l&#x27;événement de traduction (réunion, entretien, réunion publique)</span></li>
+<li class="terme feuille">Participant <span class="alt">Participant</span><span class="def">Acteur qui prend part à l&#x27;événement du récit sans rôle particularisé.</span></li>
+<li class="terme feuille">Scribe<span class="def">Acteur qui relate l&#x27;événement, dans un média ou en entretien.</span></li>
+</ul></section>
+<section class="arbre">
+<h2><span class="pastille">2</span> type d&#x27;inscription</h2>
+<ul class="tronc">
+<li class="terme feuille">article d&#x27;encyclopédie</li>
+<li class="terme feuille">article de magazine</li>
+<li class="terme feuille">article de presse</li>
+<li class="terme feuille">article de revue</li>
+<li class="terme feuille">audition</li>
+<li class="terme feuille">billet de blog</li>
+<li class="terme feuille">brevet</li>
+<li class="terme feuille">carte</li>
+<li class="terme feuille">chapitre d&#x27;ouvrage</li>
+<li class="terme feuille">communication (acte de colloque)</li>
+<li class="terme feuille">courriel</li>
+<li class="terme feuille">enregistrement audio</li>
+<li class="terme feuille">enregistrement vidéo</li>
+<li class="terme feuille">entretien</li>
+<li class="terme feuille">entrée de dictionnaire</li>
+<li class="terme feuille">fichier joint</li>
+<li class="terme feuille">film</li>
+<li class="terme feuille">inscription générique</li>
+<li class="terme"><details open><summary>inscription normative</summary>
+<ul class="branche">
+<li class="terme feuille">décision de justice</li>
+<li class="terme feuille">norme</li>
+<li class="terme feuille">projet de loi</li>
+<li class="terme feuille">texte de loi</li>
+</ul></details></li>
+<li class="terme feuille">jeu de données</li>
+<li class="terme feuille">lettre</li>
+<li class="terme feuille">livre</li>
+<li class="terme feuille">logiciel</li>
+<li class="terme feuille">manuscrit</li>
+<li class="terme feuille">message de forum</li>
+<li class="terme feuille">message instantané</li>
+<li class="terme feuille">note autonome</li>
+<li class="terme feuille">page web</li>
+<li class="terme feuille">podcast</li>
+<li class="terme feuille">prépublication</li>
+<li class="terme feuille">présentation orale</li>
+<li class="terme feuille">rapport</li>
+<li class="terme feuille">thèse</li>
+<li class="terme feuille">émission de radio</li>
+<li class="terme feuille">émission de télévision</li>
+<li class="terme feuille">œuvre d&#x27;art ou inscription visuelle</li>
+</ul></section>
+<section class="arbre">
+<h2><span class="pastille">3</span> valeur de confiance</h2><p class="descr">Racine du thésaurus : type de la valeur de confiance d&#x27;une croyance (I2 Belief), saisi par P2_has_type, contournement documenté de l&#x27;absence d&#x27;URI officielle de I6 dans CRMinf 1.2.1.</p>
+<ul class="tronc">
+<li class="terme feuille">confiance haute</li>
+<li class="terme feuille">incertain</li>
+<li class="terme feuille">nié</li>
+</ul></section>
+<p class="foot">Source : thesaurus-narragora.ttl (ABox de Narragora), page régénérée par
+thesaurus_to_html.py (rdflib 7.6.0). Le thésaurus est un fichier de
+données, jamais importé par le pont.</p>
+</body>
+</html>

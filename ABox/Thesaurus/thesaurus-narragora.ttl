@@ -40,8 +40,13 @@
 # =============================================================================
 
 thnar:RoleNarratif a crm:E55_Type ;
-    rdfs:label "Rôle narratif"@fr , "Narrative role"@en ;
+    rdfs:label "Role"@fr , "Narrative role"@en ;
     rdfs:comment "Racine du thésaurus : type d'un rôle joué par un acteur dans un événement du récit."@fr .
+
+thnar:Participant a crm:E55_Type ;
+    crm:P127_has_broader_term thnar:RoleNarratif ;
+    rdfs:label "Participant"@fr , "Participant"@en ;
+    rdfs:comment "Acteur qui prend part à l'événement du récit sans rôle particularisé."@fr .
 
 thnar:Organisateur a crm:E55_Type ;
     crm:P127_has_broader_term thnar:RoleNarratif ;
