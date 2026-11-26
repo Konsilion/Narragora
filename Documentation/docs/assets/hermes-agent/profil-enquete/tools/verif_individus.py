@@ -54,7 +54,7 @@ import sys
 import tempfile
 
 # ----------------------------------------------------------------- constantes
-REPO = "/home/bremonni/Bureau/Narragora"
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../../.."))
 SCRATCH = os.path.join(os.path.expanduser("~"), ".hermes", "cache",
                        "scratch", "verif_individus")
 
@@ -69,9 +69,9 @@ FICHIERS = [
     ("wgs84",     "http://www.w3.org/2003/01/geo/wgs84_pos#",                REPO + "/TBox/Imports/WGS84_pos_v1.22.rdf"),
     ("time",      "http://www.w3.org/2006/time",                            REPO + "/TBox/Imports/OWL-Time_v2026.ttl"),
     ("nont",      "https://dlnarratives.eu/ontology",                        REPO + "/TBox/Imports/Imports_Locaux/narrative-ontology.ttl"),
-    ("git",       "https://konsilion.github.io/narragora-ontology/git",       REPO + "/TBox/Imports/Imports_Locaux/git-crm.ttl"),
+    ("git",       "https://konsilion.github.io/Narragora/git",       REPO + "/TBox/Imports/Imports_Locaux/git-crm.ttl"),
     ("pont",      "http://example.org/ontology/sna-onto-bridge",             REPO + "/TBox/narragora-ontologie.ttl"),
-    ("thesaurus", "http://konsilion.github.io/narragora-ontology/thesaurus", REPO + "/ABox/Thesaurus/thesaurus-narragora.ttl"),
+    ("thesaurus", "https://konsilion.github.io/Narragora/thesaurus", REPO + "/ABox/Thesaurus/thesaurus-narragora.ttl"),
     ("commits",   "http://example.org/narragora-abox/commits",               REPO + "/ABox/commits.ttl"),
     ("individus", "http://example.org/narragora-abox/individus",             REPO + "/ABox/individus.ttl"),
 ]
@@ -162,7 +162,7 @@ def controle_raisonneur(individus_path=None):
     nb_classes = (compter(world, rdf_type, "http://www.w3.org/2000/01/rdf-schema#Class")
                   + compter(world, rdf_type, "http://www.w3.org/2002/07/owl#Class"))
     nb_commits = compter(world, rdf_type,
-                         "https://konsilion.github.io/narragora-ontology/git#Commit")
+                         "https://konsilion.github.io/Narragora/git#Commit")
     if nb_classes < 50 or nb_commits < 1:
         return False, [f"chargement incomplet (classes={nb_classes}, commits={nb_commits})"]
 

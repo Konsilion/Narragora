@@ -58,8 +58,8 @@ owl:imports <http://www.cidoc-crm.org/cidoc-crm/7.1.3/> ,
             <http://www.cidoc-crm.org/extensions/crminf/1.2.1/> ,
             <http://www.cidoc-crm.org/extensions/crmgeo/2.0.1/> ,
             <http://www.cidoc-crm.org/extensions/crmdig/5.0/> ,
-            <https://konsilion.github.io/narrative-ontology/narrative-ontology.ttl> ,
-            <https://konsilion.github.io/narragora-ontology/git> ,
+            <https://konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/narrative-ontology.ttl> ,
+            <https://konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/git-crm.ttl> ,
             <http://www.w3.org/2006/time> .
 ```
 
@@ -119,7 +119,7 @@ Les anomalies suivantes viennent des fichiers officiels. Ce ne sont pas des trou
 
 ## Vérifications après chaque modification
 
-Environnement de travail, le venv `enquete-eau` pour rdflib (`/home/bremonni/venvs/enquete-eau/bin/python`, le Python système n'a pas rdflib), le raisonneur **Pellet** (il accepte les datatypes GeoSPARQL, HermiT CLI les refuse) et Java 25 pour les jars Pellet du wheel owlready2.
+Environnement de travail, un venv dédié pour rdflib (le Python système n'a pas rdflib), le raisonneur **Pellet** (il accepte les datatypes GeoSPARQL, HermiT CLI les refuse) et Java 25 pour les jars Pellet du wheel owlready2.
 
 ```python
 # 1. parser le pont (zéro erreur)

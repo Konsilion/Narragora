@@ -1,4 +1,4 @@
-@prefix git:  <https://konsilion.github.io/narragora-ontology/git#> .
+@prefix git:  <https://konsilion.github.io/Narragora/git#> .
 @prefix nar:  <https://konsilion.github.io/narragora-ontologie/abox#> .
 @prefix crm:  <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .

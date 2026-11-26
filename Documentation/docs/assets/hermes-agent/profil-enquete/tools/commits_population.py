@@ -44,11 +44,11 @@ import subprocess
 import sys
 import datetime
 
-DEPOT_DEFAUT = "/home/bremonni/Bureau/Narragora"
+DEPOT_DEFAUT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../../.."))
 BRANCHE_PRINCIPALE_DEFAUT = "master"
-SORTIE_DEFAUT = "/home/bremonni/Bureau/Narragora/ABox/commits.ttl"
+SORTIE_DEFAUT = os.path.join(DEPOT_DEFAUT, "ABox", "commits.ttl")
 
-PREFIXES = """@prefix git:  <https://konsilion.github.io/narragora-ontology/git#> .
+PREFIXES = """@prefix git:  <https://konsilion.github.io/Narragora/git#> .
 @prefix nar:  <https://konsilion.github.io/narragora-ontologie/abox#> .
 @prefix crm:  <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .

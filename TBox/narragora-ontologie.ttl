@@ -27,14 +27,14 @@
 
 <http://example.org/ontology/sna-onto-bridge> a owl:Ontology ;
     rdfs:label "Pont CIDOC CRM base - CRMsci - CRMinf - CRMgeo - CRMdig - NOnt - Git"@fr ;
-    rdfs:comment "Importe CIDOC CRM 7.1.3, CRMsci 3.2, CRMinf 1.2.1, CRMgeo 2.0.1, CRMdig 5.0, le module narratif NOnt (dlnarratives.eu), le module Git (konsilion.github.io/narragora-ontology/git) et OWL-Time officiel du W3C, et ancre explicitement chaque classe et propriete d'extension sur le CRM de base (SubClassOf / subPropertyOf). Le module Git integre le protocole d'enquete par depots Git (commit, branche, merge, fork), aligne sur le CRM base dans son propre fichier, aucune classe ni axiome Git dans le pont. L'integration narratif se fait uniquement par coexistence d'IRIs : les 12 IRIs CRM du module NOnt existent a l'IRI identique dans le CRM 7.1.3 ; le catalog resout l'import CRM 7.1.1 du module sur la copie locale CRM 7.1.3 (une seule copie physique du CRM) ; OWL-Time donne un referent aux equivalences nar:after ≡ time:after et nar:before ≡ time:before. Aucun axiome d'integration maison."@fr ;
+    rdfs:comment "Importe CIDOC CRM 7.1.3, CRMsci 3.2, CRMinf 1.2.1, CRMgeo 2.0.1, CRMdig 5.0, le module narratif NOnt (dlnarratives.eu), le module Git (konsilion.github.io/Narragora/git) et OWL-Time officiel du W3C, et ancre explicitement chaque classe et propriete d'extension sur le CRM de base (SubClassOf / subPropertyOf). Le module Git integre le protocole d'enquete par depots Git (commit, branche, merge, fork), aligne sur le CRM base dans son propre fichier, aucune classe ni axiome Git dans le pont. L'integration narratif se fait uniquement par coexistence d'IRIs : les 12 IRIs CRM du module NOnt existent a l'IRI identique dans le CRM 7.1.3 ; le catalog resout l'import CRM 7.1.1 du module sur la copie locale CRM 7.1.3 (une seule copie physique du CRM) ; OWL-Time donne un referent aux equivalences nar:after ≡ time:after et nar:before ≡ time:before. Aucun axiome d'integration maison."@fr ;
     owl:imports <http://www.cidoc-crm.org/cidoc-crm/7.1.3/> ,
                 <http://www.cidoc-crm.org/extensions/crmsci/3.2/> ,
                 <http://www.cidoc-crm.org/extensions/crminf/1.2.1/> ,
                 <http://www.cidoc-crm.org/extensions/crmgeo/2.0.1/> ,
                 <http://www.cidoc-crm.org/extensions/crmdig/5.0/> ,
-                <https://konsilion.github.io/narrative-ontology/narrative-ontology.ttl> ,
-                <https://konsilion.github.io/narragora-ontology/git> ,
+                <https://konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/narrative-ontology.ttl> ,
+                <https://konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/git-crm.ttl> ,
                 <http://www.w3.org/2006/time> .
     # Imports epingles sur les versions officielles (URLs identiques a celles que
     # les fichiers officiels s'importent entre eux). Les URLs non versionnees

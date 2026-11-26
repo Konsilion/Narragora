@@ -32,7 +32,7 @@
 #  obtiendra une URI officielle.
 # =============================================================================
 
-<http://konsilion.github.io/narragora-ontology/thesaurus> a owl:Ontology ;
+<https://konsilion.github.io/Narragora/thesaurus> a owl:Ontology ;
     rdfs:label "Thésaurus de Narragora"@fr .
 
 # =============================================================================

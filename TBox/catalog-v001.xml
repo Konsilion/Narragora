@@ -15,8 +15,8 @@
     <uri id="User Entered Import Resolution" name="http://www.opengis.net/ont/geosparql" uri="Imports/GeoSPARQL_v1.1.ttl"/>
     <uri id="User Entered Import Resolution" name="http://www.w3.org/2003/01/geo/wgs84_pos#" uri="Imports/WGS84_pos_v1.22.rdf"/>
     <uri id="User Entered Import Resolution" name="http://example.org/ontology/sna-onto-bridge" uri="narragora-ontologie.ttl"/>
-    <uri id="User Entered Import Resolution" name="https://konsilion.github.io/narrative-ontology/narrative-ontology.ttl" uri="Imports/Imports_Locaux/narrative-ontology.ttl"/>
-    <uri id="User Entered Import Resolution" name="https://konsilion.github.io/narragora-ontology/git" uri="Imports/Imports_Locaux/git-crm.ttl"/>
+    <uri id="User Entered Import Resolution" name="https://konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/narrative-ontology.ttl" uri="Imports/Imports_Locaux/narrative-ontology.ttl"/>
+    <uri id="User Entered Import Resolution" name="https://konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/git-crm.ttl" uri="Imports/Imports_Locaux/git-crm.ttl"/>
     <uri id="User Entered Import Resolution" name="https://gitlab.isl.ics.forth.gr/cidoc-crm/cidoc_crm_rdf/-/raw/master/7.1.1/CIDOC_CRM_v7.1.1.rdf" uri="Imports/CIDOC_CRM_v7.1.3.rdf"/>
     <uri id="User Entered Import Resolution" name="http://www.w3.org/2006/time" uri="Imports/OWL-Time_v2026.ttl"/>
     <uri id="User Entered Import Resolution" name="http://www.w3.org/2006/time#" uri="Imports/OWL-Time_v2026.ttl"/>

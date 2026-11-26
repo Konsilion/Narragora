@@ -43,7 +43,7 @@ Aucun vocabulaire maison autre que les classes elles-mêmes. Toutes les flèches
 
 Le dépôt Git lui-même n'a pas de classe git. `crmdig:D1_Digital_Object` (CRMdig 5.0, déjà importé par le pont) le couvre, que le dépôt soit le dépôt officiel de Narragora ou un dépôt externe cité dans une controverse. Un même individu typé différemment par deux vagues n'est pas une contradiction, le CRM ne déclare aucune disjointness, la tension est enregistrée comme assertion.
 
-L'alignement s'appuie sur le CIDOC CRM 7.1.3 officiel, import épinglé dans le fichier. CRMgit n'est pas une extension officielle du CIDOC CRM, c'est un module local de Narragora, logé dans le dépôt unique à côté du pont `narragora-ontologie.ttl`. Son IRI d'ontologie est `https://konsilion.github.io/narragora-ontology/git`, le préfixe des classes est `git:`.
+L'alignement s'appuie sur le CIDOC CRM 7.1.3 officiel, import épinglé dans le fichier. CRMgit n'est pas une extension officielle du CIDOC CRM, c'est un module local de Narragora, logé dans le dépôt unique à côté du pont `narragora-ontologie.ttl`. Son IRI d'ontologie est `https://konsilion.github.io/Narragora/git`, le préfixe des classes est `git:`.
 
 Les absences sont volontaires. Addition, Modification, Deletion et Revert sont retirés. Dans un monde additif, l'addition est le contenu de tout commit, la suppression n'existe pas, la modification et l'annulation sont des assertions enregistrées, pas des actes du protocole. Tag et les commentaires de revue relèvent de la plateforme d'hébergement, pas du protocole Git.
 

@@ -38,7 +38,7 @@ Un récit peut raconter la fin avant le début (analepse), un entretien peut rap
 
 ## Publication, chargement, temps du récit
 
-**Publication et chargement.** Le fichier NOnt est publié en accès libre sur [`konsilion.github.io/narrative-ontology`](https://konsilion.github.io/narrative-ontology/narrative-ontology.ttl) et importé par le pont via son IRI. Dans Protégé, le catalog local résout ses imports (dont le CRM 7.1.1 du GitLab FORTH historique) sur les copies locales des versions épinglées, si bien qu'une seule copie physique du CRM (7.1.3) se charge.
+**Publication et chargement.** Le fichier NOnt est publié en accès libre sur [`konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/narrative-ontology.ttl`](https://konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/narrative-ontology.ttl) et importé par le pont via son IRI. Dans Protégé, le catalog local résout ses imports (dont le CRM 7.1.1 du GitLab FORTH historique) sur les copies locales des versions épinglées, si bien qu'une seule copie physique du CRM (7.1.3) se charge.
 
 **OWL-Time.** Le module déclare `after` ≡ `time:after` et `before` ≡ `time:before`, alignées sur la documentation courante de la NOnt. Ces propriétés, de signature Instant → Instant, fondent le raisonnement temporel (relations d'Allen) sur les instants du récit. Leur versionInfo dit l'état connu. Aucune inférence ne traverse ce volet tant qu'aucune donnée ne l'utilise, ce qui se traduit visuellement par un cluster isolé dans les visualisateurs (WebVOWL). C'est un état officiel assumé, non corrigé localement.
 

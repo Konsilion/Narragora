@@ -35,7 +35,7 @@ Narragora mobilise dix modèles, dont neuf publiés et entretenus (le CIDOC CRM,
 | [CRMinf](https://cidoc-crm.org/extensions/crminf/html/CRMinf_v1.2.1.html){ target=_blank } | 1.2.1 (avril 2026) | argumentation, croyances, preuves |
 | [CRMgeo](https://cidoc-crm.org/extensions/crmgeo/html/CRMgeo_v2.0.1.html){ target=_blank } | 2.0.1 (mai 2026) | volumes spatiotemporels, lieux déclaratifs, projections |
 | [CRMdig](https://cidoc-crm.org/extensions/crmdig/html/CRMdig_v5.0.html){ target=_blank } | 5.0 (octobre 2025) | objets numériques, dérivation formelle, transfert de données |
-| [Module narratif NOnt](https://konsilion.github.io/narrative-ontology/narrative-ontology.ttl){ target=_blank } | module local (CRM 7.1.x) | récits, fabula, propositions, fragments |
+| [Module narratif NOnt](https://konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/narrative-ontology.ttl){ target=_blank } | module local (CRM 7.1.x) | récits, fabula, propositions, fragments |
 | Module Git | v2 (construction Narragora) | protocole d'enquête : commit, branche, merge, fork |
 | [OWL-Time](https://www.w3.org/TR/owl-time/){ target=_blank } | W3C, copie locale 2026 | instants temporels, relations d'Allen |
 | [GeoSPARQL](https://ogc.org/standard/geosparql/){ target=_blank } | 1.1 (OGC) | géométries, entités spatiales |

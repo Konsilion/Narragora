@@ -4,7 +4,7 @@ title: NOnt, la Narrative Ontology dans Narragora
 
 # NOnt, la Narrative Ontology dans Narragora
 
-La Narrative Ontology, ou NOnt, formalise les récits sur le socle du CIDOC CRM. Elle vient d'un papier académique de 2016, Bartalesi, Meghini & Metilli, *Steps Towards a Formal Ontology of Narratives Based on Narratology*[^ref-nont]. La formalisation publiée a vieilli, avec des ancrages sur un miroir CRM non officiel, Erlangen, et un ancrage textuel unique. Narragora l'a reprise au minimum, sans rien inventer. Les ancrages passent sur le CIDOC CRM 7.1.3 officiel importé par le pont, les fragments se généralisent à tous les médias, et le fichier `.ttl` est publié remis au format des autres ontologies, à l'adresse [konsilion.github.io/narrative-ontology/narrative-ontology.ttl](https://konsilion.github.io/narrative-ontology/narrative-ontology.ttl). Cette page documente le travail local, puis conserve le rapport de l'intégration du 15/11/2026 dans le pont, un historique assumé.
+La Narrative Ontology, ou NOnt, formalise les récits sur le socle du CIDOC CRM. Elle vient d'un papier académique de 2016, Bartalesi, Meghini & Metilli, *Steps Towards a Formal Ontology of Narratives Based on Narratology*[^ref-nont]. La formalisation publiée a vieilli, avec des ancrages sur un miroir CRM non officiel, Erlangen, et un ancrage textuel unique. Narragora l'a reprise au minimum, sans rien inventer. Les ancrages passent sur le CIDOC CRM 7.1.3 officiel importé par le pont, les fragments se généralisent à tous les médias, et le fichier `.ttl` est publié remis au format des autres ontologies, à l'adresse [konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/narrative-ontology.ttl](https://konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/narrative-ontology.ttl). Cette page documente le travail local, puis conserve le rapport de l'intégration du 15/11/2026 dans le pont, un historique assumé.
 
 ## Le travail local
 
@@ -14,7 +14,7 @@ Trois gestes définissent la reprise.
 
 1. **Le ré-ancrage.** La NOnt publiée pointe sur un miroir CRM non officiel, Erlangen. Chaque classe et chaque propriété sont ré-ancrées sur le CIDOC CRM 7.1.3 officiel importé.
 2. **La généralisation des fragments.** L'ancrage textuel unique de la NOnt publiée devient un principe indépendant du média, avec des fragments symétriques pour tous les médias. Toute proposition reste citable, quel que soit le média qui la porte.
-3. **La publication.** Le fichier `.ttl` est remis au format des autres ontologies de Narragora, puis publié à l'adresse [konsilion.github.io/narrative-ontology/narrative-ontology.ttl](https://konsilion.github.io/narrative-ontology/narrative-ontology.ttl).
+3. **La publication.** Le fichier `.ttl` est remis au format des autres ontologies de Narragora, puis publié à l'adresse [konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/narrative-ontology.ttl](https://konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/narrative-ontology.ttl).
 
 Ontologie initiale : [dlnarratives.eu/ontology.html](https://dlnarratives.eu/ontology.html)[^ref-nont-doc]
 

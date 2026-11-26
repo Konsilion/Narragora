@@ -68,7 +68,7 @@ Les modèles importés par le [pont ontologique](../dispositif/ontologies/bridge
 
 - CIDOC CRM SIG. 2026. *CRMsci: Scientific Observation Model, an Extension of CIDOC CRM*. Version 3.2, mai 2026. [cidoc-crm.org/extensions/crmsci](https://www.cidoc-crm.org/extensions/crmsci/html/CRMsci_v3.2.html).
 
-- Bartalesi, V., C. Meghini et D. Metilli. *Narrative Ontology (NOnt) — documentation du modèle*. [dlnarratives.eu/ontology.html](https://dlnarratives.eu/ontology.html). Publication du fichier de Narragora : [konsilion.github.io/narrative-ontology](https://konsilion.github.io/narrative-ontology/narrative-ontology.ttl).
+- Bartalesi, V., C. Meghini et D. Metilli. *Narrative Ontology (NOnt) — documentation du modèle*. [dlnarratives.eu/ontology.html](https://dlnarratives.eu/ontology.html). Publication du fichier de Narragora : [konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/narrative-ontology.ttl](https://konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/narrative-ontology.ttl).
 
 - Open Geospatial Consortium. 2024. *OGC GeoSPARQL — A Geographic Query Language for RDF Data*. Version 1.1, rapport OGC 22-047r1. [ogc.org](https://www.ogc.org/).
 

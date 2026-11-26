@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """git2commits.py : synchronise l'ABox commits.ttl avec git log (Narragora).
 
-Doctrine du module git-crm v2 (https://konsilion.github.io/narragora-ontology/git) :
+Doctrine du module git-crm v2 (https://konsilion.github.io/Narragora/git) :
   - un individu git:Commit par commit du dépôt
   - message  -> crm:P3_has_note
   - auteur   -> git:auteur (rdfs:subPropertyOf crm:P14_carried_out_by), vers un individu E39_Actor
@@ -17,10 +17,10 @@ Sans argument : dépôt officiel de Narragora par défaut, sortie dans `ABox/com
 """
 import subprocess, sys, os, datetime
 
-DEPOT_DEFAUT = "/home/bremonni/Bureau/Narragora"
-SORTIE_DEFAUT = "/home/bremonni/Bureau/Narragora/ABox/commits.ttl"
+DEPOT_DEFAUT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../../.."))
+SORTIE_DEFAUT = os.path.join(DEPOT_DEFAUT, "ABox", "commits.ttl")
 
-PREFIXES = """@prefix git:  <https://konsilion.github.io/narragora-ontology/git#> .
+PREFIXES = """@prefix git:  <https://konsilion.github.io/Narragora/git#> .
 @prefix nar:  <https://konsilion.github.io/narragora-ontologie/abox#> .
 @prefix crm:  <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
