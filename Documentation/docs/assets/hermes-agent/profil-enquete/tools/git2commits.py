@@ -13,12 +13,12 @@ Doctrine du module git-crm v2 (https://konsilion.github.io/narragora-ontology/gi
 
 Idempotent : le fichier est régénéré intégralement à chaque exécution, l'IRI de
 chaque individu est stable (dérivé du hash Git), un re-run ne duplique rien.
-Sans argument : dépôt de la doc Narragora par défaut.
+Sans argument : dépôt officiel de Narragora par défaut, sortie dans `ABox/commits.ttl` à la racine du dépôt.
 """
 import subprocess, sys, datetime
 
-DEPOT_DEFAUT = "/home/bremonni/Bureau/Ontologie SNA/Documentation"
-SORTIE_DEFAUT = "/home/bremonni/Bureau/Ontologie SNA/Documentation/docs/assets/narragora-ontologie/ABox/commits.ttl"
+DEPOT_DEFAUT = "/home/bremonni/Bureau/Ontologie SNA"
+SORTIE_DEFAUT = "/home/bremonni/Bureau/Ontologie SNA/ABox/commits.ttl"
 
 PREFIXES = """@prefix git:  <https://konsilion.github.io/narragora-ontology/git#> .
 @prefix nar:  <https://konsilion.github.io/narragora-ontologie/abox#> .

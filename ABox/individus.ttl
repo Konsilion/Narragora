@@ -9,10 +9,11 @@
 # ===========================================================================
 # individus.ttl — ABox Narragora, contenu des vagues
 #
-# Le contenu deposition de chaque commit vit dans ce fichier (cf. git-crm.ttl,
+# Le contenu déposé de chaque commit vit dans ce fichier (cf. git-crm.ttl,
 # classe git:Commit : « le contenu déposé vit dans individus.ttl »).
-# Toute saisie est ADDITIVE : une branche ne modifie pas ontologie.ttl et ne
-# retire rien d'ici (le merge est union de graphes, cf. git-crm.ttl).
+# Toute saisie est ADDITIVE : une branche ne modifie pas la TBox
+# (TBox/narragora-ontologie.ttl) et ne retire rien d'ici (le merge est union de
+# graphes, cf. git-crm.ttl).
 #
 # Conventions :
 #   - IRI de chaque individu : nar:<slug-lisible>, base nar: de commits.ttl.

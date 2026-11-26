@@ -12,7 +12,7 @@ Narragora proposes de :
 
 1. structurer les récits en les formalisant autour d'un pont ontologique (`narragora-ontologie.ttl`)
 2. déduire de la connaissance par le réseau des récits (`individus.ttl`)
-3. enregistrer l'enquête comme objet introspectif d'elle-même (`commits.ttl` ; `narragora-ontologie.ttl import cidoc_crmgit.ttl`)
+3. enregistrer l'enquête comme objet introspectif d'elle-même (`commits.ttl` ; le pont `narragora-ontologie.ttl` importe le module Git `git-crm.ttl`)
 4. stocker le registre des récits et gérer les enquêtes (`repertoire Git & Fork`) 
 
 > Et finalement en **analysant** les récits au travers de l'objet conceptuel qu'est le **graphe de connaissance**, il est possible d'en déduire des types d'arènes et d'en designer de nouvelles.
