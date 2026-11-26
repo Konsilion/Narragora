@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (76), synchronisés depuis git log
+# Commits (78), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -879,4 +879,26 @@ nar:commitf4c9fd64f368 a git:Commit ;
 nar:ts-commitf4c9fd64f368 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-26T17:57:54+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-26T17:57:54+01:00"^^xsd:dateTime .
+
+nar:commit3ae6e0037b26 a git:Commit ;
+    rdfs:label "ABox : régénération commits.ttl"@fr ;
+    git:hash "3ae6e0037b26da4c327a695d15599bbb2f9db4f1"^^xsd:string ;
+    crm:P3_has_note "ABox : régénération commits.ttl"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit3ae6e0037b26 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit3ae6e0037b26 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T17:57:54+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T17:57:54+01:00"^^xsd:dateTime .
+
+nar:commit629f2d9e5c5a a git:Commit ;
+    rdfs:label "Documentation : MinerU convertit les PDF des deux sources (crawl et corpus initi"@fr ;
+    git:hash "629f2d9e5c5adc31fb087d38f346fcf00cbc4127"^^xsd:string ;
+    crm:P3_has_note "Documentation : MinerU convertit les PDF des deux sources (crawl et corpus initial Zotero), arêtes du drawio du 26/11"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit629f2d9e5c5a ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit629f2d9e5c5a a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T18:11:33+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T18:11:33+01:00"^^xsd:dateTime .
 
