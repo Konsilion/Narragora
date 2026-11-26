@@ -114,7 +114,9 @@ nav:
                   - Gérer les ontologies: ressources/hermes-agent/profil-copilot/skills/gerer-ontologies.md
                   - Exploiter Hindsight: ressources/hermes-agent/profil-copilot/skills/exploiter-hindsight.md
       - Services locaux:
-          - Docker compose: ressources/services-locaux/docker-compose.md
+          - Docker compose:
+              - Copilot: ressources/services-locaux/docker-compose/copilot.md
+              - Enquêteur: ressources/services-locaux/docker-compose/enqueteur.md
           - Hindsight: ressources/services-locaux/hindsight.md
           - LightRAG: ressources/services-locaux/lightrag.md
           - Crawl4AI: ressources/services-locaux/crawl4ai.md

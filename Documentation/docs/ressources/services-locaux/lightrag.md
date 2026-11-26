@@ -1,6 +1,6 @@
 # LightRAG : la gestion de la connaissance
 
-LightRAG est la **gestion de la connaissance documentaire** de Narragora. Le service indexe les corpus et répond aux questions en citant les documents sources. [Hindsight](hindsight.md) est la mémoire long terme de l'agent. Le déploiement et le paramétrage de la stack vivent sur [Docker compose](docker-compose.md).
+LightRAG est la **gestion de la connaissance documentaire** de Narragora. Le service indexe les corpus et répond aux questions en citant les documents sources. [Hindsight](hindsight.md) est la mémoire long terme de l'agent. Le déploiement et le paramétrage des stacks vivent sur [Docker compose – Copilot](docker-compose/copilot.md) et [Docker compose – Enquêteur](docker-compose/enqueteur.md).
 
 ## Présentation
 
@@ -15,7 +15,7 @@ Narragora compte une **instance LightRAG par profil**, et le corpus de chaque in
 
 L'instance de la Documentation gère la connaissance de Narragora lui-même, le corpus documentaire de Narragora, ses pages et sa littérature. L'instance d'une enquête est déployée à l'ouverture de cette enquête (voir [Ouvrir une enquête](../hermes-agent/profils-enquete/ouvrir-enquete.md)). Elle gère le corpus qui lui est propre.
 
-C'est la doctrine de la **mutualisation**. Le dossier `LightRAG/` du dépôt porte le corpus mutualisé (dans `data/`, le KV, le graphe et le statut des documents en fichiers JSON versionnés), les variables officielles épinglées (`env/.env.lightrag`) et le gabarit des variables privées (`.env.example`, les clés API du poste ne quittent jamais le poste). Les **vecteurs** ne sont pas mutualisés. Ils vivent dans le Qdrant du poste, un conteneur de la [stack Docker](docker-compose.md), chaque corpus isolé par son `WORKSPACE`. Qdrant apporte l'index vectoriel de production, un HNSW persistant. Le stockage natif de LightRAG, NanoVectorDB, tiendrait tout en RAM. Un document importé par un membre, une fois committé et poussé, arrive chez tous déjà indexé, sans que personne repaye l'extraction LLM. Seuls les vecteurs se reconstruisent localement après un pull. Le gestuel complet (pull, reconstruction des vecteurs, import, commit, push, résolution d'un conflit d'ingestion) vit dans le `README.md` du dossier `LightRAG/` du dépôt.
+C'est la doctrine de la **mutualisation**. Le dossier `LightRAG/` du dépôt porte le corpus mutualisé (dans `data/`, le KV, le graphe et le statut des documents en fichiers JSON versionnés), les variables officielles épinglées (`env/.env.lightrag`) et le gabarit des variables privées (`.env.example`, les clés API du poste ne quittent jamais le poste). Les **vecteurs** ne sont pas mutualisés. Ils vivent dans le Qdrant du poste, un conteneur de la [stack du profil Copilot](docker-compose/copilot.md), chaque corpus isolé par son `WORKSPACE`. Qdrant apporte l'index vectoriel de production, un HNSW persistant. Le stockage natif de LightRAG, NanoVectorDB, tiendrait tout en RAM. Un document importé par un membre, une fois committé et poussé, arrive chez tous déjà indexé, sans que personne repaye l'extraction LLM. Seuls les vecteurs se reconstruisent localement après un pull. Le gestuel complet (pull, reconstruction des vecteurs, import, commit, push, résolution d'un conflit d'ingestion) vit dans le `README.md` du dossier `LightRAG/` du dépôt.
 
 Les fichiers à indexer ne se déposent pas dans LightRAG. Ils se déposent dans [Zotero](../services-en-ligne/zotero.md), dans un dossier **« Corpus LightRAG »**, un par instance (celui de la Documentation, ceux de chaque enquête). Chaque fiche porte son texte en pièce jointe. La pièce jointe fait foi. C'est le **fichier réellement ingéré** (`.md`), jamais le PDF binaire (un PDF passe d'abord par la conversion [MinerU](../services-en-ligne/mineru.md)). La nomenclature des fichiers suit le gabarit `Auteur(s) Année - Titre.md`.
 
@@ -23,7 +23,7 @@ La synchronisation entre Zotero et une instance est un acte **à la demande**. O
 
 ## Installation & vérification
 
-Rien à installer à la main. Les instances LightRAG, à commencer par celle de la documentation, tournent en Docker, sur le poste, dans la [stack Docker unique de Narragora](docker-compose.md) déployée par le profil Copilot à l'installation. Le gestuel complet de vérification vit sur [Docker compose](docker-compose.md#4-verifier-les-services), la probe propre au service :
+Rien à installer à la main. Les instances LightRAG, à commencer par celle de la documentation, tournent en Docker, sur le poste, dans la [stack du profil Copilot](docker-compose/copilot.md) déployée à l'installation, les instances d'enquête dans leur [stack propre](docker-compose/enqueteur.md) déployée à l'ouverture. Le gestuel complet de vérification vit sur [Docker compose – Copilot](docker-compose/copilot.md#5-verifier-la-stack), la probe propre au service :
 
 ```bash
 curl -s http://127.0.0.1:9621/health

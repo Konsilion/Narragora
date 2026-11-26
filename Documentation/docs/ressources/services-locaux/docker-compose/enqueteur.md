@@ -1,0 +1,67 @@
+---
+title: Docker compose – Enquêteur
+---
+
+# Docker compose : la stack d'un profil Enquête
+
+Chaque profil Enquête porte **sa propre stack Docker**, réduite à son instance LightRAG. Elle est déployée à l'ouverture de l'enquête par le profil Enquête (voir [Ouvrir une enquête](../../hermes-agent/profils-enquete/ouvrir-enquete.md)). Le reste des services du poste (Hindsight, Crawl4AI, le Qdrant mutualisé) appartient à la stack du profil Copilot, déployée une fois à l'installation (voir [Copilot](copilot.md)).
+
+## 1. Le dossier de la stack
+
+La stack d'un profil Enquête vit dans le dossier caché `~/.stacks-enquetes/<profil>/` :
+
+```text
+~/.stacks-enquetes/<profil>/
+├── docker-compose.yml     # la stack de l'instance LightRAG de l'enquête
+└── .env                   # variables privées de l'instance, jamais versionné
+```
+
+Le dossier racine `~/.stacks-enquetes/` regroupe les stacks d'enquête du poste, une par profil Enquête ouvert. Les secrets ne vivent jamais dans le dépôt de l'enquête, le `.env` reste sur le poste.
+
+## 2. Un conteneur, monté sur le dépôt de l'enquête
+
+| Conteneur | Image | Rôle |
+|---|---|---|
+| `lightrag-<profil>` | `ghcr.io/hkuds/lightrag` (épinglé `v1.5.8`) | L'instance LightRAG de l'enquête, API locale sur le port attribué à l'ouverture |
+
+Le conteneur monte le dossier `LightRAG/` du clone du dépôt de l'enquête par bind mount, le corpus mutualisé ne vit jamais dans la stack. Le KV, le graphe et le statut des documents voyagent dans `data/`, versionnés dans le dépôt. Les vecteurs, eux, vivent dans le Qdrant mutualisé du poste (`qdrant/qdrant`, épinglé `v1.20.2`, voir [Copilot](copilot.md)). Le conteneur joint le Qdrant par le réseau externe `narragora_commun`, créé par la stack du profil Copilot, l'URL `http://qdrant:6333` vue du conteneur étant épinglée dans `env/.env.lightrag` du dépôt.
+
+L'architecture complète de la mutualisation (l'extraction LLM jamais repayée, la reconstruction des vecteurs après un pull) se lit dans [LightRAG](../lightrag.md) et dans le `README.md` du dossier `LightRAG/` du dépôt de l'enquête.
+
+## 3. Les variables de la stack
+
+**Les variables officielles** de l'instance (backends de stockage, URL de Qdrant, embedding épinglé) vivent dans `LightRAG/env/.env.lightrag` du dépôt de l'enquête, versionnées, sans secret. Le conteneur les charge par `env_file`.
+
+**Les variables privées du poste** vivent dans le `.env` du dossier de la stack (le nom du profil `PROFIL_ENQUETE`, le port attribué `PORT_LIGHTRAG`, le chemin du clone `CHEMIN_CLONE`) et dans le `.env` du dossier `LightRAG/` du dépôt (le `WORKSPACE` propre à l'enquête, `LIGHTRAG_API_KEY`, les clés du LLM et de l'embedding). Aucune n'est versionnée. Le port attribué est distinct de `9621`, celui de l'instance de la Documentation, et des ports des autres enquêtes du poste.
+
+## 4. Qui déploie
+
+C'est le profil Enquête qui déploie sa stack à l'ouverture de l'enquête, juste après avoir forké ou rejoint le dépôt (voir [Ouvrir une enquête](../../hermes-agent/profils-enquete/ouvrir-enquete.md)). La stack du profil Copilot est alors déjà en place, le Qdrant mutualisé et le réseau `narragora_commun` existent. La stack d'enquête n'installe rien d'autre que son instance LightRAG.
+
+## 5. Vérifier la stack
+
+L'instance expose sa probe de santé sur son port attribué :
+
+```bash
+curl -s http://127.0.0.1:<port attribué>/health          # LightRAG (enquête)
+```
+
+Pour l'état de la stack elle-même :
+
+```bash
+docker compose -f ~/.stacks-enquetes/<profil>/docker-compose.yml ps        # état du conteneur
+docker compose -f ~/.stacks-enquetes/<profil>/docker-compose.yml up -d     # démarrer l'instance
+docker compose -f ~/.stacks-enquetes/<profil>/docker-compose.yml logs -f   # suivre les journaux
+```
+
+## 6. Le fichier de la stack
+
+Le fichier complet de la stack vit dans le dépôt, avec les dossiers profils :
+
+```text
+Documentation/docs/assets/hermes-agent/enquete-stack/docker-compose.yml
+```
+
+C'est lui que le profil Enquête déploie à l'ouverture de l'enquête.
+
+[Fichier de la stack profil Enquête](../../../assets/hermes-agent/enquete-stack/docker-compose.yml){: download="docker-compose.yml" }

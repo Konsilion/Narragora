@@ -1,6 +1,6 @@
 # Hindsight : la mémoire long terme
 
-Hindsight est la **mémoire long terme** de l'agent dans Narragora. La mémoire traverse les étapes de l'enquête et les sessions, et chaque profil, Copilot comme Enquête, y dispose de sa **banque mémoire propre**. Le déploiement et le paramétrage de la stack vivent sur [Docker compose](docker-compose.md).
+Hindsight est la **mémoire long terme** de l'agent dans Narragora. La mémoire traverse les étapes de l'enquête et les sessions, et chaque profil, Copilot comme Enquête, y dispose de sa **banque mémoire propre**. Le déploiement et le paramétrage de la stack vivent sur [Docker compose – Copilot](docker-compose/copilot.md).
 
 ## Présentation
 
@@ -23,7 +23,7 @@ Là où `MEMORY.md` porte les règles stables du profil, toujours dans le contex
 
 ## Installation & vérification
 
-Rien à installer à la main. Hindsight tourne en Docker, sur le poste, dans la [stack Docker unique de Narragora](docker-compose.md) déployée par le profil Copilot à l'installation. Hermes pointe sur ce serveur local (mode `local_external`). La mémoire fonctionne sans autre réglage de votre part. Le gestuel complet de vérification vit sur [Docker compose](docker-compose.md#4-verifier-les-services), la probe propre au service :
+Rien à installer à la main. Hindsight tourne en Docker, sur le poste, dans la [stack du profil Copilot](docker-compose/copilot.md) déployée à l'installation. Hermes pointe sur ce serveur local (mode `local_external`). La mémoire fonctionne sans autre réglage de votre part. Le gestuel complet de vérification vit sur [Docker compose – Copilot](docker-compose/copilot.md#5-verifier-la-stack), la probe propre au service :
 
 ```bash
 curl -s http://localhost:8888/health

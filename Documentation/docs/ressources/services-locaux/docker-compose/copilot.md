@@ -1,0 +1,90 @@
+---
+title: Docker compose – Copilot
+---
+
+# Docker compose : la stack du profil Copilot
+
+La stack du profil Copilot porte **les services mutualisés du poste** (Hindsight et sa base, Crawl4AI, Qdrant) et **l'instance LightRAG de la Documentation**. Elle est déployée une fois à l'installation, par le profil Copilot (voir [Hermes Desktop, §4](../../../installation/hermes.md#4-lancer-linstallation-de-narragora)). Chaque service garde sa page de présentation propre ([Hindsight](../hindsight.md), [LightRAG](../lightrag.md), [Crawl4AI](../crawl4ai.md)), cette page ne porte que la stack et son paramétrage.
+
+## 1. Le dossier de la stack
+
+La stack vit dans le dossier caché `~/.narragora/` :
+
+```text
+~/.narragora/
+├── docker-compose.yml     # la stack du profil Copilot
+├── .env                   # variables privées du poste (mots de passe, clés API), jamais versionné
+└── .env.example           # gabarit des variables privées, versionné et complété au déploiement
+```
+
+Le dossier est caché (le point initial du nom), la stack y est à l'abri des manipulations accidentelles, le gestuel de déploiement appartenant au profil Copilot. La page [Enquêteur](enqueteur.md) décrit la seconde stack du poste, celle d'un profil Enquête.
+
+## 2. Les quatre conteneurs mutualisés, plus l'instance Documentation
+
+Le `docker-compose.yml` est rédigé par l'agent à partir des modèles officiels de chaque service (compose `external-pg` de [Hindsight](https://github.com/vectorize-io/hindsight){: target="_blank"}, [image officielle LightRAG](https://ghcr.io/hkuds/lightrag){: target="_blank"}, images officielles `qdrant/qdrant` et `unclecode/crawl4ai`), aux versions épinglées. Il démarre cinq conteneurs :
+
+| Conteneur | Image | Rôle |
+|---|---|---|
+| `hindsight-db` | `pgvector/pgvector:pg18` | La base des souvenirs (vecteurs et entités) |
+| `hindsight-app` | `ghcr.io/vectorize-io/hindsight` (épinglé `1.3.0`) | Le serveur mémoire, API locale sur `127.0.0.1:8888` |
+| `lightrag` | `ghcr.io/hkuds/lightrag` (épinglé `v1.5.8`) | L'instance LightRAG de la Documentation, API locale sur `127.0.0.1:9621`, corpus monté depuis le dépôt |
+| `qdrant` | `qdrant/qdrant` (épinglé `v1.20.2`) | L'index vectoriel de production du poste, API locale sur `127.0.0.1:6333` |
+| `crawl4ai` | `unclecode/crawl4ai` (épinglé `v0.9.6`) | Le serveur de crawling, port `11235` |
+
+Les règles d'accès sont uniformes, toutes les API n'écoutent que sur `127.0.0.1` (poste seul). Hindsight et sa base portent les mémoires de **tous les profils** du poste, Copilot et Enquêtes, une banque mémoire par profil (voir [Hindsight](../hindsight.md)). Qdrant porte les vecteurs de **toutes les instances LightRAG** du poste, l'instance Documentation de cette stack et celles des profils Enquête, chacune isolée par son `WORKSPACE`.
+
+Le réseau Docker `narragora_commun` est créé par cette stack. Les stacks des profils Enquête le déclarent externe et leurs conteneurs LightRAG joignent le Qdrant mutualisé par le nom de service `qdrant`, sans le dupliquer (voir [Enquêteur](enqueteur.md)).
+
+L'instance Documentation monte le dossier `LightRAG/` du dépôt officiel par bind mount, le corpus mutualisé ne vit jamais dans la stack, c'est la doctrine du dossier `LightRAG/` du dépôt (voir [LightRAG](../lightrag.md)).
+
+## 3. Les deux couches de variables
+
+**Les variables officielles** (celles du service, ports, stockage, réglages propres à l'outil, sans secret) des services light vivent dans le dossier `env/` du dépôt pour LightRAG, ou directement dans le compose pour les services mutualisés. L'instance Documentation charge `env/.env.lightrag` par la clause `env_file`, versionné dans le dépôt, sans secret.
+
+**Les variables privées du poste** (mots de passe, clés API, `WORKSPACE`, `LIGHTRAG_API_KEY`) vivent dans le `.env` à la racine de la stack et dans le `.env` du dossier `LightRAG/` du dépôt, jamais versionnés. Docker Compose lit le `.env` pour l'interpolation `${...}`. Le `.env.example` en est le gabarit, complété au déploiement puis copié en `.env` (droits d'accès restreints).
+
+## 4. Qui déploie, dans quel ordre
+
+C'est le profil Copilot qui déploie cette stack à l'installation, service après service, en suivant cette documentation (le récap de chaque service, avec son pilote, voir [Outils & usages](../../../installation/outils.md)) :
+
+1. Il déploie **la stack du profil Copilot** avec Hindsight, la mémoire long terme (voir [Hindsight](../hindsight.md)).
+2. Il y déploie **l'instance LightRAG de la Documentation**, la gestion de la connaissance, et son Qdrant (voir [LightRAG](../lightrag.md)).
+3. Il y déploie **Crawl4AI**, le crawling du web (voir [Crawl4AI](../crawl4ai.md)).
+4. Il branche les **services en ligne**, les clés API prenant place dans le `.env` de Hermes (voir [Brave Search](../../services-en-ligne/brave-search.md), première page du branchement des services).
+
+??? note "Alternatives possibles"
+
+    D'autres configurations de l'agent (un profil vierge, installé et réglé à la main) pourraient piloter l'installation. Elles ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur les profils de Narragora, seuls profils fournis et testés.
+
+Les services locaux peuvent être installés par l'humain. Chaque page de cette section porte ses instructions, rien n'est caché. Il est toutefois recommandé de **confier l'installation au profil Copilot**. On lui donne la consigne, il déploie, vérifie et câble l'ensemble, service après service, en suivant cette documentation.
+
+## 5. Vérifier la stack
+
+Chaque service expose une probe de santé sur son API locale :
+
+```bash
+curl -s http://localhost:8888/health      # Hindsight
+curl -s http://127.0.0.1:9621/health     # LightRAG (Documentation)
+curl -s http://127.0.0.1:6333/readyz      # Qdrant
+curl -s http://localhost:11235/health     # Crawl4AI
+```
+
+Pour l'état de la stack elle-même :
+
+```bash
+docker compose -f ~/.narragora/docker-compose.yml ps        # état des conteneurs
+docker compose -f ~/.narragora/docker-compose.yml up -d     # démarrer les services
+docker compose -f ~/.narragora/docker-compose.yml logs -f   # suivre les journaux
+```
+
+## 6. Le fichier de la stack
+
+Le fichier complet de la stack vit dans le dépôt, avec les dossiers profils :
+
+```text
+Documentation/docs/assets/hermes-agent/copilot-stack/docker-compose.yml
+```
+
+C'est lui que le profil Copilot déploie à l'installation, adapté à l'API locale du poste.
+
+[Fichier de la stack profil Copilot](../../../assets/hermes-agent/copilot-stack/docker-compose.yml){: download="docker-compose.yml" }
