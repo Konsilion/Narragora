@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (85), synchronisés depuis git log
+# Commits (87), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -978,4 +978,26 @@ nar:commit28dae241838c a git:Commit ;
 nar:ts-commit28dae241838c a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-26T22:02:58+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-26T22:02:58+01:00"^^xsd:dateTime .
+
+nar:commit37bd1baa21e9 a git:Commit ;
+    rdfs:label "ABox : régénération de commits.ttl"@fr ;
+    git:hash "37bd1baa21e95bb66b23653515ac7e7435960515"^^xsd:string ;
+    crm:P3_has_note "ABox : régénération de commits.ttl"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit37bd1baa21e9 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit37bd1baa21e9 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T22:03:02+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T22:03:02+01:00"^^xsd:dateTime .
+
+nar:commit5b8377aa255c a git:Commit ;
+    rdfs:label "Tutoriel : vue d'ensemble du parcours, cas pratique mené jusqu'à la clôture de l"@fr ;
+    git:hash "5b8377aa255cd4b8636d77df98f40d7dafba1b84"^^xsd:string ;
+    crm:P3_has_note "Tutoriel : vue d'ensemble du parcours, cas pratique mené jusqu'à la clôture de la vague"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit5b8377aa255c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit5b8377aa255c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T22:09:44+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T22:09:44+01:00"^^xsd:dateTime .
 
