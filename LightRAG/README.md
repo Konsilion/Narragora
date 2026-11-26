@@ -1,6 +1,6 @@
 # Le corpus LightRAG du dépôt
 
-Ce dossier contient l'instance LightRAG du dépôt (celle de la Documentation dans le dépôt officiel, celle de l'enquête dans chaque fork). Le corpus mutualisé voyage avec le dépôt. Le KV, le graphe d'entités et le statut des documents vivent dans `data/`, en fichiers JSON versionnés. Les vecteurs ne voyagent pas, ils vivent dans le Qdrant du poste, le conteneur vectoriel de la stack Docker. C'est la **mutualisation**. Un document importé par un membre, une fois committé et poussé, arrive chez tous avec son graphe et ses chunks, sans que personne repaye l'extraction LLM. Chaque membre reconstruit ses vecteurs localement, un acte quasi gratuit avec `mistral-embed`.
+Ce dossier contient l'instance LightRAG du dépôt (celle de la Documentation dans le dépôt officiel, celle de l'enquête dans chaque fork). Le corpus mutualisé voyage avec le dépôt. Le KV, le graphe d'entités et le statut des documents vivent dans `data/`, en fichiers JSON versionnés. Les vecteurs ne voyagent pas, ils vivent dans le Qdrant du poste, un conteneur de la stack Docker. C'est la **mutualisation**. Un document importé par un membre, une fois committé et poussé, arrive chez tous avec son graphe et ses chunks, sans que personne repaye l'extraction LLM. Chaque membre reconstruit ses vecteurs localement, un acte quasi gratuit avec `mistral-embed`.
 
 ## Contenu
 
