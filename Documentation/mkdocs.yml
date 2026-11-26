@@ -86,6 +86,7 @@ nav:
       - Hermes Desktop: installation/hermes.md
       - Usages des outils: installation/outils.md
   - Tutoriel:
+      - Vue d'ensemble: tutoriel/index.md
       - Cas pratique: tutoriel/cas-pratique.md
       - Peupler l'ontologie: tutoriel/peupler-ontologie.md
   - Résultat:

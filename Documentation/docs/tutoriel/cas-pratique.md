@@ -1,6 +1,10 @@
 # Cas pratique : une vague d'enquête de bout en bout
 
-Ce tutoriel suit une vague d'enquête complète avec Narragora, du prompt initial au graphe visualisé. La vague d'enquête se déroule dans la bibliothèque Zotero de l'enquête, étape par étape, et le merge de sa branche Git ramène le tout sur le dépôt à la clôture (la doctrine complète vit dans [la logique système](../dispositif/logique-systeme/logique-systeme.md)). Le cas d'illustration, Narragora valant pour tout couple territoire/thématique confié à une vague d'enquête, est la question **« Quels acteurs se sont mobilisés autour de la gestion de l'eau sur le territoire du SCoT grenoblois ? »**
+Ce tutoriel suit une vague d'enquête complète avec Narragora, du cadrage initial à la clôture de la vague. La vague d'enquête se déroule dans la bibliothèque Zotero de l'enquête, étape par étape, et le merge de sa branche Git ramène le tout sur le dépôt à la clôture.
+
+La vue d'ensemble du parcours se lit dans [la page d'entrée du tutoriel](index.md), la doctrine complète dans [la logique système](../dispositif/logique-systeme/logique-systeme.md).
+
+Le cas d'illustration, Narragora valant pour tout couple territoire/thématique confié à une vague d'enquête, est la question **« Quels acteurs se sont mobilisés autour de la gestion de l'eau sur le territoire du SCoT grenoblois ? »**
 
 Les étapes 0 à 3 existent en deux versions, **pilotée par l'agent** ou **pilotée par l'humain**. Choisissez la version avec les onglets de chaque étape.
 
@@ -14,6 +18,8 @@ On travaille toujours **à partir d'énoncés** (textes libres, comptes rendus, 
 
 La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée dans [Peupler l'ontologie](peupler-ontologie.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** de Narragora. Chaque étape pilotée par l'agent mobilise une **skill** du profil d'enquête, présentée dans la section [Ressources : Hermes Agent, Profils Enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md).
 
+Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, `commits_population.py`) sont portés par la documentation, dans `docs/assets/hermes-agent/profil-enquete/tools/`.
+
 ## Étape 0 : Établir la stratégie d'enquête
 
 === "Avec IA"
@@ -22,9 +28,9 @@ La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée 
     <span class="tool-tag">Hermes Agent</span>
     </div>
 
-    L'enquêteur formule le prompt d'enquête et le confie à l'agent. L'agent propose une **stratégie d'enquête**, la liste des requêtes web à mener pour identifier les événements du territoire liés au sujet.
+    L'enquêteur formule le prompt d'enquête et le dépose, avec le premier corpus, dans la collection « 1 - Strategie & Corpus initial » du dossier de la vague. À partir de ces éléments, l'agent propose un **fichier de cadrage**, le cahier des charges qui pilote la vague d'enquête.
 
-    **Rôle humain : corriger la stratégie.** C'est la première intervention du human in the loop, on ajuste les requêtes, on en ajoute, on en retire.
+    **Rôle humain : corriger et valider le cadrage.** C'est la première intervention du human in the loop, on ajuste les requêtes, on en ajoute, on en retire, jusqu'à validation.
 
 === "Sans IA"
 
@@ -32,9 +38,9 @@ La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée 
     <span class="tool-tag">Moteur de recherche</span>
     </div>
 
-    L'enquêteur formule la question d'enquête et établit lui-même la **stratégie d'enquête**, la liste des requêtes à mener pour identifier les événements du territoire liés au sujet. Il s'appuie sur ses connaissances du terrain, ses contacts, les veilles existantes, et note les requêtes retenues.
+    L'enquêteur formule la question d'enquête et la dépose, avec le premier corpus, dans la collection « 1 - Strategie & Corpus initial » du dossier de la vague. Il établit lui-même le **fichier de cadrage**, en s'appuyant sur ses connaissances du terrain, ses contacts, les veilles existantes, et note les requêtes retenues.
 
-    **Rôle humain : formuler et arbitrer.** C'est la même intervention que dans la version IA, mais ici sans proposition de l'agent à corriger, l'enquêteur écrivant la stratégie de bout en bout.
+    **Rôle humain : formuler et arbitrer.** C'est la même intervention que dans la version IA, mais ici sans proposition de l'agent à corriger, l'enquêteur écrivant le cadrage de bout en bout.
 
 ## Étape 1 : Enquêter sur le web
 

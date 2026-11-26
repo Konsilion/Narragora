@@ -10,13 +10,13 @@ Cette page regroupe les **ontologies et standards** mobilisés par Narragora : l
 
 <div class="grid cards" markdown>
 
--   [:material-graph-outline: **Pont ontologique** <span class="onto-version">v1</span>](../../assets/narragora-ontologie/TBox/narragora-ontologie.ttl){ .card-link download="" }
+-   [:material-graph-outline: **Pont ontologique** <span class="onto-version">v1</span>](../../../../TBox/narragora-ontologie.ttl){ .card-link download="" }
 
     ---
 
     Le fichier d'assemblage de Narragora (namespace `sna-onto-bridge`) importe le CIDOC CRM 7.1.3 et ses quatre extensions, le module NOnt, le module Git et OWL-Time avec des **versions épinglées**, et ancre explicitement chaque classe et propriété d'extension sur le CRM de base (zéro axiome d'intégration maison).
 
-    :material-download: [Télécharger `narragora-ontologie.ttl`](../../assets/narragora-ontologie/TBox/narragora-ontologie.ttl){ target=_blank }
+    :material-download: [Télécharger `narragora-ontologie.ttl`](../../../../TBox/narragora-ontologie.ttl){ target=_blank }
 
     *Dernière version publiée : **v1** · compatible CIDOC CRM 7.1.3.*
 
