@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (56), synchronisés depuis git log
+# Commits (58), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -659,4 +659,26 @@ nar:commita71cf1fe1d42 a git:Commit ;
 nar:ts-commita71cf1fe1d42 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-26T12:43:33+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-26T12:43:33+01:00"^^xsd:dateTime .
+
+nar:commit496d979e1691 a git:Commit ;
+    rdfs:label "ABox : régénération commits.ttl"@fr ;
+    git:hash "496d979e16918a5480a6bd072b33ac9b15232540"^^xsd:string ;
+    crm:P3_has_note "ABox : régénération commits.ttl"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit496d979e1691 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit496d979e1691 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T12:43:35+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T12:43:35+01:00"^^xsd:dateTime .
+
+nar:commit9023ce4fe95b a git:Commit ;
+    rdfs:label "Parcours d'installation repensé : le profil Copilot déploie la stack, le profil "@fr ;
+    git:hash "9023ce4fe95bf6e865004ca4c1467f474c566295"^^xsd:string ;
+    crm:P3_has_note "Parcours d'installation repensé : le profil Copilot déploie la stack, le profil Enquête ouvre l'enquête"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit9023ce4fe95b ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit9023ce4fe95b a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T13:27:44+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T13:27:44+01:00"^^xsd:dateTime .
 
