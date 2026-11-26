@@ -59,9 +59,9 @@ docker compose -f ~/.stacks-enquetes/<profil>/docker-compose.yml logs -f   # sui
 Le fichier complet de la stack vit dans le dépôt, avec les dossiers profils :
 
 ```text
-Documentation/docs/assets/hermes-agent/enquete-stack/docker-compose.yml
+Documentation/docs/assets/hermes-agent/profil-enquete/enquete-stack/docker-compose.yml
 ```
 
 C'est lui que le profil Enquête déploie à l'ouverture de l'enquête.
 
-[Fichier de la stack profil Enquête](../../../assets/hermes-agent/enquete-stack/docker-compose.yml){: download="docker-compose.yml" }
+[Fichier de la stack profil Enquête](../../../assets/hermes-agent/profil-enquete/enquete-stack/docker-compose.yml){: download="docker-compose.yml" }
