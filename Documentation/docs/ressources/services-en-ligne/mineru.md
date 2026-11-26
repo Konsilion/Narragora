@@ -15,6 +15,6 @@ title: Parsing PDF
 MINERU_API_KEY="votre_cle"
 ```
 
-??? note "Alternatives possibles"
+??? note "Alternatives potentielles"
 
     D'autres services de conversion PDF (ex. Marker, Nougat, Docling) pourraient alimenter cette étape. Ils ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur MinerU, seul service testé et intégré.

@@ -50,9 +50,9 @@ C'est le profil Copilot qui déploie cette stack à l'installation, service apr�
 1. Il déploie **la stack du profil Copilot** avec Hindsight, la mémoire long terme (voir [Hindsight](../hindsight.md)).
 2. Il y déploie **l'instance LightRAG de la Documentation**, la gestion de la connaissance, et son Qdrant (voir [LightRAG](../lightrag.md)).
 3. Il y déploie **Crawl4AI**, le crawling du web (voir [Crawl4AI](../crawl4ai.md)).
-4. Il branche les **services en ligne**, les clés API prenant place dans le `.env` de Hermes (voir [Brave Search](../../services-en-ligne/brave-search.md), première page du branchement des services).
+4. Il branche les **services en ligne**, les clés API prenant place dans le `.env` de Hermes (voir [Fournisseur LLM](../../services-en-ligne/fournisseur-llm.md), première page du branchement des services).
 
-??? note "Alternatives possibles"
+??? note "Alternatives potentielles"
 
     D'autres configurations de l'agent (un profil vierge, installé et réglé à la main) pourraient piloter l'installation. Elles ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur les profils de Narragora, seuls profils fournis et testés.
 

@@ -16,6 +16,6 @@ title: Recherche Web
 BRAVE_API_KEY="votre_cle"
 ```
 
-??? note "Alternatives possibles"
+??? note "Alternatives potentielles"
 
     D'autres moteurs de recherche disposant d'une API (ex. Tavily, DuckDuckGo) pourraient alimenter cette étape. Ils ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur Brave Search, seul service testé et intégré.

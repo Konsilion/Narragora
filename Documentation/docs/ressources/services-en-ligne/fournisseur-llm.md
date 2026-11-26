@@ -18,8 +18,8 @@ MISTRAL_API_KEY="votre_cle"
 
 Les requêtes LLM sont majoritairement facturées au dépôt CNRS du projet, les données en production transitent par ce fournisseur.
 
-??? note "Alternatives possibles"
+??? note "Alternatives potentielles"
 
     D'autres fournisseurs d'API compatible OpenAI (ex. OpenAI, Anthropic, DeepSeek, xAI) pourraient alimenter cette brique, un serveur local (ex. Ollama) écartant même la sortie des données du poste. Ils ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur Mistral AI, seul fournisseur testé et intégré.
 
-Une fois la clé branchée, le branchement des autres services en ligne se poursuit dans [Zotero](zotero.md).
+Une fois la clé branchée, le branchement des autres services en ligne se poursuit avec [Brave Search](brave-search.md).

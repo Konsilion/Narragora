@@ -17,7 +17,7 @@ L'enquête vit dans un dépôt Git, un fork du dépôt officiel de Narragora.
 - **L'enquête existe déjà.** Son fork existe en ligne. Le profil clone le dépôt, puis vérifie ses droits d'écriture par un test de push réel, avant toute autre action. Si les droits manquent, il s'arrête et le dit.
 - **L'enquête est nouvelle.** Aucun fork n'existe. Le profil crée le dépôt en ligne, à l'hébergeur indiqué par l'utilisateur, puis le clone sur le poste.
 
-La localisation du clone est libre, chaque membre clone où il veut. Le dossier choisi est le dossier de travail du profil Enquête. L'agent y vit, les narrations, les exports et les fichiers de l'enquête y vivent.
+La localisation du clone est libre, chaque membre clone où il veut. Le dossier choisi est le dossier de travail du profil Enquête. L'agent y vit, les fichiers de l'enquête y vivent. Les narrations vivent dans la bibliothèque Zotero de l'enquête, le merge de la branche ramène le résultat de la vague sur le dépôt.
 
 ## Connecter la bibliothèque Zotero
 

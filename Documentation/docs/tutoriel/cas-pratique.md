@@ -104,7 +104,7 @@ La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée 
     <span class="tool-tag tool-tag--code">ontology_population.py</span>
     </div>
 
-    Sur la base de la narration, le script de peuplement (modèle zai-glm-5-3-flash, multimodal) propose des **entités et relations** (acteurs, événements, participations, inscriptions, positions...) et les écrit dans le fichier `individus.ttl`, en équivalence avec la narration.
+    Sur la base de la narration, le script de peuplement (modèle zai-glm-5-3-Flash, multimodal) propose des **entités et relations** (acteurs, événements, participations, inscriptions, positions...) et les écrit dans le fichier `individus.ttl`, en équivalence avec la narration.
 
     **Rôle humain : valider les déclarations justificatives.** Chaque assertion doit renvoyer à un fragment d'inscription, c'est ici que s'applique la [grille de peuplement](peupler-ontologie.md).
 

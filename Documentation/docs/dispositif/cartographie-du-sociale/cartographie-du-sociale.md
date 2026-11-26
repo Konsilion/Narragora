@@ -18,7 +18,7 @@ L'architecture méthodologique de Narragora se déploie en trois niveaux hiérar
 
 | Niveau | Choix pour Narragora | Fonction dans le récit méthodologique |
 |---|---|---|
-| Collecter | Cartographie des controverses | Recueillir des éléments descriptifs contextualisés (débats, usage, vécu). Le peuplement du graphe en est le débouché unique |
+| Collecter | Cartographie des controverses | Recueillir des éléments descriptifs contextualisés (débats, usage, vécu). Le peuplement du graphe en est le débouché |
 | Analyser | Social Network Analysis (SNA) | Traduire et objectiver la structure des réseaux et coalitions d'acteurs |
 | Théorier |• Théorie de l'acteur-réseau (ANT) <br>• Co-production <br>• Transdisciplinarité | Fonder la légitimité des savoirs hybrides et de l'analyse par les liens |
 

@@ -64,4 +64,8 @@ Documentation/docs/assets/hermes-agent/profil-enquete/enquete-stack/docker-compo
 
 C'est lui que le profil Enquête déploie à l'ouverture de l'enquête.
 
+??? note "Alternatives potentielles"
+
+    D'autres compositions de la stack d'enquête (une instance installée et réglée à la main par l'humain) pourraient porter l'instance LightRAG de l'enquête. Elles ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur le fichier de la stack profil Enquête, seul déploiement fourni et testé.
+
 [Fichier de la stack profil Enquête](../../../assets/hermes-agent/profil-enquete/enquete-stack/docker-compose.yml){: download="docker-compose.yml" }

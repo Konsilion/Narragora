@@ -27,7 +27,7 @@ L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **p
 | **Hindsight** | La mémoire long terme de l'agent (zai-glm-5-2 + mistral-embed) : actualisation du contexte entre les sessions |
 | **LightRAG** | La gestion de la connaissance documentaire : une instance par profil (une pour le profil Copilot, une par profil Enquête), corpus mutualisé dans le dossier `LightRAG/` du dépôt (documents, graphe, index vectoriel local au poste) |
 | **Crawl4ai** | Le crawling et le scraping du web (pages, PDF, contenus média) : l'agent le déploie dans un conteneur Docker sur le poste, avec le reste de la stack |
-| **ontology_population.py** | Le script de peuplement (zai-glm-5-3-flash, multimodal) : transforme les narrations en entités et relations |
+| **ontology_population.py** | Le script de peuplement (zai-glm-5-3-Flash, multimodal) : transforme les narrations en entités et relations |
 | **Ontologies CIDOC CRM** | Le formalisme : `narragora-ontologie.ttl`, le pont qui importe le CIDOC CRM, ses extensions, le module narratif, le module Git du protocole d'enquête, et garantit la cohérence du graphe |
 
 ### 3. Les services informatiques externes
