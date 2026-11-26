@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (78), synchronisés depuis git log
+# Commits (85), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -901,4 +901,81 @@ nar:commit629f2d9e5c5a a git:Commit ;
 nar:ts-commit629f2d9e5c5a a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-26T18:11:33+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-26T18:11:33+01:00"^^xsd:dateTime .
+
+nar:commit7f2f48daea0b a git:Commit ;
+    rdfs:label "ABox : régénération commits.ttl"@fr ;
+    git:hash "7f2f48daea0baff4644e981e5a46298088da3cc7"^^xsd:string ;
+    crm:P3_has_note "ABox : régénération commits.ttl"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit7f2f48daea0b ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit7f2f48daea0b a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T18:11:44+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T18:11:44+01:00"^^xsd:dateTime .
+
+nar:commit088ffd33b731 a git:Commit ;
+    rdfs:label "Documentation : mise à jour du drawio Configuration_logicielle (arêtes, cadres) "@fr ;
+    git:hash "088ffd33b731056d588382ce1cb29b7c91bd91ce"^^xsd:string ;
+    crm:P3_has_note "Documentation : mise à jour du drawio Configuration_logicielle (arêtes, cadres) et du GIF associé"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit088ffd33b731 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit088ffd33b731 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T20:41:29+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T20:41:29+01:00"^^xsd:dateTime .
+
+nar:commit39ef777ac661 a git:Commit ;
+    rdfs:label "Tools : les trois scripts de la vague (peuplement, vérification, clôture)"@fr ;
+    git:hash "39ef777ac6615824aa08be73a5d270fd1e8d8eab"^^xsd:string ;
+    crm:P3_has_note "Tools : les trois scripts de la vague (peuplement, vérification, clôture)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit39ef777ac661 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit39ef777ac661 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T21:26:02+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T21:26:02+01:00"^^xsd:dateTime .
+
+nar:commit4972bc163c24 a git:Commit ;
+    rdfs:label "Thésaurus : page dédiée, export HTML, recâblage doc"@fr ;
+    git:hash "4972bc163c24d9de849e9326ab4ab0a91cc5ed4d"^^xsd:string ;
+    crm:P3_has_note "Thésaurus : page dédiée, export HTML, recâblage doc"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit4972bc163c24 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit4972bc163c24 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T21:32:30+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T21:32:30+01:00"^^xsd:dateTime .
+
+nar:commit673e13ecd6fb a git:Commit ;
+    rdfs:label "Doctrine : l'enquête vit dans un dépôt créé depuis le template, la grammaire Git"@fr ;
+    git:hash "673e13ecd6fb31f343aefc28e2f4ad6d04adf2a3"^^xsd:string ;
+    crm:P3_has_note "Doctrine : l'enquête vit dans un dépôt créé depuis le template, la grammaire Git garde son fork"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit673e13ecd6fb ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit673e13ecd6fb a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T21:41:52+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T21:41:52+01:00"^^xsd:dateTime .
+
+nar:commitd3df5a3e33c0 a git:Commit ;
+    rdfs:label "Doc : recâblage des liens de téléchargement du pont et du module Git vers TBox/ "@fr ;
+    git:hash "d3df5a3e33c005bfc659330879f8c43d5942530c"^^xsd:string ;
+    crm:P3_has_note "Doc : recâblage des liens de téléchargement du pont et du module Git vers TBox/ (ancien chemin docs/assets)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitd3df5a3e33c0 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitd3df5a3e33c0 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T21:54:15+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T21:54:15+01:00"^^xsd:dateTime .
+
+nar:commit28dae241838c a git:Commit ;
+    rdfs:label "Documentation : suppression de la section Résultat (page embed Kumu, entrée nav,"@fr ;
+    git:hash "28dae241838c417905aed9834ec84582781a6faa"^^xsd:string ;
+    crm:P3_has_note "Documentation : suppression de la section Résultat (page embed Kumu, entrée nav, renvoi de graphe-sna)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit28dae241838c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit28dae241838c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T22:02:58+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T22:02:58+01:00"^^xsd:dateTime .
 
