@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (62), synchronisés depuis git log
+# Commits (64), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -725,4 +725,26 @@ nar:commitb147912baf98 a git:Commit ;
 nar:ts-commitb147912baf98 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-26T13:45:23+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-26T13:45:23+01:00"^^xsd:dateTime .
+
+nar:commitca2149a4b9b9 a git:Commit ;
+    rdfs:label "Régénération de l'ABox d'introspection commits.ttl"@fr ;
+    git:hash "ca2149a4b9b9ecc065aeb0f5980fc151f166b7c5"^^xsd:string ;
+    crm:P3_has_note "Régénération de l'ABox d'introspection commits.ttl"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitca2149a4b9b9 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitca2149a4b9b9 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T13:45:25+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T13:45:25+01:00"^^xsd:dateTime .
+
+nar:commit3dda0dadaec9 a git:Commit ;
+    rdfs:label "Docker compose : deux stacks (Copilot, une par profil Enquête), sous-section à d"@fr ;
+    git:hash "3dda0dadaec9de9f949a632a19b577d9cf8035f3"^^xsd:string ;
+    crm:P3_has_note "Docker compose : deux stacks (Copilot, une par profil Enquête), sous-section à deux pages, fichiers de stack dans assets/hermes-agent"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit3dda0dadaec9 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit3dda0dadaec9 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T14:09:28+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T14:09:28+01:00"^^xsd:dateTime .
 
