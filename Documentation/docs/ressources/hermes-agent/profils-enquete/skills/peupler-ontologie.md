@@ -12,7 +12,7 @@ Quatrième skill du profil, elle couvre l'[étape 3 du cas pratique](../../../..
 
 ## Ce que fait l'agent
 
-Sur la base de la narration, le script de peuplement (modèle zai-glm-5-3-flash, multimodal) propose des **entités et relations** (acteurs, événements, participations, inscriptions, positions...) et les écrit dans un `individus.ttl` candidat, en équivalence avec la narration. Le fichier n'est validé qu'après la relecture de l'enquêteur.
+Sur la base de la narration, le script de peuplement (modèle zai-glm-5-3-Flash, multimodal) propose des **entités et relations** (acteurs, événements, participations, inscriptions, positions...) et les écrit dans un `individus.ttl` candidat, en équivalence avec la narration. Le script est porté par la documentation, il vit dans `docs/assets/hermes-agent/profil-enquete/tools/`. Le fichier n'est validé qu'après la relecture de l'enquêteur.
 
 ## Le rôle de l'enquêteur
 

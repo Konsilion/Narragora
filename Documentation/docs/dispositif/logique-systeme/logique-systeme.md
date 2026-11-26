@@ -25,7 +25,7 @@ L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **p
 |---|---|
 | **Zotero** | Le lieu de travail de la vague d'enquête : une bibliothèque de groupe par enquête, où chaque vague se déroule de bout en bout (inscriptions, corpus, narrations), avec l'humain dedans, le merge de sa branche Git ramenant le tout sur le dépôt à la clôture |
 | **Hindsight** | La mémoire long terme de l'agent (zai-glm-5-2 + mistral-embed) : actualisation du contexte entre les sessions |
-| **LightRAG** | La gestion de la connaissance documentaire : une instance par profil (une pour le profil Copilot, une par profil Enquête), corpus mutualisé dans le dossier `LightRAG/` du dépôt (documents, graphe, index vectoriel local au poste), alimenté depuis les dossiers « Corpus LightRAG » de Zotero |
+| **LightRAG** | La gestion de la connaissance documentaire : une instance par profil (une pour le profil Copilot, une par profil Enquête), corpus mutualisé dans le dossier `LightRAG/` du dépôt (documents, graphe, index vectoriel local au poste) |
 | **Crawl4ai** | Le crawling et le scraping du web (pages, PDF, contenus média) : l'agent le déploie dans un conteneur Docker sur le poste, avec le reste de la stack |
 | **ontology_population.py** | Le script de peuplement (zai-glm-5-3-flash, multimodal) : transforme les narrations en entités et relations |
 | **Ontologies CIDOC CRM** | Le formalisme : `narragora-ontologie.ttl`, le pont qui importe le CIDOC CRM, ses extensions, le module narratif, le module Git du protocole d'enquête, et garantit la cohérence du graphe |
@@ -65,7 +65,7 @@ Le flux se déroule en deux boucles.
 
 !!! note "Rôle de Zotero dans le flux"
 
-    Toute la vague se déroule dans la bibliothèque Zotero de l'enquête, étape par étape, avec l'humain dedans. Les étapes 1 à 3 y déposent leurs résultats dans le dossier de la vague (collections de phase « 1 - Strategie & Corpus initial », « 2 - Enquete & Corpus final », « 3 - Narration & Graphe »). Une distinction majeure, les dossiers racines « en cours » et « terminées », les vagues en construction et de négociation d'un côté, les vagues mergées de l'autre, qui ne peuvent plus être négociées. Seules les inscriptions intermédiaires portent de l'information sur le processus de traduction en cours, il n'est pas suivi dans l'ontologie pendant la vague. L'export des objets informationnels (E73) de `individus.ttl` depuis les dépôts Git alimente **Kumu** (entités et relations, justification des modifications), les collections « Corpus LightRAG » de la bibliothèque de groupe de l'enquête et l'actualisation du contexte de l'agent. Le merge de la branche ramène enfin la vague sur le dépôt.
+    Toute la vague se déroule dans la bibliothèque Zotero de l'enquête, étape par étape, avec l'humain dedans. Les étapes 1 à 3 y déposent leurs résultats dans le dossier de la vague (collections de phase « 1 - Strategie & Corpus initial », « 2 - Enquete & Corpus final », « 3 - Narration & Graphe »). Une distinction majeure, les dossiers racines « en cours » et « terminées », les vagues en construction et de négociation d'un côté, les vagues mergées de l'autre, qui ne peuvent plus être négociées. Seules les inscriptions intermédiaires portent de l'information sur le processus de traduction en cours, il n'est pas suivi dans l'ontologie pendant la vague. Le merge de la branche ramène enfin la vague sur le dépôt.
 
 ---
 

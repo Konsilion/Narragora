@@ -29,7 +29,7 @@ Le service en ligne qui sert le modèle principal de l'agent, l'extraction de Li
 
 ## Zotero
 
-La mémoire partagée de Narragora. La vague d'enquête s'y déroule de bout en bout (inscriptions remontées, fichiers de contexte des agents, narrations, corpus), avec l'humain dedans, jusqu'à ce que le merge de sa branche la ramène sur Git. Bien ranger une inscription dans Zotero, c'est la rendre exploitable par tous les autres outils (Hindsight, Kumu). La structure de la bibliothèque vit dans [la logique système](../dispositif/logique-systeme/logique-systeme.md).
+La mémoire partagée de Narragora. La vague d'enquête s'y déroule de bout en bout (inscriptions remontées, fichiers de contexte des agents, narrations, corpus), avec l'humain dedans, jusqu'à ce que le merge de sa branche la ramène sur Git. Bien ranger une inscription dans Zotero, c'est la rendre exploitable par la visualisation Kumu et par les étapes suivantes de la vague. La structure de la bibliothèque vit dans [la logique système](../dispositif/logique-systeme/logique-systeme.md).
 
 ## Brave Search
 
