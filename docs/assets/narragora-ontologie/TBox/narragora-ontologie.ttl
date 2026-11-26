@@ -40,17 +40,17 @@
     # les fichiers officiels s'importent entre eux). Les URLs non versionnees
     # servent "la derniere version officielle" : ne pas les utiliser, sinon
     # l'import changerait silencieusement a la prochaine publication (ex. 7.4).
-    # Git (module maison, "1 - Imports locaux/git-crm.ttl", resolu par le catalog) :
+    # Git (module maison, "Imports_Locaux/git-crm.ttl", resolu par le catalog) :
     # vocabulaire du protocole d'enquete Git (Commit, Branch, Merge, Fork), aligne sur
     # le CRM base 7.1.3 dans son propre fichier ; le pont n'asserte rien de Git.
     # NOnt (module narratif local, dossier "Narrative ontology", charge en reference
     # via le catalog) : son import CRM 7.1.1 du gitlab FORTH est resolu par le catalog
     # sur la copie locale CRM 7.1.3, pour qu'une seule copie physique du CRM se charge.
     # OWL-Time (http://www.w3.org/2006/time) : recommandation W3C "Time Ontology in OWL",
-    # copie locale Imports locaux/OWL-Time_v2026.ttl resolue via le catalog ; elle donne
+    # copie locale Imports/OWL-Time_v2026.ttl resolue via le catalog ; elle donne
     # un referent aux equivalences nar:after/time:after et nar:before/time:before du module.
     # CRMgeo 2.0.1 importe lui-meme GeoSPARQL 1.1 (<http://www.opengis.net/ont/geosparql#1.1>) et
-    # WGS84 1.22 (<http://www.w3.org/2003/01/geo/wgs84_pos#>) ; copies locales dans "Imports locaux"
+    # WGS84 1.22 (<http://www.w3.org/2003/01/geo/wgs84_pos#>) ; copies locales dans "Imports"
     # (GeoSPARQL_v1.1.ttl, WGS84_pos_v1.22.rdf) resolvees via catalog-v001.xml.
     # CRMdig 5.0 importe lui-meme CRM 7.1.3 et CRMsci 3.2 (deja locaux, aucun vocabulaire imbrique nouveau).
 
