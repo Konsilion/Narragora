@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (48), synchronisés depuis git log
+# Commits (49), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -571,4 +571,15 @@ nar:commitfc1cdfed4334 a git:Commit ;
 nar:ts-commitfc1cdfed4334 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-26T11:23:34+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-26T11:23:34+01:00"^^xsd:dateTime .
+
+nar:commitf1b373beb1da a git:Commit ;
+    rdfs:label "Recâblage prose et code après restructuration : git2commits.py pointe le dépôt r"@fr ;
+    git:hash "f1b373beb1da87d4c5be15edd3899ce18b87398e"^^xsd:string ;
+    crm:P3_has_note "Recâblage prose et code après restructuration : git2commits.py pointe le dépôt racine et ABox/commits.ttl (48 commits resynchronisés), README racine aligné sur la nouvelle structure, maintenance alignée (chemin du script, dépôt officiel), noms de fichiers périmés corrigés (ontologie.ttl et cidoc_crmgit.ttl remplacés par la TBox narragora-ontologie.ttl et le module git-crm.ttl), drawio (listes docs/ devenant Documentation/), module Git et individus.ttl reformulés sur la TBox, graphe.html régénéré."@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitf1b373beb1da ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitf1b373beb1da a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T11:48:13+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T11:48:13+01:00"^^xsd:dateTime .
 
