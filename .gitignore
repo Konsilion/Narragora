@@ -4,3 +4,4 @@ site/
 # Bytecode Python (regénéré à l'exécution)
 __pycache__/
 
+*.dtmp
