@@ -4,11 +4,11 @@ Crawl4AI est le serveur de **crawling et de scraping du web** de Narragora. Il r
 
 ## Présentation
 
-Le crawling et le scraping du web ramènent les inscriptions depuis les URLs identifiées à l'étape de stratégie. Crawl4AI est un serveur **auto-hébergé dans un conteneur Docker**, installé **à la demande** par l'agent, à la première vague d'enquête. C'est le seul service de la stack qui n'existe pas sur le poste après l'installation. Le conteneur est déclaré sous un profil Docker Compose, activé seulement quand le service est demandé. Son usage à l'étape de collecte est détaillé dans la skill [Enquêter](../hermes-agent/profils-enquete/skills/enqueter.md).
+Le crawling et le scraping du web ramènent les inscriptions depuis les URLs identifiées à l'étape de stratégie. Crawl4AI est un serveur **auto-hébergé dans un conteneur Docker**, déployé **avec le reste de la stack à l'installation du poste**. La première vague d'enquête le mobilise tel quel, sans déploiement supplémentaire. Son usage à l'étape de collecte est détaillé dans la skill [Enquêter](../hermes-agent/profils-enquete/skills/enqueter.md).
 
 ## Installation & vérification
 
-Crawl4AI n'est pas déployé à l'installation du poste. Le service est **installé à la demande à la première vague d'enquête**, quand l'agent le propose. Validez le lancement du conteneur à ce moment-là. C'est le comportement attendu. Rien d'autre à faire, l'agent fait le reste. Le gestuel complet de vérification vit sur [Docker compose](docker-compose.md#4-verifier-les-services), la probe propre au service :
+Rien à installer à la main. Crawl4AI est déployé **avec le reste de la stack** à l'installation du poste, service après service. Une fois la stack démarrée, le service est prêt, aucune validation n'est attendue de votre part. Le gestuel complet de vérification vit sur [Docker compose](docker-compose.md#4-verifier-les-services), la probe propre au service :
 
 ```bash
 curl -s http://localhost:11235/health

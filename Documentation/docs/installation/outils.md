@@ -31,7 +31,7 @@ Le moteur de recherche web de l'agent alimente les stratégies d'enquête en ide
 
 ## Crawl4ai
 
-Le crawling et le scraping du web ramènent les inscriptions depuis les URLs identifiées. Service auto-hébergé installé à la demande par l'agent à la première vague (le détail sur [Crawl4ai](../ressources/services-locaux/crawl4ai.md), et son usage à l'étape de collecte dans la skill [Enquêter](../ressources/hermes-agent/profils-enquete/skills/enqueter.md)).
+Le crawling et le scraping du web ramènent les inscriptions depuis les URLs identifiées. Service auto-hébergé déployé avec le reste de la stack à l'installation, mobilisé à l'étape de collecte (le détail sur [Crawl4ai](../ressources/services-locaux/crawl4ai.md), et son usage à l'étape de collecte dans la skill [Enquêter](../ressources/hermes-agent/profils-enquete/skills/enqueter.md)).
 
 ## MinerU
 

@@ -26,9 +26,9 @@ Le `docker-compose.yml` est rédigé par l'agent à partir des modèles officiel
 | `hindsight-app` | `ghcr.io/vectorize-io/hindsight` | Le serveur mémoire, API locale sur `127.0.0.1:8888` |
 | `lightrag` | `ghcr.io/hkuds/lightrag` | Le serveur LightRAG, API locale sur `127.0.0.1:9621`, corpus monté depuis le dépôt |
 | `qdrant` | `qdrant/qdrant` (version épinglée `v1.20.2`) | L'index vectoriel de production du poste, API locale sur `127.0.0.1:6333` |
-| `crawl4ai` | `unclecode/crawl4ai` | Le serveur de crawling, port `11235`, démarré à la demande |
+| `crawl4ai` | `unclecode/crawl4ai` | Le serveur de crawling, port `11235`, démarré avec la stack |
 
-Deux doctrines de Narragora s'y reflètent. Crawl4ai est déclaré sous un **profil Docker Compose** (`crawl4ai`). Le conteneur n'existe pas tant que le profil n'est pas invoqué, ce qui tient la doctrine de l'installation à la demande (première vague d'enquête). LightRAG compte **une instance par corpus** (voir [LightRAG](lightrag.md)). Seul le bloc de l'instance Documentation est présent dans le compose initial, chaque enquête ouverte ajoute son bloc service (même image, même mécanique de montage du dossier `LightRAG/` de son dépôt, port distinct).
+Une doctrine de Narragora s'y reflète. LightRAG compte **une instance par corpus** (voir [LightRAG](lightrag.md)). Seul le bloc de l'instance Documentation est présent dans le compose initial, chaque enquête ouverte ajoute son bloc service (même image, même mécanique de montage du dossier `LightRAG/` de son dépôt, port distinct).
 
 Chaque bloc service LightRAG monte le dossier `LightRAG/` du dépôt correspondant :
 
@@ -69,7 +69,7 @@ C'est le profil Enquête qui gère l'installation des services locaux, service a
 
 1. Il déploie **la stack Docker unique** de Narragora, avec Hindsight, la mémoire long terme (voir [Hindsight](hindsight.md)).
 2. Il y déploie **LightRAG**, la gestion de la connaissance (voir [LightRAG](lightrag.md)).
-3. Il installe **Crawl4ai** à la demande, à la première vague d'enquête (voir [Crawl4ai](crawl4ai.md)).
+3. Il déploie **Crawl4ai** avec le reste de la stack, le crawling du web (voir [Crawl4ai](crawl4ai.md)).
 4. Il branche les **services en ligne**, les clés API prenant place dans le `.env` de Hermes (voir [Brave Search](../services-en-ligne/brave-search.md), première page du branchement des services).
 
 ??? note "Alternatives possibles"
@@ -97,5 +97,4 @@ Pour l'état de la stack elle-même :
 docker compose -f ~/narragora/docker-compose.yml ps        # état des conteneurs
 docker compose -f ~/narragora/docker-compose.yml up -d     # démarrer les services
 docker compose -f ~/narragora/docker-compose.yml logs -f   # suivre les journaux
-docker compose --profile crawl4ai up -d                    # démarrer Crawl4ai à la demande
 ```

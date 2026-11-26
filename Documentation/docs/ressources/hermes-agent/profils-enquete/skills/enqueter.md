@@ -24,6 +24,6 @@ Deuxième skill du profil, elle couvre l'[étape 1 du cas pratique](../../../../
 
 ## Le rôle de l'enquêteur
 
-Pour cette étape, l'humain valide le lancement du conteneur Crawl4ai quand l'agent le propose à la première vague (comportement attendu). La collecte elle-même est entièrement portée par l'agent.
+Pour cette étape, aucune validation technique n'est attendue de votre part, Crawl4ai étant déjà déployé sur le poste à l'installation. La collecte elle-même est entièrement portée par l'agent.
 
 Une **inscription** est une trace écrite ou matérielle par laquelle une position, un cadrage ou un compromis est fixé et circule. Les inscriptions remontées alimentent la skill [Mettre en récit](mettre-en-recit.md).
