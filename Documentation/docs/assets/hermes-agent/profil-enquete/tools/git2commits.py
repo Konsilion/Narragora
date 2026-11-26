@@ -17,8 +17,8 @@ Sans argument : dépôt officiel de Narragora par défaut, sortie dans `ABox/com
 """
 import subprocess, sys, datetime
 
-DEPOT_DEFAUT = "/home/bremonni/Bureau/Ontologie SNA"
-SORTIE_DEFAUT = "/home/bremonni/Bureau/Ontologie SNA/ABox/commits.ttl"
+DEPOT_DEFAUT = "/home/bremonni/Bureau/Narragora"
+SORTIE_DEFAUT = "/home/bremonni/Bureau/Narragora/ABox/commits.ttl"
 
 PREFIXES = """@prefix git:  <https://konsilion.github.io/narragora-ontology/git#> .
 @prefix nar:  <https://konsilion.github.io/narragora-ontologie/abox#> .

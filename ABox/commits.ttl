@@ -33,7 +33,7 @@ git:hash a owl:DatatypeProperty ;
 # ---------------------------------------------------------------------------
 nar:depotNarragora a crmdig:D1_Digital_Object ;
     rdfs:label "Depot Git de la documentation Narragora"@fr ;
-    rdfs:comment "Le depot Git /home/bremonni/Bureau/Ontologie SNA, generé par git2commits.py le 2026-11-26."@fr .
+    rdfs:comment "Le depot Git /home/bremonni/Bureau/Narragora, generé par git2commits.py le 2026-11-26."@fr .
 
 # ---------------------------------------------------------------------------
 # Acteurs (E39)
@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (49), synchronisés depuis git log
+# Commits (50), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -582,4 +582,15 @@ nar:commitf1b373beb1da a git:Commit ;
 nar:ts-commitf1b373beb1da a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-26T11:48:13+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-26T11:48:13+01:00"^^xsd:dateTime .
+
+nar:commit3064ab4df296 a git:Commit ;
+    rdfs:label "ABox resynchronisée après le recâblage (git2commits.py, racine du dépôt)."@fr ;
+    git:hash "3064ab4df2969963da3a0fcbaebb90754e8bf6e6"^^xsd:string ;
+    crm:P3_has_note "ABox resynchronisée après le recâblage (git2commits.py, racine du dépôt)."@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit3064ab4df296 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit3064ab4df296 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T11:48:35+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T11:48:35+01:00"^^xsd:dateTime .
 
