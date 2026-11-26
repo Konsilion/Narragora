@@ -1,0 +1,90 @@
+---
+title: Vue d'ensemble
+---
+
+# Conduire une vague d'enquête avec Narragora
+
+Cette page ouvre la section Tutoriel. Elle présente la grammaire d'une vague d'enquête avec Narragora, la répartition des rôles entre l'agent et l'humain, puis le parcours en sept étapes. La doctrine complète vit dans [la logique système](../dispositif/logique-systeme/logique-systeme.md). Cette page n'en porte que les échos utiles au parcours.
+
+La section compte trois pages.
+
+- **Cette vue d'ensemble**, la grammaire de la vague et le plan du parcours.
+- **[Le cas pratique](cas-pratique.md)**, une vague d'enquête complète, du cadrage initial à la clôture de la vague, étape par étape avec les outils.
+- **[Peupler l'ontologie](peupler-ontologie.md)**, la grille de lecture (dépouiller, ancrer, proposer, situer) appliquée à chaque énoncé.
+
+Lisez d'abord cette page, qui sert de plan. Déroulez ensuite le cas pratique de haut en bas. Gardez la grille de peuplement à portée de main pendant l'étape 3.
+
+Le fil du cas pratique mobilise un cas d'illustration, à savoir la gestion de l'eau sur le territoire du SCoT grenoblois.
+
+Narragora vaut pour tout couple territoire/thématique confié à une vague d'enquête. Le cas grenoblois n'en est qu'un exemple parmi d'autres.
+
+## La grammaire d'une vague
+
+Une vague d'enquête est l'unité de travail de Narragora. Elle part d'une question posée sur un territoire et aboutit à un graphe peuplé, vérifié et visualisé.
+
+La grammaire tient en six mécanismes, chacun renvoyant à sa section de la logique système.
+
+- **Une branche par vague.** Chaque vague d'enquête est une nouvelle branche Git de l'enquête ([la grammaire Git du protocole](../dispositif/logique-systeme/logique-systeme.md#4-la-base-de-connaissance)).
+- **Tout se déroule dans Zotero.** La vague vit de bout en bout dans la bibliothèque Zotero de groupe de l'enquête, avec l'humain dedans ([le flux d'une vague d'enquête](../dispositif/logique-systeme/logique-systeme.md#le-flux-dune-vague-denquete)).
+- **Deux racines.** La bibliothèque sépare les dossiers racines « en cours » et « terminées », les vagues en construction et de négociation d'un côté, les vagues mergées de l'autre ([le rôle de Zotero dans le flux](../dispositif/logique-systeme/logique-systeme.md#le-flux-dune-vague-denquete)).
+- **Des collections de phase.** Le dossier de la vague en cours porte les collections « 1 - Strategie & Corpus initial », « 2 - Enquete & Corpus final » et « 3 - Narration & Graphe », où les étapes déposent leurs résultats ([le flux d'une vague d'enquête](../dispositif/logique-systeme/logique-systeme.md#le-flux-dune-vague-denquete)).
+- **La clôture par merge.** Le merge de la branche ramène la vague sur le dépôt Git de l'enquête, créé depuis le template du dépôt officiel ([la boucle pilotée par l'humain](../dispositif/logique-systeme/logique-systeme.md#boucle-pilotee-par-lhumain)).
+- **Non négociable après le merge.** La vague mergée ne se renégocie plus, discutable uniquement par les vagues suivantes ([le rôle de Zotero dans le flux](../dispositif/logique-systeme/logique-systeme.md#le-flux-dune-vague-denquete)).
+
+Les termes du parcours (vague, inscription, narration, récit) sont définis dans le [glossaire](../ressources/glossaire.md).
+
+## Qui fait quoi
+
+Les étapes 0 à 3 existent en deux voies, **Avec IA** et **Sans IA**, présentées en onglets dans le cas pratique. Les étapes 4 à 6 suivent le même déroulé dans les deux voies.
+
+| Voie | Déroulé des étapes 0 à 3 |
+|---|---|
+| **Avec IA** | L'agent propose la stratégie d'enquête, collecte les inscriptions sur le web, rédige la narration et peuple l'ontologie. L'humain corrige et valide à chaque étape. |
+| **Sans IA** | L'enquêteur établit la stratégie, collecte à la main, rédige au carnet et saisit les entités et relations dans Kumu. L'agent vérifie ensuite l'export. |
+
+L'humain reste dans la boucle dans les deux voies (human in the loop). Il intervient à quatre moments clés.
+
+1. **Corriger la stratégie** d'enquête, à l'étape 0.
+2. **Relire la narration**, à l'étape 2.
+3. **Valider les entités et relations** du peuplement, à l'étape 3.
+4. **Corriger dans Kumu** les incohérences signalées par l'agent, à l'étape 4.
+
+??? note "Ce que l'agent porte seul"
+
+    La vérification de cohérence de l'ontologie est portée par l'agent, et par lui seul. En cas d'incohérence, il signale les triplets fautifs, sans modifier lui-même le fichier des individus. La correction se fait dans Kumu, puis l'agent revalide l'export.
+
+    La mémoire entre les sessions reste du côté de l'agent, qui écrit seul dans Hindsight ce qui doit être retenu de la vague.
+
+Le tableau complet des rôles, étape par étape, vit dans la [logique système](../dispositif/logique-systeme/logique-systeme.md#roles-qui-fait-quoi).
+
+## Les étapes du parcours
+
+Le parcours compte sept étapes, numérotées de 0 à 6. Chaque ligne du tableau mène à l'étape correspondante du cas pratique, avec l'outil principal.
+
+| Étape | Outil principal |
+|---|---|
+| **0.** [Établir la stratégie d'enquête](cas-pratique.md#etape-0-etablir-la-strategie-denquete) | Hermes Agent, ou moteur de recherche |
+| **1.** [Enquêter sur le web](cas-pratique.md#etape-1-enqueter-sur-le-web) | Brave Search, Crawl4ai et MinerU, ou collecte manuelle |
+| **2.** [Mettre en récit](cas-pratique.md#etape-2-mettre-en-recit) | Hermes Agent, ou carnet de l'enquêteur |
+| **3.** [Peupler l'ontologie](cas-pratique.md#etape-3-peupler-lontologie) | `individus_population.py`, ou saisie dans Kumu |
+| **4.** [Surveiller l'ontologie](cas-pratique.md#etape-4-surveiller-lontologie) | `verif_individus.py`, l'agent vérifie seul |
+| **5.** [Visualiser le graphe](cas-pratique.md#etape-5-visualiser-le-graphe) | Kumu |
+| **6.** [Clôturer la vague](cas-pratique.md#etape-6-cloturer-la-vague) | Merge de la branche, consigné par `commits_population.py` |
+
+Les étapes 0 à 3 se lisent dans la voie choisie, via les onglets du cas pratique.
+
+Les étapes 4 à 6 sont communes aux deux voies (voir [Qui fait quoi](#qui-fait-quoi)).
+
+## Avant de commencer
+
+Avant une première vague, deux pages préparent le terrain.
+
+- **Le poste à installer.** Docker, git et Hermes Desktop, puis les comptes et clés des services en ligne. Le gestuel complet vit dans [Prérequis](../installation/prerequis.md).
+- **L'enquête à ouvrir.** Le profil Enquête au nom de l'enquête, le dépôt Git créé depuis le template du dépôt officiel, la bibliothèque Zotero de groupe et l'instance LightRAG. Le gestuel complet vit dans [Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md).
+- **Une enquête existante à rejoindre.** L'accès à la bibliothèque Zotero de groupe et au dépôt Git de l'enquête se demande à l'équipe. Le profil Enquête clone ensuite le dépôt ([Prérequis](../installation/prerequis.md), [Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md)).
+
+---
+
+!!! tip "Dérouler le parcours"
+
+    Ouvrez [le cas pratique](cas-pratique.md) et déroulez la première vague de bout en bout, du prompt initial au merge de la branche.

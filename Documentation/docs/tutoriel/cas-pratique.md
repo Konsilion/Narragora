@@ -8,6 +8,8 @@ Le cas d'illustration, Narragora valant pour tout couple territoire/thématique 
 
 Les étapes 0 à 3 existent en deux versions, **pilotée par l'agent** ou **pilotée par l'humain**. Choisissez la version avec les onglets de chaque étape.
 
+Les étapes 4 à 6 sont communes aux deux voies. L'agent y vérifie et clôture, l'humain y interprète le graphe et valide le merge.
+
 ## Le principe de travail
 
 On travaille toujours **à partir d'énoncés** (textes libres, comptes rendus, articles, notes de terrain), jamais à partir des classes de l'ontologie. L'ontologie est une grille de lecture. L'énoncé est le matériau.
@@ -42,6 +44,8 @@ Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, 
 
     **Rôle humain : formuler et arbitrer.** C'est la même intervention que dans la version IA, mais ici sans proposition de l'agent à corriger, l'enquêteur écrivant le cadrage de bout en bout.
 
+La vague ne démarre qu'une fois le cadrage validé par l'enquêteur.
+
 ## Étape 1 : Enquêter sur le web
 
 === "Avec IA"
@@ -54,11 +58,12 @@ Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, 
     <span class="tool-tag">MinerU</span>
     </div>
 
-    1. L'agent exécute les requêtes web corrigées (Brave Search) et collecte les URLs.
+    1. L'agent exécute les requêtes web du fichier de cadrage (Brave Search) et collecte les URLs.
     2. Il crawl et scrape le web (Crawl4ai), en collectant des pages, PDF, comptes rendus, articles, rapports, contenus média.
-    3. Les PDF sont convertis en Markdown (MinerU), qu'ils viennent du crawl ou du corpus initial déposé dans Zotero.
+    3. Les PDF sont convertis en Markdown (MinerU), qu'ils viennent du crawl ou du corpus initial.
+    4. Il dépose les inscriptions dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, et y déplace le corpus initial depuis la collection « 1 - Strategie & Corpus initial ».
 
-    **Résultat : un ensemble d'inscriptions** déposées dans le dossier de la vague, dans Zotero.
+    **Résultat : le corpus final de la vague**, inscriptions collectées et corpus initial réunis dans la collection « 2 - Enquete & Corpus final », dans Zotero. La collecte est entièrement portée par l'agent, le gestuel complet vit dans la skill [Conduire la vague d'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-vague.md).
 
 === "Sans IA"
 
@@ -69,12 +74,13 @@ Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, 
     </div>
 
     1. L'enquêteur exécute lui-même les requêtes web et dépouille les résultats, source par source.
-    2. Il collecte à la main les pages, PDF, comptes rendus, articles, rapports, contenus média, et les range dans le dossier de la vague, dans Zotero.
+    2. Il collecte à la main les pages, PDF, comptes rendus, articles, rapports, contenus média.
     3. Les PDF utiles sont convertis en Markdown au cas par cas, au fil du dépouillement.
+    4. Il réunit le tout dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, et y déplace le corpus initial depuis la collection « 1 - Strategie & Corpus initial ».
 
     **Rôle humain : dépouiller et classer.** La collecte est plus lente mais l'enquêteur lit en même temps qu'il collecte, et repère d'emblée ce qui compte dans chaque source.
 
-    **Résultat : un ensemble d'inscriptions** déposées dans le dossier de la vague, dans Zotero.
+    **Résultat : le corpus final de la vague**, inscriptions collectées et corpus initial réunis dans la collection « 2 - Enquete & Corpus final », dans Zotero.
 
 !!! tip "Qu'est-ce qu'une inscription ?"
 
@@ -88,7 +94,7 @@ Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, 
     <span class="tool-tag">Hermes Agent</span>
     </div>
 
-    À partir des inscriptions, l'agent rédige une **narration**, l'histoire de la mobilisation autour de l'eau sur le territoire (qui a fait quoi, quand, avec quels effets). Cette narration mobilise des entités qui ont des relations entre elles.
+    À partir des inscriptions, l'agent rédige une **narration**, l'histoire de la mobilisation autour de l'eau sur le territoire (qui a fait quoi, quand, avec quels effets). Cette narration mobilise des entités qui ont des relations entre elles. Elle rejoint la collection « 3 - Narration & Graphe » du dossier de la vague.
 
     **Rôle humain : relire la narration.** On ne cherche pas la perfection littéraire. On vérifie que l'histoire est fidèle aux inscriptions, qu'aucun événement majeur ne manque, qu'aucune affirmation ne sort des sources.
 
@@ -98,7 +104,7 @@ Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, 
     <span class="tool-tag">Carnet de l'enquêteur</span>
     </div>
 
-    À partir des inscriptions, l'enquêteur rédige lui-même la **narration**, l'histoire de la mobilisation autour de l'eau sur le territoire (qui a fait quoi, quand, avec quels effets). Même exigence que pour l'agent. La narration ne mobilise que des entités et des relations, et chaque affirmation renvoie à une inscription.
+    À partir des inscriptions, l'enquêteur rédige lui-même la **narration**, l'histoire de la mobilisation autour de l'eau sur le territoire (qui a fait quoi, quand, avec quels effets). Même exigence que pour l'agent. La narration ne mobilise que des entités et des relations, et chaque affirmation renvoie à une inscription. Elle rejoint la collection « 3 - Narration & Graphe » du dossier de la vague.
 
     **Rôle humain : écrire puis relire.** La plume est humaine du premier au dernier mot. La relecture devient une relecture d'auteur, en vérifiant la fidélité aux sources et la complétude des événements.
 
@@ -110,7 +116,7 @@ Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, 
     <span class="tool-tag tool-tag--code">individus_population.py</span>
     </div>
 
-    Sur la base de la narration, le script de peuplement (modèle zai-glm-5-3-Flash, multimodal) propose des **entités et relations** (acteurs, événements, participations, inscriptions, positions...) et les écrit dans le fichier `individus.ttl`, en équivalence avec la narration.
+    Sur la base de la narration, le script de peuplement (modèle zai-glm-5-3-Flash, multimodal) propose des **entités et relations** (acteurs, événements, participations, inscriptions, positions...) et les écrit dans le fichier `individus.ttl`, en équivalence avec la narration. Le mode d'écriture est **strictement additif**, aucune modification ni suppression de l'existant. Le script produit l'équivalence exacte au format d'import Kumu (xlsx, feuilles `Elements` et `Connections`), chaque nouvelle entrée portant l'ID de vague.
 
     **Rôle humain : valider les déclarations justificatives.** Chaque assertion doit renvoyer à un fragment d'inscription, c'est ici que s'applique la [grille de peuplement](peupler-ontologie.md).
 
@@ -137,13 +143,23 @@ La grille s'applique dans les deux voies.
 <span class="tool-tag">Hermes Agent</span>
 </div>
 
-La vérification de cohérence est **portée par l'agent, et par lui seul**. Narragora doit rester accessible, et cette étape repose sur une logique informatique, pas sur la manipulation manuelle d'un éditeur d'ontologie. L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérification, sans choix ni configuration de la part de l'utilisateur.
+La vérification de cohérence est **portée par l'agent, et par lui seul**. Narragora doit rester accessible, et cette étape repose sur une logique informatique, pas sur la manipulation manuelle d'un éditeur d'ontologie.
+
+L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérification par le script `verif_individus.py` (raisonneur HermiT sur le pont ontologique complet), sans choix ni configuration de la part de l'utilisateur. Trois contrôles doivent être au vert avant la clôture.
+
+1. La **compatibilité avec le pont**.
+2. Le **caractère strictement additif** du peuplement (aucun individu ni triplet existant modifié ou retiré).
+3. Les **informations minimales du [template d'import Kumu](../assets/hermes-agent/profil-enquete/kumu/import_kumu_template.xlsx)**, à savoir label, type, description, source, et l'ID de vague renseigné sur chaque nouvelle entrée.
 
 ??? note "Sous le capot"
 
     Les ontologies de Narragora (CIDOC CRM et ses extensions, module narratif, GeoSPARQL, OWL-Time) **embarquent les vocabulaires nécessaires**. L'agent mobilise le raisonneur adapté à ce que l'ontologie embarque.
 
-En cas d'incohérence détectée, l'agent **signale les triplets fautifs en précisant les informations incohérentes**. Il ne modifie pas lui-même le fichier des individus. L'humain corrige directement dans Kumu, l'agent vérifie ensuite le fichier exporté, jusqu'à ce que les modifications soient valides. Les déclarations (E13) ne sont enregistrées dans l'ontologie qu'une fois ces modifications validées.
+En cas d'incohérence détectée, l'agent **signale les triplets fautifs en précisant les informations incohérentes**. Il ne modifie jamais le fichier de sa propre main.
+
+L'humain corrige directement dans Kumu. L'agent reprend le fichier exporté et le vérifie, jusqu'à validation. Les déclarations (E13) ne sont enregistrées dans l'ontologie qu'une fois les modifications validées.
+
+Le détail des contrôles et du cycle de correction vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md).
 
 !!! warning "Incohérence post-Kumu"
 
@@ -155,7 +171,7 @@ En cas d'incohérence détectée, l'agent **signale les triplets fautifs en pré
 <span class="tool-tag">Kumu</span>
 </div>
 
-L'export vers Kumu produit la carte du réseau (les acteurs, leurs liens, les clusters). C'est le moment de l'analyse SNA proprement dite.
+L'export vers Kumu, alimenté depuis la collection « 3 - Narration & Graphe » du dossier de la vague, produit la carte du réseau (les acteurs, leurs liens, les clusters). C'est le moment de l'analyse SNA proprement dite.
 
 - **Diagnostiquer la structure** : le réseau est-il centralisé autour d'un acteur dominant ? Fragmenté en clusters ?
 - **Comprendre les dynamiques** : quels liens favorisent la collaboration ? Où sont les blocages ?
@@ -163,22 +179,44 @@ L'export vers Kumu produit la carte du réseau (les acteurs, leurs liens, les cl
 
 **Rôle humain : interpréter et agir.** Le diagnostic débouche sur le network weaving (quelles connexions créer, quels intermédiaires renforcer, quelles inscriptions faire circuler).
 
+## Étape 6 : Clôturer la vague
+
+<div class="step-tools" markdown>
+<span class="tool-tag">Git</span>
+<span class="tool-sep" aria-hidden="true">→</span>
+<span class="tool-tag tool-tag--code">commits_population.py</span>
+</div>
+
+Une fois les trois contrôles au vert et le graphe relu, la vague peut être clôturée.
+
+1. L'agent procède au **merge de la branche de la vague** vers la branche principale du dépôt Git de l'enquête (créé depuis le template du dépôt officiel).
+2. Le script `commits_population.py` consigne le regroupement vers la branche principale dans `commits.ttl`.
+3. Dans Zotero, le dossier de la vague quitte la racine « en cours » et rejoint la racine « terminées ».
+
+**Rôle humain : valider le merge.** Sans cette validation, la branche de la vague reste ouverte.
+
+!!! abstract "La vague clôturée"
+
+    Après le merge, la vague est **non négociable**. Elle reste discutable, mais uniquement par les vagues suivantes.
+
+La doctrine complète de la clôture vit dans [la logique système](../dispositif/logique-systeme/logique-systeme.md).
+
 ## Récapitulatif : quel outil, quand ?
 
 | Étape | Outil | Piloté par |
 |---|---|---|
-| Stratégie d'enquête | Hermes (IA) ou recherche manuelle | Agent, **corrigé par l'humain**, ou Humain |
+| Stratégie d'enquête (fichier de cadrage) | Hermes (IA) ou rédaction manuelle | Agent, **cadrage corrigé et validé par l'humain**, ou Humain |
 | Recherche web | Brave Search (IA) ou moteur de recherche | Agent ou Humain |
 | Crawl / scrape | Crawl4ai (IA) ou collecte manuelle | Agent ou Humain |
 | Conversion PDF | MinerU (IA) ou extraction manuelle | Agent ou Humain |
 | Narration | Hermes (IA) ou carnet de l'enquêteur | Agent, **relu par l'humain**, ou Humain |
-| Peuplement | individus_population.py (IA) ou Kumu (saisie manuelle) | Agent, **validé par l'humain**, ou Humain |
-| Surveillance de la cohérence | verif_individus.py (raisonneur HermiT, additivité, infos minimales) | L'agent **vérifie seul** et signale les triplets fautifs. L'**humain corrige dans Kumu**, puis l'agent revalide l'export |
-| Merge de la vague | Merge de la branche, consigné dans `commits.ttl` par commits_population.py | Agent, **après sa vérification**. Merge validé par l'humain |
+| Peuplement | individus_population.py (IA, mode strictement additif, équivalence Kumu, ID de vague sur chaque entrée) ou Kumu (saisie manuelle) | Agent, **validé par l'humain**, ou Humain |
+| Surveillance de la cohérence | verif_individus.py (raisonneur HermiT, compatibilité avec le pont, additivité, template Kumu et ID de vague) | L'agent **vérifie seul** et signale les triplets fautifs. L'**humain corrige dans Kumu**, puis l'agent revalide l'export |
+| Clôture de la vague | Merge de la branche vers la branche principale, consigné dans `commits.ttl` par commits_population.py, dossier Zotero passé en « terminées » | Agent, **après sa vérification**. Merge **validé par l'humain** |
 | Visualisation | Kumu | Humain |
 | Mémoire entre sessions | Hindsight | Agent |
 | Lieu de travail de la vague | Zotero | Les deux |
 
 ---
 
-Passer aux détails méthodologiques dans [Peupler l'ontologie](peupler-ontologie.md).
+Passer aux détails méthodologiques dans [Peupler l'ontologie](peupler-ontologie.md). La vue d'ensemble du parcours d'enquête se lit dans [la page d'entrée du tutoriel](index.md).
