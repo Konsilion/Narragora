@@ -36,7 +36,7 @@ L'architecture complète de la mutualisation (l'extraction LLM jamais repayée, 
 
 ## 4. Qui déploie
 
-C'est le profil Enquête qui déploie sa stack à l'ouverture de l'enquête, juste après avoir forké ou rejoint le dépôt (voir [Ouvrir une enquête](../../hermes-agent/profils-enquete/ouvrir-enquete.md)). La stack du profil Copilot est alors déjà en place, le Qdrant mutualisé et le réseau `narragora_commun` existent. La stack d'enquête n'installe rien d'autre que son instance LightRAG.
+C'est le profil Enquête qui déploie sa stack à l'ouverture de l'enquête, juste après avoir créé ou rejoint le dépôt (voir [Ouvrir une enquête](../../hermes-agent/profils-enquete/ouvrir-enquete.md)). La stack du profil Copilot est alors déjà en place, le Qdrant mutualisé et le réseau `narragora_commun` existent. La stack d'enquête n'installe rien d'autre que son instance LightRAG.
 
 ## 5. Vérifier la stack
 

@@ -2,7 +2,7 @@
 
 Narragora est un dispositif d'enquête semi-automatique. Il conduit des enquêtes par vagues, met en graphe les récits de l'enquête sur le socle du CIDOC CRM, et rend le social lisible par l'analyse de réseaux (Social Network Analysis, SNA).
 
-Ce dépôt est le **dépôt officiel** de Narragora, son point de convergence. Chaque enquête vit dans un fork de ce dépôt, selon la grammaire Git du protocole d'enquête (voir la [logique système](Documentation/docs/dispositif/logique-systeme/logique-systeme.md)).
+Ce dépôt est le **dépôt officiel** de Narragora, son point de convergence. Chaque enquête vit dans un dépôt créé depuis le template de ce dépôt, selon la grammaire Git du protocole d'enquête (voir la [logique système](Documentation/docs/dispositif/logique-systeme/logique-systeme.md)).
 
 ## Contenu du dépôt
 
@@ -12,7 +12,7 @@ Ce dépôt est le **dépôt officiel** de Narragora, son point de convergence. C
 | `Documentation/` | La documentation complète de Narragora (site Zensical) |
 | `Documentation/docs/assets/hermes-agent/` | Les scripts des profils Hermes (outils du profil Enquête et du profil Copilot) |
 | `Documentation/mkdocs.yml`, `Documentation/includes/` | La configuration du site de documentation |
-| `LightRAG/` | L'instance LightRAG du dépôt, corpus de la Documentation (les forks y logent le corpus de leur enquête), mutualisée entre les membres (voir son [README](LightRAG/README.md)) |
+| `LightRAG/` | L'instance LightRAG du dépôt, corpus de la Documentation (les dépôts d'enquête y logent leur corpus), mutualisée entre les membres (voir son [README](LightRAG/README.md)) |
 
 ## Le paquet ontologique
 

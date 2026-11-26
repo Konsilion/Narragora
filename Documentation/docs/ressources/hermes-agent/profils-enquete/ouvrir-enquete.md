@@ -10,12 +10,12 @@ Dans Narragora, une enquête s'ouvre en créant le profil Enquête qui la condui
 
 Le nom du profil est choisi par l'utilisateur. C'est un mot unique, le nom de l'enquête. Le profil Copilot comme le profil Enquête se créent au nom voulu.
 
-## Demander le fork ou le rejoindre
+## Créer le dépôt ou le rejoindre
 
-L'enquête vit dans un dépôt Git, un fork du dépôt officiel de Narragora.
+L'enquête vit dans un dépôt Git, créé depuis le template du dépôt officiel de Narragora.
 
-- **L'enquête existe déjà.** Son fork existe en ligne. Le profil clone le dépôt, puis vérifie ses droits d'écriture par un test de push réel, avant toute autre action. Si les droits manquent, il s'arrête et le dit.
-- **L'enquête est nouvelle.** Aucun fork n'existe. Le profil crée le dépôt en ligne, à l'hébergeur indiqué par l'utilisateur, puis le clone sur le poste.
+- **L'enquête existe déjà.** Son dépôt existe en ligne. Le profil clone le dépôt, puis vérifie ses droits d'écriture par un test de push réel, avant toute autre action. Si les droits manquent, il s'arrête et le dit.
+- **L'enquête est nouvelle.** Aucun dépôt n'existe. Le profil crée le dépôt en ligne, depuis le template du dépôt officiel, à l'hébergeur indiqué par l'utilisateur, puis le clone sur le poste.
 
 La localisation du clone est libre, chaque membre clone où il veut. Le dossier choisi est le dossier de travail du profil Enquête. L'agent y vit, les fichiers de l'enquête y vivent. Les narrations vivent dans la bibliothèque Zotero de l'enquête, le merge de la branche ramène le résultat de la vague sur le dépôt.
 

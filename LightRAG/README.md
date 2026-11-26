@@ -1,6 +1,6 @@
 # Le corpus LightRAG du dépôt
 
-Ce dossier contient l'instance LightRAG du dépôt (celle de la Documentation dans le dépôt officiel, celle de l'enquête dans chaque fork). Le corpus mutualisé voyage avec le dépôt. Le KV, le graphe d'entités et le statut des documents vivent dans `data/`, en fichiers JSON versionnés. Les vecteurs ne voyagent pas, ils vivent dans le Qdrant du poste, un conteneur de la stack Docker. C'est la **mutualisation**. Un document importé par un membre, une fois committé et poussé, arrive chez tous avec son graphe et ses chunks, sans que personne repaye l'extraction LLM. Chaque membre reconstruit ses vecteurs localement, un acte quasi gratuit avec `mistral-embed`.
+Ce dossier contient l'instance LightRAG du dépôt (celle de la Documentation dans le dépôt officiel, celle de l'enquête dans chaque dépôt d'enquête). Le corpus mutualisé voyage avec le dépôt. Le KV, le graphe d'entités et le statut des documents vivent dans `data/`, en fichiers JSON versionnés. Les vecteurs ne voyagent pas, ils vivent dans le Qdrant du poste, un conteneur de la stack Docker. C'est la **mutualisation**. Un document importé par un membre, une fois committé et poussé, arrive chez tous avec son graphe et ses chunks, sans que personne repaye l'extraction LLM. Chaque membre reconstruit ses vecteurs localement, un acte quasi gratuit avec `mistral-embed`.
 
 ## Contenu
 
@@ -17,7 +17,7 @@ Ce dossier contient l'instance LightRAG du dépôt (celle de la Documentation da
 
 **Les variables privées** (le `.env` local, copié depuis `.env.example`, droits restrictifs) restent sur le poste de chaque membre, clés API LLM et embedding, clé `LIGHTRAG_API_KEY` de l'instance, comptes de la webui, secret de jeton, et la variable `WORKSPACE`. Rien de sensible ne quitte le poste. La clé API `LIGHTRAG_API_KEY` est propre à chaque poste, elle n'authentifie que la requête locale. Le Qdrant local n'exige pas de clé, une éventuelle `QDRANT_API_KEY` vivrait dans cette couche, elle aussi.
 
-La variable `WORKSPACE` isole cette instance dans le Qdrant du poste. Le conteneur de la stack héberge les vecteurs de toutes les instances du poste, il n'écrit rien dans `data/`, chaque instance y occupe son propre espace de travail. La valeur est propre au dépôt, une par instance, `documentation` pour celui-ci, `enquête-<nom>` dans un fork. La variable vit dans le `.env` privé et jamais dans `env/.env.lightrag`, parce qu'elle ne régit que les vecteurs, locaux et jamais mutualisés. La régler sur le poste ne touche pas au corpus partagé.
+La variable `WORKSPACE` isole cette instance dans le Qdrant du poste. Le conteneur de la stack héberge les vecteurs de toutes les instances du poste, il n'écrit rien dans `data/`, chaque instance y occupe son propre espace de travail. La valeur est propre au dépôt, une par instance, `documentation` pour celui-ci, `enquête-<nom>` dans un dépôt d'enquête. La variable vit dans le `.env` privé et jamais dans `env/.env.lightrag`, parce qu'elle ne régit que les vecteurs, locaux et jamais mutualisés. La régler sur le poste ne touche pas au corpus partagé.
 
 ## Gestuel de mutualisation
 
@@ -55,4 +55,4 @@ En cas de conflit d'ingestion (deux membres ont importé en parallèle), le merg
 curl -s http://127.0.0.1:9621/health
 ```
 
-Le port de l'instance de ce dépôt est `9621`. Dans un fork d'enquête, le bloc service ajouté au compose porte son port propre (voir la documentation du dépôt officiel sur la [page Docker compose](https://narragora.local/ressources/services-locaux/docker-compose/)).
+Le port de l'instance de ce dépôt est `9621`. Dans un dépôt d'enquête, le bloc service ajouté au compose porte son port propre (voir la documentation du dépôt officiel sur la [page Docker compose](https://narragora.local/ressources/services-locaux/docker-compose/)).
