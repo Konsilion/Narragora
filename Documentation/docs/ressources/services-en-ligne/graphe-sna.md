@@ -14,5 +14,3 @@ title: Graphe SNA
 ??? note "Alternatives potentielles"
 
     D'autres outils de visualisation de réseaux (ex. Gephi, Cytoscape, Linkurious) pourraient remplacer cette brique. Ils ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur Kumu, seul service testé et intégré.
-
-Le compte créé, la visualisation vous attend sur [le résultat](../../resultat/) de Narragora.
