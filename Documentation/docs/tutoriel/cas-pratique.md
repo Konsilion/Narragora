@@ -101,7 +101,7 @@ La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée 
 === "Avec IA"
 
     <div class="step-tools" markdown>
-    <span class="tool-tag tool-tag--code">ontology_population.py</span>
+    <span class="tool-tag tool-tag--code">individus_population.py</span>
     </div>
 
     Sur la base de la narration, le script de peuplement (modèle zai-glm-5-3-Flash, multimodal) propose des **entités et relations** (acteurs, événements, participations, inscriptions, positions...) et les écrit dans le fichier `individus.ttl`, en équivalence avec la narration.
@@ -166,7 +166,7 @@ L'export vers Kumu produit la carte du réseau (les acteurs, leurs liens, les cl
 | Crawl / scrape | Crawl4ai (IA) ou collecte manuelle | Agent ou Humain |
 | Conversion PDF | MinerU (IA) ou extraction manuelle | Agent ou Humain |
 | Narration | Hermes (IA) ou carnet de l'enquêteur | Agent, **relu par l'humain**, ou Humain |
-| Peuplement | ontology_population.py (IA) ou Kumu (saisie manuelle) | Agent, **validé par l'humain**, ou Humain |
+| Peuplement | individus_population.py (IA) ou Kumu (saisie manuelle) | Agent, **validé par l'humain**, ou Humain |
 | Surveillance de la cohérence | Vérification ontologique, pilotée par l'agent | L'agent **vérifie seul** et signale les triplets fautifs. L'**humain corrige dans Kumu**, puis l'agent revalide l'export |
 | Merge de la vague | L'agent ramène le tout sur Git par le merge de la branche | Agent, **après sa vérification**. Merge validé par l'humain |
 | Visualisation | Kumu | Humain |

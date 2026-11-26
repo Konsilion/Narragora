@@ -7,7 +7,7 @@ title: Piloter Kumu
 Skill du domaine graphe du profil Enquête. Elle porte le cycle complet du graphe, le peuplement par le script, le passage dans Kumu, le contrôle du travail manuel, et la surveillance de la cohérence.
 
 <div class="step-tools" markdown>
-<span class="tool-tag">ontology_population.py</span>
+<span class="tool-tag">individus_population.py</span>
 <span class="tool-sep" aria-hidden="true">→</span>
 <span class="tool-tag">Kumu</span>
 </div>

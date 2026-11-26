@@ -12,7 +12,7 @@ Aide-mémoire du poste installé, indiquant pour chaque outil de Narragora à qu
 | [MinerU](#mineru) | PDF → Markdown | Étape collecte | Agent |
 | [Hindsight](#hindsight) | Mémoire long terme | Entre sessions | Agent |
 | [LightRAG](#lightrag) | Gestion de la connaissance | Requêtes corpus, synchronisation sur demande | Agent, déclenché par l'humain |
-| [ontology_population.py](#ontology_populationpy) | Peuplement | Étape peuplement | Agent, validé par l'humain |
+| [individus_population.py](#individus_populationpy) | Peuplement | Étape peuplement | Agent, validé par l'humain |
 | [Vérification ontologique](#verification-ontologique) | Cohérence | Étape vérification (+ continu) | Agent seul (signalement), humain corrige dans Kumu |
 | [Kumu](#kumu) | Visualisation et manipulation du graphe (saisie et correction manuelles) | Étapes peuplement (alternative humaine) et analyse | Humain |
 | [Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md) | Câbler le périmètre d'une enquête | Ouverture d'une enquête | Agent (profil Enquête), arbitré par l'humain |
@@ -51,7 +51,7 @@ La mémoire long terme de l'agent, dont le [rôle détaillé du service dans Nar
 
 La gestion de la connaissance documentaire de Narragora, dont le [rôle détaillé du service dans Narragora](../ressources/services-locaux/lightrag.md) est décrit dans les ressources.
 
-## ontology_population.py
+## individus_population.py
 
 Le script de peuplement (`zai-glm-5-3-Flash`, multimodal). Le détail de son rôle vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md).
 

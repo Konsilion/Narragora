@@ -27,7 +27,7 @@ L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **p
 | **Hindsight** | La mémoire long terme de l'agent (zai-glm-5-2 + mistral-embed) : actualisation du contexte entre les sessions |
 | **LightRAG** | La gestion de la connaissance documentaire : une instance par profil (une pour le profil Copilot, une par profil Enquête), corpus mutualisé dans le dossier `LightRAG/` du dépôt (documents, graphe, index vectoriel local au poste) |
 | **Crawl4ai** | Le crawling et le scraping du web (pages, PDF, contenus média) : l'agent le déploie dans un conteneur Docker sur le poste, avec le reste de la stack |
-| **ontology_population.py** | Le script de peuplement (zai-glm-5-3-Flash, multimodal) : transforme les narrations en entités et relations |
+| **individus_population.py** | Le script de peuplement (zai-glm-5-3-Flash, multimodal) : transforme les narrations en entités et relations |
 | **Ontologies CIDOC CRM** | Le formalisme : `narragora-ontologie.ttl`, le pont qui importe le CIDOC CRM, ses extensions, le module narratif, le module Git du protocole d'enquête, et garantit la cohérence du graphe |
 
 ### 3. Les services informatiques externes
@@ -54,7 +54,7 @@ Le flux se déroule en deux boucles.
 1. **Requêtes web corrigées**, le prompt d'enquête amène l'agent à définir une stratégie d'enquête pour identifier les événements sur le territoire (ex. le SCoT grenoblois) qui ont traité les sujets de l'enquête. La stratégie est corrigée par l'enquêteur.
 2. **URLs automatiques**, sur la base de la stratégie, l'agent crawl et scrape le web via Crawl4ai à la recherche d'inscriptions (PDF, pages web, comptes rendus, articles, rapports, contenus média).
 3. **Fichiers Markdown automatiques**, les PDF trouvés dans les URLs sont convertis par MinerU, et les URLs sont converties en Markdown.
-4. **Entités & relations automatiques**, à partir des inscriptions identifiées, l'agent constitue une narration. Le peuplement (ce mapping vers la base de connaissance `individus.ttl`) est porté par le script `ontology_population.py` (voir [Piloter Kumu](../../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md) et la [grille de peuplement](../../tutoriel/peupler-ontologie.md)).
+4. **Entités & relations automatiques**, à partir des inscriptions identifiées, l'agent constitue une narration. Le peuplement (ce mapping vers la base de connaissance `individus.ttl`) est porté par le script `individus_population.py` (voir [Piloter Kumu](../../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md) et la [grille de peuplement](../../tutoriel/peupler-ontologie.md)).
 
 ### Boucle pilotée par l'humain
 
@@ -78,7 +78,7 @@ Le flux se déroule en deux boucles.
 | Conversion (MinerU) | Fait | — |
 | Narration | Rédige | **Relit et corrige** |
 | Entités & relations | Propose | **Valide**, ou saisit directement dans **Kumu** |
-| Peuplement (`individus.ttl`) | Fait (`ontology_population.py`) | **Valide (entités & relations)**, ou saisit via **Kumu** |
+| Peuplement (`individus.ttl`) | Fait (`individus_population.py`) | **Valide (entités & relations)**, ou saisit via **Kumu** |
 | Cohérence (surveillance de l'ontologie) | **Vérifie seul**, signale les triplets fautifs | **Corrige dans Kumu** (l'agent revalide l'export) |
 | Merge de la vague (dépôt Git) | **Fait** (merge de la branche), après sa propre vérification | **Valide le merge** |
 | Visualisation (Kumu) | Exporte | **Interprète, anime** |
