@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (40), synchronisés depuis git log
+# Commits (45), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -483,4 +483,59 @@ nar:commitd0486bf26015 a git:Commit ;
 nar:ts-commitd0486bf26015 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-26T10:31:21+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-26T10:31:21+01:00"^^xsd:dateTime .
+
+nar:commit97ac0474c6f6 a git:Commit ;
+    rdfs:label "ABox commits.ttl resynchronisée avec git log (git2commits.py), 38 commits dont l"@fr ;
+    git:hash "97ac0474c6f6aeb2f79a4b6dbe97de7af04467d9"^^xsd:string ;
+    crm:P3_has_note "ABox commits.ttl resynchronisée avec git log (git2commits.py), 38 commits dont les livraisons TBox et README"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit97ac0474c6f6 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit97ac0474c6f6 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T10:31:37+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T10:31:37+01:00"^^xsd:dateTime .
+
+nar:commit5dcd36cf365c a git:Commit ;
+    rdfs:label "Réorganisation Ressources : déplacement des pages vers services-locaux, services"@fr ;
+    git:hash "5dcd36cf365c092d6220f481e5eba94cc8ce15b3"^^xsd:string ;
+    crm:P3_has_note "Réorganisation Ressources : déplacement des pages vers services-locaux, services-en-ligne, ontologies (fusions etSuppressions à suivre)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit5dcd36cf365c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit5dcd36cf365c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T10:34:07+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T10:34:07+01:00"^^xsd:dateTime .
+
+nar:commit5e7deec71141 a git:Commit ;
+    rdfs:label "Commit correctif, retrait de la TBox sna-ant erronée (la TBox de Narragora est l"@fr ;
+    git:hash "5e7deec711414ee221f7e741bce9651caeb20b08"^^xsd:string ;
+    crm:P3_has_note "Commit correctif, retrait de la TBox sna-ant erronée (la TBox de Narragora est le pont narragora-ontologie.ttl), fusion des deux thésaurus en thesaurus-narragora.ttl (rôles narratifs, types d'inscription, valeurs de confiance I6), recâblage des références (pont, NOnt, README, glossaire, bridge-ontologic, maintenance), retrait des doublons ttl de l'app de graphe"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit5e7deec71141 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit5e7deec71141 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T10:42:23+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T10:42:23+01:00"^^xsd:dateTime .
+
+nar:commit197cd68c288f a git:Commit ;
+    rdfs:label "Réorganisation du paquet narragora-ontologie : le pont et le catalog dans TBox/,"@fr ;
+    git:hash "197cd68c288fd9a923480f662634084dc188231e"^^xsd:string ;
+    crm:P3_has_note "Réorganisation du paquet narragora-ontologie : le pont et le catalog dans TBox/, les officiels dans Imports/, les modules NOnt et Git dans Imports_Locaux/, chemins du catalog recâblés en relatif ../, entrées mortes du catalog retirées (0 - Documentation disparues, groupe shadowed), commentaires du pont recâblés, graphe.html régénéré (11 fichiers chargés, 259 classes)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit197cd68c288f ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit197cd68c288f a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T10:48:16+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T10:48:16+01:00"^^xsd:dateTime .
+
+nar:commit9b23c00a3ac0 a git:Commit ;
+    rdfs:label "Réorganisation de la section Ressources : groupes Services locaux, Services en l"@fr ;
+    git:hash "9b23c00a3ac04231f6c2e6c9af43e7cb0f14110f"^^xsd:string ;
+    crm:P3_has_note "Réorganisation de la section Ressources : groupes Services locaux, Services en ligne, Ontologies (fusion des pages d'installation dans Docker compose et les pages de service, dossier Intégration locale avec NOnt et CRMgit, suppression des pages doublons, recâblage des liens entrants)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit9b23c00a3ac0 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit9b23c00a3ac0 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T10:55:37+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T10:55:37+01:00"^^xsd:dateTime .
 
