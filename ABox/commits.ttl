@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (64), synchronisés depuis git log
+# Commits (67), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -747,4 +747,37 @@ nar:commit3dda0dadaec9 a git:Commit ;
 nar:ts-commit3dda0dadaec9 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-26T14:09:28+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-26T14:09:28+01:00"^^xsd:dateTime .
+
+nar:commitf523afd639f5 a git:Commit ;
+    rdfs:label "ABox : régénération commits.ttl"@fr ;
+    git:hash "f523afd639f59ed36d0c3c0d5a4bf16c28fe2c3b"^^xsd:string ;
+    crm:P3_has_note "ABox : régénération commits.ttl"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitf523afd639f5 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitf523afd639f5 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T14:09:28+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T14:09:28+01:00"^^xsd:dateTime .
+
+nar:commit0fe7c68017b6 a git:Commit ;
+    rdfs:label "Nav : ordre des services (drawio et nav ajustés par l'équipe)"@fr ;
+    git:hash "0fe7c68017b6a094bf8edd829977268f6ba38a87"^^xsd:string ;
+    crm:P3_has_note "Nav : ordre des services (drawio et nav ajustés par l'équipe)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit0fe7c68017b6 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit0fe7c68017b6 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T14:18:05+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T14:18:05+01:00"^^xsd:dateTime .
+
+nar:commitefd525275c07 a git:Commit ;
+    rdfs:label "Documentation : la vague d'enquête se déroule dans Zotero, le merge de sa branch"@fr ;
+    git:hash "efd525275c074f36852be9ea55f06df83f70eb2d"^^xsd:string ;
+    crm:P3_has_note "Documentation : la vague d'enquête se déroule dans Zotero, le merge de sa branche la ramène sur Git"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitefd525275c07 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitefd525275c07 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-26T14:28:42+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-26T14:28:42+01:00"^^xsd:dateTime .
 
