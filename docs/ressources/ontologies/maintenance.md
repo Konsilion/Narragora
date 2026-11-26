@@ -151,7 +151,7 @@ Restent l'intégrité du périmètre (checksums et dates de modification, rien h
 
 | Date | Décision |
 |---|---|
-| 15/11/2026 | Fusion du pont narratif dans le fichier unique, imports NOnt et OWL-Time, IRI d'ontologie inchangée ([rapport d'intégration](rapport-narratif.md)) |
+| 15/11/2026 | Fusion du pont narratif dans le fichier unique, imports NOnt et OWL-Time, IRI d'ontologie inchangée ([rapport d'intégration](integration-locale/nont.md)) |
 | 15/11/2026 | Audit complet (trois sous-agents et contrôles parent), zéro invention, zéro IRI fantôme, Pellet Consistent |
 | 15/11/2026 | Couverture symétrique complète des propriétés O et J (option b), 129 stubs, 34 ancres, 6 liens, 18 inverses réifiés |
 | 15/11/2026 | Entailment final 181/181, Pellet sur la pile (8 876 triples), Consistent: Yes |

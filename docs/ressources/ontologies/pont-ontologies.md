@@ -1,22 +1,22 @@
 ---
-title: Ontologies mobilisées
+title: Le pont et les ontologies
 ---
 
-# Ontologies mobilisées
+# Le pont et les ontologies
 
-Cette page regroupe les **ontologies et standards** mobilisés par Narragora : le CIDOC CRM, ses extensions, la Narrative Ontology, le module Git du protocole d'enquête, et les standards annexes pour le territoire et le temps.
+Cette page regroupe les **ontologies et standards** mobilisés par Narragora : le CIDOC CRM, ses extensions, et les standards annexes pour le territoire et le temps. Les deux modules locaux, NOnt et CRMgit, relèvent de l'[intégration locale](#integration-locale).
 
 ## Pont ontologique
 
 <div class="grid cards" markdown>
 
--   [:material-graph-outline: **Pont ontologique** <span class="onto-version">v1</span>](../../assets/narragora-ontologie/narragora-ontologie.ttl){ .card-link download="" }
+-   [:material-graph-outline: **Pont ontologique** <span class="onto-version">v1</span>](../../assets/narragora-ontologie/TBox/narragora-ontologie.ttl){ .card-link download="" }
 
     ---
 
     Le fichier d'assemblage de Narragora (namespace `sna-onto-bridge`) importe le CIDOC CRM 7.1.3 et ses quatre extensions, le module NOnt, le module Git et OWL-Time avec des **versions épinglées**, et ancre explicitement chaque classe et propriété d'extension sur le CRM de base (zéro axiome d'intégration maison).
 
-    :material-download: [Télécharger `narragora-ontologie.ttl`](../../assets/narragora-ontologie/narragora-ontologie.ttl){ target=_blank }
+    :material-download: [Télécharger `narragora-ontologie.ttl`](../../assets/narragora-ontologie/TBox/narragora-ontologie.ttl){ target=_blank }
 
     *Dernière version publiée : **v1** · compatible CIDOC CRM 7.1.3.*
 
@@ -66,40 +66,6 @@ Cette page regroupe les **ontologies et standards** mobilisés par Narragora : l
 
 </div>
 
-#### La narratologie
-
-<div class="grid cards" markdown>
-
--   [:material-graph-outline: **Narrative Ontology** <span class="onto-version">2016</span>](https://konsilion.github.io/narrative-ontology/narrative-ontology.ttl){ .card-link target=_blank }
-
-    ---
-
-    Les récits sur le socle du CIDOC CRM : comparaison entre fabula et ordre du discours par des propositions ancrées dans des fragments de source. Formalisation publiée par Narragora (fichier `.ttl`).
-
-</div>
-
-!!! abstract "Le travail local sur la Narrative Ontology"
-
-    La Narrative Ontology vient d'un papier académique, Bartalesi, Meghini & Metilli (2016), *Steps Towards a Formal Ontology of Narratives Based on Narratology*, CMN 2016[^ref-nont]. La formalisation publiée a vieilli, avec des ancres sur un miroir CRM non officiel (Erlangen) et un ancrage textuel unique. Narragora l'a reprise au minimum, sans rien inventer : ancrage sur le CIDOC CRM 7.1.3 officiel importé, généralisation des fragments à tous les médias, et publication du fichier `.ttl` remis au format des autres ontologies.
-
-    Ontologie initiale : [dlnarratives.eu/ontology.html](https://dlnarratives.eu/ontology.html)[^ref-nont-doc]
-
-#### Le protocole d'enquête
-
-<div class="grid cards" markdown>
-
--   [:material-graph-outline: **Module Git** <span class="onto-version">v2</span>](../../assets/narragora-ontologie/1%20-%20Imports%20locaux/git-crm.ttl){ .card-link download="" }
-
-    ---
-
-    Le protocole d'enquête de Narragora vit dans des dépôts Git : une saisie est un commit, une vague une branche, un territoire-thématique un fork. Le module en donne le vocabulaire, aligné sur le CRM de base. Le dépôt lui-même relève de CRMdig (D1), aucune classe dédiée.
-
-</div>
-
-!!! abstract "Le travail local sur le module Git"
-
-    Le module est une construction propre de Narragora, pas une reprise d'un modèle publié. Il fournit quatre classes d'actes du protocole, commit, branch, merge et fork, ancrées sur le CRM de base par des propriétés officielles (P14, P4, P9, P134). Le parallèle avec les vagues d'enquête vit dans les commentaires de déclaration des classes. L'alignement ne mobilise aucun vocabulaire maison autre que les classes elles-mêmes.
-
 ## Les standards annexes
 
 <div class="grid cards" markdown>
@@ -136,6 +102,9 @@ Le [pont ontologique](#pont-ontologique) se lit aussi en graphe. L'application c
 
     [Ontologies informatiques](../../dispositif/ontologies/bridge-ontologic.md#une-ontologie-cest-quoi) : rôle de chaque ontologie dans Narragora et les requêtes qui les traversent.
 
-[^ref-nont]: Bartalesi, V., Meghini, C., & Metilli, D. (2016). *Steps Towards a Formal Ontology of Narratives Based on Narratology*. OASIcs, 7th Workshop on Computational Models of Narrative (CMN 2016). [DOI: 10.4230/OASIcs.CMN.2016.4](https://doi.org/10.4230/OASIcs.CMN.2016.4)
+## Intégration locale
 
-[^ref-nont-doc]: Documentation du modèle NOnt par ses auteurs : [dlnarratives.eu/ontology.html](https://dlnarratives.eu/ontology.html)
+Deux modules du socle ont été travaillés localement. Chacun a sa fiche dédiée.
+
+- **[NOnt](integration-locale/nont.md).** La Narrative Ontology reprise par Narragora, son ancrage sur le CIDOC CRM et le rapport de sa fusion dans le pont.
+- **[CRMgit](integration-locale/crmgit.md).** Le vocabulaire du protocole d'enquête, aligné sur le CIDOC CRM de base.

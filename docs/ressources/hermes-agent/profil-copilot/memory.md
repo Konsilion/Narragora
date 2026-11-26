@@ -40,4 +40,4 @@ dispositif : l'agent y écrit librement.
 
 ## Notes du profil, mémoire des travaux
 
-Les notes du profil portent les faits d'environnement. La mémoire des travaux vit dans [Hindsight](../hindsight.md), la mémoire long terme de l'agent, dans la **banque mémoire propre au profil Copilot**. En cours de session, la skill active porte le détail. Les notes ne retiennent que ce qui doit survivre au chantier.
+Les notes du profil portent les faits d'environnement. La mémoire des travaux vit dans [Hindsight](../../services-locaux/hindsight.md), la mémoire long terme de l'agent, dans la **banque mémoire propre au profil Copilot**. En cours de session, la skill active porte le détail. Les notes ne retiennent que ce qui doit survivre au chantier.

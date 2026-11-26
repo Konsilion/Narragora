@@ -1,6 +1,6 @@
 # La stack Docker de Narragora
 
-Les services locaux de Narragora (Hindsight, LightRAG, Crawl4ai) tournent dans **une seule stack Docker**, sur le poste. Elle est déployée par le profil Enquête à l'installation (voir [Profils & services](profils-install.md)), chaque service gardant sa page d'installation propre ([Hindsight](hindsight-install.md), [LightRAG](lightrag-install.md), [Crawl4ai](crawl4ai.md)). Celle-ci est la référence unique de la structure de la stack et de la gestion des variables.
+Les services locaux de Narragora (Hindsight, LightRAG, Crawl4ai) tournent dans **une seule stack Docker**, sur le poste. Elle est déployée par le profil Enquête à l'installation, service après service. Cette page est le point d'entrée unique de la stack et de son paramétrage, chaque service gardant sa page de présentation propre ([Hindsight](hindsight.md), [LightRAG](lightrag.md), [Crawl4ai](crawl4ai.md)).
 
 ## 1. Le dossier de la stack
 
@@ -27,7 +27,7 @@ Le `docker-compose.yml` est rédigé par l'agent à partir des modèles officiel
 | `lightrag-postgres` | `pgvector/pgvector:pg18` | La base du corpus (documents, index vectoriels, graphe) |
 | `crawl4ai` | `unclecode/crawl4ai` | Le serveur de crawling, port `11235`, démarré à la demande |
 
-Deux doctrines de Narragora s'y reflètent. Crawl4ai est déclaré sous un **profil Docker Compose** (`crawl4ai`) : le conteneur n'existe pas tant que le profil n'est pas invoqué, ce qui tient la doctrine de l'installation à la demande (première vague d'enquête). LightRAG compte **une instance par corpus** (voir [LightRAG](lightrag.md)) : seul le bloc de l'instance Documentation est présent dans le compose initial, chaque enquête ouverte ajoute son bloc service (même image, même dossier `env/`, port et base distincts).
+Deux doctrines de Narragora s'y reflètent. Crawl4ai est déclaré sous un **profil Docker Compose** (`crawl4ai`). Le conteneur n'existe pas tant que le profil n'est pas invoqué, ce qui tient la doctrine de l'installation à la demande (première vague d'enquête). LightRAG compte **une instance par corpus** (voir [LightRAG](lightrag.md)). Seul le bloc de l'instance Documentation est présent dans le compose initial, chaque enquête ouverte ajoute son bloc service (même image, même dossier `env/`, port et base distincts).
 
 ## 2. Les deux couches de variables
 
@@ -37,9 +37,43 @@ Les variables de la stack se répartissent en deux couches, selon qui les détie
 
 **Les variables utilisateur** (clés API, fournisseur LLM, modèle, tout ce qui dépend du poste et de son titulaire) vivent dans le fichier `.env` à la racine de la stack. Docker Compose le lit automatiquement pour l'interpolation `${...}` dans le compose. Le `.env.example` en est le gabarit, complété au déploiement puis copié en `.env` (droits d'accès restreints). Un même réglage utilisateur sert plusieurs services sans duplication, par exemple la clé du LLM appelé par Hindsight pour la consolidation et par LightRAG pour l'extraction.
 
-Les deux couches se raccordent dans la clause `environment` de chaque service, qui référence les variables utilisateur interpolées depuis `.env`. La priorité officielle de Docker Compose s'applique, la clause `environment` l'emporte sur `env_file` : la valeur utilisateur écrase le défaut officiel, sans rien dupliquer dans les fichiers du dossier `env/`.
+Les deux couches se raccordent dans la clause `environment` de chaque service, qui référence les variables utilisateur interpolées depuis `.env`. La priorité officielle de Docker Compose s'applique, la clause `environment` l'emporte sur `env_file`. La valeur utilisateur écrase le défaut officiel, sans rien dupliquer dans les fichiers du dossier `env/`.
 
-## 3. Piloter la stack
+Le `.env` de Hermes reçoit à son tour des variables de la stack. La clé API du service LightRAG, générée au déploiement, y prend place avec l'adresse de l'API. Ce sont les variables que les profils lisent pour joindre l'instance Documentation de LightRAG :
+
+```bash
+LIGHTRAG_API_KEY="cle_generee_au_deploiement"
+LIGHTRAG_API_URL="http://127.0.0.1:9621"
+```
+
+## 3. Qui déploie quoi, dans quel ordre
+
+C'est le profil Enquête qui gère l'installation des services locaux, service après service, en suivant cette documentation (le récap de chaque service, avec son pilote, voir [Outils & usages](../../installation/outils.md)) :
+
+1. Il déploie **la stack Docker unique** de Narragora, avec Hindsight, la mémoire long terme (voir [Hindsight](hindsight.md)).
+2. Il y déploie **LightRAG**, la gestion de la connaissance (voir [LightRAG](lightrag.md)).
+3. Il installe **Crawl4ai** à la demande, à la première vague d'enquête (voir [Crawl4ai](crawl4ai.md)).
+4. Il branche les **services en ligne**, les clés API prenant place dans le `.env` de Hermes (voir [Brave Search](../services-en-ligne/brave-search.md), première page du branchement des services).
+
+??? note "Alternatives possibles"
+
+    D'autres configurations de l'agent (un profil vierge, installé et réglé à la main) pourraient piloter l'installation. Elles ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur les profils de Narragora, seuls profils fournis et testés.
+
+Le détail de chaque profil (le profil Enquête, qui conduit les vagues d'enquête, le profil Copilot, qui accompagne le travail autour de Narragora) vit dans [Profils Enquête](../hermes-agent/profils-enquete/soul.md) et [Profil Copilot](../hermes-agent/profil-copilot/soul.md).
+
+Les services locaux peuvent être installés par l'humain. Chaque page de cette section porte ses instructions, rien n'est caché. Il est toutefois recommandé de **confier l'installation au profil Enquête**. On lui donne la consigne, il installe, déploie, vérifie et câble l'ensemble, service après service, en suivant cette documentation. Pour lancer l'installation, suivre le prompt de fin de page [Hermes Desktop, §4](../../installation/hermes.md#4-lancer-linstallation-de-narragora).
+
+## 4. Vérifier les services
+
+Chaque service de la stack expose une probe de santé sur son API locale :
+
+```bash
+curl -s http://localhost:8888/health                 # Hindsight
+curl -s http://127.0.0.1:9621/health                 # LightRAG
+curl -s http://localhost:11235/health                # Crawl4ai
+```
+
+Pour l'état de la stack elle-même :
 
 ```bash
 docker compose -f ~/narragora/docker-compose.yml ps        # état des conteneurs
@@ -47,5 +81,3 @@ docker compose -f ~/narragora/docker-compose.yml up -d     # démarrer les servi
 docker compose -f ~/narragora/docker-compose.yml logs -f   # suivre les journaux
 docker compose --profile crawl4ai up -d                    # démarrer Crawl4ai à la demande
 ```
-
-Les vérifications propres à chaque service (probe `/health`, branchement dans Hermes) restent dans chaque page d'installation ([Hindsight](hindsight-install.md), [LightRAG](lightrag-install.md), [Crawl4ai](crawl4ai.md)).

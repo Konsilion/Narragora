@@ -39,4 +39,4 @@ l'agent y écrit librement.
 
 ## Notes du profil, mémoire des enquêtes
 
-Les notes du profil portent les faits d'environnement. La mémoire des enquêtes vit dans [Hindsight](../hindsight.md), la mémoire long terme de l'agent, dans la **banque mémoire propre au profil Enquête**. En cours d'enquête, la skill active et la session portent le détail. Les notes ne retiennent que ce qui doit survivre à la vague.
+Les notes du profil portent les faits d'environnement. La mémoire des enquêtes vit dans [Hindsight](../../services-locaux/hindsight.md), la mémoire long terme de l'agent, dans la **banque mémoire propre au profil Enquête**. En cours d'enquête, la skill active et la session portent le détail. Les notes ne retiennent que ce qui doit survivre à la vague.
