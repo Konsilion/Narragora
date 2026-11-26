@@ -4,7 +4,7 @@ title: Maintenir la documentation
 
 # Maintenir la documentation
 
-Deuxième skill du profil Copilot, elle porte l'écriture, la retouche et la vérification des pages du site de documentation de Narragora.
+Skill du domaine documentation du profil Copilot. Elle porte l'écriture, la retouche et la vérification des pages du site de documentation de Narragora.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Hermes Agent</span>
@@ -20,4 +20,4 @@ Deuxième skill du profil Copilot, elle porte l'écriture, la retouche et la vé
 
 **Décider des arbitrages éditoriaux** : structure des sections, vocabulaire consacré, choix d'un terme sur un autre. L'agent exécute et vérifie. Les arbitrages de fond appartiennent au professionnel, et une correction qu'il formule devient la règle pour tout le site, pas seulement la page qui l'a provoquée.
 
-Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Gérer les ontologies](gerer-ontologies.md).
+Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Exploiter Hindsight](copilot-hindsight.md).

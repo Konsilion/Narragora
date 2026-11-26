@@ -6,7 +6,7 @@ title: SOUL.md
 
 `SOUL.md` est le fichier d'identité de l'agent Hermes (son contenu est la première chose placée dans le prompt système de chaque session, avant tout autre contexte). Pour le profil Copilot, c'est là que se règle la conduite de l'agent qui accompagne le professionnel **autour** de Narragora, dans la construction de la documentation, la maintenance des ontologies, les vérifications et correctifs.
 
-Là où le [profil d'enquête](../profils-enquete/soul.md) accompagne l'enquêteur vague après vague, le profil Copilot accompagne le professionnel qui **construit et maintient** Narragora. C'est le même mécanisme de fichier, appliqué à un autre métier (le profil détermine qui l'agent accompagne et selon quelle conduite, voir [Hermes Desktop, §3](../../../installation/hermes.md#3-importer-les-profils-de-narragora)). Le profil Copilot est aussi celui qui déploie la stack Docker mutualisée du poste à l'installation (la procédure vit dans la skill [Déployer les services locaux](skills/deploiement-services.md)), puis, la base en place, il invite à créer un profil Enquête pour ouvrir une enquête ([Ouvrir une enquête](../profils-enquete/ouvrir-enquete.md)).
+Là où le [profil d'enquête](../profils-enquete/soul.md) accompagne l'enquêteur vague après vague, le profil Copilot accompagne le professionnel qui **construit et maintient** Narragora. C'est le même mécanisme de fichier, appliqué à un autre métier (le profil détermine qui l'agent accompagne et selon quelle conduite, voir [Hermes Desktop, §3](../../../installation/hermes.md#3-importer-les-profils-de-narragora)). Le profil Copilot est aussi celui qui déploie la stack Docker mutualisée du poste à l'installation (la procédure vit dans la skill [Déployer les services et le corpus](skills/copilot-lightrag.md)), puis, la base en place, il invite à créer un profil Enquête pour ouvrir une enquête ([Ouvrir une enquête](../profils-enquete/ouvrir-enquete.md)).
 
 ## Le rôle du fichier
 
@@ -14,7 +14,7 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/g
 
 - le fichier est **rédigé et modifié par l'humain** : Hermes ne l'écrase jamais, et l'agent ne peut y écrire qu'avec votre approbation ;
 - il est chargé **au démarrage de chaque session** : un changement de voix prend effet proprement à la session suivante ;
-- il ne porte **ni chemins, ni commandes, ni conventions de projet** : les procédures propres au travail documentaire vivent dans les [skills du profil](skills/maintenir-documentation.md), `SOUL.md` porte la voix.
+- il ne porte **ni chemins, ni commandes, ni conventions de projet** : les procédures propres au travail documentaire vivent dans les [skills du profil](skills/copilot-docs.md), `SOUL.md` porte la voix.
 
 ## La version du profil
 

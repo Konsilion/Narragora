@@ -54,12 +54,12 @@ Le flux se déroule en deux boucles.
 1. **Requêtes web corrigées**, le prompt d'enquête amène l'agent à définir une stratégie d'enquête pour identifier les événements sur le territoire (ex. le SCoT grenoblois) qui ont traité les sujets de l'enquête. La stratégie est corrigée par l'enquêteur.
 2. **URLs automatiques**, sur la base de la stratégie, l'agent crawl et scrape le web via Crawl4ai à la recherche d'inscriptions (PDF, pages web, comptes rendus, articles, rapports, contenus média).
 3. **Fichiers Markdown automatiques**, les PDF trouvés dans les URLs sont convertis par MinerU, et les URLs sont converties en Markdown.
-4. **Entités & relations automatiques**, à partir des inscriptions identifiées, l'agent constitue une narration. Le peuplement (ce mapping vers la base de connaissance `individus.ttl`) est porté par le script `ontology_population.py` (voir [Peupler l'ontologie](../../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md) et la [grille de peuplement](../../tutoriel/peupler-ontologie.md)).
+4. **Entités & relations automatiques**, à partir des inscriptions identifiées, l'agent constitue une narration. Le peuplement (ce mapping vers la base de connaissance `individus.ttl`) est porté par le script `ontology_population.py` (voir [Piloter Kumu](../../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md) et la [grille de peuplement](../../tutoriel/peupler-ontologie.md)).
 
 ### Boucle pilotée par l'humain
 
 1. **Narration de l'enquête**, l'enquêteur relit la narration produite et la corrige.
-2. **Déclarations justificatives / Entités & relations corrigées**, chaque affirmation de la narration doit être justifiée par un fragment d'inscription et reliée à son acte de signature E13. La règle complète vit dans la skill [Peupler l'ontologie](../../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md). L'enquêteur valide ou corrige les entités et relations proposées.
+2. **Déclarations justificatives / Entités & relations corrigées**, chaque affirmation de la narration doit être justifiée par un fragment d'inscription et reliée à son acte de signature E13. La règle complète vit dans la skill [Piloter Kumu](../../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md). L'enquêteur valide ou corrige les entités et relations proposées.
 
 3. **Merge de la vague vers le dépôt Git**, le `.ttl` peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues), la vague est ramenée sur le dépôt Git de l'enquête, un fork du dépôt officiel de Narragora, par le **merge de sa branche**. La vague vit dans Zotero pendant toute sa durée, le merge la consigne sur Git.
 

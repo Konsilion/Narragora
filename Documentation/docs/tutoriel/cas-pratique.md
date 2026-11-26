@@ -12,7 +12,7 @@ On travaille toujours **à partir d'énoncés** (textes libres, comptes rendus, 
 
     > Un énoncé n'est jamais une information flottante : c'est un ensemble de propositions que quelqu'un porte sur des événements, inscrites dans un récit. Peupler l'ontologie, c'est rendre explicites ces quatre dimensions.
 
-La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée dans [Peupler l'ontologie](peupler-ontologie.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** de Narragora. Chaque étape pilotée par l'agent correspond à une **skill** du profil d'enquête, présentée dans la section [Ressources : Hermes Agent, Profils Enquête](../ressources/hermes-agent/profils-enquete/skills/etablir-strategie-enquete.md).
+La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée dans [Peupler l'ontologie](peupler-ontologie.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** de Narragora. Chaque étape pilotée par l'agent mobilise une **skill** du profil d'enquête, présentée dans la section [Ressources : Hermes Agent, Profils Enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md).
 
 ## Étape 0 : Établir la stratégie d'enquête
 

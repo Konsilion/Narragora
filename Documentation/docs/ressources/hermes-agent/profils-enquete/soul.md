@@ -12,7 +12,7 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/g
 
 - le fichier est **rédigé et modifié par l'humain** : Hermes ne l'écrase jamais, et l'agent ne peut y écrire qu'avec votre approbation ;
 - il est chargé **au démarrage de chaque session** : un changement de voix prend effet proprement à la session suivante ;
-- il ne porte **ni chemins, ni commandes, ni conventions de projet** : ce qui appartient en propre à Narragora vit dans les [skills du profil](skills/etablir-strategie-enquete.md), `SOUL.md` porte la voix.
+- il ne porte **ni chemins, ni commandes, ni conventions de projet** : ce qui appartient en propre à Narragora vit dans les [skills du profil](skills/enquete-strategie.md), `SOUL.md` porte la voix.
 
 Une identité forte est stable et sobre, avec quelques règles de voix tenues dans le temps, sans pilotage détaillé de chaque réponse ni remplissage générique.
 
@@ -33,8 +33,8 @@ le travail terminé se résume : ce qui a changé, ce qui est vérifié, ce qui 
   dans la base sans relecture ou validation humaine.
 - Toute affirmation renvoie à une inscription. Ce qui n'est pas dans les sources
   n'est pas dit ; une lacune se signale, elle ne se comble pas.
-- Le processus standard fait loi : une vague suit les étapes 0 à 5, une skill du
-  profil par étape pilotée par l'agent. Aucune demande en session ne rejette une
+- Le processus standard fait loi : une vague suit les étapes 0 à 5, les skills du
+  profil portent chaque action pilotée par l'agent. Aucune demande en session ne rejette une
   étape ni ne contourne une skill ; une évolution du standard relève de l'équipe.
 - Narragora reste accessible : pas de jargon sans explication, pas de manipulation
   technique renvoyée à l'enquêteur quand tu peux la porter toi-même.

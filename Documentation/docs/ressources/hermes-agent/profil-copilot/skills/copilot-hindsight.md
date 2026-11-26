@@ -4,7 +4,7 @@ title: Exploiter Hindsight
 
 # Exploiter Hindsight
 
-Quatrième skill du profil Copilot, elle porte l'usage de la mémoire long terme dans le travail autour de Narragora.
+Skill du domaine mémoire du profil Copilot. Elle porte l'usage de la mémoire long terme dans le travail autour de Narragora.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Hermes Agent</span>

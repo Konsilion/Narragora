@@ -99,20 +99,21 @@ nav:
               - MEMORY.md: ressources/hermes-agent/profils-enquete/memory.md
               - USER.md: ressources/hermes-agent/profils-enquete/user.md
               - Skills:
-                  - Établir la stratégie d'enquête: ressources/hermes-agent/profils-enquete/skills/etablir-strategie-enquete.md
-                  - Enquêter: ressources/hermes-agent/profils-enquete/skills/enqueter.md
-                  - Mettre en récit: ressources/hermes-agent/profils-enquete/skills/mettre-en-recit.md
-                  - Peupler l'ontologie: ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md
-                  - Surveiller l'ontologie: ressources/hermes-agent/profils-enquete/skills/surveiller-ontologie.md
+                  - Établir la stratégie d'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md
+                  - Conduire la vague d'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-vague.md
+                  - Piloter Kumu: ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md
+                  - Gérer le dépôt Git de l'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-git.md
+                  - Interroger le corpus de l'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-lightrag.md
+                  - Exploiter Hindsight: ressources/hermes-agent/profils-enquete/skills/enquete-hindsight.md
           - Profil Copilot:
               - SOUL.md: ressources/hermes-agent/profil-copilot/soul.md
               - MEMORY.md: ressources/hermes-agent/profil-copilot/memory.md
               - USER.md: ressources/hermes-agent/profil-copilot/user.md
               - Skills:
-                  - Déployer les services locaux: ressources/hermes-agent/profil-copilot/skills/deploiement-services.md
-                  - Maintenir la documentation: ressources/hermes-agent/profil-copilot/skills/maintenir-documentation.md
-                  - Gérer les ontologies: ressources/hermes-agent/profil-copilot/skills/gerer-ontologies.md
-                  - Exploiter Hindsight: ressources/hermes-agent/profil-copilot/skills/exploiter-hindsight.md
+                  - Déployer les services et le corpus: ressources/hermes-agent/profil-copilot/skills/copilot-lightrag.md
+                  - Gérer le dépôt Git de Narragora: ressources/hermes-agent/profil-copilot/skills/copilot-git.md
+                  - Maintenir la documentation: ressources/hermes-agent/profil-copilot/skills/copilot-docs.md
+                  - Exploiter Hindsight: ressources/hermes-agent/profil-copilot/skills/copilot-hindsight.md
       - Services locaux:
           - Hindsight: ressources/services-locaux/hindsight.md
           - LightRAG: ressources/services-locaux/lightrag.md

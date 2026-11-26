@@ -37,7 +37,7 @@ Le moteur de recherche web de l'agent alimente les stratégies d'enquête en ide
 
 ## Crawl4ai
 
-Le crawling et le scraping du web ramènent les inscriptions depuis les URLs identifiées. Service auto-hébergé déployé avec le reste de la stack à l'installation, mobilisé à l'étape de collecte (le détail sur [Crawl4ai](../ressources/services-locaux/crawl4ai.md), et son usage à l'étape de collecte dans la skill [Enquêter](../ressources/hermes-agent/profils-enquete/skills/enqueter.md)).
+Le crawling et le scraping du web ramènent les inscriptions depuis les URLs identifiées. Service auto-hébergé déployé avec le reste de la stack à l'installation, mobilisé à l'étape de collecte (le détail sur [Crawl4ai](../ressources/services-locaux/crawl4ai.md), et son usage dans la skill [Conduire la vague d'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-vague.md)).
 
 ## MinerU
 
@@ -53,11 +53,11 @@ La gestion de la connaissance documentaire de Narragora, dont le [rôle détaill
 
 ## ontology_population.py
 
-Le script de peuplement (`zai-glm-5-3-flash`, multimodal). Le détail de son rôle à l'étape de peuplement vit dans la skill [Peupler l'ontologie](../ressources/hermes-agent/profils-enquete/skills/peupler-ontologie.md).
+Le script de peuplement (`zai-glm-5-3-Flash`, multimodal). Le détail de son rôle vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md).
 
 ## Vérification ontologique
 
-La vérification de la cohérence du graphe peuplé, dont le [rôle détaillé](../ressources/hermes-agent/profils-enquete/skills/surveiller-ontologie.md) est décrit dans les ressources.
+La vérification de la cohérence du graphe peuplé, dont le [rôle détaillé](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md) est décrit dans les ressources.
 
 ## Kumu
 
