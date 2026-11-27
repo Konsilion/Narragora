@@ -9,7 +9,7 @@ Skill du domaine collecte du profil Enquête. Elle porte la conduite autonome de
 
 ## Ce que fait l'agent
 
-1. Sur la base du fichier de cadrage établi avec la skill Établir la stratégie d'enquête et du contexte d'enquête (périmètre géographique et temporel), il mène une enquête autonome sur le web, requêtes (Brave Search), crawling et scraping (Crawl4ai), extraction (MinerU).
+1. Sur la base du fichier de cadrage établi avec la skill Établir la stratégie d'enquête et du contexte d'enquête, ses trois axes de cadrage (période temporelle, périmètre géographique, thématique enquêtée), il repart des graines vérifiées, les nœuds de départ de la vague, et mène une enquête autonome sur le web, requêtes (Brave Search), crawling et scraping (Crawl4ai), extraction (MinerU).
 2. Il constitue la collection « 2 - Enquete & Corpus final » de la vague, les inscriptions collectées y sont déposées, dans le dossier de la vague, dans Zotero.
 3. Il déplace le corpus initial dans le corpus final, les éléments de la collection « 1 - Strategie & Corpus initial » rejoignent la collection « 2 - Enquete & Corpus final ». Au besoin, il passe le fichier joint dans MinerU pour la conversion PDF vers Markdown.
 4. La vague se poursuit par la mise en récit, la narration produite à partir des inscriptions rejoint la collection « 3 - Narration & Graphe ».
@@ -18,18 +18,20 @@ Une inscription est une trace écrite ou matérielle par laquelle une position, 
 
 ## La procédure de collecte
 
-1. Exécuter les requêtes web du fichier de cadrage par Brave Search et collecter les URLs.
-2. Crawler et scraper le web par Crawl4ai (serveur local du poste, port 11235), en collectant des pages, PDF, comptes rendus, articles, rapports, contenus média.
-3. Convertir les PDF en Markdown par MinerU, qu'ils viennent du crawl ou du corpus initial.
-4. Déposer les inscriptions collectées dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, et déplacer le corpus initial depuis la collection « 1 - Strategie & Corpus initial » (le déplacement, pas la copie, chaque inscription ne vit qu'à un endroit).
-5. Typer chaque inscription selon le thésaurus de Narragora (article de presse, entretien, carte...).
-6. Rédiger la narration à partir des inscriptions, l'histoire de la mobilisation (qui a fait quoi, quand, avec quels effets), chaque affirmation renvoie à une inscription. La déposer dans la collection « 3 - Narration & Graphe ».
-7. Rendre compte à l'enquêteur du corpus final et de la narration déposés.
+1. Relire le fichier de cadrage et reprendre ses graines vérifiées, les nœuds de départ de la vague (vérifiés contre les trois axes à la stratégie, tout écart constaté se signale à l'enquêteur avant toute requête).
+2. Exécuter les requêtes web du fichier de cadrage par Brave Search et collecter les URLs.
+3. Crawler et scraper le web par Crawl4ai (serveur local du poste, port 11235), en collectant des pages, PDF, comptes rendus, articles, rapports, contenus média.
+4. Convertir les PDF en Markdown par MinerU, qu'ils viennent du crawl ou du corpus initial.
+5. Déposer les inscriptions collectées dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, et déplacer le corpus initial depuis la collection « 1 - Strategie & Corpus initial » (le déplacement, pas la copie, chaque inscription ne vit qu'à un endroit).
+6. Typer chaque inscription selon le thésaurus de Narragora (article de presse, entretien, carte...).
+7. Rédiger la narration à partir des inscriptions, l'histoire de la mobilisation (qui a fait quoi, quand, avec quels effets), chaque affirmation renvoie à une inscription. La déposer dans la collection « 3 - Narration & Graphe ».
+8. Rendre compte à l'enquêteur du corpus final et de la narration déposés.
 
 ## Les limites
 
 - La collecte et la mise en récit sont les étapes 1 et 2 de la vague, entièrement portées par l'agent, sans validation technique de l'enquêteur en cours de route.
 - Le peuplement et la vérification qui suivent appartiennent à la skill Piloter Kumu (étapes 3 à 5).
+- Seuls les nœuds de départ (les graines) sont tenus aux trois axes de cadrage, vérifiés à la stratégie. Les inscriptions et événements remontés en cours de vague peuvent s'en écarter, ce sont des résultats.
 
 ## Le rôle de l'enquêteur
 

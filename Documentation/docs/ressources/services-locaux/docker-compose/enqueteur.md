@@ -8,15 +8,15 @@ Chaque profil Enquête porte **sa propre stack Docker**, réduite à son instanc
 
 ## 1. Le dossier de la stack
 
-La stack d'un profil Enquête vit dans le dossier caché `~/.stacks-enquetes/<profil>/` :
+La stack d'un profil Enquête vit dans le sous-dossier caché `~/.narragora/enquetes/<profil>/`, sous la racine commune de tout ce qui est Narragora sur le poste :
 
 ```text
-~/.stacks-enquetes/<profil>/
+~/.narragora/enquetes/<profil>/
 ├── docker-compose.yml     # la stack de l'instance LightRAG de l'enquête
 └── .env                   # variables privées de l'instance, jamais versionné
 ```
 
-Le dossier racine `~/.stacks-enquetes/` regroupe les stacks d'enquête du poste, une par profil Enquête ouvert. Les secrets ne vivent jamais dans le dépôt de l'enquête, le `.env` reste sur le poste.
+Le dossier `enquetes/` regroupe, sous la même racine cachée que la stack mutualisée du poste et le clone du dépôt officiel, les stacks d'enquête du poste, une par profil Enquête ouvert. Les secrets ne vivent jamais dans le dépôt de l'enquête, le `.env` reste sur le poste.
 
 ## 2. Un conteneur, monté sur le dépôt de l'enquête
 
@@ -49,9 +49,9 @@ curl -s http://127.0.0.1:<port attribué>/health          # LightRAG (enquête)
 Pour l'état de la stack elle-même :
 
 ```bash
-docker compose -f ~/.stacks-enquetes/<profil>/docker-compose.yml ps        # état du conteneur
-docker compose -f ~/.stacks-enquetes/<profil>/docker-compose.yml up -d     # démarrer l'instance
-docker compose -f ~/.stacks-enquetes/<profil>/docker-compose.yml logs -f   # suivre les journaux
+docker compose -f ~/.narragora/enquetes/<profil>/docker-compose.yml ps        # état du conteneur
+docker compose -f ~/.narragora/enquetes/<profil>/docker-compose.yml up -d     # démarrer l'instance
+docker compose -f ~/.narragora/enquetes/<profil>/docker-compose.yml logs -f   # suivre les journaux
 ```
 
 ## 6. Le fichier de la stack

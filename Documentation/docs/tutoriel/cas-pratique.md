@@ -30,9 +30,9 @@ Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, 
     <span class="tool-tag">Hermes Agent</span>
     </div>
 
-    L'enquêteur formule le prompt d'enquête et le dépose, avec le premier corpus, dans la collection « 1 - Strategie & Corpus initial » du dossier de la vague. À partir de ces éléments, l'agent propose un **fichier de cadrage**, le cahier des charges qui pilote la vague d'enquête.
+    L'enquêteur formule le prompt d'enquête et le dépose, avec le premier corpus, dans la collection « 1 - Strategie & Corpus initial » du dossier de la vague. À partir de ces éléments, l'agent propose un **fichier de cadrage**, le cahier des charges qui pilote la vague d'enquête, ses **trois axes de cadrage** (période temporelle, périmètre géographique, thématique enquêtée), ses requêtes web et ses **graines** (les nœuds de départ de la vague, événements du territoire et inscriptions du premier corpus). Il vérifie chaque graine contre les trois axes et dépose avec le cadrage son tableau de vérification, un verdict dedans ou dehors par axe et par graine.
 
-    **Rôle humain : corriger et valider le cadrage.** C'est la première intervention du human in the loop, on ajuste les requêtes, on en ajoute, on en retire, jusqu'à validation.
+    **Rôle humain : corriger et valider le cadrage.** C'est la première intervention du human in the loop, on ajuste les requêtes et les graines, on en ajoute, on en retire, tout verdict dehors se tranche (ajuster la graine, la retirer ou élargir l'axe), jusqu'à validation.
 
 === "Sans IA"
 
@@ -40,11 +40,11 @@ Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, 
     <span class="tool-tag">Moteur de recherche</span>
     </div>
 
-    L'enquêteur formule la question d'enquête et la dépose, avec le premier corpus, dans la collection « 1 - Strategie & Corpus initial » du dossier de la vague. Il établit lui-même le **fichier de cadrage**, en s'appuyant sur ses connaissances du terrain, ses contacts, les veilles existantes, et note les requêtes retenues.
+    L'enquêteur formule la question d'enquête et la dépose, avec le premier corpus, dans la collection « 1 - Strategie & Corpus initial » du dossier de la vague. Il établit lui-même le **fichier de cadrage**, en s'appuyant sur ses connaissances du terrain, ses contacts, les veilles existantes, et note les requêtes retenues, les trois axes de cadrage (période temporelle, périmètre géographique, thématique enquêtée) et les graines, les nœuds de départ de la vague. Il vérifie chaque graine contre les trois axes avant de la garder comme point de départ.
 
-    **Rôle humain : formuler et arbitrer.** C'est la même intervention que dans la version IA, mais ici sans proposition de l'agent à corriger, l'enquêteur écrivant le cadrage de bout en bout.
+    **Rôle humain : formuler et arbitrer.** C'est la même intervention que dans la version IA, mais ici sans proposition de l'agent à corriger, l'enquêteur écrivant le cadrage et son tableau de vérification de bout en bout.
 
-La vague ne démarre qu'une fois le cadrage validé par l'enquêteur.
+La vague ne démarre qu'une fois le cadrage validé par l'enquêteur, les trois axes posés et chaque graine vérifiée contre eux.
 
 ## Étape 1 : Enquêter sur le web
 
@@ -58,7 +58,7 @@ La vague ne démarre qu'une fois le cadrage validé par l'enquêteur.
     <span class="tool-tag">MinerU</span>
     </div>
 
-    1. L'agent exécute les requêtes web du fichier de cadrage (Brave Search) et collecte les URLs.
+    1. L'agent repart des graines vérifiées du fichier de cadrage, puis exécute les requêtes web (Brave Search) et collecte les URLs.
     2. Il crawl et scrape le web (Crawl4ai), en collectant des pages, PDF, comptes rendus, articles, rapports, contenus média.
     3. Les PDF sont convertis en Markdown (MinerU), qu'ils viennent du crawl ou du corpus initial.
     4. Il dépose les inscriptions dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, et y déplace le corpus initial depuis la collection « 1 - Strategie & Corpus initial ».

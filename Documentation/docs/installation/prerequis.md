@@ -12,7 +12,7 @@ L'installation complète compte sept étapes, dans l'ordre, à cocher au fil de 
 
 - [ ] **1. Installer les pré-requis.** Les logiciels et les comptes et clés des deux sections ci-dessous.
 - [ ] **2. Installer Hermes Desktop et son paramétrage de base.** Le fournisseur LLM et le modèle en place ([Hermes Desktop](hermes.md)).
-- [ ] **3. Cloner le dépôt officiel de Narragora** (<https://github.com/Konsilion/Narragora>) sur le poste. L'emplacement du clone est libre, indiquez à l'agent celui que vous voulez.
+- [ ] **3. Cloner le dépôt officiel de Narragora** (<https://github.com/Konsilion/Narragora>) dans le dossier caché `~/.narragora/narragora/`, l'unique emplacement de tout ce qui est Narragora sur le poste ([Docker compose – Copilot](../ressources/services-locaux/docker-compose/copilot.md)).
 - [ ] **4. Installer le profil Copilot.** Le profil par défaut de Hermes l'importe depuis le clone, au prompt de déploiement ([Hermes Desktop, §3](hermes.md#3-lancer-linstallation-de-narragora)).
 - [ ] **5. Paramétrer Narragora.** Le profil Copilot déploie la stack des services locaux et branche les clés des services en ligne ([Hermes Desktop, §3](hermes.md#3-lancer-linstallation-de-narragora)).
 - [ ] **6. Créer un profil Enquête.** Le profil Copilot le propose une fois la stack en place ([Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md)).

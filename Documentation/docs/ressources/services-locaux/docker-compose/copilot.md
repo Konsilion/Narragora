@@ -8,16 +8,18 @@ La stack du profil Copilot porte **les services mutualisés du poste** (Hindsigh
 
 ## 1. Le dossier de la stack
 
-La stack vit dans le dossier caché `~/.narragora/` :
+La stack vit dans le dossier caché `~/.narragora/`, l'unique emplacement de tout ce qui est Narragora sur le poste :
 
 ```text
 ~/.narragora/
-├── docker-compose.yml     # la stack du profil Copilot
-├── .env                   # variables privées du poste (mots de passe, clés API), jamais versionné
-└── .env.example           # gabarit des variables privées, versionné et complété au déploiement
+├── narragora/            # le clone du dépôt officiel (documentation, profils, corpus LightRAG de la Documentation)
+├── docker-compose.yml    # la stack du profil Copilot
+├── .env                  # variables privées du poste (mots de passe, clés API), jamais versionné
+├── .env.example          # gabarit des variables privées, versionné et complété au déploiement
+└── enquetes/<profil>/    # les stacks d'enquête du poste (voir Enquêteur)
 ```
 
-Le dossier est caché (le point initial du nom), la stack y est à l'abri des manipulations accidentelles, le gestuel de déploiement appartenant au profil Copilot. La page [Enquêteur](enqueteur.md) décrit la seconde stack du poste, celle d'un profil Enquête.
+Le dossier est caché (le point initial du nom), la stack y est à l'abri des manipulations accidentelles, le gestuel de déploiement appartenant au profil Copilot. Le clone du dépôt officiel vit dans le même dossier (`narragora/`), il porte la documentation, les profils installables et le dossier `LightRAG/` du corpus de la Documentation, monté par la stack. La page [Enquêteur](enqueteur.md) décrit la seconde stack du poste, celle d'un profil Enquête, qui vit dans le sous-dossier `enquetes/` de la même racine.
 
 ## 2. Les quatre conteneurs mutualisés, plus l'instance Documentation
 

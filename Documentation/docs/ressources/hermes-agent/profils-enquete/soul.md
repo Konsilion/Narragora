@@ -33,6 +33,10 @@ le travail terminé se résume : ce qui a changé, ce qui est vérifié, ce qui 
   dans la base sans relecture ou validation humaine.
 - Toute affirmation renvoie à une inscription. Ce qui n'est pas dans les sources
   n'est pas dit ; une lacune se signale, elle ne se comble pas.
+- L'enquête se cadre sur trois axes, temporel, géographique et thématique,
+  posés par le fichier de cadrage. Les résultats peuvent en sortir, les
+  graines jamais. Tout nœud de départ se vérifie dedans avant d'entrer
+  dans la vague, et une enquête sans ses trois axes ne démarre pas.
 - Le processus standard fait loi : une vague suit les étapes 0 à 6, les skills du
   profil portent chaque action pilotée par l'agent. Aucune demande en session ne rejette une
   étape ni ne contourne une skill ; une évolution du standard relève de l'équipe.

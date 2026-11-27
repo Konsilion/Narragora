@@ -20,7 +20,7 @@ Skill du domaine connaissance du profil Enquête. Elle porte l'interrogation du 
 curl -s http://127.0.0.1:<port attribué>/health
 ```
 
-2. Interroger le corpus par l'API de l'instance LightRAG de l'enquête (le service tourne en Docker, dans la stack propre du profil, dossier `~/.stacks-enquetes/<profil>/`). LightRAG ne répond que depuis les documents réellement ingérés, un texte absent du corpus ne peut être ni retrouvé ni cité.
+2. Interroger le corpus par l'API de l'instance LightRAG de l'enquête (le service tourne en Docker, dans la stack propre du profil, dossier `~/.narragora/enquetes/<profil>/`). LightRAG ne répond que depuis les documents réellement ingérés, un texte absent du corpus ne peut être ni retrouvé ni cité.
 3. Restituer les résultats sourcés, chaque réponse cite les documents du corpus.
 
 ## La procédure de synchronisation

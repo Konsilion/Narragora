@@ -9,26 +9,33 @@ Skill du domaine stratégie du profil Enquête. Elle porte le cadrage du cahier 
 
 ## Ce que fait l'agent
 
-Sur la base des éléments contenus dans la collection « 1 - Strategie & Corpus initial » de la vague (prompt d'enquête, premier corpus), l'agent précise avec l'enquêteur un fichier de cadrage. Ce fichier, un cahier des charges en somme, sert à piloter l'action de la skill Conduire la vague d'enquête, périmètre géographique et temporel de l'enquête, requêtes web à mener, événements du territoire à identifier.
+Sur la base des éléments contenus dans la collection « 1 - Strategie & Corpus initial » de la vague (prompt d'enquête, premier corpus), l'agent précise avec l'enquêteur un fichier de cadrage. Ce fichier, un cahier des charges en somme, sert à piloter l'action de la skill Conduire la vague d'enquête, les trois axes de cadrage de l'enquête (période temporelle, périmètre géographique, thématique enquêtée), les requêtes web à mener, les graines de l'enquête.
 
 La stratégie est le point de départ de la vague. Les inscriptions remontées ensuite dépendent directement de sa qualité.
+
+## Les graines et les trois axes
+
+Toute enquête se cadre sur trois axes, la période temporelle, le périmètre géographique et la thématique enquêtée, posés par le fichier de cadrage. Une **graine** est un nœud de départ de la vague, un événement du territoire à identifier ou une inscription du premier corpus. Les résultats de l'enquête peuvent sortir des trois axes, les graines jamais. Un cadrage où un axe manque est incomplet, il bloque le démarrage de la vague.
+
+Chaque graine est vérifiée contre les trois axes avant d'entrer dans la vague. L'agent dépose avec le cadrage un tableau de vérification, une ligne par graine, un verdict dedans ou dehors par axe. Toute graine verdict dehors se signale à l'enquêteur, qui tranche seul (ajuster la graine, la retirer ou élargir l'axe).
 
 ## La procédure de cadrage
 
 1. Actualiser le contexte du dépôt de l'enquête par un `git pull`, aucun travail ne part d'un état périmé.
 2. Localiser le dossier de la vague dans la bibliothèque Zotero de groupe de l'enquête, sous la racine « en cours ». Les collections de phase portent leurs numéros, la stratégie vit dans « 1 - Strategie & Corpus initial ».
 3. Lire le prompt d'enquête et le premier corpus déposés dans cette collection. Chaque enquête compte une bibliothèque de groupe, jamais une bibliothèque personnelle.
-4. Proposer un fichier de cadrage, le cahier des charges de la vague, qui porte le périmètre géographique et temporel de l'enquête, les requêtes web à mener, les événements du territoire à identifier.
-5. Le déposer dans la collection « 1 - Strategie & Corpus initial » du dossier de la vague.
-6. Le soumettre à la correction de l'enquêteur, on ajuste les requêtes, on en ajoute, on en retire, jusqu'à validation.
+4. Proposer un fichier de cadrage, le cahier des charges de la vague, qui porte les trois axes de cadrage (période temporelle, périmètre géographique, thématique enquêtée), les requêtes web à mener, les graines de l'enquête, les événements du territoire à identifier et les inscriptions du premier corpus.
+5. Vérifier chaque graine contre les trois axes, puis déposer dans la collection « 1 - Strategie & Corpus initial » du dossier de la vague le cadrage et son tableau de vérification (une ligne par graine, un verdict dedans ou dehors par axe).
+6. Le soumettre à la correction de l'enquêteur, on ajuste les requêtes et les graines, on en ajoute, on en retire, tout verdict dehors se tranche (ajuster la graine, la retirer ou élargir l'axe), jusqu'à validation.
 
 ## Les limites
 
 - Le cadrage est l'étape 0 de la vague, il n'est pas une fin en soi. Une fois validé, la collecte appartient à la skill Conduire la vague d'enquête (étapes 1 et 2).
 - Aucune requête ne part sans le cadrage, et aucune vague ne démarre sans sa validation.
+- Les résultats de la vague peuvent sortir des trois axes, les graines jamais. Un cadrage où un axe manque est incomplet, il bloque le démarrage.
 
-La vague ne démarre qu'une fois le cadrage validé par l'enquêteur.
+La vague ne démarre qu'une fois le cadrage validé par l'enquêteur, les trois axes posés et chaque graine vérifiée contre eux.
 
 ## Le rôle de l'enquêteur
 
-Préciser et valider le cadrage. C'est la première intervention du human in the loop. On ajuste les requêtes, on en ajoute, on en retire. La vague ne démarre qu'une fois le cadrage validé.
+Préciser et valider le cadrage. C'est la première intervention du human in the loop. On ajuste les requêtes et les graines, on en ajoute, on en retire, tout verdict dehors se tranche. La vague ne démarre qu'une fois le cadrage validé, les trois axes posés et les graines vérifiées.

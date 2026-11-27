@@ -9,7 +9,7 @@ Skill du domaine LightRAG du profil Copilot. Elle porte le déploiement de la st
 
 ## Ce que fait l'agent
 
-1. Il déploie la stack Docker du profil Copilot dans le dossier caché `~/.narragora/`, à partir des modèles officiels de chaque service (Hindsight et sa base, l'instance LightRAG du corpus documentation, Qdrant, Crawl4AI). Les conteneurs gardent leurs données en local sur le poste.
+1. Il déploie la stack Docker du profil Copilot dans le dossier caché `~/.narragora/`, l'unique emplacement de tout ce qui est Narragora sur le poste (le clone du dépôt officiel dans `~/.narragora/narragora/`, la stack mutualisée à la racine, les stacks d'enquête dans `enquetes/`), à partir des modèles officiels de chaque service (Hindsight et sa base, l'instance LightRAG du corpus documentation, Qdrant, Crawl4AI). Les conteneurs gardent leurs données en local sur le poste.
 2. Il vérifie chaque service par sa probe de santé. Le gestuel complet vit dans la documentation Narragora, section Services locaux, page Docker compose, Copilot, section Vérifier la stack.
 3. Il pilote le corpus documentaire, l'instance LightRAG du corpus de la documentation (port 9621). La synchronisation du corpus est un acte à la demande, jamais automatique. Le gestuel complet (pull, reconstruction des vecteurs, import, commit, push) vit dans le `README.md` du dossier `LightRAG/` du dépôt officiel.
 4. La stack déployée et vérifiée, il indique que la suite appartient à un profil Enquête. Le professionnel en choisit le nom, la procédure d'ouverture vit dans la documentation Narragora, section Hermes Agent, page Ouvrir une enquête.
@@ -17,9 +17,10 @@ Skill du domaine LightRAG du profil Copilot. Elle porte le déploiement de la st
 ## La procédure de déploiement
 
 1. Créer le dossier caché `~/.narragora/` s'il n'existe pas, sans rien écrire hors de ce dossier.
-2. Copier dans `~/.narragora/` le fichier officiel de la stack depuis le dépôt, `docker-compose.yml`, et son gabarit `.env.example` (le fichier de la stack vit dans la documentation Narragora, dossier assets du profil Copilot).
-3. Copier le `.env.example` en `.env` (droits d'accès restreints), puis compléter les variables privées du poste. Chaque clé est demandée au professionnel au moment où le déploiement l'appelle, elle vit dans le `.env`, jamais dans le chat. Le token Crawl4AI se génère sur le poste (`openssl rand -hex 32`). Le chemin `LIGHTRAG_DOCUMENT` pointe sur le dossier `LightRAG/` du clone du dépôt officiel. **Le port de Hindsight suit le poste**, si un autre Hindsight tourne déjà sur 8888, retenir dans `HINDSIGHT_PORT` le premier port libre suivant (8889, puis 8890, et ainsi de suite) et pointer Hermes sur le port retenu, sinon laisser 8888.
-4. Déployer service après service, dans l'ordre de la documentation. Hindsight et sa base d'abord, l'instance LightRAG de la Documentation et son Qdrant ensuite, Crawl4AI enfin :
+2. Cloner le dépôt officiel de Narragora (<https://github.com/Konsilion/Narragora>) dans `~/.narragora/narragora/` si ce clone n'existe pas déjà.
+3. Copier dans `~/.narragora/` le fichier officiel de la stack depuis le clone, `docker-compose.yml`, et son gabarit `.env.example` (le fichier de la stack vit dans la documentation Narragora du clone, dossier assets du profil Copilot).
+4. Copier le `.env.example` en `.env` (droits d'accès restreints), puis compléter les variables privées du poste. Chaque clé est demandée au professionnel au moment où le déploiement l'appelle, elle vit dans le `.env`, jamais dans le chat. Le token Crawl4AI se génère sur le poste (`openssl rand -hex 32`). Le chemin `LIGHTRAG_DOCUMENT` pointe sur le dossier `LightRAG/` du clone (`~/.narragora/narragora/LightRAG`). **Le port de Hindsight suit le poste**, si un autre Hindsight tourne déjà sur 8888, retenir dans `HINDSIGHT_PORT` le premier port libre suivant (8889, puis 8890, et ainsi de suite) et pointer Hermes sur le port retenu, sinon laisser 8888.
+5. Déployer service après service, dans l'ordre de la documentation. Hindsight et sa base d'abord, l'instance LightRAG de la Documentation et son Qdrant ensuite, Crawl4AI enfin :
 
 ```bash
 docker compose -f ~/.narragora/docker-compose.yml up -d hindsight-db hindsight
@@ -27,7 +28,7 @@ docker compose -f ~/.narragora/docker-compose.yml up -d qdrant lightrag
 docker compose -f ~/.narragora/docker-compose.yml up -d crawl4ai
 ```
 
-5. Vérifier chaque service par sa probe de santé, toutes doivent répondre (8889 à la place de 8888 si le port de Hindsight a été décalé au déploiement) :
+6. Vérifier chaque service par sa probe de santé, toutes doivent répondre (8889 à la place de 8888 si le port de Hindsight a été décalé au déploiement) :
 
 ```bash
 curl -s http://localhost:8888/health       # Hindsight (8888, ou le port retenu)
@@ -36,13 +37,13 @@ curl -s http://127.0.0.1:6333/readyz       # Qdrant
 curl -s http://localhost:11235/health      # Crawl4AI
 ```
 
-6. Vérifier l'état de la stack elle-même, les cinq conteneurs doivent être up :
+7. Vérifier l'état de la stack elle-même, les cinq conteneurs doivent être up :
 
 ```bash
 docker compose -f ~/.narragora/docker-compose.yml ps
 ```
 
-7. Rendre compte au professionnel, service par service, puis l'inviter à ouvrir une enquête par un profil Enquête.
+8. Rendre compte au professionnel, service par service, puis l'inviter à ouvrir une enquête par un profil Enquête.
 
 ## Le pilotage du corpus
 
