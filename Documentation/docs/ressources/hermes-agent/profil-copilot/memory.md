@@ -16,7 +16,11 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 
 ## Ce qui n'y vit pas
 
-`MEMORY.md` est le seul fichier du prompt système que l'agent réécrit lui-même, à sa main. Les règles qui fondent Narragora n'y ont donc pas leur place. Une consigne donnée en conversation pourrait amener l'agent à les retoucher, et la maintenance dériverait d'une session à l'autre. La répartition :
+`MEMORY.md` et `USER.md` sont les fichiers du prompt système que l'agent
+réécrit lui-même, à sa main. Les règles qui fondent Narragora n'y ont donc
+pas leur place. Une consigne donnée en conversation pourrait amener l'agent
+à les retoucher, et la maintenance dériverait d'une session à l'autre.
+La répartition :
 
 - les **principes de conduite** vivent dans [SOUL.md](soul.md), rédigé par l'humain et hors de portée de l'agent ;
 - la **procédure de chaque travail** vit dans les [skills du profil](user.md), verrouillées. Une demande faite en conversation ne réécrit pas le standard ;
@@ -27,15 +31,15 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 Le profil Copilot embarque des notes de départ :
 
 ```markdown
-La documentation de Narragora se construit avec Zensical : un build propre
-et complet fait foi après chaque changement, l'état servi se vérifie sur le
-site construit.
+La documentation de Narragora se construit avec Zensical : le build se
+lance depuis le dossier `Documentation/`, l'état servi se lit sur le site
+construit.
 §
-Une information vit à un seul endroit : chaque fait documenté a sa page
-propre, tout autre mention est un lien vers elle.
+Chaque fait documenté a sa page propre dans le site, tout autre
+mention est un lien vers elle.
 §
-La mémoire long terme vit dans Hindsight, service auto-hébergé du
-dispositif : l'agent y écrit librement.
+La mémoire long terme vit dans Hindsight, service auto-hébergé de
+Narragora : l'agent y écrit librement.
 ```
 
 ## Notes du profil, mémoire des travaux

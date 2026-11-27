@@ -7,9 +7,9 @@ title: Piloter Kumu
 Skill du domaine graphe du profil Enquête. Elle porte le cycle complet du graphe, le peuplement par le script, le passage dans Kumu, le contrôle du travail manuel, et la surveillance de la cohérence.
 
 <div class="step-tools" markdown>
-<span class="tool-tag">individus_population.py</span>
+<span class="tool-tag tool-tag--code">individus_population.py</span>
 <span class="tool-sep" aria-hidden="true">→</span>
-<span class="tool-tag">verif_individus.py</span>
+<span class="tool-tag tool-tag--code">verif_individus.py</span>
 <span class="tool-sep" aria-hidden="true">→</span>
 <span class="tool-tag">Kumu</span>
 </div>
@@ -36,4 +36,4 @@ La vérification de cohérence est **portée par l'agent seul**, par le script `
 
 **Valider et corriger dans Kumu** : l'enquêteur valide les entités et relations proposées par le script, saisit et corrige à la main dans Kumu (en alternative ou en complément du script), puis demande à l'agent de vérifier le fichier récupéré (`verif_individus.py`), jusqu'à validation. À la clôture de la vague, une fois les trois contrôles au vert, l'agent consigne le regroupement vers la branche principale dans `commits.ttl` (`commits_population.py`).
 
-Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Conduire la vague d'enquête](enquete-vague.md).
+Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Gérer le dépôt Git de l'enquête](enquete-git.md).

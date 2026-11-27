@@ -1,0 +1,36 @@
+---
+name: enquete-vague
+description: "Use when conduire la vague, de la collecte au corpus final."
+---
+
+# Conduire la vague d'enquête
+
+Skill du domaine collecte du profil Enquête. Elle porte la conduite autonome de la vague, de l'enquête sur le web jusqu'à la narration.
+
+## Ce que fait l'agent
+
+1. Sur la base du fichier de cadrage établi avec la skill Établir la stratégie d'enquête et du contexte d'enquête (périmètre géographique et temporel), il mène une enquête autonome sur le web, requêtes (Brave Search), crawling et scraping (Crawl4ai), extraction (MinerU).
+2. Il constitue la collection « 2 - Enquete & Corpus final » de la vague, les inscriptions collectées y sont déposées, dans le dossier de la vague, dans Zotero.
+3. Il déplace le corpus initial dans le corpus final, les éléments de la collection « 1 - Strategie & Corpus initial » rejoignent la collection « 2 - Enquete & Corpus final ». Au besoin, il passe le fichier joint dans MinerU pour la conversion PDF vers Markdown.
+4. La vague se poursuit par la mise en récit, la narration produite à partir des inscriptions rejoint la collection « 3 - Narration & Graphe ».
+
+Une inscription est une trace écrite ou matérielle par laquelle une position, un cadrage ou un compromis est fixé et circule. Les inscriptions remontées servent de matériau au peuplement de l'ontologie.
+
+## La procédure de collecte
+
+1. Exécuter les requêtes web du fichier de cadrage par Brave Search et collecter les URLs.
+2. Crawler et scraper le web par Crawl4ai (serveur local du poste, port 11235), en collectant des pages, PDF, comptes rendus, articles, rapports, contenus média.
+3. Convertir les PDF en Markdown par MinerU, qu'ils viennent du crawl ou du corpus initial.
+4. Déposer les inscriptions collectées dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, et déplacer le corpus initial depuis la collection « 1 - Strategie & Corpus initial » (le déplacement, pas la copie, chaque inscription ne vit qu'à un endroit).
+5. Typer chaque inscription selon le thésaurus de Narragora (article de presse, entretien, carte...).
+6. Rédiger la narration à partir des inscriptions, l'histoire de la mobilisation (qui a fait quoi, quand, avec quels effets), chaque affirmation renvoie à une inscription. La déposer dans la collection « 3 - Narration & Graphe ».
+7. Rendre compte à l'enquêteur du corpus final et de la narration déposés.
+
+## Les limites
+
+- La collecte et la mise en récit sont les étapes 1 et 2 de la vague, entièrement portées par l'agent, sans validation technique de l'enquêteur en cours de route.
+- Le peuplement et la vérification qui suivent appartiennent à la skill Piloter Kumu (étapes 3 à 5).
+
+## Le rôle de l'enquêteur
+
+Pour la collecte, aucune validation technique n'est attendue de l'enquêteur, Crawl4ai étant déjà déployé sur le poste à l'installation. La collecte est entièrement portée par l'agent. L'enquêteur relit ensuite la narration produite (fidélité aux inscriptions, aucun événement majeur manquant, aucune affirmation hors des sources), le détail des rôles vit dans la documentation Narragora, section Tutoriel, page Cas pratique.

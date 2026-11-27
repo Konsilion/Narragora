@@ -20,4 +20,4 @@ Skill du domaine mémoire du profil Copilot. Elle porte l'usage de la mémoire l
 
 **Valider les arbitrages durables** : l'agent écrit librement dans sa banque mémoire (convention permanente de Narragora), mais une entrée qui fait autorité sur la conduite du travail n'y entre qu'une fois arbitrée par le professionnel.
 
-Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La mémoire entre sessions du profil d'enquête : [Profils Enquête](../../profils-enquete/soul.md).
+Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La mémoire entre sessions du profil d'enquête : [MEMORY.md du profil Enquête](../../profils-enquete/memory.md).

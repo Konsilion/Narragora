@@ -4,7 +4,7 @@ title: Conduire la vague d'enquête
 
 # Conduire la vague d'enquête
 
-Skill du domaine collecte du profil Enquête. Elle porte la conduite autonome de la vague, de l'enquête sur le web jusqu'à la constitution du corpus final.
+Skill du domaine collecte du profil Enquête. Elle porte la conduite autonome de la vague, de l'enquête sur le web jusqu'à la narration.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Brave Search</span>
@@ -12,6 +12,8 @@ Skill du domaine collecte du profil Enquête. Elle porte la conduite autonome de
 <span class="tool-tag">Crawl4ai</span>
 <span class="tool-sep" aria-hidden="true">→</span>
 <span class="tool-tag">MinerU</span>
+<span class="tool-sep" aria-hidden="true">→</span>
+<span class="tool-tag">Hermes Agent</span>
 </div>
 
 ## Ce que fait l'agent

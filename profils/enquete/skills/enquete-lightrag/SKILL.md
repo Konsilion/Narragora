@@ -1,0 +1,38 @@
+---
+name: enquete-lightrag
+description: "Use when interroger ou synchroniser le corpus de l'enquête."
+---
+
+# Interroger le corpus de l'enquête
+
+Skill du domaine connaissance du profil Enquête. Elle porte l'interrogation du corpus de l'enquête, indexé dans son instance LightRAG. Son périmètre précis se définit à l'usage de la première enquête.
+
+## Ce que fait l'agent
+
+1. Il interroge l'instance LightRAG de l'enquête, sur le port attribué à l'ouverture de l'enquête (le détail du service vit dans la documentation Narragora, section Services locaux, page LightRAG).
+2. La synchronisation du corpus est un acte à la demande, jamais automatique. On demande au profil de synchroniser son instance, l'agent rend compte. Le gestuel complet vit dans le `README.md` du dossier `LightRAG/` du dépôt de l'enquête.
+
+## La procédure d'interrogation
+
+1. Vérifier la probe de santé de l'instance, sur le port attribué à l'ouverture, distinct de 9621 (instance de la Documentation) et des ports des autres enquêtes du poste :
+
+```bash
+curl -s http://127.0.0.1:<port attribué>/health
+```
+
+2. Interroger le corpus par l'API de l'instance LightRAG de l'enquête (le service tourne en Docker, dans la stack propre du profil, dossier `~/.stacks-enquetes/<profil>/`). LightRAG ne répond que depuis les documents réellement ingérés, un texte absent du corpus ne peut être ni retrouvé ni cité.
+3. Restituer les résultats sourcés, chaque réponse cite les documents du corpus.
+
+## La procédure de synchronisation
+
+La synchronisation entre Zotero et l'instance est un acte à la demande, jamais automatique. Sur commande, l'agent suit le gestuel de mutualisation du `README.md` du dossier `LightRAG/` du dépôt de l'enquête :
+
+1. `git pull --rebase`, récupérer l'état du dépôt avant tout.
+2. Si le pull amène du corpus, arrêter le conteneur LightRAG (`docker stop lightrag-<profil>`), puis reconstruire les vecteurs par l'outil officiel `lightrag-rebuild-vdb`, lancé en conteneur jetable sur le réseau `narragora_commun`, puis relancer le serveur (`docker start lightrag-<profil>`).
+3. Comparer le dossier Zotero « Corpus LightRAG » de l'enquête et le contenu de l'instance, ingérer les nouveaux fichiers, retirer ceux qui ont été retirés, rendre compte. Le corpus ingéré ne change que sur commande.
+4. Committer l'état du corpus (`git add LightRAG/`), puis pousser, l'enquêteur décide des moments de commit et de push.
+5. En cas de conflit d'ingestion (deux membres ont importé en parallèle), le merge de l'index ne se fait pas proprement, c'est permis. L'état qui n'a pas été retenu au merge se réimporte depuis ses sources, la reconstruction des vecteurs suit le merge, comme après un rattrapage.
+
+## Le rôle de l'enquêteur
+
+Demander les interrogations. L'enquêteur formule ses questions sur le corpus, l'agent interroge l'instance et restitue les résultats sourcés.

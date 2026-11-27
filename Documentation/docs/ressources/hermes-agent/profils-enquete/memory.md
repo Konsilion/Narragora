@@ -16,10 +16,14 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 
 ## Ce qui n'y vit pas
 
-`MEMORY.md` est le seul fichier du prompt système que l'agent réécrit lui-même, à sa main. Les règles qui fondent Narragora n'y ont donc pas leur place. Une consigne donnée en conversation pourrait amener l'agent à les retoucher, et le processus standard dériverait d'un enquêteur à l'autre. La répartition :
+`MEMORY.md` et `USER.md` sont les fichiers du prompt système que l'agent
+réécrit lui-même, à sa main. Les règles qui fondent Narragora n'y ont donc
+pas leur place. Une consigne donnée en conversation pourrait amener l'agent
+à les retoucher, et le processus standard dériverait d'un enquêteur à l'autre.
+La répartition :
 
 - les **principes de conduite** vivent dans [SOUL.md](soul.md), rédigé par l'équipe et hors de portée de l'agent ;
-- la **procédure de chaque étape** vit dans les [skills du profil](user.md), verrouillées. Une demande faite en conversation ne réécrit pas le standard, son évolution relève de l'équipe ;
+- la **procédure de chaque étape** vit dans les [skills du profil](skills/enquete-strategie.md), verrouillées. Une demande faite en conversation ne réécrit pas le standard, son évolution relève de l'équipe ;
 - `MEMORY.md` ne retient que des faits d'environnement : rien qui fasse autorité sur la conduite de l'enquête.
 
 ## La version de Narragora

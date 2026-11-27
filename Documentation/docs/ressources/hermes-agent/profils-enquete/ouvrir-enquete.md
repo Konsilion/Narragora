@@ -8,11 +8,11 @@ Dans Narragora, une enquête s'ouvre en créant le profil Enquête qui la condui
 
 ## Nommer le profil
 
-Le nom du profil est choisi par l'utilisateur. C'est un mot unique, le nom de l'enquête. Le profil Copilot comme le profil Enquête se créent au nom voulu.
+Le nom du profil est choisi par l'utilisateur. C'est un mot unique, le nom de l'enquête. Le [profil Copilot](../profil-copilot/soul.md) comme le profil Enquête se créent au nom voulu.
 
 ## Créer le dépôt ou le rejoindre
 
-L'enquête vit dans un dépôt Git, créé depuis le template du dépôt officiel de Narragora.
+L'enquête vit dans un dépôt Git, créé depuis le template du dépôt officiel de Narragora (<https://github.com/Konsilion/Narragora>).
 
 - **L'enquête existe déjà.** Son dépôt existe en ligne. Le profil clone le dépôt, puis vérifie ses droits d'écriture par un test de push réel, avant toute autre action. Si les droits manquent, il s'arrête et le dit.
 - **L'enquête est nouvelle.** Aucun dépôt n'existe. Le profil crée le dépôt en ligne, depuis le template du dépôt officiel, à l'hébergeur indiqué par l'utilisateur, puis le clone sur le poste.
@@ -39,4 +39,4 @@ La doctrine de mutualisation se lit dans [LightRAG](../../services-locaux/lightr
 
 Une fois le périmètre câblé (dépôt, bibliothèque Zotero, clés, instance LightRAG), l'enquête peut commencer. La première vague suit le [cas pratique](../../../tutoriel/cas-pratique.md).
 
-Les autres services du poste (Hindsight, Qdrant, Crawl4ai, les données locales) sont déjà déployés par le profil Copilot à l'installation. Le profil Enquête n'installe rien d'autre que son instance LightRAG.
+Les autres services du poste (Hindsight, Qdrant, Crawl4ai, les données locales) sont déjà déployés par le [profil Copilot](../profil-copilot/soul.md) à l'installation. Le profil Enquête n'installe rien d'autre que son instance LightRAG.

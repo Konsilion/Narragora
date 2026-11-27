@@ -1,0 +1,22 @@
+name: copilot
+version: 0.1.0
+description: Le copilote du professionnel qui construit et maintient Narragora, déployeur de la stack mutualisée du poste.
+hermes_requires: ">=0.12.0"
+author: Konsilion
+license: MIT
+env_requires:
+  - name: MISTRAL_API_KEY
+    description: Clé API Mistral, le LLM des services du poste
+    required: true
+  - name: BRAVE_API_KEY
+    description: Clé API Brave Search, la recherche web
+    required: true
+  - name: ZOTERO_API_KEY
+    description: Clé API Zotero, la bibliothèque de groupe
+    required: true
+  - name: ZOTERO_GROUP_ID
+    description: ID de la bibliothèque Zotero de groupe
+    required: true
+  - name: MINERU_API_KEY
+    description: Clé API MinerU, le parsing des PDF vers Markdown
+    required: true

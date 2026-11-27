@@ -20,4 +20,4 @@ Skill du domaine mémoire du profil Enquête. Elle porte l'usage de la mémoire 
 
 **Valider les arbitrages durables** : l'agent écrit librement dans sa banque mémoire (convention permanente de Narragora), mais une entrée qui fait autorité sur la conduite de l'enquête n'y entre qu'une fois arbitrée par l'enquêteur.
 
-Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Gérer le dépôt Git de l'enquête](enquete-git.md).
+Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). Une vague close, la suivante s'ouvre à [Établir la stratégie d'enquête](enquete-strategie.md).
