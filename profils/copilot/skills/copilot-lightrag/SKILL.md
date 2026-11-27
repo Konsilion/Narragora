@@ -18,7 +18,7 @@ Skill du domaine LightRAG du profil Copilot. Elle porte le déploiement de la st
 
 1. Créer le dossier caché `~/.narragora/` s'il n'existe pas, sans rien écrire hors de ce dossier.
 2. Copier dans `~/.narragora/` le fichier officiel de la stack depuis le dépôt, `docker-compose.yml`, et son gabarit `.env.example` (le fichier de la stack vit dans la documentation Narragora, dossier assets du profil Copilot).
-3. Copier le `.env.example` en `.env` (droits d'accès restreints), puis compléter les variables privées du poste. Chaque clé est demandée au professionnel au moment où le déploiement l'appelle, elle vit dans le `.env`, jamais dans le chat. Le token Crawl4AI se génère sur le poste (`openssl rand -hex 32`). Le chemin `LIGHTRAG_DOCUMENT` pointe sur le dossier `LightRAG/` du clone du dépôt officiel.
+3. Copier le `.env.example` en `.env` (droits d'accès restreints), puis compléter les variables privées du poste. Chaque clé est demandée au professionnel au moment où le déploiement l'appelle, elle vit dans le `.env`, jamais dans le chat. Le token Crawl4AI se génère sur le poste (`openssl rand -hex 32`). Le chemin `LIGHTRAG_DOCUMENT` pointe sur le dossier `LightRAG/` du clone du dépôt officiel. **Le port de Hindsight suit le poste**, si un autre Hindsight tourne déjà sur 8888, retenir dans `HINDSIGHT_PORT` le premier port libre suivant (8889, puis 8890, et ainsi de suite) et pointer Hermes sur le port retenu, sinon laisser 8888.
 4. Déployer service après service, dans l'ordre de la documentation. Hindsight et sa base d'abord, l'instance LightRAG de la Documentation et son Qdrant ensuite, Crawl4AI enfin :
 
 ```bash
@@ -27,10 +27,10 @@ docker compose -f ~/.narragora/docker-compose.yml up -d qdrant lightrag
 docker compose -f ~/.narragora/docker-compose.yml up -d crawl4ai
 ```
 
-5. Vérifier chaque service par sa probe de santé, toutes doivent répondre :
+5. Vérifier chaque service par sa probe de santé, toutes doivent répondre (8889 à la place de 8888 si le port de Hindsight a été décalé au déploiement) :
 
 ```bash
-curl -s http://localhost:8888/health       # Hindsight
+curl -s http://localhost:8888/health       # Hindsight (8888, ou le port retenu)
 curl -s http://127.0.0.1:9621/health       # LightRAG (Documentation)
 curl -s http://127.0.0.1:6333/readyz       # Qdrant
 curl -s http://localhost:11235/health      # Crawl4AI

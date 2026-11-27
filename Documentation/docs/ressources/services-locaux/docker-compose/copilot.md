@@ -26,12 +26,14 @@ Le `docker-compose.yml` est rédigé par l'agent à partir des modèles officiel
 | Conteneur | Image | Rôle |
 |---|---|---|
 | `hindsight-db` | `pgvector/pgvector:pg18` | La base des souvenirs (vecteurs et entités) |
-| `hindsight-app` | `ghcr.io/vectorize-io/hindsight` (épinglé `1.3.0`) | Le serveur mémoire, API locale sur `127.0.0.1:8888` |
+| `hindsight-app` | `ghcr.io/vectorize-io/hindsight` (épinglé `1.3.0`) | Le serveur mémoire, API locale sur `127.0.0.1:8888` (8888 par défaut, premier port libre suivant si le poste a déjà son Hindsight, voir ci-dessous) |
 | `lightrag` | `ghcr.io/hkuds/lightrag` (épinglé `v1.5.8`) | L'instance LightRAG de la Documentation, API locale sur `127.0.0.1:9621`, corpus monté depuis le dépôt |
 | `qdrant` | `qdrant/qdrant` (épinglé `v1.20.2`) | L'index vectoriel de production du poste, API locale sur `127.0.0.1:6333` |
 | `crawl4ai` | `unclecode/crawl4ai` (épinglé `v0.9.6`) | Le serveur de crawling, port `11235` |
 
 Les règles d'accès sont uniformes, toutes les API n'écoutent que sur `127.0.0.1` (poste seul). Hindsight et sa base portent les mémoires de **tous les profils** du poste, Copilot et Enquêtes, une banque mémoire par profil (voir [Hindsight](../hindsight.md)). Qdrant porte les vecteurs de **toutes les instances LightRAG** du poste, l'instance Documentation de cette stack et celles des profils Enquête, chacune isolée par son `WORKSPACE`.
+
+**Le port de Hindsight suit le poste.** L'API de Hindsight répond par défaut sur `127.0.0.1:8888`. Si un autre Hindsight tourne déjà sur ce port (un poste déjà équipé d'une instance antérieure), le déploiement retient **le premier port libre suivant** (8889, puis 8890, et ainsi de suite), porté par la variable `HINDSIGHT_PORT` du `.env` de la stack, lue par le compose. Hermes pointe alors sur le port retenu, et toutes les probes et consignes de la documentation valent pour ce port.
 
 Le réseau Docker `narragora_commun` est créé par cette stack. Les stacks des profils Enquête le déclarent externe et leurs conteneurs LightRAG joignent le Qdrant mutualisé par le nom de service `qdrant`, sans le dupliquer (voir [Enquêteur](enqueteur.md)).
 
@@ -60,10 +62,10 @@ Les services locaux peuvent être installés par l'humain. Chaque page de cette 
 
 ## 5. Vérifier la stack
 
-Chaque service expose une probe de santé sur son API locale :
+Chaque service expose une probe de santé sur son API locale. Si le port de Hindsight a été décalé au déploiement (premier port libre suivant 8889, 8890, ...), la probe vaut pour le port retenu :
 
 ```bash
-curl -s http://localhost:8888/health      # Hindsight
+curl -s http://localhost:8888/health      # Hindsight (port retenu au déploiement)
 curl -s http://127.0.0.1:9621/health     # LightRAG (Documentation)
 curl -s http://127.0.0.1:6333/readyz      # Qdrant
 curl -s http://localhost:11235/health     # Crawl4AI

@@ -23,7 +23,7 @@ Là où `MEMORY.md` porte les règles stables du profil, toujours dans le contex
 
 ## Installation & vérification
 
-Rien à installer à la main. Hindsight tourne en Docker, sur le poste, dans la [stack du profil Copilot](docker-compose/copilot.md) déployée à l'installation. Hermes pointe sur ce serveur local (mode `local_external`). La mémoire fonctionne sans autre réglage de votre part. Le gestuel complet de vérification vit sur [Docker compose – Copilot](docker-compose/copilot.md#5-verifier-la-stack), la probe propre au service :
+Rien à installer à la main. Hindsight tourne en Docker, sur le poste, dans la [stack du profil Copilot](docker-compose/copilot.md) déployée à l'installation. Hermes pointe sur ce serveur local (mode `local_external`). La mémoire fonctionne sans autre réglage de votre part. Le gestuel complet de vérification vit sur [Docker compose – Copilot](docker-compose/copilot.md#5-verifier-la-stack), la probe propre au service (8888 par défaut, si le poste a déjà un Hindsight le déploiement retient le premier port libre suivant, voir [Docker compose – Copilot](docker-compose/copilot.md)) :
 
 ```bash
 curl -s http://localhost:8888/health

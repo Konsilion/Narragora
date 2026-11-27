@@ -28,7 +28,10 @@ services:
     stop_grace_period: 75s   # officiel : outlasts start-all.sh's 60s shutdown wait
     shm_size: 1g
     ports:
-      - "127.0.0.1:8888:8888"   # API — localhost only
+      # Port publié réglé au déploiement : 8888 par défaut, ou le premier port
+      # libre suivant (8889, puis 8890, ...) si un autre Hindsight occupe déjà
+      # le poste (variable HINDSIGHT_PORT du .env, page Docker compose – Copilot).
+      - "127.0.0.1:${HINDSIGHT_PORT:-8888}:8888"   # API — localhost only
       - "127.0.0.1:9999:9999"   # Control Plane (Web UI) — localhost only
     environment:
       HINDSIGHT_API_WORKER_ID: hindsight-narragora
