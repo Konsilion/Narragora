@@ -73,7 +73,7 @@ services:
       - commun
 
   crawl4ai:
-    image: unclecode/crawl4ai:v0.9.6
+    image: unclecode/crawl4ai:0.9.6
     container_name: crawl4ai
     restart: unless-stopped
     shm_size: 1g   # officiel : Chromium exige de la mémoire partagée
