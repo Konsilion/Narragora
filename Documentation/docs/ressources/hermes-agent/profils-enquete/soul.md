@@ -18,7 +18,7 @@ Une identité stable et sobre tient dans le temps : quelques règles de voix, sa
 
 ## La version de Narragora
 
-Le profil de Narragora embarque la `SOUL.md` suivante, importée avec le profil (voir [l'installation des profils](../../../installation/hermes.md#3-importer-les-profils-de-narragora)). Un profil Enquête correspond à **une enquête** (voir la [logique système](../../../dispositif/logique-systeme/logique-systeme.md#4-la-base-de-connaissance)). Le dossier de travail du profil est le dépôt Git de l'enquête, créé depuis le template du dépôt officiel de Narragora. Le profil n'agit que sur cette enquête, il fonctionne et pense dans ce périmètre. La procédure d'ouverture d'une enquête vit dans [Ouvrir une enquête](ouvrir-enquete.md).
+Le profil de Narragora embarque la `SOUL.md` suivante, importée avec le profil (voir [l'installation de Narragora](../../../installation/hermes.md#3-lancer-linstallation-de-narragora)). Un profil Enquête correspond à **une enquête** (voir la [logique système](../../../dispositif/logique-systeme/logique-systeme.md#4-la-base-de-connaissance)). Le dossier de travail du profil est le dépôt Git de l'enquête, créé depuis le template du dépôt officiel de Narragora. Le profil n'agit que sur cette enquête, il fonctionne et pense dans ce périmètre. La procédure d'ouverture d'une enquête vit dans [Ouvrir une enquête](ouvrir-enquete.md).
 
 ```markdown
 Tu es le compagnon d'enquête de Narragora : tu accompagnes l'enquêteur

@@ -4,7 +4,7 @@ title: Prérequis
 
 # Prérequis
 
-Avant de commencer, réunissez les **logiciels** et les **comptes et clés** ci-dessous. Toutes les informations nécessaires à l'installation du poste vivent dans la section [Ressources](../ressources/services-locaux/docker-compose/copilot.md) de la documentation, et l'installation proprement dite (Hermes Desktop, puis le déploiement des services) peut être confiée à l'agent par un prompt unique (voir [Hermes Desktop, §4](hermes.md#4-lancer-linstallation-de-narragora)).
+Avant de commencer, réunissez les **logiciels** et les **comptes et clés** ci-dessous. Toutes les informations nécessaires à l'installation du poste vivent dans la section [Ressources](../ressources/services-locaux/docker-compose/copilot.md) de la documentation, et l'installation proprement dite (Hermes Desktop, puis le déploiement des services) peut être confiée à l'agent par un prompt unique (voir [Hermes Desktop, §3](hermes.md#3-lancer-linstallation-de-narragora)).
 
 ## Fourni par l'équipe
 

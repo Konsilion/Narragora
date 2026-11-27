@@ -4,7 +4,7 @@ title: Docker compose – Copilot
 
 # Docker compose : la stack du profil Copilot
 
-La stack du profil Copilot porte **les services mutualisés du poste** (Hindsight et sa base, Crawl4AI, Qdrant) et **l'instance LightRAG de la Documentation**. Elle est déployée une fois à l'installation, par le profil Copilot (voir [Hermes Desktop, §4](../../../installation/hermes.md#4-lancer-linstallation-de-narragora)). Chaque service garde sa page de présentation propre ([Hindsight](../hindsight.md), [LightRAG](../lightrag.md), [Crawl4AI](../crawl4ai.md)), cette page ne porte que la stack et son paramétrage.
+La stack du profil Copilot porte **les services mutualisés du poste** (Hindsight et sa base, Crawl4AI, Qdrant) et **l'instance LightRAG de la Documentation**. Elle est déployée une fois à l'installation, par le profil Copilot (voir [Hermes Desktop, §3](../../../installation/hermes.md#3-lancer-linstallation-de-narragora)). Chaque service garde sa page de présentation propre ([Hindsight](../hindsight.md), [LightRAG](../lightrag.md), [Crawl4AI](../crawl4ai.md)), cette page ne porte que la stack et son paramétrage.
 
 ## 1. Le dossier de la stack
 
