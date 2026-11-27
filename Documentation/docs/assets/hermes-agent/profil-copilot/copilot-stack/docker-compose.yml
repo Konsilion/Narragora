@@ -81,6 +81,10 @@ services:
       # interne au conteneur et le port publié répond « connection reset ».
       # Valeur privée du poste, générée au déploiement dans le .env de la stack.
       CRAWL4AI_API_TOKEN: ${CRAWL4AI_API_TOKEN:?}
+      # Opt-in officiel du deep-crawling (refusé en HTTP 400 sans ce drapeau,
+      # doc self-hosting). Le compose fixe la variable lui-même, les requêtes
+      # d'enquête bornent ensuite la profondeur (max_depth, page Crawl4AI).
+      CRAWL4AI_ALLOW_DEEP_CRAWL: "true"
     networks:
       - commun
 
