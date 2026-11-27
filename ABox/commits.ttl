@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (97), synchronisés depuis git log
+# Commits (100), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -1110,4 +1110,37 @@ nar:commit5a252d962e70 a git:Commit ;
 nar:ts-commit5a252d962e70 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-27T09:11:21+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-27T09:11:21+01:00"^^xsd:dateTime .
+
+nar:commit0b0da4e959d6 a git:Commit ;
+    rdfs:label "ABox commits régénérée"@fr ;
+    git:hash "0b0da4e959d6d46dad5b2f9a0a8e9e4922b0c39b"^^xsd:string ;
+    crm:P3_has_note "ABox commits régénérée"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit0b0da4e959d6 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit0b0da4e959d6 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-27T09:11:24+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-27T09:11:24+01:00"^^xsd:dateTime .
+
+nar:commit4f62e2ce98f1 a git:Commit ;
+    rdfs:label "Stack Copilot : port Hindsight adaptable au poste (8888 par défaut, premier port"@fr ;
+    git:hash "4f62e2ce98f1f9502f9e8b7a6114f3a5cb9a88f7"^^xsd:string ;
+    crm:P3_has_note "Stack Copilot : port Hindsight adaptable au poste (8888 par défaut, premier port libre suivant si déjà occupé)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit4f62e2ce98f1 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit4f62e2ce98f1 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-27T09:16:15+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-27T09:16:15+01:00"^^xsd:dateTime .
+
+nar:commit39fd238299de a git:Commit ;
+    rdfs:label "Parcours d'installation en 7 étapes (prerequis.md + écho hermes.md §3)"@fr ;
+    git:hash "39fd238299de01a90a8f3080f82fff28b50a977d"^^xsd:string ;
+    crm:P3_has_note "Parcours d'installation en 7 étapes (prerequis.md + écho hermes.md §3)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit39fd238299de ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit39fd238299de a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-27T09:37:33+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-27T09:37:33+01:00"^^xsd:dateTime .
 
