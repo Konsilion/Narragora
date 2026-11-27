@@ -33,7 +33,7 @@ L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **p
 ### 3. Les services informatiques externes
 
 | Service | Rôle |
-|---|---|---|
+|---|---|
 | **Brave Search** | La recherche web qui alimente les stratégies d'enquête |
 | **MinerU** | La conversion PDF → Markdown pour rendre les documents exploitables |
 | **Mistral AI** | Le fournisseur LLM (CNRS Emmy) |
