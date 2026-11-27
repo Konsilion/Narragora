@@ -6,6 +6,18 @@ title: Prérequis
 
 Avant de commencer, réunissez les **logiciels** et les **comptes et clés** ci-dessous. Toutes les informations nécessaires à l'installation du poste vivent dans la section [Ressources](../ressources/services-locaux/docker-compose/copilot.md) de la documentation, et l'installation proprement dite (Hermes Desktop, puis le déploiement des services) peut être confiée à l'agent par un prompt unique (voir [Hermes Desktop, §3](hermes.md#3-lancer-linstallation-de-narragora)).
 
+## Le parcours d'installation
+
+L'installation complète compte sept étapes, dans l'ordre, à cocher au fil de l'avancement pour toujours savoir où l'on en est. Les étapes 3 à 6 sont couvertes par ce prompt unique, l'agent les enchaîne sans autre intervention de votre part que les clés demandées.
+
+- [ ] **1. Installer les pré-requis.** Les logiciels et les comptes et clés des deux sections ci-dessous.
+- [ ] **2. Installer Hermes Desktop et son paramétrage de base.** Le fournisseur LLM et le modèle en place ([Hermes Desktop](hermes.md)).
+- [ ] **3. Cloner le dépôt officiel de Narragora** (<https://github.com/Konsilion/Narragora>) sur le poste. L'emplacement du clone est libre, indiquez à l'agent celui que vous voulez.
+- [ ] **4. Installer le profil Copilot.** Le profil par défaut de Hermes l'importe depuis le clone, au prompt de déploiement ([Hermes Desktop, §3](hermes.md#3-lancer-linstallation-de-narragora)).
+- [ ] **5. Paramétrer Narragora.** Le profil Copilot déploie la stack des services locaux et branche les clés des services en ligne ([Hermes Desktop, §3](hermes.md#3-lancer-linstallation-de-narragora)).
+- [ ] **6. Créer un profil Enquête.** Le profil Copilot le propose une fois la stack en place ([Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md)).
+- [ ] **7. Paramétrer l'enquête** (existante ou nouvelle). Le profil Enquête câble le périmètre, le dépôt Git, la bibliothèque Zotero de groupe, les clés et l'instance LightRAG ([Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md)).
+
 ## Fourni par l'équipe
 
 - [ ] **Cette documentation.** Toutes les informations utiles et nécessaires à l'installation et au fonctionnement de Narragora se trouvent dans la section [Ressources](../ressources/services-locaux/docker-compose/copilot.md) du site.
