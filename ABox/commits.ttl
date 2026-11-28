@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (127), synchronisés depuis git log
+# Commits (130), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -1440,4 +1440,37 @@ nar:commitc43373a001fb a git:Commit ;
 nar:ts-commitc43373a001fb a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T00:27:05+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T00:27:05+01:00"^^xsd:dateTime .
+
+nar:commite797b5506f90 a git:Commit ;
+    rdfs:label "ABox des commits régénérée"@fr ;
+    git:hash "e797b5506f903f9e2a1475af175c82c7dd061f21"^^xsd:string ;
+    crm:P3_has_note "ABox des commits régénérée"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commite797b5506f90 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commite797b5506f90 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T00:27:05+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T00:27:05+01:00"^^xsd:dateTime .
+
+nar:commit967ab234b3cd a git:Commit ;
+    rdfs:label "Retouche du diagramme de référence, styles et mise en page"@fr ;
+    git:hash "967ab234b3cd18f4c2324f387b54f20166d0ee0d"^^xsd:string ;
+    crm:P3_has_note "Retouche du diagramme de référence, styles et mise en page"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit967ab234b3cd ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit967ab234b3cd a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T00:32:21+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T00:32:21+01:00"^^xsd:dateTime .
+
+nar:commit70d6ccd3b6b9 a git:Commit ;
+    rdfs:label "Retrait de ttl_to_graph.py archivé du dossier tools"@fr ;
+    git:hash "70d6ccd3b6b9f2a1e87d486c7301ac0d8b3b88e7"^^xsd:string ;
+    crm:P3_has_note "Retrait de ttl_to_graph.py archivé du dossier tools"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit70d6ccd3b6b9 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit70d6ccd3b6b9 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T00:32:21+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T00:32:21+01:00"^^xsd:dateTime .
 
