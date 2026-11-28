@@ -1,0 +1,19 @@
+---
+title: Skills mutualisées
+---
+
+# Skills mutualisées
+
+Trois skills, un exemplaire identique par profil dans le dépôt. Narragora compte deux profils, le profil Narragora et le profil Enquête, et l'installation officielle ne sait pas partager un dossier entre deux distributions. Une mécanique commune aux deux profils vit donc en deux exemplaires, un par dossier de profil, au contenu générique. Cette section présente chaque mécanique une seule fois, l'exemplaire importé vient du dossier du profil Enquête dans le dépôt, les deux arbres sont tenus identiques.
+
+Les listes complètes des skills vivent dans les pages des profils, [Profils Enquête](../profils-enquete/soul.md) et [Profil Narragora](../profil-narragora/soul.md).
+
+## Les trois skills mutualisées
+
+- **Interroger RAG** : l'interrogation du corpus indexé dans l'instance LightRAG du profil.
+- **Synchronisation RAG** : le miroir entre le dossier « RAG » de la bibliothèque Zotero et le corpus LightRAG, un acte à la demande, jamais automatique.
+- **Utiliser Hindsight** : l'usage de la mémoire long terme du profil, sa banque dans le serveur Hindsight du poste.
+
+## Pourquoi deux exemplaires
+
+Le geste d'installation `hermes profile install` ne sait pas partager un dossier entre deux distributions, il copie les fichiers de chaque profil depuis le dossier des profils du dépôt officiel (`docs/assets/hermes-agent/`). Une skill commune vit donc en deux exemplaires, un par dossier de profil, au contenu générique (paramétrage par variables d'environnement et options en ligne de commande, jamais de nom de profil, de port ou de chemin propre en dur). La vérification de cohérence est un `diff` des deux arbres, à lancer avant toute retouche.
