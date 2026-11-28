@@ -27,7 +27,7 @@ La discipline est celle du protocole Git du dépôt, application après applicat
 
 ```bash
 git pull --rebase          # 1. récupérer l'état du dépôt AVANT tout
-docker stop lightrag       # 2. si le pull amène du corpus, arrêter le conteneur LightRAG
+docker compose -f ~/.narragora/docker-compose.yml stop lightrag   # 2. si le pull amène du corpus, arrêter le conteneur LightRAG
                            #    puis reconstruire les vecteurs (ci-dessous) et relancer
 <import des documents>     # 3. importer dans l'instance locale
 git add LightRAG/           # 4. committer l'état du corpus
@@ -39,7 +39,7 @@ git push
 
 ```bash
 git pull --rebase          # récupère l'état du corpus (KV, graphe, statut des documents)
-docker stop lightrag       # arrêter le conteneur LightRAG, l'outil de reconstruction l'exige
+docker compose -f ~/.narragora/docker-compose.yml stop lightrag   # arrêter le conteneur LightRAG, l'outil de reconstruction l'exige
 ```
 
 Les fichiers de `data/` arrivent par le pull, les vecteurs ne voyagent pas, ils se reconstruisent sur le poste. On arrête d'abord le conteneur LightRAG, l'outil officiel `lightrag-rebuild-vdb` exige son arrêt, tout écrivain concurrent corrompt ou perd des mises à jour. L'outil vit dans l'image LightRAG, il se lance en conteneur jetable, un `docker exec` est impossible sur un conteneur arrêté et l'outil n'est pas installé sur le poste :
@@ -58,7 +58,7 @@ docker run -it --rm \
 Il demande d'abord « Has the LightRAG Server been shut down? », on répond `yes`, puis dans son menu on choisit `[4] Rebuild ALL vector storages`. L'outil relit les mêmes variables que le serveur, il reconstruit les trois index vectoriels (`entities_vdb`, `relationships_vdb`, `chunks_vdb`) depuis le graphe et les chunks, les sources autoritaires. Le re-embedding est local et quasi gratuit, il n'appelle que `mistral-embed`, l'extraction LLM ne se repaye jamais. Il rejoint le Qdrant du poste par le réseau `narragora_commun`, son `.env` privée porte `QDRANT_URL=http://127.0.0.1:6333` (l'URL du poste, un conteneur jetable sur le réseau du Qdrant résout le nom `qdrant`), une correction éventuelle se fait en ligne de commande par `-e QDRANT_URL=...` si les deux `--env-file` se contredisent. Le conteneur jetable monte `data/` en lecture-écriture, l'outil peut écrire dans le KV si sa vérification de cohérence le réclame.
 
 ```bash
-docker start lightrag      # relancer le serveur
+docker compose -f ~/.narragora/docker-compose.yml start lightrag   # relancer le serveur
 ```
 
 En cas de conflit d'ingestion (deux membres ont importé en parallèle), le merge de l'index ne se fait pas proprement, c'est permis. La résolution est simple, l'état qui n'a pas été retenu au merge se réimporte depuis ses sources, le cache LLM du poste fait que la réingestion chez les autres est quasi gratuite. La reconstruction des vecteurs suit le merge, comme après un rattrapage.

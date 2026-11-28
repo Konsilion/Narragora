@@ -3,13 +3,15 @@
 # Décisions prises à l'ouverture de l'enquête, portées par le .env du dossier de la stack :
 # PROFIL_ENQUETE, PORT_LIGHTRAG, CHEMIN_CLONE (et WORKSPACE, LIGHTRAG_API_KEY dans
 # le .env du dossier LightRAG/ du dépôt).
+# Le conteneur ne porte pas de nom figé : le compose le nomme depuis son projet
+# (enquete-<profil>-lightrag-1), un conteneur homonyme d'un autre projet du poste
+# ne peut donc pas bloquer l'ouverture de l'enquête.
 # Déploiement et lecture : documentation de Narragora, page « Docker compose – Enquêteur ».
 name: enquete-${PROFIL_ENQUETE:?}
 
 services:
   lightrag:
     image: ghcr.io/hkuds/lightrag:v1.5.8
-    container_name: lightrag-${PROFIL_ENQUETE}
     restart: unless-stopped
     ports:
       # Port attribué à l'ouverture de l'enquête, distinct de 9621 (instance Documentation)

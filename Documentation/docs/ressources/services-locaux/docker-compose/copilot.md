@@ -23,19 +23,21 @@ Le dossier est caché (le point initial du nom), la stack y est à l'abri des ma
 
 ## 2. Les quatre conteneurs mutualisés, plus l'instance Documentation
 
-Le `docker-compose.yml` est rédigé par l'agent à partir des modèles officiels de chaque service (compose `external-pg` de [Hindsight](https://github.com/vectorize-io/hindsight){: target="_blank"}, [image officielle LightRAG](https://ghcr.io/hkuds/lightrag){: target="_blank"}, images officielles `qdrant/qdrant` et `unclecode/crawl4ai`), aux versions épinglées. Il démarre cinq conteneurs :
+Le `docker-compose.yml` est rédigé par l'agent à partir des modèles officiels de chaque service (compose `external-pg` de [Hindsight](https://github.com/vectorize-io/hindsight){: target="_blank"}, [image officielle LightRAG](https://ghcr.io/hkuds/lightrag){: target="_blank"}, images officielles `qdrant/qdrant` et `uncode/crawl4ai`), aux versions épinglées. Il démarre cinq conteneurs, aucun ne porte de nom figé, le compose les nomme depuis son projet (`narragora-hindsight-db-1`, `narragora-hindsight-1`, et ainsi de suite) :
 
-| Conteneur | Image | Rôle |
+| Service | Image | Rôle |
 |---|---|---|
 | `hindsight-db` | `pgvector/pgvector:pg18` | La base des souvenirs (vecteurs et entités) |
-| `hindsight-app` | `ghcr.io/vectorize-io/hindsight` (épinglé `1.3.0`) | Le serveur mémoire, API locale sur `127.0.0.1:8888` (8888 par défaut, premier port libre suivant si le poste a déjà son Hindsight, voir ci-dessous) |
+| `hindsight` | `ghcr.io/vectorize-io/hindsight` (épinglé `1.3.0`) | Le serveur mémoire, API locale sur `127.0.0.1:8888` (8888 par défaut, premier port libre suivant si le poste a déjà son Hindsight, voir ci-dessous) |
 | `lightrag` | `ghcr.io/hkuds/lightrag` (épinglé `v1.5.8`) | L'instance LightRAG de la Documentation, API locale sur `127.0.0.1:9621`, corpus monté depuis le dépôt |
 | `qdrant` | `qdrant/qdrant` (épinglé `v1.20.2`) | L'index vectoriel de production du poste, API locale sur `127.0.0.1:6333` |
 | `crawl4ai` | `unclecode/crawl4ai` (épinglé `0.9.6`) | Le serveur de crawling, port `11235` |
 
+Les conteneurs ne portent pas de noms figés, un conteneur homonyme d'un autre projet du poste (un Hindsight déjà installé pour un autre usage, par exemple) ne peut donc pas bloquer le déploiement. Les services restent joignables par leur nom de service sur le réseau du compose (`hindsight-db:5432`, `qdrant:6333`).
+
 Les règles d'accès sont uniformes, toutes les API n'écoutent que sur `127.0.0.1` (poste seul). Hindsight et sa base portent les mémoires de **tous les profils** du poste, Copilot et Enquêtes, une banque mémoire par profil (voir [Hindsight](../hindsight.md)). Qdrant porte les vecteurs de **toutes les instances LightRAG** du poste, l'instance Documentation de cette stack et celles des profils Enquête, chacune isolée par son `WORKSPACE`.
 
-**Le port de Hindsight suit le poste.** L'API de Hindsight répond par défaut sur `127.0.0.1:8888`. Si un autre Hindsight tourne déjà sur ce port (un poste déjà équipé d'une instance antérieure), le déploiement retient **le premier port libre suivant** (8889, puis 8890, et ainsi de suite), porté par la variable `HINDSIGHT_PORT` du `.env` de la stack, lue par le compose. Hermes pointe alors sur le port retenu, et toutes les probes et consignes de la documentation valent pour ce port.
+**Le port de Hindsight suit le poste.** L'API de Hindsight répond par défaut sur `127.0.0.1:8888`. Si un autre Hindsight tourne déjà sur ce port (un poste déjà équipé d'une instance antérieure), le déploiement retient **le premier port libre suivant** (8889, puis 8890, et ainsi de suite), porté par la variable `HINDSIGHT_PORT` du `.env` de la stack, lue par le compose. Son interface web (le Control Plane) suit la même règle, portée par `HINDSIGHT_CP_PORT` (9999 par défaut, premier port libre suivant sinon). Hermes pointe alors sur les ports retenus, et toutes les probes et consignes de la documentation valent pour le port de l'API retenu.
 
 Le réseau Docker `narragora_commun` est créé par cette stack. Les stacks des profils Enquête le déclarent externe et leurs conteneurs LightRAG joignent le Qdrant mutualisé par le nom de service `qdrant`, sans le dupliquer (voir [Enquêteur](enqueteur.md)).
 

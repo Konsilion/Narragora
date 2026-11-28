@@ -28,7 +28,7 @@ curl -s http://127.0.0.1:<port attribué>/health
 La synchronisation entre Zotero et l'instance est un acte à la demande, jamais automatique. Sur commande, l'agent suit le gestuel de mutualisation du `README.md` du dossier `LightRAG/` du dépôt de l'enquête :
 
 1. `git pull --rebase`, récupérer l'état du dépôt avant tout.
-2. Si le pull amène du corpus, arrêter le conteneur LightRAG (`docker stop lightrag-<profil>`), puis reconstruire les vecteurs par l'outil officiel `lightrag-rebuild-vdb`, lancé en conteneur jetable sur le réseau `narragora_commun`, puis relancer le serveur (`docker start lightrag-<profil>`).
+2. Si le pull amène du corpus, arrêter le conteneur LightRAG (`docker compose -f ~/.narragora/enquetes/<profil>/docker-compose.yml stop`), puis reconstruire les vecteurs par l'outil officiel `lightrag-rebuild-vdb`, lancé en conteneur jetable sur le réseau `narragora_commun`, puis relancer le serveur (`docker compose -f ~/.narragora/enquetes/<profil>/docker-compose.yml start`).
 3. Comparer le dossier Zotero « Corpus LightRAG » de l'enquête et le contenu de l'instance, ingérer les nouveaux fichiers, retirer ceux qui ont été retirés, rendre compte. Le corpus ingéré ne change que sur commande.
 4. Committer l'état du corpus (`git add LightRAG/`), puis pousser, l'enquêteur décide des moments de commit et de push.
 5. En cas de conflit d'ingestion (deux membres ont importé en parallèle), le merge de l'index ne se fait pas proprement, c'est permis. L'état qui n'a pas été retenu au merge se réimporte depuis ses sources, la reconstruction des vecteurs suit le merge, comme après un rattrapage.
