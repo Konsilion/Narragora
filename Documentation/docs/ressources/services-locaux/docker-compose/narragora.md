@@ -88,9 +88,9 @@ docker compose -f ~/.narragora/docker-compose.yml logs -f   # suivre les journau
 Le fichier complet de la stack vit dans le dépôt, avec les dossiers profils :
 
 ```text
-Documentation/docs/assets/hermes-agent/profil-copilot/copilot-stack/docker-compose.yml
+Documentation/docs/assets/hermes-agent/profil-narragora/narragora-stack/docker-compose.yml
 ```
 
 C'est lui que le profil Copilot déploie à l'installation, adapté à l'API locale du poste.
 
-[Fichier de la stack profil Copilot](../../../assets/hermes-agent/profil-copilot/copilot-stack/docker-compose.yml){: download="docker-compose.yml" }
+[Fichier de la stack profil Copilot](../../../assets/hermes-agent/profil-narragora/narragora-stack/docker-compose.yml){: download="docker-compose.yml" }

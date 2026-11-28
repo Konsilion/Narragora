@@ -31,7 +31,7 @@ La répartition :
 Le fichier réel vit dans le dépôt, il est la source unique de cette page :
 
 ```text
---8<-- "docs/assets/hermes-agent/profil-copilot/MEMORY.md"
+--8<-- "docs/assets/hermes-agent/profil-narragora/MEMORY.md"
 ```
 
 ## Notes du profil, mémoire des travaux

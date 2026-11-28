@@ -15,7 +15,7 @@ Skill du domaine mémoire du profil Copilot. Elle porte l'usage de la mémoire l
 Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
 ```text
---8<-- "docs/assets/hermes-agent/profil-copilot/skills/copilot-hindsight/SKILL.md"
+--8<-- "docs/assets/hermes-agent/profil-narragora/skills/narragora-hindsight/SKILL.md"
 ```
 
 Le rôle du professionnel dans la skill : valider les arbitrages durables. L'agent écrit librement dans sa banque mémoire (convention permanente de Narragora), mais une entrée qui fait autorité sur la conduite du travail n'y entre qu'une fois arbitrée par le professionnel.

@@ -4,7 +4,7 @@ title: Docker compose – Enquêteur
 
 # Docker compose : la stack d'un profil Enquête
 
-Chaque profil Enquête porte **sa propre stack Docker**, réduite à son instance LightRAG. Elle est déployée à l'ouverture de l'enquête par le profil Enquête (voir [Ouvrir une enquête](../../hermes-agent/profils-enquete/ouvrir-enquete.md)). Le reste des services du poste (Hindsight, Crawl4AI, le Qdrant mutualisé) appartient à la stack du profil Copilot, déployée une fois à l'installation (voir [Copilot](copilot.md)).
+Chaque profil Enquête porte **sa propre stack Docker**, réduite à son instance LightRAG. Elle est déployée à l'ouverture de l'enquête par le profil Enquête (voir [Ouvrir une enquête](../../hermes-agent/profils-enquete/ouvrir-enquete.md)). Le reste des services du poste (Hindsight, Crawl4AI, le Qdrant mutualisé) appartient à la stack du profil Copilot, déployée une fois à l'installation (voir [Copilot](narragora.md)).
 
 ## 1. Le dossier de la stack
 
@@ -26,7 +26,7 @@ Le dossier `enquetes/` regroupe, sous la même racine cachée que la stack mutua
 
 Le conteneur ne porte pas de nom figé, le compose le nomme depuis son projet (`enquete-<profil>-lightrag-1`), un conteneur homonyme d'un autre projet du poste ne peut donc pas bloquer l'ouverture de l'enquête.
 
-Le conteneur monte le dossier `LightRAG/` du clone du dépôt de l'enquête par bind mount, le corpus mutualisé ne vit jamais dans la stack. Le KV, le graphe et le statut des documents voyagent dans `data/`, versionnés dans le dépôt. Les vecteurs, eux, vivent dans le Qdrant mutualisé du poste (`qdrant/qdrant`, épinglé `v1.20.2`, voir [Copilot](copilot.md)). Le conteneur joint le Qdrant par le réseau externe `narragora_commun`, créé par la stack du profil Copilot, l'URL `http://qdrant:6333` vue du conteneur étant épinglée dans `env/.env.lightrag` du dépôt.
+Le conteneur monte le dossier `LightRAG/` du clone du dépôt de l'enquête par bind mount, le corpus mutualisé ne vit jamais dans la stack. Le KV, le graphe et le statut des documents voyagent dans `data/`, versionnés dans le dépôt. Les vecteurs, eux, vivent dans le Qdrant mutualisé du poste (`qdrant/qdrant`, épinglé `v1.20.2`, voir [Copilot](narragora.md)). Le conteneur joint le Qdrant par le réseau externe `narragora_commun`, créé par la stack du profil Copilot, l'URL `http://qdrant:6333` vue du conteneur étant épinglée dans `env/.env.lightrag` du dépôt.
 
 L'architecture complète de la mutualisation (l'extraction LLM jamais repayée, la reconstruction des vecteurs après un pull) se lit dans [LightRAG](../lightrag.md) et dans le `README.md` du dossier `LightRAG/` du dépôt de l'enquête.
 

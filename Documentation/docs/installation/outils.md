@@ -20,7 +20,7 @@ Aide-mémoire du poste installé, indiquant pour chaque outil de Narragora à qu
 
 ## Hermes Agent
 
-Le harness orchestre tout, en formulant les stratégies d'enquête, pilotant les services, rédigeant les narrations, peuplant l'ontologie et vérifiant la cohérence. Narragora utilise **deux profils** qui accompagnent l'agent sur tous ces volets (le [profil Enquête](../ressources/hermes-agent/profils-enquete/soul.md) et le [profil Copilot](../ressources/hermes-agent/profil-copilot/soul.md)). Le profil Copilot déploie la stack des services locaux à l'installation, le profil Enquête ouvre et conduit les enquêtes.
+Le harness orchestre tout, en formulant les stratégies d'enquête, pilotant les services, rédigeant les narrations, peuplant l'ontologie et vérifiant la cohérence. Narragora utilise **deux profils** qui accompagnent l'agent sur tous ces volets (le [profil Enquête](../ressources/hermes-agent/profils-enquete/soul.md) et le [profil Copilot](../ressources/hermes-agent/profil-narragora/soul.md)). Le profil Copilot déploie la stack des services locaux à l'installation, le profil Enquête ouvre et conduit les enquêtes.
 
 L'humain intervient à quatre moments clés : corriger la stratégie, relire la narration, valider le peuplement, puis corriger dans Kumu les incohérences signalées par l'agent. Le déroulé complet d'une vague vit dans [le cas pratique](../tutoriel/cas-pratique.md).
 
