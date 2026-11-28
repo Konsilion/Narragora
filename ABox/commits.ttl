@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (132), synchronisés depuis git log
+# Commits (134), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -1495,4 +1495,26 @@ nar:commited226194c70a a git:Commit ;
 nar:ts-commited226194c70a a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T00:47:51+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T00:47:51+01:00"^^xsd:dateTime .
+
+nar:commit3e33e5ee024c a git:Commit ;
+    rdfs:label "ABox des commits régénérée"@fr ;
+    git:hash "3e33e5ee024cd97103638d9df2857005548ccc0a"^^xsd:string ;
+    crm:P3_has_note "ABox des commits régénérée"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit3e33e5ee024c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit3e33e5ee024c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T00:47:54+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T00:47:54+01:00"^^xsd:dateTime .
+
+nar:commitecaaf082ff5f a git:Commit ;
+    rdfs:label "Retouche du diagramme de référence, le bouton Hindsight porte les deux skills"@fr ;
+    git:hash "ecaaf082ff5fd2aab6a8b35456f0beac7edc8267"^^xsd:string ;
+    crm:P3_has_note "Retouche du diagramme de référence, le bouton Hindsight porte les deux skills"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitecaaf082ff5f ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitecaaf082ff5f a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T00:50:36+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T00:50:36+01:00"^^xsd:dateTime .
 
