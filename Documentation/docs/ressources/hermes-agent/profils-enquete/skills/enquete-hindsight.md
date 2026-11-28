@@ -10,14 +10,14 @@ Skill du domaine mémoire du profil Enquête. Elle porte l'usage de la mémoire 
 <span class="tool-tag">Hindsight</span>
 </div>
 
-## Ce que fait l'agent
+## Le skill réel
 
-1. Avant tout chantier, il **cherche dans les souvenirs** de la banque mémoire du profil (stratégies validées, arbitrages, événements retenus des vagues passées). Un point déjà arbitré ne se re-discute pas, il se retrouve et il s'applique.
-2. En cours de vague, il confronte chaque souvenir à l'état actuel du dossier de la vague dans Zotero. La mémoire peut décrire un état périmé de l'enquête, les fichiers font foi.
-3. Après la vague, il **retient ce qui doit survivre** (la décision d'arbitrage, sa raison, le réglage retenu), pour la vague suivante. Les trois outils (`hindsight_retain`, `hindsight_recall`, `hindsight_reflect`) et le fonctionnement du service vivent dans [Hindsight](../../../services-locaux/hindsight.md).
+Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
-## Le rôle de l'enquêteur
+```text
+--8<-- "docs/assets/hermes-agent/profil-enquete/skills/enquete-hindsight/SKILL.md"
+```
 
-**Valider les arbitrages durables** : l'agent écrit librement dans sa banque mémoire (convention permanente de Narragora), mais une entrée qui fait autorité sur la conduite de l'enquête n'y entre qu'une fois arbitrée par l'enquêteur.
+Le rôle de l'enquêteur dans la skill : valider les arbitrages durables. L'agent écrit librement dans sa banque mémoire (convention permanente de Narragora), mais une entrée qui fait autorité sur la conduite de l'enquête n'y entre qu'une fois arbitrée par l'enquêteur. Le fonctionnement du service vit dans [Hindsight](../../../services-locaux/hindsight.md).
 
 Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). Une vague close, la suivante s'ouvre à [Établir la stratégie d'enquête](enquete-strategie.md).

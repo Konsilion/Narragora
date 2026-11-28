@@ -10,14 +10,14 @@ Skill du domaine documentation du profil Copilot. Elle porte l'écriture, la ret
 <span class="tool-tag">Hermes Agent</span>
 </div>
 
-## Ce que fait l'agent
+## Le skill réel
 
-1. Il applique la demande de changement (page nouvelle, retouche, restructuration) dans les fichiers du site, en suivant les conventions du site (le vocabulaire consacré se définit dans le [Glossaire](../../../glossaire.md)). Une information vit à un seul endroit, chaque autre mention est un lien vers elle.
-2. Il met la navigation à jour en même temps que les fichiers. Une page déplacée ou supprimée voit ses liens recâblés dans toutes les directions.
-3. Il **valide chaque chantier par un build propre du site**. Le build doit passer sans erreur, et l'état servi se vérifie sur le site construit, pas au souvenir de la page. C'est le build qui fait foi. Un changement non vérifié n'est pas livré.
+Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
-## Le rôle du professionnel
+```text
+--8<-- "docs/assets/hermes-agent/profil-copilot/skills/copilot-docs/SKILL.md"
+```
 
-**Décider des arbitrages éditoriaux** : structure des sections, vocabulaire consacré, choix d'un terme sur un autre. L'agent exécute et vérifie. Les arbitrages de fond appartiennent au professionnel, et une correction qu'il formule devient la règle pour tout le site, pas seulement la page qui l'a provoquée.
+Le rôle du professionnel dans la skill : décider des arbitrages éditoriaux (structure des sections, vocabulaire consacré, choix d'un terme). L'agent exécute et vérifie, une correction formulée devient la règle pour tout le site.
 
 Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Exploiter Hindsight](copilot-hindsight.md).

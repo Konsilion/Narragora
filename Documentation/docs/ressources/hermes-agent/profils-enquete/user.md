@@ -16,18 +16,10 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 
 ## La version de Narragora
 
-Le profil importé amorce le portrait de l'enquêteur de Narragora, à partir des rôles humains du flux :
+Le fichier réel vit dans le dépôt, il est la source unique de cette page :
 
-```markdown
-L'enquêteur corrige la stratégie d'enquête proposée par l'agent : il ajuste
-les requêtes, en ajoute, en retire.
-§
-Il relit la narration : fidélité aux inscriptions, aucun événement majeur
-manquant, aucune affirmation hors des sources.
-§
-Il valide les entités et relations proposées par le peuplement.
-§
-Il communique en français.
+```text
+--8<-- "docs/assets/hermes-agent/profil-enquete/USER.md"
 ```
 
 Le portrait s'étoffe ensuite de lui-même. À mesure que l'enquêteur travaille, l'agent y retient ce qui lui a été confié de durable. Les rôles détaillés par étape sont dans le [cas pratique](../../../tutoriel/cas-pratique.md).

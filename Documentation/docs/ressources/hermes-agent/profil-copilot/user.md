@@ -16,21 +16,10 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 
 ## La version du profil
 
-Le profil Copilot amorce le portrait du professionnel de Narragora :
+Le fichier réel vit dans le dépôt, il est la source unique de cette page :
 
-```markdown
-Le professionnel construit et maintient Narragora : documentation,
-ontologies, outillage. Il communique en français.
-§
-Il attend de rester au plus près de la version officielle des applications :
-pas de correctif maison ni de contournement inventé ; un défaut cosmétique
-se signale et attend le correctif officiel.
-§
-Il attend des réponses documentées et simples : si un réglage n'existe pas
-de façon officielle, le dire et s'arrêter.
-§
-Pour les travaux longs, il préfère des jalons intermédiaires avec des
-synthèses en cours de route, pas des boucles d'attente.
+```text
+--8<-- "docs/assets/hermes-agent/profil-copilot/USER.md"
 ```
 
 Le portrait s'étoffe ensuite de lui-même. À mesure que le professionnel travaille, l'agent y retient ce qui lui a été confié de durable.

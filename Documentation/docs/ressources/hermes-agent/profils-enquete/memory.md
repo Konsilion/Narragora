@@ -28,17 +28,10 @@ La répartition :
 
 ## La version de Narragora
 
-Le profil importé embarque des notes de départ :
+Le fichier réel vit dans le dépôt, il est la source unique de cette page :
 
-```markdown
-Zotero est le lieu de travail de la vague : chaque vague d'enquête s'y
-déroule de bout en bout, le merge de sa branche Git la ramène sur le dépôt.
-§
-Les six skills du profil couvrent les domaines de la vague : elles sont
-verrouillées, l'agent ne les modifie ni ne les remplace.
-§
-La mémoire long terme vit dans Hindsight, service auto-hébergé de Narragora :
-l'agent y écrit librement.
+```text
+--8<-- "docs/assets/hermes-agent/profil-enquete/MEMORY.md"
 ```
 
 ## Notes du profil, mémoire des enquêtes

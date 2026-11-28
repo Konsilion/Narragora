@@ -10,13 +10,14 @@ Skill du domaine connaissance du profil Enquête. Elle porte l'interrogation du 
 <span class="tool-tag">LightRAG</span>
 </div>
 
-## Ce que fait l'agent
+## Le skill réel
 
-1. Il interroge l'instance LightRAG de l'enquête, sur le port attribué à l'ouverture de l'enquête (le détail du service vit dans [LightRAG](../../../services-locaux/lightrag.md)).
-2. La synchronisation du corpus est un acte **à la demande**, jamais automatique. On demande au profil de synchroniser son instance, l'agent rend compte. Le gestuel complet vit dans le `README.md` du dossier `LightRAG/` du dépôt de l'enquête.
+Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
-## Le rôle de l'enquêteur
+```text
+--8<-- "docs/assets/hermes-agent/profil-enquete/skills/enquete-lightrag/SKILL.md"
+```
 
-**Demander les interrogations** : l'enquêteur formule ses questions sur le corpus, l'agent interroge l'instance et restitue les résultats sourcés.
+Le rôle de l'enquêteur dans la skill : demander les interrogations. L'enquêteur formule ses questions sur le corpus, l'agent interroge l'instance et restitue les résultats sourcés. Le détail du service vit dans [LightRAG](../../../services-locaux/lightrag.md).
 
 Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Exploiter Hindsight](enquete-hindsight.md).

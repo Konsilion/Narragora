@@ -10,14 +10,14 @@ Skill du domaine Git du profil Enquête. Elle porte l'usage du dépôt Git de l'
 <span class="tool-tag">Git</span>
 </div>
 
-## Ce que fait l'agent
+## Le skill réel
 
-1. **Avant toute demande, il actualise le contexte** : un `git pull` amène l'état distant du dépôt de l'enquête, pour travailler sur la version à jour du corpus, de l'ABox et de la documentation. Aucune action ne part d'un état périmé.
-2. Il interagit **uniquement avec le dépôt Git de l'enquête**. Les autres dépôts, et d'abord le dépôt officiel de Narragora, ne relèvent pas du profil Enquête.
-3. Il dépose sur le dépôt les **fichiers ABox** de l'enquête (l'ABox d'introspection `commits.ttl`, l'ABox peuplée `individus.ttl`). Le gestuel de mutualisation du corpus vit dans le `README.md` du dossier `LightRAG/` du dépôt.
+Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
-## Le rôle de l'enquêteur
+```text
+--8<-- "docs/assets/hermes-agent/profil-enquete/skills/enquete-git/SKILL.md"
+```
 
-**Demander et valider les dépôts** : l'agent exécute les commandes Git et rend compte. L'enquêteur décide des moments de commit et de push, la procédure d'ouverture du dépôt vit dans [Ouvrir une enquête](../ouvrir-enquete.md).
+Le rôle de l'enquêteur dans la skill : demander et valider les dépôts. L'agent exécute les commandes Git et rend compte, l'enquêteur décide des moments de commit et de push, la procédure d'ouverture du dépôt vit dans [Ouvrir une enquête](../ouvrir-enquete.md).
 
 Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Interroger le corpus de l'enquête](enquete-lightrag.md).

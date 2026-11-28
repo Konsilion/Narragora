@@ -20,3 +20,9 @@ env_requires:
   - name: MINERU_API_KEY
     description: Clé API MinerU, le parsing des PDF vers Markdown
     required: true
+distribution_owned:
+  - SOUL.md
+  - MEMORY.md
+  - USER.md
+  - README.md
+  - skills/

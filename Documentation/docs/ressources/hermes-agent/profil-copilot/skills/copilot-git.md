@@ -10,14 +10,14 @@ Skill du domaine Git du profil Copilot. Elle porte le travail sur le dépôt off
 <span class="tool-tag">Git</span>
 </div>
 
-## Ce que fait l'agent
+## Le skill réel
 
-1. Il maintient le **dépôt officiel de Narragora** (structure du dépôt, README, commits propres aux chantiers). Après tout commit de session, il régénère l'ABox d'introspection `commits.ttl` par le script `git2commits.py` et commet l'ABox régénérée (le script et le rendez-vous d'inspection sont décrits dans [Maintenance du pont](../../../ontologies/maintenance.md)). Un écart permanent d'un commit est normal, le commit d'ABox ne peut pas s'enregistrer lui-même.
-2. Il répond aux questions de modélisation sur les ontologies de Narragora (CIDOC CRM et ses extensions, module narratif, module Git du protocole d'enquête, pont ontologique). Un point Protégé/OWL s'explique de façon concrète, le concept d'abord, puis un exemple tiré des ontologies de Narragora, avec les numéros de ligne des fichiers.
-3. Il vérifie toujours contre les **fichiers réels**. Chaque classe, propriété ou axiome cité est lu dans le fichier actif, jamais restitué de mémoire. Pour un changement demandé, il identifie les fichiers concernés, propose la modification, puis la vérifie. La cohérence de l'ontologie se contrôle par raisonneur après tout changement, jamais à l'œil, le gestuel complet vit dans [Maintenance du pont](../../../ontologies/maintenance.md).
+Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
-## Le rôle du professionnel
+```text
+--8<-- "docs/assets/hermes-agent/profil-copilot/skills/copilot-git/SKILL.md"
+```
 
-**Trancher en Protégé** : l'agent prépare et vérifie, mais la modélisation de fond (nouveaux termes, arbitrages entre classes) se décide dans l'éditeur par le professionnel. L'agent documente ensuite la décision dans la documentation de Narragora.
+Le rôle du professionnel dans la skill : trancher en Protégé. L'agent prépare et vérifie, la modélisation de fond (nouveaux termes, arbitrages entre classes) se décide dans l'éditeur par le professionnel, qui documente ensuite la décision.
 
 Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Maintenir la documentation](copilot-docs.md).

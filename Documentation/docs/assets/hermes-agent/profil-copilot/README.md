@@ -7,10 +7,10 @@ Le profil Copilot accompagne le professionnel qui construit et maintient Narrago
 Dans un clone du dépôt officiel de Narragora :
 
 ```bash
-hermes profile install profils/copilot --alias
+hermes profile install Documentation/docs/assets/hermes-agent/profil-copilot --alias
 ```
 
-Le dossier local `profils/copilot/` sert de source, le manifest `distribution.yaml` fixe le nom du profil, `copilot`.
+Le dossier local `Documentation/docs/assets/hermes-agent/profil-copilot/` sert de source, le manifest `distribution.yaml` fixe le nom du profil, `copilot`, et son allowlist `distribution_owned` limite l'import aux fichiers de la distribution (les dossiers `tools/` et `copilot-stack/` portés par la documentation restent hors de l'installation).
 
 ## Le modèle
 

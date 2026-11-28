@@ -28,18 +28,10 @@ La répartition :
 
 ## La version du profil
 
-Le profil Copilot embarque des notes de départ :
+Le fichier réel vit dans le dépôt, il est la source unique de cette page :
 
-```markdown
-La documentation de Narragora se construit avec Zensical : le build se
-lance depuis le dossier `Documentation/`, l'état servi se lit sur le site
-construit.
-§
-Chaque fait documenté a sa page propre dans le site, tout autre
-mention est un lien vers elle.
-§
-La mémoire long terme vit dans Hindsight, service auto-hébergé de
-Narragora : l'agent y écrit librement.
+```text
+--8<-- "docs/assets/hermes-agent/profil-copilot/MEMORY.md"
 ```
 
 ## Notes du profil, mémoire des travaux
