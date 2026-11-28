@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (125), synchronisés depuis git log
+# Commits (127), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -1418,4 +1418,26 @@ nar:commit6130da5ad184 a git:Commit ;
 nar:ts-commit6130da5ad184 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T00:23:17+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T00:23:17+01:00"^^xsd:dateTime .
+
+nar:commit415a0ed46a60 a git:Commit ;
+    rdfs:label "ABox des commits régénérée"@fr ;
+    git:hash "415a0ed46a60089334491ba5596a9ed0297d9f6d"^^xsd:string ;
+    crm:P3_has_note "ABox des commits régénérée"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit415a0ed46a60 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit415a0ed46a60 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T00:23:18+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T00:23:18+01:00"^^xsd:dateTime .
+
+nar:commitc43373a001fb a git:Commit ;
+    rdfs:label "Découpage des skills RAG, Gestion stack RAG propre au profil Narragora, Interrog"@fr ;
+    git:hash "c43373a001fb3aeaef6053f95a1c45d60cd5a8f7"^^xsd:string ;
+    crm:P3_has_note "Découpage des skills RAG, Gestion stack RAG propre au profil Narragora, Interroger RAG commune aux deux profils (interroger-rag), enquete-lightrag absorbée"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitc43373a001fb ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitc43373a001fb a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T00:27:05+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T00:27:05+01:00"^^xsd:dateTime .
 
