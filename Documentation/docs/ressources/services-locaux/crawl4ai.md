@@ -1,6 +1,6 @@
 # Crawl4AI : le crawling du web
 
-Crawl4AI est le serveur de **crawling et de scraping du web** de Narragora. Il ramène à l'étape de collecte le contenu des URLs retenues par la stratégie d'enquête. Le déploiement et le paramétrage de la stack vivent sur [Docker compose – Copilot](docker-compose/narragora.md).
+Crawl4AI est le serveur de **crawling et de scraping du web** de Narragora. Il ramène à l'étape de collecte le contenu des URLs retenues par la stratégie d'enquête. Le déploiement et le paramétrage de la stack vivent sur [Docker compose – Narragora](docker-compose/narragora.md).
 
 ## Présentation
 
@@ -8,7 +8,7 @@ Le crawling et le scraping du web ramènent les inscriptions depuis les URLs ide
 
 ## Installation & vérification
 
-Rien à installer à la main. Crawl4AI est déployé **avec le reste de la stack** à l'installation du poste, service après service. Une fois la stack démarrée, le service est prêt, aucune validation n'est attendue de votre part. Le gestuel complet de vérification vit sur [Docker compose – Copilot](docker-compose/narragora.md#5-verifier-la-stack), la probe propre au service :
+Rien à installer à la main. Crawl4AI est déployé **avec le reste de la stack** à l'installation du poste, service après service. Une fois la stack démarrée, le service est prêt, aucune validation n'est attendue de votre part. Le gestuel complet de vérification vit sur [Docker compose – Narragora](docker-compose/narragora.md#5-verifier-la-stack), la probe propre au service :
 
 ```bash
 curl -s http://localhost:11235/health

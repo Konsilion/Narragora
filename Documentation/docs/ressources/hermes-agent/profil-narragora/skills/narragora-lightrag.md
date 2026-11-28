@@ -4,7 +4,7 @@ title: Déployer les services et le corpus
 
 # Déployer les services et le corpus
 
-Skill du domaine LightRAG du profil Copilot. Elle porte le déploiement de la stack Docker mutualisée du poste et le pilotage du corpus documentaire.
+Skill du domaine LightRAG du profil Narragora. Elle porte le déploiement de la stack Docker mutualisée du poste et le pilotage du corpus documentaire.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Hermes Agent</span>
@@ -18,6 +18,6 @@ Le fichier réel vit dans le dépôt, importé avec le profil, il est la source 
 --8<-- "docs/assets/hermes-agent/profil-narragora/skills/narragora-lightrag/SKILL.md"
 ```
 
-Le rôle du professionnel dans la skill : fournir les clés API. L'agent demande chaque clé au moment où le déploiement l'appelle, le professionnel la fournit et valide chaque étape dont l'agent rend compte. Le dossier de travail du profil Copilot reste le dossier standard d'un profil Hermes, la stack vit dans `~/.narragora/`. Le gestuel de déploiement et de vérification vit dans [Docker compose – Copilot](../../../services-locaux/docker-compose/narragora.md), la procédure d'ouverture d'une enquête dans [Ouvrir une enquête](../../profils-enquete/ouvrir-enquete.md).
+Le rôle du professionnel dans la skill : fournir les clés API. L'agent demande chaque clé au moment où le déploiement l'appelle, le professionnel la fournit et valide chaque étape dont l'agent rend compte. Le dossier de travail du profil Narragora reste le dossier standard d'un profil Hermes, la stack vit dans `~/.narragora/`. Le gestuel de déploiement et de vérification vit dans [Docker compose – Narragora](../../../services-locaux/docker-compose/narragora.md), la procédure d'ouverture d'une enquête dans [Ouvrir une enquête](../../profils-enquete/ouvrir-enquete.md).
 
 Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Gérer le dépôt Git de Narragora](narragora-git.md).

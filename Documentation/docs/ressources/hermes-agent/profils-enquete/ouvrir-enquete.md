@@ -4,11 +4,11 @@ title: Ouvrir une enquête
 
 # Ouvrir une enquête
 
-Dans Narragora, une enquête s'ouvre en créant le profil Enquête qui la conduit. L'utilisateur le nomme. Le profil Copilot l'installe (`hermes profile install Documentation/docs/assets/hermes-agent/profil-enquete --name`, lancé depuis la racine du clone), applique au nouveau profil le bloc modèle du poste et son niveau de raisonnement, puis le profil câble le périmètre de l'enquête, le dépôt Git, la bibliothèque Zotero, les clés des services en ligne et l'instance LightRAG. Un profil Enquête correspond à **une enquête**. Le dossier de travail du profil **est** le dépôt Git de cette enquête. La place du dépôt dans la base de connaissance se lit dans la [logique système](../../../dispositif/logique-systeme/logique-systeme.md#4-la-base-de-connaissance).
+Dans Narragora, une enquête s'ouvre en créant le profil Enquête qui la conduit. L'utilisateur le nomme. Le profil Narragora installe le profil Enquête (`hermes profile install Documentation/docs/assets/hermes-agent/profil-enquete --name`, lancé depuis la racine du clone), applique au nouveau profil le bloc modèle du poste et son niveau de raisonnement, puis le profil câble le périmètre de l'enquête, le dépôt Git, la bibliothèque Zotero, les clés des services en ligne et l'instance LightRAG. Un profil Enquête correspond à **une enquête**. Le dossier de travail du profil **est** le dépôt Git de cette enquête. La place du dépôt dans la base de connaissance se lit dans la [logique système](../../../dispositif/logique-systeme/logique-systeme.md#4-la-base-de-connaissance).
 
 ## Nommer le profil
 
-Le nom du profil est choisi par l'utilisateur. C'est un mot unique, le nom de l'enquête. Le [profil Copilot](../profil-narragora/soul.md) comme le profil Enquête se créent au nom voulu.
+Le nom du profil est choisi par l'utilisateur. C'est un mot unique, le nom de l'enquête. Le [profil Narragora](../profil-narragora/soul.md) comme le profil Enquête se créent au nom voulu.
 
 ## Créer le dépôt ou le rejoindre
 
@@ -39,4 +39,4 @@ La doctrine de mutualisation se lit dans [LightRAG](../../services-locaux/lightr
 
 Une fois le périmètre câblé (dépôt, bibliothèque Zotero, clés, instance LightRAG), l'enquête peut commencer. La première vague suit le [cas pratique](../../../tutoriel/cas-pratique.md).
 
-Les autres services du poste (Hindsight, Qdrant, Crawl4ai, les données locales) sont déjà déployés par le [profil Copilot](../profil-narragora/soul.md) à l'installation. Le profil Enquête n'installe rien d'autre que son instance LightRAG.
+Les autres services du poste (Hindsight, Qdrant, Crawl4ai, les données locales) sont déjà déployés par le [profil Narragora](../profil-narragora/soul.md) à l'installation. Le profil Enquête n'installe rien d'autre que son instance LightRAG.

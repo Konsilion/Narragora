@@ -4,7 +4,7 @@ title: Gérer le dépôt Git de Narragora
 
 # Gérer le dépôt Git de Narragora
 
-Skill du domaine Git du profil Copilot. Elle porte le travail sur le dépôt officiel de Narragora et sur les fichiers de la pile ontologique.
+Skill du domaine Git du profil Narragora. Elle porte le travail sur le dépôt officiel de Narragora et sur les fichiers de la pile ontologique.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Git</span>

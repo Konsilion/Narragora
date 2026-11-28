@@ -17,7 +17,7 @@ Narragora s'organise en **quatre zones**, à savoir le cœur du système (Hermes
 
 ### 1. Le cœur, le harness Hermes Agent
 
-L'agent (modèle zai-glm-5-3, au niveau de raisonnement high) est l'orchestrateur. Il est configuré par les **profils de Narragora** (le profil Enquête et le profil Copilot), qui l'accompagnent autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). Le profil Copilot déploie la stack des services locaux à l'installation, le profil Enquête ouvre et conduit les enquêtes. C'est lui qui pilote les autres services, formule les stratégies d'enquête et rédige les narrations.
+L'agent (modèle zai-glm-5-3, au niveau de raisonnement high) est l'orchestrateur. Il est configuré par les **profils de Narragora** (le profil Enquête et le profil Narragora), qui l'accompagnent autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). Le profil Narragora gère le dispositif pour les enquêteurs qui créent des enquêtes et pour les mainteneurs qui ont un droit d'écriture sur le dépôt officiel. Ce droit se gère côté GitHub avec ses outils de gestion et de modération, le profil pointe sur ce dépôt comme il pointe sur Zotero. Le profil Narragora déploie la stack des services locaux à l'installation, le profil Enquête ouvre et conduit les enquêtes. C'est lui qui pilote les autres services, formule les stratégies d'enquête et rédige les narrations.
 
 ### 2. Les services informatiques auto-hébergés
 
@@ -25,7 +25,7 @@ L'agent (modèle zai-glm-5-3, au niveau de raisonnement high) est l'orchestrateu
 |---|---|
 | **Zotero** | Le lieu de travail de la vague d'enquête : une bibliothèque de groupe par enquête, où chaque vague se déroule de bout en bout (inscriptions, corpus, narrations), avec l'humain dedans, le merge de sa branche Git ramenant le tout sur le dépôt à la clôture |
 | **Hindsight** | La mémoire long terme de l'agent (zai-glm-5-2 + mistral-embed) : actualisation du contexte entre les sessions |
-| **LightRAG** | La gestion de la connaissance documentaire : une instance par profil (une pour le profil Copilot, une par profil Enquête), corpus mutualisé dans le dossier `LightRAG/` du dépôt (documents, graphe, index vectoriel local au poste) |
+| **LightRAG** | La gestion de la connaissance documentaire : une instance par profil (une pour le profil Narragora, une par profil Enquête), corpus mutualisé dans le dossier `LightRAG/` du dépôt (documents, graphe, index vectoriel local au poste) |
 | **Crawl4ai** | Le crawling et le scraping du web (pages, PDF, contenus média) : l'agent le déploie dans un conteneur Docker sur le poste, avec le reste de la stack |
 | **individus_population.py** | Le script de peuplement (zai-glm-5-3-Flash, multimodal) : transforme les narrations en entités et relations |
 | **Ontologies CIDOC CRM** | Le formalisme : `narragora-ontologie.ttl`, le pont qui importe le CIDOC CRM, ses extensions, le module narratif, le module Git du protocole d'enquête, et garantit la cohérence du graphe |
