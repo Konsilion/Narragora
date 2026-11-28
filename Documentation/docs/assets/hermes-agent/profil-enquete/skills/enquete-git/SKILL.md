@@ -11,7 +11,7 @@ Skill du domaine Git du profil Enquête. Elle porte l'usage du dépôt Git de l'
 
 1. Avant toute demande, il actualise le contexte, un `git pull` amène l'état distant du dépôt de l'enquête, pour travailler sur la version à jour du corpus, de l'ABox et de la documentation. Aucune action ne part d'un état périmé.
 2. Il interagit uniquement avec le dépôt Git de l'enquête. Les autres dépôts, et d'abord le dépôt officiel de Narragora, ne relèvent pas du profil Enquête.
-3. Il dépose sur le dépôt les fichiers ABox de l'enquête (l'ABox d'introspection `commits.ttl`, l'ABox peuplée `individus.ttl`). Le gestuel de mutualisation du corpus vit dans le `README.md` du dossier `LightRAG/` du dépôt.
+3. Il dépose sur le dépôt les fichiers ABox de l'enquête (l'ABox d'introspection `commits.ttl`, l'ABox peuplée `individus.ttl`). Le gestuel de mutualisation du corpus vit dans le `README.md` du dossier `RAG/` du dépôt.
 
 ## La procédure Git
 
@@ -25,7 +25,7 @@ git pull
 3. Travailler dans le périmètre de l'enquête, le clone du dépôt de l'enquête est le dossier de travail du profil, tout autre dépôt est hors périmètre.
 4. Une saisie est un commit, une vague une branche. Travailler sur la branche de la vague en cours, un commit porte un acte et un seul, son message nomme l'acte.
 5. Déposer les fichiers ABox de l'enquête à leur place, `ABox/commits.ttl` pour l'ABox d'introspection, `ABox/individus.ttl` pour l'ABox peuplée, et rendre compte.
-6. Après un pull qui amène du corpus, suivre le gestuel de mutualisation du `README.md` du dossier `LightRAG/` du dépôt, arrêter le conteneur LightRAG, reconstruire les vecteurs par l'outil officiel `lightrag-rebuild-vdb` (voir la skill Interroger le corpus de l'enquête), puis relancer le serveur.
+6. Après un pull qui amène du corpus, suivre le gestuel de mutualisation du `README.md` du dossier `RAG/` du dépôt, arrêter le conteneur LightRAG, reconstruire les vecteurs par l'outil officiel `lightrag-rebuild-vdb` (voir la skill Interroger le corpus de l'enquête), puis relancer le serveur.
 7. À la clôture de la vague, une fois les trois contrôles de cohérence au vert et le merge validé par l'enquêteur, merger la branche de la vague vers la branche principale et consigner le regroupement dans `commits.ttl` (`commits_population.py`, la procédure vit dans la skill Piloter Kumu). Dans Zotero, le dossier de la vague quitte la racine « en cours » et rejoint la racine « terminées ». Une vague mergée ne se renégocie plus, discutable uniquement par les vagues suivantes.
 8. Le profil Enquête n'installe rien d'autre que son instance LightRAG, les autres services du poste (Hindsight, Qdrant, Crawl4ai) appartiennent à la stack du profil Narragora.
 

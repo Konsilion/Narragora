@@ -12,7 +12,7 @@ Ce dépôt est le **dépôt officiel** de Narragora, son point de convergence. C
 | `Documentation/` | La documentation complète de Narragora (site Zensical) |
 | `Documentation/docs/assets/hermes-agent/` | Les profils Hermes (distributions installables du profil Narragora et du profil Enquête, leurs stacks et leurs outils) |
 | `Documentation/mkdocs.yml`, `Documentation/includes/` | La configuration du site de documentation |
-| `LightRAG/` | L'instance LightRAG du dépôt, corpus de la Documentation (les dépôts d'enquête y logent leur corpus), mutualisée entre les membres (voir son [README](LightRAG/README.md)) |
+| `RAG/` | L'instance LightRAG du dépôt, corpus de la Documentation (les dépôts d'enquête y logent leur corpus), mutualisée entre les membres (voir son [README](RAG/README.md)) |
 
 ## Le paquet ontologique
 

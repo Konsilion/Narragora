@@ -1,6 +1,6 @@
-# Le corpus LightRAG du dépôt
+# Le corpus RAG du dépôt
 
-Ce dossier contient l'instance LightRAG du dépôt (celle de la Documentation dans le dépôt officiel, celle de l'enquête dans chaque dépôt d'enquête). Le corpus mutualisé voyage avec le dépôt. Le KV, le graphe d'entités et le statut des documents vivent dans `data/`, en fichiers JSON versionnés. Les vecteurs ne voyagent pas, ils vivent dans le Qdrant du poste, un conteneur de la stack Docker. C'est la **mutualisation**. Un document importé par un membre, une fois committé et poussé, arrive chez tous avec son graphe et ses chunks, sans que personne repaye l'extraction LLM. Chaque membre reconstruit ses vecteurs localement, un acte quasi gratuit avec `mistral-embed`.
+Ce dossier contient l'instance LightRAG du dépôt (celle de la Documentation dans le dépôt officiel, celle de l'enquête dans chaque dépôt d'enquête). Le dossier porte le nom court `RAG`, plus parlant pour l'équipe, le moteur derrière reste LightRAG. Le corpus mutualisé voyage avec le dépôt. Le KV, le graphe d'entités et le statut des documents vivent dans `data/`, en fichiers JSON versionnés. Les vecteurs ne voyagent pas, ils vivent dans le Qdrant du poste, un conteneur de la stack Docker. C'est la **mutualisation**. Un document importé par un membre, une fois committé et poussé, arrive chez tous avec son graphe et ses chunks, sans que personne repaye l'extraction LLM. Chaque membre reconstruit ses vecteurs localement, un acte quasi gratuit avec `mistral-embed`.
 
 ## Contenu
 
@@ -30,7 +30,7 @@ git pull --rebase          # 1. récupérer l'état du dépôt AVANT tout
 docker compose -f ~/.narragora/docker-compose.yml stop lightrag   # 2. si le pull amène du corpus, arrêter le conteneur LightRAG
                            #    puis reconstruire les vecteurs (ci-dessous) et relancer
 <import des documents>     # 3. importer dans l'instance locale
-git add LightRAG/           # 4. committer l'état du corpus
+git add RAG/           # 4. committer l'état du corpus
 git commit -m "lightrag : <description du lot importé>"
 git push
 ```
@@ -47,9 +47,9 @@ Les fichiers de `data/` arrivent par le pull, les vecteurs ne voyagent pas, ils 
 ```bash
 docker run -it --rm \
   --network narragora_commun \
-  --env-file LightRAG/env/.env.lightrag \
-  --env-file LightRAG/.env \
-  -v "$(pwd)/LightRAG/data:/app/data" \
+  --env-file RAG/env/.env.lightrag \
+  --env-file RAG/.env \
+  -v "$(pwd)/RAG/data:/app/data" \
   -w /app \
   ghcr.io/hkuds/lightrag:v1.5.8 \
   lightrag-rebuild-vdb

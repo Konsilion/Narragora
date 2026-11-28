@@ -29,9 +29,9 @@ Le profil demande chaque clé des services en ligne (Brave Search, MinerU, etc.)
 
 ## Déployer l'instance LightRAG de l'enquête
 
-Chaque profil Enquête a **son instance LightRAG**, sur un port distinct de `9621`, celui de l'instance de la Documentation. L'instance est montée sur le dossier `LightRAG/` du dépôt de l'enquête, dans la **stack propre du profil Enquête**, déployée à l'ouverture (voir [Docker compose – Enquêteur](../../services-locaux/docker-compose/enqueteur.md)).
+Chaque profil Enquête a **son instance LightRAG**, sur un port distinct de `9621`, celui de l'instance de la Documentation. L'instance est montée sur le dossier `RAG/` du dépôt de l'enquête, dans la **stack propre du profil Enquête**, déployée à l'ouverture (voir [Docker compose – Enquêteur](../../services-locaux/docker-compose/enqueteur.md)).
 
-Son corpus est mutualisé entre les membres de l'enquête. Après un pull, chaque membre reconstruit ses vecteurs avec l'outil officiel `lightrag-rebuild-vdb`, puis commite et pousse. Le gestuel complet de mutualisation vit dans le `README.md` du dossier `LightRAG/` du dépôt.
+Son corpus est mutualisé entre les membres de l'enquête. Après un pull, chaque membre reconstruit ses vecteurs avec l'outil officiel `lightrag-rebuild-vdb`, puis commite et pousse. Le gestuel complet de mutualisation vit dans le `README.md` du dossier `RAG/` du dépôt.
 
 La doctrine de mutualisation se lit dans [LightRAG](../../services-locaux/lightrag.md), le paramétrage de la stack d'enquête dans [Docker compose – Enquêteur](../../services-locaux/docker-compose/enqueteur.md).
 

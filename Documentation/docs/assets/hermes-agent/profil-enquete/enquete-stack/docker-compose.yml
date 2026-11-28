@@ -2,7 +2,7 @@
 # Rédigée à partir de l'image officielle ghcr.io/hkuds/lightrag.
 # Décisions prises à l'ouverture de l'enquête, portées par le .env du dossier de la stack :
 # PROFIL_ENQUETE, PORT_LIGHTRAG, CHEMIN_CLONE (et WORKSPACE, LIGHTRAG_API_KEY dans
-# le .env du dossier LightRAG/ du dépôt).
+# le .env du dossier RAG/ du dépôt).
 # Le conteneur ne porte pas de nom figé : le compose le nomme depuis son projet
 # (enquete-<profil>-lightrag-1), un conteneur homonyme d'un autre projet du poste
 # ne peut donc pas bloquer l'ouverture de l'enquête.
@@ -19,12 +19,12 @@ services:
       - "127.0.0.1:${PORT_LIGHTRAG:?}:9621"
     volumes:
       # Le corpus mutualisé vit dans le dépôt de l'enquête, pas dans la stack.
-      - ${CHEMIN_CLONE:?}/LightRAG/data:/app/data
+      - ${CHEMIN_CLONE:?}/RAG/data:/app/data
       # Variables privées du poste (WORKSPACE, LIGHTRAG_API_KEY, clés LLM), jamais versionnées.
-      - ${CHEMIN_CLONE:?}/LightRAG/.env:/app/.env:ro
+      - ${CHEMIN_CLONE:?}/RAG/.env:/app/.env:ro
     env_file:
       # Variables officielles de l'instance, versionnées dans le dépôt de l'enquête, zéro secret.
-      - ${CHEMIN_CLONE:?}/LightRAG/env/.env.lightrag
+      - ${CHEMIN_CLONE:?}/RAG/env/.env.lightrag
     networks:
       - commun
 
