@@ -32,10 +32,6 @@ python3 skills/synchronisation-rag/scripts/miroir.py sync --port <port>
 
 6. En cas de conflit d'ingestion (deux membres ont importé en parallèle), le merge de l'index ne se fait pas proprement, c'est permis. L'état qui n'a pas été retenu au merge se réimporte depuis ses sources, la reconstruction des vecteurs suit le merge.
 
-## La surveillance de l'instance
-
-Pour une surveillance de l'instance, un job cron Hermes `no_agent` (zéro token) peut lancer `scripts/miroir_cron.py` (verrou flock, un seul sync à la fois, sortie vide si l'état est sain, exit 1 et journal si échec ou écarts restants), `failure-deliver: all`, on n'est alerté que sur l'écart. La synchronisation reste un acte à la demande, le professionnel la demande, l'agent rend compte.
-
 ## Le rôle du professionnel
 
 Demander les synchronisations et décider des moments de commit et de push. L'agent rejoue les écarts et rend compte de chaque action jouée.

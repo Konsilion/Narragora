@@ -18,4 +18,4 @@ Le dossier local `Documentation/docs/assets/hermes-agent/profil-narragora/` sert
 
 ## Les clés
 
-Les clés des services (MISTRAL_API_KEY, BRAVE_API_KEY, ZOTERO_API_KEY et ZOTERO_LIBRARY_ID, MINERU_API_KEY) vivent dans le `.env` du profil, jamais dans le chat. Crawl4AI se règle par le `.env` de la stack dans `~/.narragora/`.
+Les clés des services (MISTRAL_API_KEY, BRAVE_API_KEY, ZOTERO_API_KEY et ZOTERO_GROUP_ID, MINERU_API_KEY) vivent dans le `.env` du profil, jamais dans le chat. Crawl4AI se règle par le `.env` de la stack dans `~/.narragora/`.

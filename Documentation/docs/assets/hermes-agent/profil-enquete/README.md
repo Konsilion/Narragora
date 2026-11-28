@@ -14,4 +14,4 @@ Le manifest porte le nom générique `enquete`, l'option `--name` installe le pr
 
 ## Les clés
 
-Les clés des services (MISTRAL_API_KEY, BRAVE_API_KEY, ZOTERO_API_KEY et ZOTERO_LIBRARY_ID, MINERU_API_KEY) vivent dans le `.env` du profil, jamais dans le chat.
+Les clés des services (MISTRAL_API_KEY, BRAVE_API_KEY, ZOTERO_API_KEY et ZOTERO_GROUP_ID, MINERU_API_KEY) vivent dans le `.env` du profil, jamais dans le chat.

@@ -49,8 +49,6 @@ docker compose -f ~/.narragora/docker-compose.yml ps
 
 La synchronisation du corpus de la documentation est un acte à la demande, jamais automatique. Elle est portée par la skill `synchronisation-rag`, qui l'appelle : le miroir `scripts/miroir.py` de cette skill rejoue les écarts entre le dossier Zotero « RAG » de la bibliothèque de groupe et l'instance locale de la Documentation (port 9621 par défaut). Le corpus ingéré ne change que sur commande, le gestuel de mutualisation complet (pull, reconstruction des vecteurs, commit, push) reste celui du `README.md` du dossier `RAG/` du dépôt officiel, l'agent l'exécute sur commande et rend compte.
 
-Pour une surveillance automatique de l'instance de la Documentation, un job cron Hermes `no_agent` (zéro token) peut lancer le wrapper `scripts/miroir_cron.py` de la skill `synchronisation-rag` (verrou flock, sortie vide si sain, exit 1 et journal si échec ou écarts restants), `failure-deliver: all`, on n'est alerté que sur l'écart.
-
 ## Le rôle du professionnel
 
 Fournir les clés API. L'agent demande chaque clé au moment où le déploiement l'appelle, le professionnel la fournit. Il valide chaque étape dont l'agent rend compte. Le dossier de travail du profil Narragora reste le dossier standard d'un profil Hermes, la stack vit dans `~/.narragora/`.
