@@ -4,7 +4,7 @@ title: Synchronisation RAG
 
 # Synchronisation RAG
 
-Skill du domaine LightRAG du profil Enquête. Elle porte la synchronisation entre le dossier « RAG » de la bibliothèque Zotero de l'enquête et le corpus de son instance LightRAG, un acte à la demande, jamais automatique. Elle est appelée par la skill [Interroger le corpus de l'enquête](enquete-lightrag.md), qui conduit l'interrogation.
+Skill du domaine LightRAG du profil Enquête. Elle porte la synchronisation entre le dossier « RAG » de la bibliothèque Zotero de l'enquête et le corpus de son instance LightRAG, un acte à la demande, jamais automatique. Elle est appelée par la skill [Interroger RAG](interroger-rag.md), qui conduit l'interrogation.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">LightRAG</span>

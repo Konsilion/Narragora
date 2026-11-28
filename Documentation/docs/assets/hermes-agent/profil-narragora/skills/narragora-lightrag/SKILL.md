@@ -1,29 +1,17 @@
 ---
 name: narragora-lightrag
-description: "Use when déployer la stack du poste, interroger ou piloter le corpus."
+description: "Use when déployer ou gérer la stack Docker du poste et le service LightRAG."
 ---
 
-# Déployer les services et le corpus
+# Gestion stack RAG
 
-Skill du domaine LightRAG du profil Narragora. Elle porte le déploiement de la stack Docker mutualisée du poste, l'interrogation du corpus de la documentation et le pilotage du corpus documentaire.
+Skill du domaine LightRAG du profil Narragora, propre au profil Narragora. Elle porte le déploiement et la gestion de la stack Docker racine du poste. L'interrogation du corpus et sa synchronisation sont portées par les skills communes `interroger-rag` et `synchronisation-rag`.
 
 ## Ce que fait l'agent
 
 1. Il déploie la stack Docker racine du poste dans le dossier caché `~/.narragora/`, l'unique emplacement de tout ce qui est Narragora sur le poste. Le clone du dépôt officiel vit dans `~/.narragora/narragora/`, la stack mutualisée à la racine, les dépôts des enquêtes dans `enquetes/`. Il part des modèles officiels de chaque service (Hindsight et sa base, l'instance LightRAG du corpus documentation, Qdrant, Crawl4AI). Les conteneurs gardent leurs données en local sur le poste.
 2. Il vérifie chaque service par sa probe de santé. Le gestuel complet vit dans la documentation Narragora, section Services locaux, page Docker compose, Narragora, section Vérifier la stack.
-3. Il interroge le corpus de la documentation, indexé dans l'instance LightRAG de la Documentation (port 9621). La synchronisation du corpus est un acte à la demande, jamais automatique, elle est portée par la skill `synchronisation-rag`, appelée depuis celle-ci. Le gestuel complet (pull, reconstruction des vecteurs, import, commit, push) vit dans le `README.md` du dossier `RAG/` du dépôt officiel.
-4. La stack déployée et vérifiée, il installe le profil Enquête au nom choisi par le professionnel, lui applique le bloc modèle du poste et son niveau de raisonnement (le modèle de Narragora, au niveau high, s'applique à la création), puis conduit l'ouverture de l'enquête avec lui. La procédure d'ouverture vit dans la documentation Narragora, section Hermes Agent, page Ouvrir une enquête.
-
-## La procédure d'interrogation
-
-1. Vérifier la probe de santé de l'instance :
-
-```bash
-curl -s http://127.0.0.1:9621/health
-```
-
-2. Interroger le corpus par l'API de l'instance. LightRAG ne répond que depuis les documents réellement ingérés, un texte absent du corpus ne peut être ni retrouvé ni cité.
-3. Restituer les résultats sourcés, chaque réponse cite les documents du corpus.
+3. La stack déployée et vérifiée, il installe le profil Enquête au nom choisi par le professionnel, lui applique le bloc modèle du poste et son niveau de raisonnement (le modèle de Narragora, au niveau high, s'applique à la création), puis conduit l'ouverture de l'enquête avec lui. La procédure d'ouverture vit dans la documentation Narragora, section Hermes Agent, page Ouvrir une enquête.
 
 ## La procédure de déploiement
 
@@ -55,10 +43,6 @@ docker compose -f ~/.narragora/docker-compose.yml ps
 ```
 
 8. Rendre compte au professionnel, service par service. Installer ensuite le profil Enquête de l'enquête qu'il ouvre, au nom qu'il choisit. Appliquer au nouveau profil le bloc modèle du poste : lire `model` et l'entrée `providers` correspondante dans le config du profil Narragora, puis les écrire dans le config du nouveau profil (`hermes -p <nom> config set model.default …`, `model.provider …`, `model.key_env …` et les clés `providers.<provider>.*`). Y appliquer aussi le niveau de raisonnement du modèle, lire la surcharge `agent.reasoning_overrides` dans le config du profil Narragora puis l'écrire dans le config du nouveau profil (`hermes -p <nom> config set agent.reasoning_overrides.<modèle> high`). Recopier le `.env.EXAMPLE` du nouveau profil en `.env` et y brancher la clé du fournisseur citée dans `key_env` (le profil ne lit que son propre `.env`). Fixer enfin le dossier de travail du profil Enquête sur le dépôt de l'enquête, clone dans `~/.narragora/enquetes/<nom-enquete>/`, par le geste officiel `hermes -p <nom-enquete> config set terminal.cwd /home/<utilisateur>/.narragora/enquetes/<nom-enquete>/`. Ajouter au compose racine `~/.narragora/docker-compose.yml` le bloc service profilé de l'instance LightRAG de l'enquête (gabarit en exemple commenté du fichier versionné, montage bind sur `~/.narragora/enquetes/<nom-enquete>/RAG/`, réseau `narragora_commun`, vecteurs dans le Qdrant mutualisé), attribuer le port distinct de `9621` et des autres enquêtes, puis démarrer par `docker compose --profile <nom-enquete> up -d`. Conduire enfin l'ouverture de l'enquête avec lui, selon la page Ouvrir une enquête de la documentation.
-
-## Le pilotage du corpus
-
-La synchronisation du corpus de la documentation est un acte à la demande, jamais automatique. Elle est portée par la skill `synchronisation-rag`, qui l'appelle : le miroir `scripts/miroir.py` de cette skill rejoue les écarts entre le dossier Zotero « RAG » de la bibliothèque de groupe et l'instance locale de la Documentation (port 9621 par défaut). Le corpus ingéré ne change que sur commande, le gestuel de mutualisation complet (pull, reconstruction des vecteurs, commit, push) reste celui du `README.md` du dossier `RAG/` du dépôt officiel, l'agent l'exécute sur commande et rend compte.
 
 ## Le rôle du professionnel
 
