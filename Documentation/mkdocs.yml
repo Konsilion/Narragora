@@ -102,10 +102,6 @@ nav:
                   - Conduire la vague d'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-vague.md
                   - Piloter Kumu: ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md
                   - Gérer le dépôt Git de l'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-git.md
-                  - Skills mutualisées: ressources/hermes-agent/skills-mutualisees/skills-mutualisees.md
-                  - Interroger RAG: ressources/hermes-agent/skills-mutualisees/interroger-rag.md
-                  - Synchronisation RAG: ressources/hermes-agent/skills-mutualisees/synchronisation-rag.md
-                  - Utiliser Hindsight: ressources/hermes-agent/skills-mutualisees/utiliser-hindsight.md
           - Profil Narragora:
               - SOUL.md: ressources/hermes-agent/profil-narragora/soul.md
               - MEMORY.md: ressources/hermes-agent/profil-narragora/memory.md
@@ -115,10 +111,11 @@ nav:
                   - Gérer le dépôt Git de Narragora: ressources/hermes-agent/profil-narragora/skills/narragora-git.md
                   - Maintenir la documentation: ressources/hermes-agent/profil-narragora/skills/narragora-docs.md
                   - Gestion Hindsight: ressources/hermes-agent/profil-narragora/skills/narragora-hindsight.md
-                  - Skills mutualisées: ressources/hermes-agent/skills-mutualisees/skills-mutualisees.md
-                  - Interroger RAG: ressources/hermes-agent/skills-mutualisees/interroger-rag.md
-                  - Synchronisation RAG: ressources/hermes-agent/skills-mutualisees/synchronisation-rag.md
-                  - Utiliser Hindsight: ressources/hermes-agent/skills-mutualisees/utiliser-hindsight.md
+          - Skills mutualisées:
+              - Vue d'ensemble: ressources/hermes-agent/skills-mutualisees/skills-mutualisees.md
+              - Interroger RAG: ressources/hermes-agent/skills-mutualisees/interroger-rag.md
+              - Synchronisation RAG: ressources/hermes-agent/skills-mutualisees/synchronisation-rag.md
+              - Utiliser Hindsight: ressources/hermes-agent/skills-mutualisees/utiliser-hindsight.md
       - Services locaux:
           - Hindsight: ressources/services-locaux/hindsight.md
           - LightRAG: ressources/services-locaux/lightrag.md

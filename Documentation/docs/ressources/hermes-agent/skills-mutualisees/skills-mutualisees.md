@@ -1,5 +1,5 @@
 ---
-title: Skills mutualisées
+title: Vue d'ensemble
 ---
 
 # Skills mutualisées
