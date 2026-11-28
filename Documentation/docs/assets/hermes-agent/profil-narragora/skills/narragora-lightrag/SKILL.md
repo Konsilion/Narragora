@@ -5,11 +5,11 @@ description: "Use when déployer ou gérer la stack Docker du poste et le servic
 
 # Gestion stack RAG
 
-Skill du domaine LightRAG du profil Narragora, propre au profil Narragora. Elle porte le déploiement et la gestion de la stack Docker racine du poste. L'interrogation du corpus et sa synchronisation sont portées par les skills communes `interroger-rag` et `synchronisation-rag`.
+Skill du domaine LightRAG du profil Narragora, propre au profil Narragora. Elle porte le déploiement et la gestion de la stack Docker racine du poste. Le déploiement et la gestion de Hindsight sont portés par la skill `narragora-hindsight`, l'interrogation du corpus et sa synchronisation par les skills communes `interroger-rag` et `synchronisation-rag`.
 
 ## Ce que fait l'agent
 
-1. Il déploie la stack Docker racine du poste dans le dossier caché `~/.narragora/`, l'unique emplacement de tout ce qui est Narragora sur le poste. Le clone du dépôt officiel vit dans `~/.narragora/narragora/`, la stack mutualisée à la racine, les dépôts des enquêtes dans `enquetes/`. Il part des modèles officiels de chaque service (Hindsight et sa base, l'instance LightRAG du corpus documentation, Qdrant, Crawl4AI). Les conteneurs gardent leurs données en local sur le poste.
+1. Il déploie la stack Docker racine du poste dans le dossier caché `~/.narragora/`, l'unique emplacement de tout ce qui est Narragora sur le poste. Le clone du dépôt officiel vit dans `~/.narragora/narragora/`, la stack mutualisée à la racine, les dépôts des enquêtes dans `enquetes/`. Il part des modèles officiels de chaque service (l'instance LightRAG du corpus documentation, Qdrant, Crawl4AI, et Hindsight et sa base, portés par la skill `narragora-hindsight`). Les conteneurs gardent leurs données en local sur le poste.
 2. Il vérifie chaque service par sa probe de santé. Le gestuel complet vit dans la documentation Narragora, section Services locaux, page Docker compose, Narragora, section Vérifier la stack.
 3. La stack déployée et vérifiée, il installe le profil Enquête au nom choisi par le professionnel, lui applique le bloc modèle du poste et son niveau de raisonnement (le modèle de Narragora, au niveau high, s'applique à la création), puis conduit l'ouverture de l'enquête avec lui. La procédure d'ouverture vit dans la documentation Narragora, section Hermes Agent, page Ouvrir une enquête.
 
@@ -18,19 +18,17 @@ Skill du domaine LightRAG du profil Narragora, propre au profil Narragora. Elle 
 1. Créer le dossier caché `~/.narragora/` s'il n'existe pas, sans rien écrire hors de ce dossier.
 2. Cloner le dépôt officiel de Narragora (<https://github.com/Konsilion/Narragora>) dans `~/.narragora/narragora/` si ce clone n'existe pas déjà.
 3. Copier dans `~/.narragora/` le fichier officiel de la stack depuis le clone, `docker-compose.yml`, et son gabarit `.env.example` (le fichier de la stack vit dans la documentation Narragora du clone, dossier assets du profil Narragora).
-4. Copier le `.env.example` en `.env` (droits d'accès restreints), puis compléter les variables privées du poste. Chaque clé est demandée au professionnel au moment où le déploiement l'appelle, elle vit dans le `.env`, jamais dans le chat. Le token Crawl4AI se génère sur le poste (`openssl rand -hex 32`). Le chemin `LIGHTRAG_DOCUMENT` pointe sur le dossier `RAG/` du clone (`~/.narragora/narragora/RAG`), dont le `.env` privé est réglé en droits 640 groupe 1000 (le serveur LightRAG lit ce fichier en uid 1000 dans son conteneur, des droits 600 d'un autre utilisateur le font crasher au boot). **Les ports de Hindsight suivent le poste** : si un autre Hindsight tourne déjà sur 8888, retenir dans `HINDSIGHT_PORT` le premier port libre suivant (8889, puis 8890, et ainsi de suite) et pointer Hermes sur le port retenu, sinon laisser 8888 ; même règle pour le port de son interface web dans `HINDSIGHT_CP_PORT` (9999 par défaut, premier port libre suivant sinon).
-5. Déployer service après service, dans l'ordre de la documentation. Hindsight et sa base d'abord, l'instance LightRAG de la Documentation et son Qdrant ensuite, Crawl4AI enfin :
+4. Copier le `.env.example` en `.env` (droits d'accès restreints), puis compléter les variables privées du poste. Chaque clé est demandée au professionnel au moment où le déploiement l'appelle, elle vit dans le `.env`, jamais dans le chat. Le token Crawl4AI se génère sur le poste (`openssl rand -hex 32`). Le chemin `LIGHTRAG_DOCUMENT` pointe sur le dossier `RAG/` du clone (`~/.narragora/narragora/RAG`), dont le `.env` privé est réglé en droits 640 groupe 1000 (le serveur LightRAG lit ce fichier en uid 1000 dans son conteneur, des droits 600 d'un autre utilisateur le font crasher au boot).
+5. Déployer service après service, dans l'ordre de la documentation. Hindsight et sa base d'abord, par la skill `narragora-hindsight`, l'instance LightRAG de la Documentation et son Qdrant ensuite, Crawl4AI enfin :
 
 ```bash
-docker compose -f ~/.narragora/docker-compose.yml up -d hindsight-db hindsight
 docker compose -f ~/.narragora/docker-compose.yml up -d qdrant lightrag
 docker compose -f ~/.narragora/docker-compose.yml up -d crawl4ai
 ```
 
-6. Vérifier chaque service par sa probe de santé, toutes doivent répondre (8889 à la place de 8888 si le port de Hindsight a été décalé au déploiement) :
+6. Vérifier chaque service par sa probe de santé, toutes doivent répondre :
 
 ```bash
-curl -s http://localhost:8888/health       # Hindsight (8888, ou le port retenu)
 curl -s http://127.0.0.1:9621/health       # LightRAG (Documentation)
 curl -s http://127.0.0.1:6333/readyz       # Qdrant
 curl -s http://localhost:11235/health      # Crawl4AI

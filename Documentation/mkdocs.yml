@@ -104,7 +104,7 @@ nav:
                   - Gérer le dépôt Git de l'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-git.md
                   - Interroger RAG: ressources/hermes-agent/profils-enquete/skills/interroger-rag.md
                   - Synchronisation RAG: ressources/hermes-agent/profils-enquete/skills/synchronisation-rag.md
-                  - Exploiter Hindsight: ressources/hermes-agent/profils-enquete/skills/enquete-hindsight.md
+                  - Utiliser Hindsight: ressources/hermes-agent/profils-enquete/skills/utiliser-hindsight.md
           - Profil Narragora:
               - SOUL.md: ressources/hermes-agent/profil-narragora/soul.md
               - MEMORY.md: ressources/hermes-agent/profil-narragora/memory.md
@@ -115,7 +115,8 @@ nav:
                   - Synchronisation RAG: ressources/hermes-agent/profil-narragora/skills/synchronisation-rag.md
                   - Gérer le dépôt Git de Narragora: ressources/hermes-agent/profil-narragora/skills/narragora-git.md
                   - Maintenir la documentation: ressources/hermes-agent/profil-narragora/skills/narragora-docs.md
-                  - Exploiter Hindsight: ressources/hermes-agent/profil-narragora/skills/narragora-hindsight.md
+                  - Gestion Hindsight: ressources/hermes-agent/profil-narragora/skills/narragora-hindsight.md
+                  - Utiliser Hindsight: ressources/hermes-agent/profil-narragora/skills/utiliser-hindsight.md
       - Services locaux:
           - Hindsight: ressources/services-locaux/hindsight.md
           - LightRAG: ressources/services-locaux/lightrag.md

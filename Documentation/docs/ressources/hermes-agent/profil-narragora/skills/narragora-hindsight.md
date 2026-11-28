@@ -1,10 +1,10 @@
 ---
-title: Exploiter Hindsight
+title: Gestion Hindsight
 ---
 
-# Exploiter Hindsight
+# Gestion Hindsight
 
-Skill du domaine mémoire du profil Narragora. Elle porte l'usage de la mémoire long terme dans le travail autour de Narragora.
+Skill du domaine mémoire du profil Narragora, propre au profil Narragora. Elle porte le déploiement et la gestion du service Hindsight du poste, son serveur et sa base, et la création des banques mémoire des profils. L'usage de la mémoire par les profils est porté par la skill commune [Utiliser Hindsight](utiliser-hindsight.md).
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Hermes Agent</span>
@@ -18,6 +18,6 @@ Le fichier réel vit dans le dépôt, importé avec le profil, il est la source 
 --8<-- "docs/assets/hermes-agent/profil-narragora/skills/narragora-hindsight/SKILL.md"
 ```
 
-Le rôle du professionnel dans la skill : valider les arbitrages durables. L'agent écrit librement dans sa banque mémoire (convention permanente de Narragora), mais une entrée qui fait autorité sur la conduite du travail n'y entre qu'une fois arbitrée par le professionnel.
+Le rôle du professionnel dans la skill : fournir la clé du LLM qui sert Hindsight. L'agent demande la clé au moment où le déploiement l'appelle, le professionnel la fournit et valide chaque étape dont l'agent rend compte. Le fonctionnement du service vit dans [Hindsight](../../../services-locaux/hindsight.md), le gestuel de la stack dans [Docker compose – Narragora](../../../services-locaux/docker-compose/narragora.md).
 
-Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La mémoire entre sessions du profil d'enquête : [MEMORY.md du profil Enquête](../../profils-enquete/memory.md).
+Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Utiliser Hindsight](utiliser-hindsight.md).

@@ -4,7 +4,7 @@ title: Gestion stack RAG
 
 # Gestion stack RAG
 
-Skill du domaine LightRAG du profil Narragora, propre au profil Narragora. Elle porte le déploiement et la gestion de la stack Docker racine du poste. L'interrogation du corpus et sa synchronisation sont portées par les skills communes [Interroger RAG](interroger-rag.md) et [Synchronisation RAG](synchronisation-rag.md).
+Skill du domaine LightRAG du profil Narragora, propre au profil Narragora. Elle porte le déploiement et la gestion de la stack Docker racine du poste. Le déploiement et la gestion de Hindsight sont portés par la skill [Gestion Hindsight](narragora-hindsight.md), l'interrogation du corpus et sa synchronisation par les skills communes [Interroger RAG](interroger-rag.md) et [Synchronisation RAG](synchronisation-rag.md).
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Hermes Agent</span>

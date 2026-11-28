@@ -1,37 +1,42 @@
 ---
 name: narragora-hindsight
-description: "Use when chercher ou retenir les souvenirs du profil."
+description: "Use when déployer ou gérer le service Hindsight du poste."
 ---
 
-# Exploiter Hindsight
+# Gestion Hindsight
 
-Skill du domaine mémoire du profil Narragora. Elle porte l'usage de la mémoire long terme dans le travail autour de Narragora.
+Skill du domaine mémoire du profil Narragora, propre au profil Narragora. Elle porte le déploiement et la gestion du service Hindsight du poste, son serveur et sa base, et la création des banques mémoire des profils. L'usage de la mémoire par les profils est porté par la skill commune `utiliser-hindsight`.
 
 ## Ce que fait l'agent
 
-1. Avant tout chantier, il cherche dans les souvenirs (les arbitrages passés du site, les décisions d'organisation des ontologies, les arbitrages déjà tranchés par le professionnel). Un point déjà arbitré ne se re-discute pas. Il se retrouve et il s'applique.
-2. En cours de chantier, il confronte chaque souvenir à l'état actuel des fichiers. La mémoire peut décrire un état périmé du projet, les fichiers font foi.
-3. Après le chantier, il retient ce qui doit survivre, la décision d'arbitrage, sa raison, le réglage retenu.
+1. Il déploie le serveur Hindsight et sa base dans la stack racine du poste, en premier dans l'ordre de déploiement, à partir du modèle officiel (compose external-pg de vectorize-io/hindsight). Hindsight porte les mémoires de tous les profils du poste, une banque mémoire par profil, le profil Narragora comme les profils Enquête.
+2. Il vérifie le service par sa probe de santé, sur le port retenu au déploiement.
+3. Il crée la banque mémoire d'un profil au moment où le profil se met en place, la banque naît avec le profil, jamais après coup. La sienne, `hermes-narragora`, à l'installation du profil Narragora, celle d'un profil Enquête, `hermes-<nom-du-profil>`, à l'ouverture de l'enquête.
 
-## La procédure mémoire
+## La procédure de déploiement
 
-1. Vérifier le service avant de s'en servir, Hindsight écoute sur `127.0.0.1:8888` (le serveur tourne en Docker dans la stack du poste) :
+1. Compléter les variables privées de Hindsight dans le `.env` de la stack (le mot de passe de sa base, la clé du LLM qui sert le service), chaque clé est demandée au professionnel au moment où le déploiement l'appelle, elle vit dans le `.env`, jamais dans le chat.
+2. Les ports suivent le poste : si un autre Hindsight tourne déjà sur 8888, retenir dans `HINDSIGHT_PORT` le premier port libre suivant (8889, puis 8890, et ainsi de suite) et pointer Hermes sur le port retenu, sinon laisser 8888 ; même règle pour le port de son interface web dans `HINDSIGHT_CP_PORT` (9999 par défaut, premier port libre suivant sinon).
+3. Déployer la base puis le serveur :
+
+```bash
+docker compose -f ~/.narragora/docker-compose.yml up -d hindsight-db hindsight
+```
+
+4. Vérifier la probe de santé du serveur, elle doit répondre (8889 à la place de 8888 si le port a été décalé au déploiement) :
 
 ```bash
 curl -s http://localhost:8888/health
 ```
 
-2. Avant tout chantier, chercher dans les souvenirs de la banque mémoire du profil Narragora par l'outil `hindsight_recall` (recherche sémantique, mots-clés, graphe d'entités). Un point déjà arbitré ne se re-discute pas, il se retrouve et il s'applique.
-3. En cours de chantier, confronter chaque souvenir à l'état actuel des fichiers. La mémoire peut décrire un état périmé du projet, les fichiers font foi.
-4. Après le chantier, retenir par l'outil `hindsight_retain` ce qui doit survivre, la décision d'arbitrage, sa raison, le réglage retenu. Au besoin, synthétiser un raisonnement à travers les souvenirs par l'outil `hindsight_reflect`.
-5. Une entrée qui fait autorité sur la conduite du travail (convention, standard, règle) n'entre dans la banque qu'une fois arbitrée par le professionnel.
-6. Écrire librement le reste, l'agent écrit dans sa banque mémoire sans solliciter l'humain à chaque entrée, c'est une convention permanente de Narragora. Une banque mémoire par profil, les souvenirs des chantiers du dispositif n'entament pas ceux des autres profils du poste. Le fonctionnement du service vit dans la documentation Narragora, section Services locaux, page Hindsight.
+5. Créer la banque mémoire du profil par l'API du service, l'appel crée la banque si elle manque, la met à jour sinon, la probe `curl -s http://localhost:8888/v1/default/banks` la liste. Pointer Hermes sur le serveur du poste, la mémoire fonctionne sans autre réglage.
 
-## Les limites
+## La gestion courante
 
-- `MEMORY.md` porte les notes de travail bornées du profil, Hindsight la mémoire long terme des chantiers, l'un ne remplace pas l'autre.
-- Une consigne « retiens que » confiée en conversation alimente le profil du professionnel, pas la banque mémoire.
+1. Sonder la probe de santé avant toute intervention sur le service. Un curl à `000` juste après une mise en route n'est pas un échec, le service répond 30 à 60 secondes après sa mise en route, re-sonder avant de conclure.
+2. Vérifier la cohérence de la doctrine en listant les banques, une banque mémoire par profil du poste.
+3. Le gestuel complet vit dans la documentation Narragora, section Services locaux, pages Hindsight et Docker compose, Narragora.
 
 ## Le rôle du professionnel
 
-Valider les arbitrages durables. L'agent écrit librement dans sa banque mémoire (convention permanente de Narragora), mais une entrée qui fait autorité sur la conduite du travail n'y entre qu'une fois arbitrée par le professionnel.
+Fournir la clé du LLM qui sert Hindsight. L'agent demande la clé au moment où le déploiement l'appelle, le professionnel la fournit et valide chaque étape dont l'agent rend compte.
