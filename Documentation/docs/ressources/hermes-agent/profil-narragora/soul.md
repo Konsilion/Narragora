@@ -13,7 +13,7 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/g
 Le fichier réel vit dans le dépôt, il est la source unique de cette page :
 
 ```text
---8<-- "docs/assets/hermes-agent/profil-copilot/SOUL.md"
+--8<-- "docs/assets/hermes-agent/profil-narragora/SOUL.md"
 ```
 
 L'identité se lit avec les deux autres fichiers du profil : [MEMORY.md](memory.md), les notes de l'agent, et [USER.md](user.md), le profil du professionnel.
