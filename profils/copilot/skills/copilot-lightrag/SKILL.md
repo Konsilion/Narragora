@@ -12,7 +12,7 @@ Skill du domaine LightRAG du profil Copilot. Elle porte le déploiement de la st
 1. Il déploie la stack Docker du profil Copilot dans le dossier caché `~/.narragora/`, l'unique emplacement de tout ce qui est Narragora sur le poste (le clone du dépôt officiel dans `~/.narragora/narragora/`, la stack mutualisée à la racine, les stacks d'enquête dans `enquetes/`), à partir des modèles officiels de chaque service (Hindsight et sa base, l'instance LightRAG du corpus documentation, Qdrant, Crawl4AI). Les conteneurs gardent leurs données en local sur le poste.
 2. Il vérifie chaque service par sa probe de santé. Le gestuel complet vit dans la documentation Narragora, section Services locaux, page Docker compose, Copilot, section Vérifier la stack.
 3. Il pilote le corpus documentaire, l'instance LightRAG du corpus de la documentation (port 9621). La synchronisation du corpus est un acte à la demande, jamais automatique. Le gestuel complet (pull, reconstruction des vecteurs, import, commit, push) vit dans le `README.md` du dossier `LightRAG/` du dépôt officiel.
-4. La stack déployée et vérifiée, il indique que la suite appartient à un profil Enquête. Le professionnel en choisit le nom, la procédure d'ouverture vit dans la documentation Narragora, section Hermes Agent, page Ouvrir une enquête.
+4. La stack déployée et vérifiée, il installe le profil Enquête au nom choisi par le professionnel, lui applique le bloc modèle du poste (le modèle de Narragora s'applique à la création), puis conduit l'ouverture de l'enquête avec lui. La procédure d'ouverture vit dans la documentation Narragora, section Hermes Agent, page Ouvrir une enquête.
 
 ## La procédure de déploiement
 
@@ -43,7 +43,7 @@ curl -s http://localhost:11235/health      # Crawl4AI
 docker compose -f ~/.narragora/docker-compose.yml ps
 ```
 
-8. Rendre compte au professionnel, service par service, puis l'inviter à ouvrir une enquête par un profil Enquête.
+8. Rendre compte au professionnel, service par service. Installer ensuite le profil Enquête de l'enquête qu'il ouvre, au nom qu'il choisit. Appliquer au nouveau profil le bloc modèle du poste : lire `model` et l'entrée `providers` correspondante dans le config du profil Copilot, puis les écrire dans le config du nouveau profil (`hermes -p <nom> config set model.default …`, `model.provider …`, `model.key_env …` et les clés `providers.<provider>.*`). Recopier le `.env.EXAMPLE` du nouveau profil en `.env` et y brancher la clé du fournisseur citée dans `key_env` (le profil ne lit que son propre `.env`). Conduire enfin l'ouverture de l'enquête avec lui, selon la page Ouvrir une enquête de la documentation.
 
 ## Le pilotage du corpus
 

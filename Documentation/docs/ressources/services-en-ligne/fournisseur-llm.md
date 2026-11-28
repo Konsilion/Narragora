@@ -10,6 +10,8 @@ Le **fournisseur LLM** sert le modèle qui fait tourner l'agent (le modèle prin
 
 Narragora utilise **Mistral AI** (l'instance **CNRS Emmy** du projet, accessible par une API compatible OpenAI). Le modèle principal est **zai-glm-5-3**, l'embedding **mistral-embed**.
 
+Les **profils de Narragora** (Copilot et Enquête) reçoivent ce réglage à leur création : le profil installateur (le profil par défaut de Hermes pour Copilot, le profil Copilot pour Enquête) applique au nouveau profil le bloc modèle du poste, qui tourne dès sa création sur le modèle de Narragora. La clé API, elle, reste locale au poste (le branchement ci-dessous). Chaque installateur peut ensuite régler un autre modèle à la main (`hermes model`), le bloc appliqué ne contraint que la création.
+
 La clé du poste se branche dans l'environnement Hermes (`~/.hermes/.env` sous Linux/macOS, `%LOCALAPPDATA%\hermes\.env` sous Windows), ou en ligne de commande avec `hermes config set` (la commande écrit dans `.env` automatiquement) :
 
 ```bash

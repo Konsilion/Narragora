@@ -10,7 +10,7 @@ Un profil par enquête, le profil s'installe donc sous le nom de l'enquête, cho
 hermes profile install profils/enquete --name <nom-de-l-enquete>
 ```
 
-Le manifest porte le nom générique `enquete`, l'option `--name` installe le profil sous le nom de l'enquête. Le dépôt de l'enquête (créé ou rejoint à l'ouverture) devient le dossier de travail du profil, l'instance LightRAG de l'enquête tourne sur le port attribué à l'ouverture, distinct de 9621.
+Le manifest porte le nom générique `enquete`, l'option `--name` installe le profil sous le nom de l'enquête. À l'installation, le profil Enquête reçoit le bloc modèle du profil qui l'installe (le profil Copilot), il tourne dès sa création sur le modèle du poste (zai-glm-5-3, servi par l'API Mistral AI dans Narragora). La clé API du fournisseur vit dans le `.env` du profil, recopié depuis le `.env.EXAMPLE`. Chacun peut ensuite régler un autre modèle à la main (`hermes model`). Le dépôt de l'enquête (créé ou rejoint à l'ouverture) devient le dossier de travail du profil, l'instance LightRAG de l'enquête tourne sur le port attribué à l'ouverture, distinct de 9621.
 
 ## Les clés
 

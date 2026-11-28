@@ -12,6 +12,10 @@ hermes profile install profils/copilot --alias
 
 Le dossier local `profils/copilot/` sert de source, le manifest `distribution.yaml` fixe le nom du profil, `copilot`.
 
+## Le modèle
+
+À l'installation, le profil Copilot reçoit le bloc modèle du profil qui l'installe (le profil par défaut de Hermes), il tourne dès sa création sur le modèle réglé sur le poste (zai-glm-5-3, servi par l'API Mistral AI dans Narragora). La clé API du fournisseur vit dans le `.env` du profil, recopié depuis le `.env.EXAMPLE`. Chacun peut ensuite régler un autre modèle à la main (`hermes model`).
+
 ## Les clés
 
 Les clés des services (MISTRAL_API_KEY, BRAVE_API_KEY, ZOTERO_API_KEY et ZOTERO_LIBRARY_ID, MINERU_API_KEY) vivent dans le `.env` du profil, jamais dans le chat. Crawl4AI se règle par le `.env` de la stack dans `~/.narragora/`.
