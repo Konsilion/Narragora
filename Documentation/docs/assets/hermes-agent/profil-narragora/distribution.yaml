@@ -1,6 +1,6 @@
-name: copilot
+name: narragora
 version: 0.1.0
-description: Le copilote du professionnel qui construit et maintient Narragora, déployeur de la stack mutualisée du poste.
+description: Le profil Narragora accompagne le professionnel qui construit et maintient Narragora, il déploie la stack mutualisée du poste.
 hermes_requires: ">=0.12.0"
 author: Konsilion
 license: MIT

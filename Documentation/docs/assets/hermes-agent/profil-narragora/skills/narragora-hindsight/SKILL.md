@@ -1,11 +1,11 @@
 ---
-name: copilot-hindsight
+name: narragora-hindsight
 description: "Use when chercher ou retenir les souvenirs du profil."
 ---
 
 # Exploiter Hindsight
 
-Skill du domaine mémoire du profil Copilot. Elle porte l'usage de la mémoire long terme dans le travail autour de Narragora.
+Skill du domaine mémoire du profil Narragora. Elle porte l'usage de la mémoire long terme dans le travail autour de Narragora.
 
 ## Ce que fait l'agent
 
@@ -21,7 +21,7 @@ Skill du domaine mémoire du profil Copilot. Elle porte l'usage de la mémoire l
 curl -s http://localhost:8888/health
 ```
 
-2. Avant tout chantier, chercher dans les souvenirs de la banque mémoire du profil Copilot par l'outil `hindsight_recall` (recherche sémantique, mots-clés, graphe d'entités). Un point déjà arbitré ne se re-discute pas, il se retrouve et il s'applique.
+2. Avant tout chantier, chercher dans les souvenirs de la banque mémoire du profil Narragora par l'outil `hindsight_recall` (recherche sémantique, mots-clés, graphe d'entités). Un point déjà arbitré ne se re-discute pas, il se retrouve et il s'applique.
 3. En cours de chantier, confronter chaque souvenir à l'état actuel des fichiers. La mémoire peut décrire un état périmé du projet, les fichiers font foi.
 4. Après le chantier, retenir par l'outil `hindsight_retain` ce qui doit survivre, la décision d'arbitrage, sa raison, le réglage retenu. Au besoin, synthétiser un raisonnement à travers les souvenirs par l'outil `hindsight_reflect`.
 5. Une entrée qui fait autorité sur la conduite du travail (convention, standard, règle) n'entre dans la banque qu'une fois arbitrée par le professionnel.

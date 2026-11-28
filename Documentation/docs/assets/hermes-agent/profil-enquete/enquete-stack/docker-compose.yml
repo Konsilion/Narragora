@@ -29,7 +29,7 @@ services:
       - commun
 
 networks:
-  # Réseau partagé du poste, créé par la stack du profil Copilot. Le conteneur LightRAG
+  # Réseau partagé du poste, créé par la stack du profil Narragora. Le conteneur LightRAG
   # de l'enquête y joint le Qdrant mutualisé (qdrant:6333) sans le dupliquer.
   commun:
     name: narragora_commun

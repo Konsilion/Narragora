@@ -1,11 +1,11 @@
 ---
-name: copilot-git
+name: narragora-git
 description: "Use when travailler sur le dépôt officiel de Narragora."
 ---
 
 # Gérer le dépôt Git de Narragora
 
-Skill du domaine Git du profil Copilot. Elle porte le travail sur le dépôt officiel de Narragora et sur les fichiers de la pile ontologique.
+Skill du domaine Git du profil Narragora. Elle porte le travail sur le dépôt officiel de Narragora et sur les fichiers de la pile ontologique.
 
 ## Ce que fait l'agent
 

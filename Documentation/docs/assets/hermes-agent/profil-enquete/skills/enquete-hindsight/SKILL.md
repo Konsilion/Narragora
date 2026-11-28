@@ -15,7 +15,7 @@ Skill du domaine mémoire du profil Enquête. Elle porte l'usage de la mémoire 
 
 ## La procédure mémoire
 
-1. Vérifier le service avant de s'en servir, Hindsight écoute sur `127.0.0.1:8888` (le serveur tourne en Docker dans la stack mutualisée du poste, déployée par le profil Copilot) :
+1. Vérifier le service avant de s'en servir, Hindsight écoute sur `127.0.0.1:8888` (le serveur tourne en Docker dans la stack mutualisée du poste, déployée par le profil Narragora) :
 
 ```bash
 curl -s http://localhost:8888/health
@@ -25,7 +25,7 @@ curl -s http://localhost:8888/health
 3. En cours de vague, confronter chaque souvenir à l'état actuel du dossier de la vague dans Zotero. La mémoire peut décrire un état périmé de l'enquête, les fichiers font foi.
 4. Après la vague, retenir par l'outil `hindsight_retain` ce qui doit survivre, la décision d'arbitrage, sa raison, le réglage retenu, pour la vague suivante. Au besoin, synthétiser un raisonnement à travers les souvenirs par l'outil `hindsight_reflect`. Les trois outils et le fonctionnement du service vivent dans la documentation Narragora, section Services locaux, page Hindsight.
 5. Une entrée qui fait autorité sur la conduite de l'enquête n'entre dans la banque qu'une fois arbitrée par l'enquêteur.
-6. Écrire librement le reste, l'agent écrit dans sa banque mémoire sans solliciter l'humain à chaque entrée, c'est une convention permanente de Narragora. Une banque mémoire par profil, les souvenirs de cette enquête n'entament pas ceux des autres profils du poste, Copilot comme Enquêtes.
+6. Écrire librement le reste, l'agent écrit dans sa banque mémoire sans solliciter l'humain à chaque entrée, c'est une convention permanente de Narragora. Une banque mémoire par profil, les souvenirs de cette enquête n'entament pas ceux des autres profils du poste, le profil Narragora comme les profils Enquête.
 
 ## Les limites
 
