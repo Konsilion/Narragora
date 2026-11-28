@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (119), synchronisés depuis git log
+# Commits (121), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -1352,4 +1352,26 @@ nar:commitc408eb6c2a70 a git:Commit ;
 nar:ts-commitc408eb6c2a70 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T00:13:54+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T00:13:54+01:00"^^xsd:dateTime .
+
+nar:commitc2bdd382ec68 a git:Commit ;
+    rdfs:label "ABox des commits régénérée"@fr ;
+    git:hash "c2bdd382ec68d33c62c92f60959355dd44052bc0"^^xsd:string ;
+    crm:P3_has_note "ABox des commits régénérée"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitc2bdd382ec68 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitc2bdd382ec68 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T00:13:56+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T00:13:56+01:00"^^xsd:dateTime .
+
+nar:commit551047c54200 a git:Commit ;
+    rdfs:label "Éradication des mentions cron des skills (surveillance supprimée, wrapper miroir"@fr ;
+    git:hash "551047c542002d90486b5447d958e2ddb847d349"^^xsd:string ;
+    crm:P3_has_note "Éradication des mentions cron des skills (surveillance supprimée, wrapper miroir_cron.py retiré), ZOTERO_GROUP_ID aligné dans les README des profils"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit551047c54200 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit551047c54200 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T00:15:40+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T00:15:40+01:00"^^xsd:dateTime .
 
