@@ -103,6 +103,7 @@ nav:
                   - Piloter Kumu: ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md
                   - Gérer le dépôt Git de l'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-git.md
                   - Interroger le corpus de l'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-lightrag.md
+                  - Synchronisation RAG: ressources/hermes-agent/profils-enquete/skills/synchronisation-rag.md
                   - Exploiter Hindsight: ressources/hermes-agent/profils-enquete/skills/enquete-hindsight.md
           - Profil Narragora:
               - SOUL.md: ressources/hermes-agent/profil-narragora/soul.md
@@ -110,6 +111,7 @@ nav:
               - USER.md: ressources/hermes-agent/profil-narragora/user.md
               - Skills:
                   - Déployer les services et le corpus: ressources/hermes-agent/profil-narragora/skills/narragora-lightrag.md
+                  - Synchronisation RAG: ressources/hermes-agent/profil-narragora/skills/synchronisation-rag.md
                   - Gérer le dépôt Git de Narragora: ressources/hermes-agent/profil-narragora/skills/narragora-git.md
                   - Maintenir la documentation: ressources/hermes-agent/profil-narragora/skills/narragora-docs.md
                   - Exploiter Hindsight: ressources/hermes-agent/profil-narragora/skills/narragora-hindsight.md

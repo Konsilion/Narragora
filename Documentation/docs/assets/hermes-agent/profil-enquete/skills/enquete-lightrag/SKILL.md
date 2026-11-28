@@ -10,7 +10,7 @@ Skill du domaine connaissance du profil Enquête. Elle porte l'interrogation du 
 ## Ce que fait l'agent
 
 1. Il interroge l'instance LightRAG de l'enquête, sur le port attribué à l'ouverture de l'enquête (le détail du service vit dans la documentation Narragora, section Services locaux, page LightRAG).
-2. La synchronisation du corpus est un acte à la demande, jamais automatique. On demande au profil de synchroniser son instance, l'agent rend compte. Le gestuel complet vit dans le `README.md` du dossier `RAG/` du dépôt de l'enquête.
+2. La synchronisation du corpus est un acte à la demande, jamais automatique. Elle est portée par la skill `synchronisation-rag`, appelée depuis celle-ci : le miroir `scripts/miroir.py` de cette skill rejoue les écarts entre le dossier Zotero « RAG » de la bibliothèque de l'enquête et l'instance LightRAG de l'enquête. On demande au profil de synchroniser son instance, l'agent rend compte. Le gestuel complet de mutualisation vit dans le `README.md` du dossier `RAG/` du dépôt de l'enquête.
 
 ## La procédure d'interrogation
 
@@ -25,13 +25,12 @@ curl -s http://127.0.0.1:<port attribué>/health
 
 ## La procédure de synchronisation
 
-La synchronisation entre Zotero et l'instance est un acte à la demande, jamais automatique. Sur commande, l'agent suit le gestuel de mutualisation du `README.md` du dossier `RAG/` du dépôt de l'enquête :
+La synchronisation entre Zotero et l'instance est un acte à la demande, jamais automatique. Sur commande, l'agent suit le gestuel de mutualisation du `README.md` du dossier `RAG/` du dépôt de l'enquête, la synchronisation elle-même est portée par la skill `synchronisation-rag` (miroir `scripts/miroir.py`, dry-run puis sync sur le port attribué à l'ouverture de l'enquête) :
 
 1. `git pull --rebase`, récupérer l'état du dépôt avant tout.
 2. Si le pull amène du corpus, demander au profil Narragora d'arrêter le service LightRAG de l'enquête (bloc profilé de la stack racine, `docker compose -f ~/.narragora/docker-compose.yml --profile <nom-enquete> stop`), puis reconstruire les vecteurs par l'outil officiel `lightrag-rebuild-vdb`, lancé en conteneur jetable sur le réseau `narragora_commun`, puis demander la relance (`docker compose -f ~/.narragora/docker-compose.yml --profile <nom-enquete> start`). Le profil Enquête ne pilote jamais Docker, l'arrêt et la relance passent par le profil Narragora.
-3. Comparer le dossier Zotero « Corpus LightRAG » de l'enquête et le contenu de l'instance, ingérer les nouveaux fichiers, retirer ceux qui ont été retirés, rendre compte. Le corpus ingéré ne change que sur commande.
-4. Committer l'état du corpus (`git add RAG/`), puis pousser, l'enquêteur décide des moments de commit et de push.
-5. En cas de conflit d'ingestion (deux membres ont importé en parallèle), le merge de l'index ne se fait pas proprement, c'est permis. L'état qui n'a pas été retenu au merge se réimporte depuis ses sources, la reconstruction des vecteurs suit le merge, comme après un rattrapage.
+3. Committer l'état du corpus (`git add RAG/`), puis pousser, l'enquêteur décide des moments de commit et de push.
+4. En cas de conflit d'ingestion (deux membres ont importé en parallèle), le merge de l'index ne se fait pas proprement, c'est permis. L'état qui n'a pas été retenu au merge se réimporte depuis ses sources, la reconstruction des vecteurs suit le merge, comme après un rattrapage.
 
 ## Le rôle de l'enquêteur
 

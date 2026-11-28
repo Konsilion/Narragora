@@ -11,7 +11,7 @@ Skill du domaine LightRAG du profil Narragora. Elle porte le déploiement de la 
 
 1. Il déploie la stack Docker racine du poste dans le dossier caché `~/.narragora/`, l'unique emplacement de tout ce qui est Narragora sur le poste. Le clone du dépôt officiel vit dans `~/.narragora/narragora/`, la stack mutualisée à la racine, les dépôts des enquêtes dans `enquetes/`. Il part des modèles officiels de chaque service (Hindsight et sa base, l'instance LightRAG du corpus documentation, Qdrant, Crawl4AI). Les conteneurs gardent leurs données en local sur le poste.
 2. Il vérifie chaque service par sa probe de santé. Le gestuel complet vit dans la documentation Narragora, section Services locaux, page Docker compose, Narragora, section Vérifier la stack.
-3. Il pilote le corpus documentaire, l'instance LightRAG du corpus de la documentation (port 9621). La synchronisation du corpus est un acte à la demande, jamais automatique. Le gestuel complet (pull, reconstruction des vecteurs, import, commit, push) vit dans le `README.md` du dossier `RAG/` du dépôt officiel.
+3. Il pilote le corpus documentaire, l'instance LightRAG du corpus de la documentation (port 9621). La synchronisation du corpus est un acte à la demande, jamais automatique, elle est portée par la skill `synchronisation-rag`, appelée depuis celle-ci. Le gestuel complet (pull, reconstruction des vecteurs, import, commit, push) vit dans le `README.md` du dossier `RAG/` du dépôt officiel.
 4. La stack déployée et vérifiée, il installe le profil Enquête au nom choisi par le professionnel, lui applique le bloc modèle du poste et son niveau de raisonnement (le modèle de Narragora, au niveau high, s'applique à la création), puis conduit l'ouverture de l'enquête avec lui. La procédure d'ouverture vit dans la documentation Narragora, section Hermes Agent, page Ouvrir une enquête.
 
 ## La procédure de déploiement
@@ -47,7 +47,9 @@ docker compose -f ~/.narragora/docker-compose.yml ps
 
 ## Le pilotage du corpus
 
-La synchronisation du corpus de la documentation est un acte à la demande, jamais automatique. Elle suit le gestuel de mutualisation du `README.md` du dossier `RAG/` du dépôt officiel, l'agent l'exécute sur commande et rend compte.
+La synchronisation du corpus de la documentation est un acte à la demande, jamais automatique. Elle est portée par la skill `synchronisation-rag`, qui l'appelle : le miroir `scripts/miroir.py` de cette skill rejoue les écarts entre le dossier Zotero « RAG » de la bibliothèque de groupe et l'instance locale de la Documentation (port 9621 par défaut). Le corpus ingéré ne change que sur commande, le gestuel de mutualisation complet (pull, reconstruction des vecteurs, commit, push) reste celui du `README.md` du dossier `RAG/` du dépôt officiel, l'agent l'exécute sur commande et rend compte.
+
+Pour une surveillance automatique de l'instance de la Documentation, un job cron Hermes `no_agent` (zéro token) peut lancer le wrapper `scripts/miroir_cron.py` de la skill `synchronisation-rag` (verrou flock, sortie vide si sain, exit 1 et journal si échec ou écarts restants), `failure-deliver: all`, on n'est alerté que sur l'écart.
 
 ## Le rôle du professionnel
 
