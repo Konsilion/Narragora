@@ -1,18 +1,29 @@
 ---
 name: narragora-lightrag
-description: "Use when déployer la stack du poste ou piloter le corpus."
+description: "Use when déployer la stack du poste, interroger ou piloter le corpus."
 ---
 
 # Déployer les services et le corpus
 
-Skill du domaine LightRAG du profil Narragora. Elle porte le déploiement de la stack Docker mutualisée du poste et le pilotage du corpus documentaire.
+Skill du domaine LightRAG du profil Narragora. Elle porte le déploiement de la stack Docker mutualisée du poste, l'interrogation du corpus de la documentation et le pilotage du corpus documentaire.
 
 ## Ce que fait l'agent
 
 1. Il déploie la stack Docker racine du poste dans le dossier caché `~/.narragora/`, l'unique emplacement de tout ce qui est Narragora sur le poste. Le clone du dépôt officiel vit dans `~/.narragora/narragora/`, la stack mutualisée à la racine, les dépôts des enquêtes dans `enquetes/`. Il part des modèles officiels de chaque service (Hindsight et sa base, l'instance LightRAG du corpus documentation, Qdrant, Crawl4AI). Les conteneurs gardent leurs données en local sur le poste.
 2. Il vérifie chaque service par sa probe de santé. Le gestuel complet vit dans la documentation Narragora, section Services locaux, page Docker compose, Narragora, section Vérifier la stack.
-3. Il pilote le corpus documentaire, l'instance LightRAG du corpus de la documentation (port 9621). La synchronisation du corpus est un acte à la demande, jamais automatique, elle est portée par la skill `synchronisation-rag`, appelée depuis celle-ci. Le gestuel complet (pull, reconstruction des vecteurs, import, commit, push) vit dans le `README.md` du dossier `RAG/` du dépôt officiel.
+3. Il interroge le corpus de la documentation, indexé dans l'instance LightRAG de la Documentation (port 9621). La synchronisation du corpus est un acte à la demande, jamais automatique, elle est portée par la skill `synchronisation-rag`, appelée depuis celle-ci. Le gestuel complet (pull, reconstruction des vecteurs, import, commit, push) vit dans le `README.md` du dossier `RAG/` du dépôt officiel.
 4. La stack déployée et vérifiée, il installe le profil Enquête au nom choisi par le professionnel, lui applique le bloc modèle du poste et son niveau de raisonnement (le modèle de Narragora, au niveau high, s'applique à la création), puis conduit l'ouverture de l'enquête avec lui. La procédure d'ouverture vit dans la documentation Narragora, section Hermes Agent, page Ouvrir une enquête.
+
+## La procédure d'interrogation
+
+1. Vérifier la probe de santé de l'instance :
+
+```bash
+curl -s http://127.0.0.1:9621/health
+```
+
+2. Interroger le corpus par l'API de l'instance. LightRAG ne répond que depuis les documents réellement ingérés, un texte absent du corpus ne peut être ni retrouvé ni cité.
+3. Restituer les résultats sourcés, chaque réponse cite les documents du corpus.
 
 ## La procédure de déploiement
 

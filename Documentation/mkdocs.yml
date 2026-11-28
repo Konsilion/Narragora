@@ -111,7 +111,6 @@ nav:
               - USER.md: ressources/hermes-agent/profil-narragora/user.md
               - Skills:
                   - Déployer les services et le corpus: ressources/hermes-agent/profil-narragora/skills/narragora-lightrag.md
-                  - Interroger le corpus de la documentation: ressources/hermes-agent/profil-narragora/skills/narragora-interroger-corpus.md
                   - Synchronisation RAG: ressources/hermes-agent/profil-narragora/skills/synchronisation-rag.md
                   - Gérer le dépôt Git de Narragora: ressources/hermes-agent/profil-narragora/skills/narragora-git.md
                   - Maintenir la documentation: ressources/hermes-agent/profil-narragora/skills/narragora-docs.md
