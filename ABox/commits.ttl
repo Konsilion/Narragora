@@ -33,7 +33,7 @@ git:hash a owl:DatatypeProperty ;
 # ---------------------------------------------------------------------------
 nar:depotNarragora a crmdig:D1_Digital_Object ;
     rdfs:label "Depot Git de la documentation Narragora"@fr ;
-    rdfs:comment "Le depot Git /home/bremonni/Bureau/Narragora, generé par git2commits.py le 2026-11-27."@fr .
+    rdfs:comment "Le depot Git /home/bremonni/Bureau/Narragora, generé par git2commits.py le 2026-11-28."@fr .
 
 # ---------------------------------------------------------------------------
 # Acteurs (E39)
@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (100), synchronisés depuis git log
+# Commits (105), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -1143,4 +1143,59 @@ nar:commit39fd238299de a git:Commit ;
 nar:ts-commit39fd238299de a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-27T09:37:33+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-27T09:37:33+01:00"^^xsd:dateTime .
+
+nar:commitfc5912e712b9 a git:Commit ;
+    rdfs:label "Régénération de ABox/commits.ttl"@fr ;
+    git:hash "fc5912e712b90860a7cbcf2fac9bd0d4e89e6399"^^xsd:string ;
+    crm:P3_has_note "Régénération de ABox/commits.ttl"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitfc5912e712b9 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitfc5912e712b9 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-27T09:37:33+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-27T09:37:33+01:00"^^xsd:dateTime .
+
+nar:commit992dfce9a985 a git:Commit ;
+    rdfs:label "Racine unique ~/.narragora/ (stacks d'enquête, clone officiel) + graines et troi"@fr ;
+    git:hash "992dfce9a9854975f6841f9c6e70f0ef30f43210"^^xsd:string ;
+    crm:P3_has_note "Racine unique ~/.narragora/ (stacks d'enquête, clone officiel) + graines et trois axes de cadrage"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit992dfce9a985 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit992dfce9a985 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-27T10:33:23+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-27T10:33:23+01:00"^^xsd:dateTime .
+
+nar:commit79af4277c22a a git:Commit ;
+    rdfs:label "Tag Docker officiel de Crawl4ai (0.9.6, sans le v) : le tag v0.9.6 n'existe pas "@fr ;
+    git:hash "79af4277c22ab18e7819a536738786a37f5e7a12"^^xsd:string ;
+    crm:P3_has_note "Tag Docker officiel de Crawl4ai (0.9.6, sans le v) : le tag v0.9.6 n'existe pas sur Docker Hub, constaté au déploiement"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit79af4277c22a ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit79af4277c22a a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-27T10:56:57+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-27T10:56:57+01:00"^^xsd:dateTime .
+
+nar:commit01d6027cd5ca a git:Commit ;
+    rdfs:label "Retours du déploiement réel : aucun nom de conteneur figé, port du Control Plane"@fr ;
+    git:hash "01d6027cd5cada9dbce6507c47eddd76e3fe5d3b"^^xsd:string ;
+    crm:P3_has_note "Retours du déploiement réel : aucun nom de conteneur figé, port du Control Plane paramétré, droits du .env LightRAG"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit01d6027cd5ca ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit01d6027cd5ca a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-28T18:22:01+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-28T18:22:01+01:00"^^xsd:dateTime .
+
+nar:commit7f3c5c61b2f1 a git:Commit ;
+    rdfs:label "Modèle des profils : le bloc modèle du profil installateur s'applique à la créat"@fr ;
+    git:hash "7f3c5c61b2f1862d93262cb854a5912064f919bf"^^xsd:string ;
+    crm:P3_has_note "Modèle des profils : le bloc modèle du profil installateur s'applique à la création (Copilot par le défaut, Enquête par Copilot), la clé vit dans le .env du profil"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit7f3c5c61b2f1 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit7f3c5c61b2f1 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-28T18:54:50+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-28T18:54:50+01:00"^^xsd:dateTime .
 
