@@ -363,9 +363,6 @@
             <mxPoint x="339" y="-1699" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="VrpEpDRtzLVPTuipY1PP-2" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="narragora-hindsight" vertex="1">
-          <mxGeometry height="65" width="200" x="253" y="-2177" as="geometry" />
-        </mxCell>
         <mxCell id="VrpEpDRtzLVPTuipY1PP-3" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="utiliser-hindsight" vertex="1">
           <mxGeometry height="65" width="200" x="1755" y="-1899" as="geometry" />
         </mxCell>
@@ -553,6 +550,9 @@
         </mxCell>
         <mxCell id="JEF4aVgLvkai7k8tTEqB-38" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="synchronisation-rag" vertex="1">
           <mxGeometry height="65" width="200" x="1781" y="-2806" as="geometry" />
+        </mxCell>
+        <mxCell id="JEF4aVgLvkai7k8tTEqB-42" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="&lt;div&gt;narragora-hindsight&lt;/div&gt;&lt;div&gt;&lt;font size=&quot;1&quot;&gt;--&lt;/font&gt;&lt;br&gt;&lt;div&gt;utiliser-hindsight&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="97.14" width="200" x="253" y="-2130" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
