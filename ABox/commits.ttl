@@ -33,7 +33,7 @@ git:hash a owl:DatatypeProperty ;
 # ---------------------------------------------------------------------------
 nar:depotNarragora a crmdig:D1_Digital_Object ;
     rdfs:label "Depot Git de la documentation Narragora"@fr ;
-    rdfs:comment "Le depot Git /home/bremonni/Bureau/Narragora, generé par git2commits.py le 2026-11-28."@fr .
+    rdfs:comment "Le depot Git /home/bremonni/Bureau/Narragora, generé par git2commits.py le 2026-11-29."@fr .
 
 # ---------------------------------------------------------------------------
 # Acteurs (E39)
@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (105), synchronisés depuis git log
+# Commits (119), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -1198,4 +1198,158 @@ nar:commit7f3c5c61b2f1 a git:Commit ;
 nar:ts-commit7f3c5c61b2f1 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-28T18:54:50+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-28T18:54:50+01:00"^^xsd:dateTime .
+
+nar:commit4d77a3b988d2 a git:Commit ;
+    rdfs:label "ABox introspection régénérée"@fr ;
+    git:hash "4d77a3b988d28c494360da592fca0f1ad0e5a6d9"^^xsd:string ;
+    crm:P3_has_note "ABox introspection régénérée"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit4d77a3b988d2 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit4d77a3b988d2 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-28T18:54:53+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-28T18:54:53+01:00"^^xsd:dateTime .
+
+nar:commitc1ca5b3ed30d a git:Commit ;
+    rdfs:label "Doctrine : niveau de raisonnement high pour le modèle principal zai-glm-5-3"@fr ;
+    git:hash "c1ca5b3ed30dc184b174040aededdeccae09e01e"^^xsd:string ;
+    crm:P3_has_note "Doctrine : niveau de raisonnement high pour le modèle principal zai-glm-5-3"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitc1ca5b3ed30d ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitc1ca5b3ed30d a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-28T19:49:56+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-28T19:49:56+01:00"^^xsd:dateTime .
+
+nar:commitcf8996a76684 a git:Commit ;
+    rdfs:label "Logique logicielle : nouveau GIF (et source drawio associée)"@fr ;
+    git:hash "cf8996a76684bec1b0f11f6c02a1a8b5c10fb646"^^xsd:string ;
+    crm:P3_has_note "Logique logicielle : nouveau GIF (et source drawio associée)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitcf8996a76684 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitcf8996a76684 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-28T20:02:13+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-28T20:02:13+01:00"^^xsd:dateTime .
+
+nar:commit016cf267fe9b a git:Commit ;
+    rdfs:label "Paquets des profils déplacés dans docs/assets/hermes-agent/"@fr ;
+    git:hash "016cf267fe9bbd327e6d1ba6334a77fdbbc00b94"^^xsd:string ;
+    crm:P3_has_note "Paquets des profils déplacés dans docs/assets/hermes-agent/"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit016cf267fe9b ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit016cf267fe9b a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-28T20:24:08+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-28T20:24:08+01:00"^^xsd:dateTime .
+
+nar:commitb5887e340969 a git:Commit ;
+    rdfs:label "Renommage Copilot → Narragora, structure (dossiers, fichiers, nav, liens)"@fr ;
+    git:hash "b5887e34096965e2835d545d66dd1e1b43859e1f"^^xsd:string ;
+    crm:P3_has_note "Renommage Copilot → Narragora, structure (dossiers, fichiers, nav, liens)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitb5887e340969 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitb5887e340969 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-28T20:41:45+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-28T20:41:45+01:00"^^xsd:dateTime .
+
+nar:commit58221efa552e a git:Commit ;
+    rdfs:label "Page SOUL du profil Narragora, recâblage du chemin illustré"@fr ;
+    git:hash "58221efa552e7cdcd12a3c9d30515958ed1582af"^^xsd:string ;
+    crm:P3_has_note "Page SOUL du profil Narragora, recâblage du chemin illustré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit58221efa552e ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit58221efa552e a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-28T20:42:45+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-28T20:42:45+01:00"^^xsd:dateTime .
+
+nar:commit9d1a6f3ddb66 a git:Commit ;
+    rdfs:label "Renommage Copilot → Narragora dans la prose de la documentation"@fr ;
+    git:hash "9d1a6f3ddb663327895583281f02a8cc41bc5e55"^^xsd:string ;
+    crm:P3_has_note "Renommage Copilot → Narragora dans la prose de la documentation"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit9d1a6f3ddb66 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit9d1a6f3ddb66 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-28T20:48:27+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-28T20:48:27+01:00"^^xsd:dateTime .
+
+nar:commit16a77b85a81a a git:Commit ;
+    rdfs:label "Renommage Copilot → Narragora dans les paquets installables"@fr ;
+    git:hash "16a77b85a81ab40224c857f2af1c08c2bfb5fd57"^^xsd:string ;
+    crm:P3_has_note "Renommage Copilot → Narragora dans les paquets installables"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit16a77b85a81a ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit16a77b85a81a a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-28T20:51:35+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-28T20:51:35+01:00"^^xsd:dateTime .
+
+nar:commit633e86e8f924 a git:Commit ;
+    rdfs:label "SOUL du profil Narragora, reformulation de l'identité"@fr ;
+    git:hash "633e86e8f924e066c280a058ff4899b7af052303"^^xsd:string ;
+    crm:P3_has_note "SOUL du profil Narragora, reformulation de l'identité"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit633e86e8f924 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit633e86e8f924 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-28T20:53:19+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-28T20:53:19+01:00"^^xsd:dateTime .
+
+nar:commit5623f33ce697 a git:Commit ;
+    rdfs:label "Banque mémoire Hindsight, création obligatoire à la mise en place de chaque prof"@fr ;
+    git:hash "5623f33ce6979bafa4e7a2e952fabaef188e1eb2"^^xsd:string ;
+    crm:P3_has_note "Banque mémoire Hindsight, création obligatoire à la mise en place de chaque profil"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit5623f33ce697 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit5623f33ce697 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-28T21:05:40+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-28T21:05:40+01:00"^^xsd:dateTime .
+
+nar:commitf0f6e2f57a2e a git:Commit ;
+    rdfs:label "Diagramme et GIF Configuration logicielle, boutons de skills renommés narragora-"@fr ;
+    git:hash "f0f6e2f57a2e0251090e6e28f4887132cd7316bb"^^xsd:string ;
+    crm:P3_has_note "Diagramme et GIF Configuration logicielle, boutons de skills renommés narragora-*"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitf0f6e2f57a2e ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitf0f6e2f57a2e a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-28T21:15:25+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-28T21:15:25+01:00"^^xsd:dateTime .
+
+nar:commitf01d9e922037 a git:Commit ;
+    rdfs:label "Renommage du dossier LightRAG en RAG, chemins recâblés (le moteur reste LightRAG"@fr ;
+    git:hash "f01d9e92203757e95d7f4787e727cb99aa06202c"^^xsd:string ;
+    crm:P3_has_note "Renommage du dossier LightRAG en RAG, chemins recâblés (le moteur reste LightRAG)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitf01d9e922037 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitf01d9e922037 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-28T21:21:16+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-28T21:21:16+01:00"^^xsd:dateTime .
+
+nar:commitdaddd4431335 a git:Commit ;
+    rdfs:label "Doctrine racine unique et stack racine : enquêtes sous ~/.narragora/enquetes/, b"@fr ;
+    git:hash "daddd4431335fb4859fe39f108d1cac0fb38a544"^^xsd:string ;
+    crm:P3_has_note "Doctrine racine unique et stack racine : enquêtes sous ~/.narragora/enquetes/, blocs profilés Compose"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitdaddd4431335 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitdaddd4431335 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-28T22:39:54+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-28T22:39:54+01:00"^^xsd:dateTime .
+
+nar:commitc408eb6c2a70 a git:Commit ;
+    rdfs:label "Externalisation du miroir en skill synchronisation-rag, appelée par narragora-li"@fr ;
+    git:hash "c408eb6c2a700a95f9a2a8846fae4ddbc9df0546"^^xsd:string ;
+    crm:P3_has_note "Externalisation du miroir en skill synchronisation-rag, appelée par narragora-lightrag et enquete-lightrag, pages doc Synchronisation RAG câblées"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitc408eb6c2a70 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitc408eb6c2a70 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T00:13:54+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T00:13:54+01:00"^^xsd:dateTime .
 
