@@ -14,7 +14,7 @@ Le dossier local `profils/copilot/` sert de source, le manifest `distribution.ya
 
 ## Le modèle
 
-À l'installation, le profil Copilot reçoit le bloc modèle du profil qui l'installe (le profil par défaut de Hermes), il tourne dès sa création sur le modèle réglé sur le poste (zai-glm-5-3, servi par l'API Mistral AI dans Narragora). La clé API du fournisseur vit dans le `.env` du profil, recopié depuis le `.env.EXAMPLE`. Chacun peut ensuite régler un autre modèle à la main (`hermes model`).
+À l'installation, le profil Copilot reçoit le bloc modèle du profil qui l'installe (le profil par défaut de Hermes), il tourne dès sa création sur le modèle réglé sur le poste (zai-glm-5-3, servi par l'API Mistral AI dans Narragora), au niveau de raisonnement high (surcharge `agent.reasoning_overrides` appliquée avec le bloc modèle). La clé API du fournisseur vit dans le `.env` du profil, recopié depuis le `.env.EXAMPLE`. Chacun peut ensuite régler un autre modèle ou un autre niveau à la main (`hermes model`).
 
 ## Les clés
 

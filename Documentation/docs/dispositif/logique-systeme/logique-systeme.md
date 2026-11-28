@@ -17,7 +17,7 @@ Narragora s'organise en **quatre zones**, à savoir le cœur du système (Hermes
 
 ### 1. Le cœur, le harness Hermes Agent
 
-L'agent (modèle zai-glm-5-3) est l'orchestrateur. Il est configuré par les **profils de Narragora** (le profil Enquête et le profil Copilot), qui l'accompagnent autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). Le profil Copilot déploie la stack des services locaux à l'installation, le profil Enquête ouvre et conduit les enquêtes. C'est lui qui pilote les autres services, formule les stratégies d'enquête et rédige les narrations.
+L'agent (modèle zai-glm-5-3, au niveau de raisonnement high) est l'orchestrateur. Il est configuré par les **profils de Narragora** (le profil Enquête et le profil Copilot), qui l'accompagnent autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). Le profil Copilot déploie la stack des services locaux à l'installation, le profil Enquête ouvre et conduit les enquêtes. C'est lui qui pilote les autres services, formule les stratégies d'enquête et rédige les narrations.
 
 ### 2. Les services informatiques auto-hébergés
 

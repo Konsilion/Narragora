@@ -15,7 +15,7 @@ L'installation complète compte sept étapes, dans l'ordre, à cocher au fil de 
 - [ ] **3. Cloner le dépôt officiel de Narragora** (<https://github.com/Konsilion/Narragora>) dans le dossier caché `~/.narragora/narragora/`, l'unique emplacement de tout ce qui est Narragora sur le poste ([Docker compose – Copilot](../ressources/services-locaux/docker-compose/copilot.md)).
 - [ ] **4. Installer le profil Copilot.** Le profil par défaut de Hermes l'importe depuis le clone, au prompt de déploiement ([Hermes Desktop, §3](hermes.md#3-lancer-linstallation-de-narragora)).
 - [ ] **5. Paramétrer Narragora.** Le profil Copilot déploie la stack des services locaux et branche les clés des services en ligne ([Hermes Desktop, §3](hermes.md#3-lancer-linstallation-de-narragora)).
-- [ ] **6. Créer un profil Enquête.** Le profil Copilot l'installe une fois la stack en place, le bloc modèle du poste s'applique à la création ([Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md)).
+- [ ] **6. Créer un profil Enquête.** Le profil Copilot l'installe une fois la stack en place, le bloc modèle du poste et son niveau de raisonnement s'appliquent à la création ([Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md)).
 - [ ] **7. Paramétrer l'enquête** (existante ou nouvelle). Le profil Enquête câble le périmètre, le dépôt Git, la bibliothèque Zotero de groupe, les clés et l'instance LightRAG ([Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md)).
 
 ## Fourni par l'équipe
