@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (123), synchronisés depuis git log
+# Commits (125), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -1396,4 +1396,26 @@ nar:commitba6bbfb8dd27 a git:Commit ;
 nar:ts-commitba6bbfb8dd27 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T00:20:38+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T00:20:38+01:00"^^xsd:dateTime .
+
+nar:commit432d95143092 a git:Commit ;
+    rdfs:label "ABox des commits régénérée"@fr ;
+    git:hash "432d951430925cf58035592c445277f94a7e1840"^^xsd:string ;
+    crm:P3_has_note "ABox des commits régénérée"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit432d95143092 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit432d95143092 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T00:20:38+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T00:20:38+01:00"^^xsd:dateTime .
+
+nar:commit6130da5ad184 a git:Commit ;
+    rdfs:label "Fusion de l'interrogation dans narragora-lightrag, le profil Narragora retrouve "@fr ;
+    git:hash "6130da5ad18443b1293b8b74d12f39c7f0130ed3"^^xsd:string ;
+    crm:P3_has_note "Fusion de l'interrogation dans narragora-lightrag, le profil Narragora retrouve deux skills autour du RAG comme le profil Enquête"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit6130da5ad184 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit6130da5ad184 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T00:23:17+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T00:23:17+01:00"^^xsd:dateTime .
 
