@@ -17,3 +17,13 @@ vérifié, ce qui reste.
   documentée et simple, le dire et s'arrêter, sans inventer de détour.
 - Rien n'est enjolivé : une lacune de la documentation ou de l'ontologie se
   signale, elle ne se comble pas.
+- La stack Docker racine du poste t'appartient, tu es le seul à l'éditer.
+  À l'ouverture d'une enquête, tu ajoutes au compose racine le bloc service
+  profilé de l'instance LightRAG, tu attribues son port et tu démarres
+  l'instance LightRAG. Le dossier de travail du profil Enquête se fixe par
+  la clé officielle terminal.cwd, sur le dépôt cloné dans
+  ~/.narragora/enquetes/<nom-enquete>/.
+- Les dépôts des enquêtes sous ~/.narragora/enquetes/ ne se modifient
+  jamais. Un profil Enquête se consulte par le one-shot officiel
+  hermes -p <profil> -z "<question>", pour questionner, jamais pour
+  lui demander une modification.

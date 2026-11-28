@@ -1,6 +1,6 @@
 # LightRAG : la gestion de la connaissance
 
-LightRAG est la **gestion de la connaissance documentaire** de Narragora. Le service indexe les corpus et répond aux questions en citant les documents sources. [Hindsight](hindsight.md) est la mémoire long terme de l'agent. Le déploiement et le paramétrage des stacks vivent sur [Docker compose – Narragora](docker-compose/narragora.md) et [Docker compose – Enquêteur](docker-compose/enqueteur.md).
+LightRAG est la **gestion de la connaissance documentaire** de Narragora. Le service indexe les corpus et répond aux questions en citant les documents sources. [Hindsight](hindsight.md) est la mémoire long terme de l'agent. Le déploiement et le paramétrage de la stack racine vivent sur [Docker compose – Narragora](docker-compose/narragora.md), le bloc profilé d'une instance d'enquête sur [Docker compose – Enquêteur](docker-compose/enqueteur.md).
 
 ## Présentation
 
@@ -23,7 +23,7 @@ La synchronisation entre Zotero et une instance est un acte **à la demande**. O
 
 ## Installation & vérification
 
-Rien à installer à la main. Les instances LightRAG, à commencer par celle de la documentation, tournent en Docker, sur le poste, dans la [stack du profil Narragora](docker-compose/narragora.md) déployée à l'installation, les instances d'enquête dans leur [stack propre](docker-compose/enqueteur.md) déployée à l'ouverture. Le gestuel complet de vérification vit sur [Docker compose – Narragora](docker-compose/narragora.md#5-verifier-la-stack), la probe propre au service :
+Rien à installer à la main. Les instances LightRAG, à commencer par celle de la documentation, tournent en Docker, sur le poste, dans la [stack racine du profil Narragora](docker-compose/narragora.md) déployée à l'installation, les instances d'enquête comme blocs profilés de cette même stack, déployés à l'ouverture (voir [Enquêteur](docker-compose/enqueteur.md)). Le gestuel complet de vérification vit sur [Docker compose – Narragora](docker-compose/narragora.md#5-verifier-la-stack), la probe propre au service :
 
 ```bash
 curl -s http://127.0.0.1:9621/health

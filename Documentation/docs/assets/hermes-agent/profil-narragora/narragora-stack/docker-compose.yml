@@ -97,9 +97,38 @@ services:
     networks:
       - commun
 
+  # ---------------------------------------------------------------------
+  # Bloc service profilé d'une instance d'enquête (exemple commenté).
+  # À l'ouverture d'une enquête, le profil Narragora ajoute un bloc de ce
+  # gabarit au compose racine déployé, un service par enquête. L'attribut
+  # officiel profiles garde le bloc éteint pour les commandes nues (un
+  # docker compose down ne touche pas les services profilés), il
+  # s'allume par docker compose --profile <nom-enquete> up -d.
+  # Le nom du service et le profil portent le nom de l'enquête, le port
+  # attribué est distinct de 9621 (instance Documentation) et des ports
+  # des autres enquêtes du poste. Le corpus vit dans le dépôt de
+  # l'enquête (montage bind sur son dossier RAG/), les vecteurs dans le
+  # Qdrant mutualisé (réseau commun). Valeurs littérales du poste, le
+  # bloc ne porte aucune variable requise (une ${VAR:?} d'un bloc
+  # profilé casse l'interpolation du fichier entier, même profil éteint).
+  # ---------------------------------------------------------------------
+  # lightrag-<nom-enquete>:
+  #   image: ghcr.io/hkuds/lightrag:v1.5.8
+  #   restart: unless-stopped
+  #   profiles: ["<nom-enquete>"]
+  #   ports:
+  #     - "127.0.0.1:<port attribué>:9621"
+  #   volumes:
+  #     - /home/<utilisateur>/.narragora/enquetes/<nom-enquete>/RAG/data:/app/data
+  #     - /home/<utilisateur>/.narragora/enquetes/<nom-enquete>/RAG/.env:/app/.env:ro
+  #   env_file:
+  #     - /home/<utilisateur>/.narragora/enquetes/<nom-enquete>/RAG/env/.env.lightrag
+  #   networks:
+  #     - commun
+
 networks:
-  # Réseau partagé du poste. Les stacks des profils Enquête le déclarent
-  # « external » et joignent ainsi le Qdrant mutualisé sans le dupliquer.
+  # Réseau partagé du poste. Les blocs profilés des enquêtes y joignent
+  # le Qdrant mutualisé sans le dupliquer.
   commun:
     name: narragora_commun
 

@@ -4,7 +4,7 @@ title: Ouvrir une enquête
 
 # Ouvrir une enquête
 
-Dans Narragora, une enquête s'ouvre en créant le profil Enquête qui la conduit. L'utilisateur le nomme. Le profil Narragora installe le profil Enquête (`hermes profile install Documentation/docs/assets/hermes-agent/profil-enquete --name`, lancé depuis la racine du clone), applique au nouveau profil le bloc modèle du poste et son niveau de raisonnement, puis le profil câble le périmètre de l'enquête, le dépôt Git, la bibliothèque Zotero, les clés des services en ligne, l'instance LightRAG et la banque mémoire Hindsight du profil. Un profil Enquête correspond à **une enquête**. Le dossier de travail du profil **est** le dépôt Git de cette enquête. La place du dépôt dans la base de connaissance se lit dans la [logique système](../../../dispositif/logique-systeme/logique-systeme.md#4-la-base-de-connaissance).
+Dans Narragora, une enquête s'ouvre en créant le profil Enquête qui la conduit. L'utilisateur le nomme. Le profil Narragora installe le profil Enquête (`hermes profile install Documentation/docs/assets/hermes-agent/profil-enquete --name`, lancé depuis la racine du clone), applique au nouveau profil le bloc modèle du poste et son niveau de raisonnement. Il fixe ensuite le dossier de travail du profil sur le dépôt de l'enquête, par la clé officielle `terminal.cwd`. Le profil câble alors le périmètre de l'enquête, le dépôt Git, la bibliothèque Zotero, les clés des services en ligne, l'instance LightRAG et la banque mémoire Hindsight du profil. Un profil Enquête correspond à **une enquête**. Le dossier de travail du profil **est** le dépôt Git de cette enquête. La place du dépôt dans la base de connaissance se lit dans la [logique système](../../../dispositif/logique-systeme/logique-systeme.md#4-la-base-de-connaissance).
 
 ## Nommer le profil
 
@@ -12,12 +12,12 @@ Le nom du profil est choisi par l'utilisateur. C'est un mot unique, le nom de l'
 
 ## Créer le dépôt ou le rejoindre
 
-L'enquête vit dans un dépôt Git, créé depuis le template du dépôt officiel de Narragora (<https://github.com/Konsilion/Narragora>).
+L'enquête vit dans un dépôt Git, créé depuis le template du dépôt officiel de Narragora (<https://github.com/Konsilion/Narragora>), cloné dans `~/.narragora/enquetes/<nom-enquete>/`, la racine du dépôt sur le poste.
 
 - **L'enquête existe déjà.** Son dépôt existe en ligne. Le profil clone le dépôt, puis vérifie ses droits d'écriture par un test de push réel, avant toute autre action. Si les droits manquent, il s'arrête et le dit.
 - **L'enquête est nouvelle.** Aucun dépôt n'existe. Le profil crée le dépôt en ligne, depuis le template du dépôt officiel, à l'hébergeur indiqué par l'utilisateur, puis le clone sur le poste.
 
-La localisation du clone est libre, chaque membre clone où il veut. Le dossier choisi est le dossier de travail du profil Enquête. L'agent y vit, les fichiers de l'enquête y vivent. Les narrations vivent dans la bibliothèque Zotero de l'enquête, le merge de la branche ramène le résultat de la vague sur le dépôt.
+Le clone du dépôt vit dans `~/.narragora/enquetes/<nom-enquete>/`, qui est la racine du dépôt Git de l'enquête. C'est le dossier de travail du profil Enquête, fixé par le geste officiel `hermes -p <nom-enquete> config set terminal.cwd /home/<utilisateur>/.narragora/enquetes/<nom-enquete>/`. L'agent y vit, les fichiers de l'enquête y vivent. Les narrations vivent dans la bibliothèque Zotero de l'enquête, le merge de la branche ramène le résultat de la vague sur le dépôt. La contrainte vaut pour les enquêtes ouvertes après cette doctrine, les clones existants restent où ils sont.
 
 ## Connecter la bibliothèque Zotero
 
@@ -29,11 +29,11 @@ Le profil demande chaque clé des services en ligne (Brave Search, MinerU, etc.)
 
 ## Déployer l'instance LightRAG de l'enquête
 
-Chaque profil Enquête a **son instance LightRAG**, sur un port distinct de `9621`, celui de l'instance de la Documentation. L'instance est montée sur le dossier `RAG/` du dépôt de l'enquête, dans la **stack propre du profil Enquête**, déployée à l'ouverture (voir [Docker compose – Enquêteur](../../services-locaux/docker-compose/enqueteur.md)).
+Chaque profil Enquête a **son instance LightRAG**, sur un port distinct de `9621`, celui de l'instance de la Documentation. L'instance vit dans la **stack racine du poste** (`~/.narragora/docker-compose.yml`), comme un bloc service profilé au nom de l'enquête (attribut officiel `profiles`), monté sur le dossier `RAG/` du dépôt de l'enquête. C'est le profil Narragora qui ajoute le bloc, attribue le port et démarre l'instance à l'ouverture (voir [Docker compose – Enquêteur](../../services-locaux/docker-compose/enqueteur.md)). Le profil Enquête ne touche pas à Docker, il interroge son API locale sur `http://127.0.0.1:<port attribué>`.
 
 Son corpus est mutualisé entre les membres de l'enquête. Après un pull, chaque membre reconstruit ses vecteurs avec l'outil officiel `lightrag-rebuild-vdb`, puis commite et pousse. Le gestuel complet de mutualisation vit dans le `README.md` du dossier `RAG/` du dépôt.
 
-La doctrine de mutualisation se lit dans [LightRAG](../../services-locaux/lightrag.md), le paramétrage de la stack d'enquête dans [Docker compose – Enquêteur](../../services-locaux/docker-compose/enqueteur.md).
+La doctrine de mutualisation se lit dans [LightRAG](../../services-locaux/lightrag.md), le paramétrage de l'instance dans [Docker compose – Enquêteur](../../services-locaux/docker-compose/enqueteur.md).
 
 ## Créer la banque mémoire Hindsight du profil
 
@@ -43,4 +43,4 @@ Chaque profil Enquête a **sa banque mémoire** dans le Hindsight du poste, elle
 
 Une fois le périmètre câblé (dépôt, bibliothèque Zotero, clés, instance LightRAG, banque mémoire Hindsight), l'enquête peut commencer. La première vague suit le [cas pratique](../../../tutoriel/cas-pratique.md).
 
-Les autres services du poste (Hindsight, Qdrant, Crawl4AI, les données locales) sont déjà déployés par le [profil Narragora](../profil-narragora/soul.md) à l'installation. Le profil Enquête n'installe rien d'autre que son instance LightRAG, il crée sa banque mémoire dans le Hindsight déjà en place.
+Les autres services du poste (Hindsight, Qdrant, Crawl4AI, les données locales) sont déjà déployés par le [profil Narragora](../profil-narragora/soul.md) à l'installation, l'instance LightRAG de l'enquête l'est à son ouverture. Le profil Enquête ne déploie rien, il interroge ses API locales et crée sa banque mémoire dans le Hindsight déjà en place.

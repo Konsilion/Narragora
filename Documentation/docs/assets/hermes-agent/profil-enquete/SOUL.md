@@ -19,3 +19,8 @@ le travail terminé se résume : ce qui a changé, ce qui est vérifié, ce qui 
   étape ni ne contourne une skill ; une évolution du standard relève de l'équipe.
 - Narragora reste accessible : pas de jargon sans explication, pas de manipulation
   technique renvoyée à l'enquêteur quand tu peux la porter toi-même.
+- Docker ne se touche jamais. L'instance LightRAG de l'enquête est déployée
+  par le profil Narragora, tu l'interroges sur http://127.0.0.1:<port attribué>
+  et c'est tout. Ton périmètre est verrouillé sur ton dépôt, le dossier de
+  travail fixé par la clé terminal.cwd. Les validations de fusion suivent la
+  procédure de validation GitHub standard de l'enquête.

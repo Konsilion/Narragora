@@ -25,9 +25,9 @@ git pull
 3. Travailler dans le périmètre de l'enquête, le clone du dépôt de l'enquête est le dossier de travail du profil, tout autre dépôt est hors périmètre.
 4. Une saisie est un commit, une vague une branche. Travailler sur la branche de la vague en cours, un commit porte un acte et un seul, son message nomme l'acte.
 5. Déposer les fichiers ABox de l'enquête à leur place, `ABox/commits.ttl` pour l'ABox d'introspection, `ABox/individus.ttl` pour l'ABox peuplée, et rendre compte.
-6. Après un pull qui amène du corpus, suivre le gestuel de mutualisation du `README.md` du dossier `RAG/` du dépôt, arrêter le conteneur LightRAG, reconstruire les vecteurs par l'outil officiel `lightrag-rebuild-vdb` (voir la skill Interroger le corpus de l'enquête), puis relancer le serveur.
+6. Après un pull qui amène du corpus, suivre le gestuel de mutualisation du `README.md` du dossier `RAG/` du dépôt, l'arrêt et la relance du service LightRAG passent par le profil Narragora (bloc profilé de la stack racine), reconstruire les vecteurs par l'outil officiel `lightrag-rebuild-vdb` (voir la skill Interroger le corpus de l'enquête).
 7. À la clôture de la vague, une fois les trois contrôles de cohérence au vert et le merge validé par l'enquêteur, merger la branche de la vague vers la branche principale et consigner le regroupement dans `commits.ttl` (`commits_population.py`, la procédure vit dans la skill Piloter Kumu). Dans Zotero, le dossier de la vague quitte la racine « en cours » et rejoint la racine « terminées ». Une vague mergée ne se renégocie plus, discutable uniquement par les vagues suivantes.
-8. Le profil Enquête n'installe rien d'autre que son instance LightRAG, les autres services du poste (Hindsight, Qdrant, Crawl4ai) appartiennent à la stack du profil Narragora.
+8. Le profil Enquête ne déploie rien, l'instance LightRAG de l'enquête est un bloc profilé de la stack racine, ajouté et démarré par le profil Narragora à l'ouverture. Les autres services du poste (Hindsight, Qdrant, Crawl4ai) appartiennent à la même stack racine. Le profil Enquête ne pilote jamais Docker, il interroge son API locale.
 
 ## Le rôle de l'enquêteur
 

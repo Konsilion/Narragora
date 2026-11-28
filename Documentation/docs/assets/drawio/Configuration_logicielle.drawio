@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="copilote">
   <diagram id="kh4c-config-1" name="Configuration logicielle kNOW-HOW+4C">
-    <mxGraphModel dx="1006" dy="4152" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
+    <mxGraphModel dx="2274" dy="5226" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -296,7 +296,7 @@
             <mxPoint x="1002" y="-2905" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="zCtjVD4dCC-kCkD5kwT--11" parent="1" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;verticalAlign=middle;overflow=hidden;strokeWidth=4;fontSize=19;" value="&lt;ol&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;TBox&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;ABox&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;README.md&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;RAG/&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;" vertex="1">
+        <mxCell id="zCtjVD4dCC-kCkD5kwT--11" parent="1" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;verticalAlign=middle;overflow=hidden;strokeWidth=4;fontSize=19;" value="&lt;ol&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;TBox&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;ABox&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;Documentation&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;README.md&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;RAG/&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;" vertex="1">
           <mxGeometry height="171" width="212" x="1494" y="-3027" as="geometry" />
         </mxCell>
         <mxCell id="zCtjVD4dCC-kCkD5kwT--15" connectable="0" parent="1" style="group;strokeColor=none;" value="" vertex="1">

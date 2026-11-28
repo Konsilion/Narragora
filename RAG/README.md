@@ -35,6 +35,8 @@ git commit -m "lightrag : <description du lot importé>"
 git push
 ```
 
+Dans le dépôt officiel, le service LightRAG de ce gestuel est le service `lightrag` de la stack racine. Dans un dépôt d'enquête, c'est le bloc profilé de l'enquête, les commandes portent alors `--profile <nom-enquete>` et visent ce bloc (`docker compose -f ~/.narragora/docker-compose.yml --profile <nom-enquete> stop`).
+
 **Rattraper le corpus d'un autre membre**
 
 ```bash
@@ -73,4 +75,4 @@ L'extraction qui construit le graphe appelle le LLM en réponse texte simple. Un
 curl -s http://127.0.0.1:9621/health
 ```
 
-Le port de l'instance de ce dépôt est `9621`. Dans un dépôt d'enquête, le bloc service ajouté au compose porte son port propre (voir la documentation du dépôt officiel sur la [page Docker compose](https://narragora.local/ressources/services-locaux/docker-compose/)).
+Le port de l'instance de ce dépôt est `9621`. Dans un dépôt d'enquête, le bloc service profilé ajouté au compose racine porte son port propre (voir la documentation du dépôt officiel sur la [page Docker compose – Enquêteur](https://narragora.local/ressources/services-locaux/docker-compose/enqueteur.md)).

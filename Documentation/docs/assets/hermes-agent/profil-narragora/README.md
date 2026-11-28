@@ -1,6 +1,6 @@
 # Profil Narragora
 
-Le profil Narragora accompagne le professionnel qui construit et maintient Narragora (documentation, ontologies, outillage), jamais les enquêtes elles-mêmes. Il déploie la stack Docker mutualisée du poste dans le dossier caché `~/.narragora/`, pilote le corpus documentaire, maintient le dépôt officiel et exploite sa mémoire long terme Hindsight (port 8888). La stack en place, il invite à ouvrir une enquête par un profil Enquête.
+Le profil Narragora accompagne le professionnel qui construit et maintient Narragora (documentation, ontologies, outillage), jamais les enquêtes elles-mêmes. Il déploie la stack Docker racine du poste dans le dossier caché `~/.narragora/`, pilote le corpus documentaire, ajoute au compose racine le bloc profilé de chaque enquête ouverte, maintient le dépôt officiel et exploite sa mémoire long terme Hindsight (port 8888). La stack en place, il invite à ouvrir une enquête par un profil Enquête.
 
 ## Installation
 

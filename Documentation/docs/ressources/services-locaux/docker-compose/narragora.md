@@ -2,9 +2,9 @@
 title: Docker compose – Narragora
 ---
 
-# Docker compose : la stack du profil Narragora
+# Docker compose : la stack racine du poste
 
-La stack du profil Narragora porte **les services mutualisés du poste** (Hindsight et sa base, Crawl4AI, Qdrant) et **l'instance LightRAG de la Documentation**. Elle est déployée une fois à l'installation, par le profil Narragora (voir [Hermes Desktop, §3](../../../installation/hermes.md#3-lancer-linstallation-de-narragora)). Chaque service garde sa page de présentation propre ([Hindsight](../hindsight.md), [LightRAG](../lightrag.md), [Crawl4AI](../crawl4ai.md)), cette page ne porte que la stack et son paramétrage.
+La stack racine du poste porte **les services mutualisés du poste** (Hindsight et sa base, Crawl4AI, Qdrant), **l'instance LightRAG de la Documentation** et les **blocs profilés des enquêtes**. Elle est déployée une fois à l'installation, par le profil Narragora (voir [Hermes Desktop, §3](../../../installation/hermes.md#3-lancer-linstallation-de-narragora)). Chaque service garde sa page de présentation propre ([Hindsight](../hindsight.md), [LightRAG](../lightrag.md), [Crawl4AI](../crawl4ai.md)), cette page ne porte que la stack et son paramétrage.
 
 ## 1. Le dossier de la stack
 
@@ -13,13 +13,13 @@ La stack vit dans le dossier caché `~/.narragora/`, l'unique emplacement de tou
 ```text
 ~/.narragora/
 ├── narragora/            # le clone du dépôt officiel (documentation, profils, corpus LightRAG de la Documentation)
-├── docker-compose.yml    # la stack du profil Narragora
+├── docker-compose.yml    # la stack racine du poste, services mutualisés et blocs profilés d'enquête
 ├── .env                  # variables privées du poste (mots de passe, clés API), jamais versionné
 ├── .env.example          # gabarit des variables privées, versionné et complété au déploiement
-└── enquetes/<profil>/    # les stacks d'enquête du poste (voir Enquêteur)
+└── enquetes/<nom-enquete>/    # les dépôts Git des enquêtes du poste (voir Enquêteur)
 ```
 
-Le dossier est caché (le point initial du nom), la stack y est à l'abri des manipulations accidentelles, le gestuel de déploiement appartenant au profil Narragora. Le clone du dépôt officiel vit dans le même dossier (`narragora/`), il porte la documentation, les profils installables et le dossier `RAG/` du corpus de la Documentation, monté par la stack. La page [Enquêteur](enqueteur.md) décrit la seconde stack du poste, celle d'un profil Enquête, qui vit dans le sous-dossier `enquetes/` de la même racine.
+Le dossier est caché (le point initial du nom), la stack y est à l'abri des manipulations accidentelles, le gestuel de déploiement appartenant au profil Narragora. Le clone du dépôt officiel vit dans le même dossier (`narragora/`), il porte la documentation, les profils installables et le dossier `RAG/` du corpus de la Documentation, monté par la stack. La page [Enquêteur](enqueteur.md) décrit l'instance LightRAG d'une enquête, un bloc service profilé de cette stack racine, le dépôt Git de l'enquête vivant dans le sous-dossier `enquetes/` de la même racine.
 
 ## 2. Les quatre conteneurs mutualisés, plus l'instance Documentation
 
@@ -39,7 +39,7 @@ Les règles d'accès sont uniformes, toutes les API n'écoutent que sur `127.0.0
 
 **Le port de Hindsight suit le poste.** L'API de Hindsight répond par défaut sur `127.0.0.1:8888`. Si un autre Hindsight tourne déjà sur ce port (un poste déjà équipé d'une instance antérieure), le déploiement retient **le premier port libre suivant** (8889, puis 8890, et ainsi de suite), porté par la variable `HINDSIGHT_PORT` du `.env` de la stack, lue par le compose. Son interface web (le Control Plane) suit la même règle, portée par `HINDSIGHT_CP_PORT` (9999 par défaut, premier port libre suivant sinon). Hermes pointe alors sur les ports retenus, et toutes les probes et consignes de la documentation valent pour le port de l'API retenu.
 
-Le réseau Docker `narragora_commun` est créé par cette stack. Les stacks des profils Enquête le déclarent externe et leurs conteneurs LightRAG joignent le Qdrant mutualisé par le nom de service `qdrant`, sans le dupliquer (voir [Enquêteur](enqueteur.md)).
+Le réseau Docker `narragora_commun` est créé par cette stack. Les blocs profilés des enquêtes y joignent le Qdrant mutualisé par le nom de service `qdrant`, sans le dupliquer (voir [Enquêteur](enqueteur.md)).
 
 L'instance Documentation monte le dossier `RAG/` du dépôt officiel par bind mount, le corpus mutualisé ne vit jamais dans la stack, c'est la doctrine du dossier `RAG/` du dépôt (voir [LightRAG](../lightrag.md)).
 
@@ -91,6 +91,6 @@ Le fichier complet de la stack vit dans le dépôt, avec les dossiers profils :
 Documentation/docs/assets/hermes-agent/profil-narragora/narragora-stack/docker-compose.yml
 ```
 
-C'est lui que le profil Narragora déploie à l'installation, adapté à l'API locale du poste.
+C'est lui que le profil Narragora déploie à l'installation, adapté à l'API locale du poste. Il porte aussi, en exemple commenté, le bloc service profilé d'une instance d'enquête, que le profil Narragora recopie à l'ouverture de chaque enquête (voir [Enquêteur](enqueteur.md)).
 
-[Fichier de la stack profil Narragora](../../../assets/hermes-agent/profil-narragora/narragora-stack/docker-compose.yml){: download="docker-compose.yml" }
+[Fichier de la stack racine](../../../assets/hermes-agent/profil-narragora/narragora-stack/docker-compose.yml){: download="docker-compose.yml" }
