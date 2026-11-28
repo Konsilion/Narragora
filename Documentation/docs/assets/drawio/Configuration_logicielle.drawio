@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="copilote">
   <diagram id="kh4c-config-1" name="Configuration logicielle kNOW-HOW+4C">
-    <mxGraphModel dx="2145" dy="5117" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
+    <mxGraphModel dx="1006" dy="4152" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -287,7 +287,7 @@
         <mxCell id="yxaM4oix7h75-qcYnXRk-42" parent="1" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=29;fontStyle=1;fontColor=#0A0F25;fillColor=light-dark(#CCFFCC,#001400);strokeColor=#CC00CC;strokeWidth=8;fontSize=31;" value="&lt;div&gt;&lt;font style=&quot;&quot;&gt;Zotero&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 23px; font-weight: 400;&quot;&gt;1 - Strategie &amp;amp; Corpus initial&lt;/span&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="119.14" width="370" x="2553" y="-1969.07" as="geometry" />
         </mxCell>
-        <mxCell id="zCtjVD4dCC-kCkD5kwT--9" parent="1" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;verticalAlign=middle;overflow=hidden;strokeWidth=4;fontSize=19;" value="&lt;ol&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;TBox&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;ABox&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;Documentation/&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;README.md&lt;/span&gt;&lt;/li&gt;&lt;li&gt;LightRAG/&lt;/li&gt;&lt;/ol&gt;" vertex="1">
+        <mxCell id="zCtjVD4dCC-kCkD5kwT--9" parent="1" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;verticalAlign=middle;overflow=hidden;strokeWidth=4;fontSize=19;" value="&lt;ol&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;TBox&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;ABox&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;Documentation/&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;README.md&lt;/span&gt;&lt;/li&gt;&lt;li&gt;RAG/&lt;/li&gt;&lt;/ol&gt;" vertex="1">
           <mxGeometry height="171" width="212" x="247" y="-3156" as="geometry" />
         </mxCell>
         <mxCell id="zCtjVD4dCC-kCkD5kwT--10" edge="1" parent="1" source="zCtjVD4dCC-kCkD5kwT--3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=3;strokeColor=#4D4D4D;endArrow=none;endFill=0;dashed=1;dashPattern=1 1;" target="zCtjVD4dCC-kCkD5kwT--9">
@@ -296,7 +296,7 @@
             <mxPoint x="1002" y="-2905" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="zCtjVD4dCC-kCkD5kwT--11" parent="1" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;verticalAlign=middle;overflow=hidden;strokeWidth=4;fontSize=19;" value="&lt;ol&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;TBox&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;ABox&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;Documentation/&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;README.md&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;LightRAG/&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;" vertex="1">
+        <mxCell id="zCtjVD4dCC-kCkD5kwT--11" parent="1" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;verticalAlign=middle;overflow=hidden;strokeWidth=4;fontSize=19;" value="&lt;ol&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;TBox&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;ABox&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;README.md&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;RAG/&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;" vertex="1">
           <mxGeometry height="171" width="212" x="1494" y="-3027" as="geometry" />
         </mxCell>
         <mxCell id="zCtjVD4dCC-kCkD5kwT--15" connectable="0" parent="1" style="group;strokeColor=none;" value="" vertex="1">
@@ -353,7 +353,7 @@
             <mxPoint x="807" y="-3070.5" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="5bAKaQuuCkUFtSxJYbLN-2" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="copilot-git" vertex="1">
+        <mxCell id="5bAKaQuuCkUFtSxJYbLN-2" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="narragora-git" vertex="1">
           <mxGeometry height="65" width="200" x="628" y="-3103" as="geometry" />
         </mxCell>
         <mxCell id="yxaM4oix7h75-qcYnXRk-33" edge="1" parent="1" source="yxaM4oix7h75-qcYnXRk-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=3;strokeColor=#4D4D4D;endArrow=none;endFill=0;jumpStyle=gap;jumpSize=19;dashed=1;dashPattern=1 1;" target="yxaM4oix7h75-qcYnXRk-32">
@@ -391,7 +391,7 @@
             <mxPoint x="2485" y="-1888" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="VrpEpDRtzLVPTuipY1PP-2" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="copilot-hindsight" vertex="1">
+        <mxCell id="VrpEpDRtzLVPTuipY1PP-2" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="narragora-hindsight" vertex="1">
           <mxGeometry height="65" width="200" x="253" y="-2177" as="geometry" />
         </mxCell>
         <mxCell id="VrpEpDRtzLVPTuipY1PP-3" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="enquete-hindsight" vertex="1">
@@ -403,7 +403,7 @@
             <mxPoint x="928" y="-2350" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="VrpEpDRtzLVPTuipY1PP-6" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="copilot-lightrag" vertex="1">
+        <mxCell id="VrpEpDRtzLVPTuipY1PP-6" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="narragora-lightrag" vertex="1">
           <mxGeometry height="65" width="200" x="886" y="-2382" as="geometry" />
         </mxCell>
         <mxCell id="VrpEpDRtzLVPTuipY1PP-7" connectable="0" parent="1" style="group" value="" vertex="1">
@@ -454,7 +454,7 @@
             <mxPoint x="810" y="-1901" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="VrpEpDRtzLVPTuipY1PP-22" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="copilot-lightrag" vertex="1">
+        <mxCell id="VrpEpDRtzLVPTuipY1PP-22" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="narragora-lightrag" vertex="1">
           <mxGeometry height="65" width="200" x="492" y="-2439" as="geometry" />
         </mxCell>
         <mxCell id="VrpEpDRtzLVPTuipY1PP-24" edge="1" parent="1" source="JZNtKeEeRdAZAZCFIoIG-7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;endFill=0;strokeWidth=4;strokeColor=#1A73E8;flowAnimation=1;fillColor=#CCE5FF;startArrow=none;startFill=0;shape=flexArrow;" target="yxaM4oix7h75-qcYnXRk-28">
@@ -463,7 +463,7 @@
             <mxPoint x="836" y="-1873" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="VrpEpDRtzLVPTuipY1PP-25" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="copilot-docs" vertex="1">
+        <mxCell id="VrpEpDRtzLVPTuipY1PP-25" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="narragora-docs" vertex="1">
           <mxGeometry height="65" width="200" x="710" y="-2597" as="geometry" />
         </mxCell>
         <mxCell id="VrpEpDRtzLVPTuipY1PP-26" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=26;" value="Skills Hermes" vertex="1">
