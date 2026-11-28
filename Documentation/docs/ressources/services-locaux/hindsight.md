@@ -29,6 +29,8 @@ Rien à installer à la main. Hindsight tourne en Docker, sur le poste, dans la 
 curl -s http://localhost:8888/health
 ```
 
+**La banque du profil naît avec le profil.** Une banque mémoire par profil, donc la banque se crée au moment où le profil se met en place, jamais après coup. À l'installation du profil Narragora, l'agent crée la banque `hermes-narragora` par l'API du service (l'appel crée la banque si elle manque, la met à jour sinon, et la probe `curl -s http://localhost:8888/v1/default/banks` la liste). À l'ouverture d'une enquête, le profil Enquête crée de la même façon la sienne, `hermes-<nom-du-profil>` (voir [Ouvrir une enquête](../hermes-agent/profils-enquete/ouvrir-enquete.md)).
+
 ## Alternatives potentielles
 
 D'autres fournisseurs de mémoire long terme (ex. Mem0, Zep) pourraient équiper l'agent. Ils ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur Hindsight, seul service testé et intégré.

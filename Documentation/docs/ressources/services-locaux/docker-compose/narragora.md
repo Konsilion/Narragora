@@ -53,7 +53,7 @@ L'instance Documentation monte le dossier `LightRAG/` du dépôt officiel par bi
 
 C'est le profil Narragora qui déploie cette stack à l'installation, service après service, en suivant cette documentation (le récap de chaque service, avec son pilote, voir [Outils & usages](../../../installation/outils.md)) :
 
-1. Il déploie **la stack du profil Narragora** avec Hindsight, la mémoire long terme (voir [Hindsight](../hindsight.md)).
+1. Il déploie **la stack du profil Narragora** avec Hindsight, la mémoire long terme (voir [Hindsight](../hindsight.md)), puis crée la banque mémoire du profil, `hermes-narragora` (voir [Hindsight](../hindsight.md)).
 2. Il y déploie **l'instance LightRAG de la Documentation**, la gestion de la connaissance, et son Qdrant (voir [LightRAG](../lightrag.md)).
 3. Il y déploie **Crawl4AI**, le crawling du web (voir [Crawl4AI](../crawl4ai.md)).
 4. Il branche les **services en ligne**, les clés API prenant place dans le `.env` de Hermes (voir [Fournisseur LLM](../../services-en-ligne/fournisseur-llm.md), première page du branchement des services).
