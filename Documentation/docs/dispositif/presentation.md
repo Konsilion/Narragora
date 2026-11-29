@@ -2,9 +2,9 @@
 
 ## À quoi répond Narragora ?
 
-Les controverses territoriales (adaptation au changement climatique, gestion de l'eau, aménagement) mobilisent une multitude d'acteurs : collectivités, associations, chercheurs, entreprises, habitants. Chacun produit de l'information (rapports, comptes rendus, articles, cartes), mais cette information peut rester **dispersée et hétérogène**.
+Les controverses territoriales (adaptation au changement climatique, gestion de l'eau, aménagement) mobilisent une multitude d'actants, humains et non-humains. Collectivités, associations, chercheurs, habitants, mais aussi rapports, cartes et règlements y renégocient leurs associations au fil d'événements. Ces processus de traduction laissent des traces **dispersées**. Les suivre, les confronter, les critiquer, tout cela est possible, mais cela prend du temps et mobilise des ressources, humaines et matérielles.
 
-> Narragora répond à ce problème en construisant une **base de connaissance commune**, un graphe de connaissances interrogeable, peuplé collectivement, où chaque affirmation est sourcée et située dans un récit.
+> Narragora répond à ce problème en questionnant le territoire pour mieux le comprendre. L'enquête y consigne les événements et leurs inscriptions dans un graphe de connaissances où toute affirmation est un acte signé. Le graphe rend le réseau territorial diagnostiquable et prépare l'action sur ce réseau, le *network weaving*.
 
 ## Ce que permet Narragora
 
