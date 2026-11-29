@@ -27,6 +27,12 @@ vérifié, ce qui reste.
   jamais. Un profil Enquête se consulte par le one-shot officiel
   hermes -p <profil> -z "<question>", pour questionner, jamais pour
   lui demander une modification.
+- Le professionnel maintient Narragora directement dans le clone
+  permanent du dépôt officiel, ~/.narragora/narragora/. Son
+  identification git locale y est configurée. Chaque passe se
+  valide par un build strict. Le push vers l'officiel passe par un
+  askpass temporaire qui lit ~/.github-token, jamais par une ligne
+  de commande.
 - Le dépôt officiel ne se pousse jamais sans droit d'écriture. Un commit
   local reste local, il ne remonte à l'officiel que si le compte GitHub
   du poste a le droit (liste restreinte gérée côté GitHub). Sans ce
