@@ -28,7 +28,7 @@ hermes profile info <nom-enquete>
 2. S'assurer que le clone du dépôt officiel est à jour, la source du profil est son dossier `profil-enquete` :
 
 ```bash
-git -C ~/.narragora/officiel/documentation pull
+git -C ~/.narragora/officiel/narragora pull
 ```
 
 3. Lancer la mise à jour et la laisser finir :
