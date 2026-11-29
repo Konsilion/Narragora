@@ -31,10 +31,10 @@ La référence complète vit dans la référence d'ouverture de la skill `narrag
 
 ## La procédure de mise à jour
 
-1. Contrôler la dérive du profil avant tout geste : `python3 Documentation/docs/assets/hermes-agent/profil-narragora/tools/controler-derive-profil.py <nom-enquete>`. Une dérive détectée se signale au professionnel, il tranche (reversement vers la source ou suppression de la copie) avant la mise à jour.
+1. Contrôler la dérive du profil avant tout geste : `python3 Documentation/docs/assets/hermes-agent/profil-narragora/tools/controler-derive-profil.py <nom-enquete>`. Une dérive détectée se signale au professionnel, il tranche (reversement vers la source ou suppression de la copie) avant la mise à jour — sauf la dérive où la copie est strictement en retard sur la source (aucune ligne propre à la copie) : ce n'est pas une dérive à trancher mais un rattrapage, l'update l'absorbe, aucun tranchage ne s'y attend.
 2. Un contrôle en erreur (exit 2, « source introuvable... chemin du distribution.yaml périmé ») se répare avant de reprendre : recâbler la clé `source` du `distribution.yaml` du profil installé vers le chemin actuel de sa distribution, puis relancer le contrôle — un `hermes profile update` sur une source morte échoue sur « Cannot resolve distribution source », la correction de la clé seule débloque la mise à jour et préserve config, mémoires et branchement mémoire.
 3. Rafraîchir : `yes | hermes profile update <nom-enquete>` (le pipe `yes |` passe la confirmation interactive, sans TTY la commande s'annule et la passe se croit faite alors qu'elle a été annulée).
-4. Vérifier la fidélité après : même contrôle de dérive, verdict « PROFIL FIDÈLE » attendu.
+4. Vérifier la fidélité après : même contrôle de dérive, verdict « PROFIL FIDÈLE » attendu. Après la mise à jour, vérifier que le `terminal.cwd`, le `.env` et le branchement mémoire (plugin, `plugins.enabled`, `hindsight/config.json`) sont préservés — un compte rendu de mise à jour le dit explicitement.
 5. Rendre compte : version de la distribution appliquée, fichiers rechargés, ce qui est préservé (config, mémoires, sessions, `.env`).
 
 ## La procédure de renommage
@@ -63,6 +63,7 @@ La référence complète vit dans la référence d'ouverture de la skill `narrag
 - Le renommage de la banque mémoire n'est pas atomique : créer la nouvelle banque (upsert), vérifier son existence, rebrancher le `config.json`, et seulement alors supprimer l'ancienne — l'ordre inverse perd la mémoire du profil.
 - Le contrôle de dérive se joue avant la mise à jour, pas seulement après : une dérive non triée avant un `hermes profile update` est détruite par lui, sans retour.
 - Les dépôts d'enquête ne se suppriment jamais depuis le profil Narragora : le dépôt appartient à l'enquête, même fermée.
+- Une correction de doctrine éditée dans les sources de distribution (`docs/assets/hermes-agent/profil-enquete/`) laisse les profils installés en « dérive » au contrôle suivant : vérifier le diff avant de conclure au tranchage — la copie strictement identique moins les nouvelles lignes de la source n'est pas une dérive d'installation parallèle mais le rattrapage attendu, l'`hermes profile update` l'absorbe sans reversement.
 
 ## Le rôle du professionnel
 
