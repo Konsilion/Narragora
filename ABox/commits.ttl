@@ -33,7 +33,7 @@ git:hash a owl:DatatypeProperty ;
 # ---------------------------------------------------------------------------
 nar:depotNarragora a crmdig:D1_Digital_Object ;
     rdfs:label "Depot Git de la documentation Narragora"@fr ;
-    rdfs:comment "Le depot Git /home/bremonni/Bureau/Narragora, generé par git2commits.py le 2026-11-29."@fr .
+    rdfs:comment "Le depot Git /home/bremonni/.narragora/narragora, generé par git2commits.py le 2026-11-29."@fr .
 
 # ---------------------------------------------------------------------------
 # Acteurs (E39)
@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (140), synchronisés depuis git log
+# Commits (150), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -1583,4 +1583,114 @@ nar:commit9c2bf7711f16 a git:Commit ;
 nar:ts-commit9c2bf7711f16 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T02:40:02+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T02:40:02+01:00"^^xsd:dateTime .
+
+nar:commit31a0afe602f2 a git:Commit ;
+    rdfs:label "ABox des commits régénérée"@fr ;
+    git:hash "31a0afe602f239301f855f57a96f8e0b0ee52cc3"^^xsd:string ;
+    crm:P3_has_note "ABox des commits régénérée"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit31a0afe602f2 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit31a0afe602f2 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T02:40:03+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T02:40:03+01:00"^^xsd:dateTime .
+
+nar:commit22fcc117c158 a git:Commit ;
+    rdfs:label "Passe doctrine : skill enquete-crawl4ai, IRI du pont git-crm, retouches docs et "@fr ;
+    git:hash "22fcc117c1586c350c3a5194fa99e022eb2c5e28"^^xsd:string ;
+    crm:P3_has_note "Passe doctrine : skill enquete-crawl4ai, IRI du pont git-crm, retouches docs et profils"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit22fcc117c158 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit22fcc117c158 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T02:42:15+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T02:42:15+01:00"^^xsd:dateTime .
+
+nar:commit27d566611951 a git:Commit ;
+    rdfs:label "Diagramme et GIF Configuration logicielle, retouches"@fr ;
+    git:hash "27d5666119517c79505aef1562a45423847b6b60"^^xsd:string ;
+    crm:P3_has_note "Diagramme et GIF Configuration logicielle, retouches"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit27d566611951 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit27d566611951 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T02:42:15+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T02:42:15+01:00"^^xsd:dateTime .
+
+nar:commitad7e1f7011a6 a git:Commit ;
+    rdfs:label "profil narragora : règle SOUL du droit d'écriture sur le dépôt officiel"@fr ;
+    git:hash "ad7e1f7011a6b48b54eec09eb92908e6ee874489"^^xsd:string ;
+    crm:P3_has_note "profil narragora : règle SOUL du droit d'écriture sur le dépôt officiel"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitad7e1f7011a6 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitad7e1f7011a6 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T02:55:19+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T02:55:19+01:00"^^xsd:dateTime .
+
+nar:commit7577564cc026 a git:Commit ;
+    rdfs:label "Présentation : refonte du passage « À quoi répond Narragora »"@fr ;
+    git:hash "7577564cc02626e98f50613752ef6b3f7d2a7418"^^xsd:string ;
+    crm:P3_has_note "Présentation : refonte du passage « À quoi répond Narragora »"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit7577564cc026 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit7577564cc026 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T03:24:37+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T03:24:37+01:00"^^xsd:dateTime .
+
+nar:commit0f34b89989f2 a git:Commit ;
+    rdfs:label "Savoir-faire du mainteneur dans les skills du profil Narragora, doctrine du clon"@fr ;
+    git:hash "0f34b89989f22b97f456bf201511ca21325edde8"^^xsd:string ;
+    crm:P3_has_note "Savoir-faire du mainteneur dans les skills du profil Narragora, doctrine du clone permanent"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit0f34b89989f2 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit0f34b89989f2 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T03:35:37+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T03:35:37+01:00"^^xsd:dateTime .
+
+nar:commit5dc8d87ffdd5 a git:Commit ;
+    rdfs:label "Profils : MEMORY.md et USER.md user-owned, mémoire du profil Enquête semée à l'o"@fr ;
+    git:hash "5dc8d87ffdd596a486a569dbf1a199acc41b2611"^^xsd:string ;
+    crm:P3_has_note "Profils : MEMORY.md et USER.md user-owned, mémoire du profil Enquête semée à l'ouverture"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit5dc8d87ffdd5 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit5dc8d87ffdd5 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T03:37:10+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T03:37:10+01:00"^^xsd:dateTime .
+
+nar:commit31836b97a4c9 a git:Commit ;
+    rdfs:label "Branchement mémoire d'un profil sur le serveur Hindsight du poste, gestuel docum"@fr ;
+    git:hash "31836b97a4c9284de2bceeaed7fea69b09c7c3c6"^^xsd:string ;
+    crm:P3_has_note "Branchement mémoire d'un profil sur le serveur Hindsight du poste, gestuel documenté"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit31836b97a4c9 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit31836b97a4c9 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T03:40:28+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T03:40:28+01:00"^^xsd:dateTime .
+
+nar:commit8c28a8c7268d a git:Commit ;
+    rdfs:label "Règle SOUL du mainteneur, travail dans le clone permanent"@fr ;
+    git:hash "8c28a8c7268d92bf3028cfe468aa0d2647d3cc0c"^^xsd:string ;
+    crm:P3_has_note "Règle SOUL du mainteneur, travail dans le clone permanent"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit8c28a8c7268d ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit8c28a8c7268d a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T03:41:52+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T03:41:52+01:00"^^xsd:dateTime .
+
+nar:commitfcdb57cad317 a git:Commit ;
+    rdfs:label "docs : règle d'espace de travail épuré dans les SOUL des deux profils"@fr ;
+    git:hash "fcdb57cad31754dd9f4d3b9c1477e1cf4a8e1e82"^^xsd:string ;
+    crm:P3_has_note "docs : règle d'espace de travail épuré dans les SOUL des deux profils"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitfcdb57cad317 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitfcdb57cad317 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T04:01:49+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T04:01:49+01:00"^^xsd:dateTime .
 
