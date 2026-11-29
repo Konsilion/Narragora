@@ -1,6 +1,6 @@
 site_name: Narragora
 site_url: ""
-site_description: Documentation opérationnelle de Narragora, dispositif d'enquête semi-automatique qui met les récits d'un territoire en graphe (CIDOC CRM, narrative ontology, Hermes Agent, théorie de l'acteur-réseau) et rend les négociations lisibles par l'analyse de réseaux sociaux.
+site_description: Documentation opérationnelle de Narragora, assistant IA de cartographie des controverses, qui gère de la connaissance pour cela (ontologie CIDOC CRM, module narratif, RAG, Hermes Agent, théorie de l'acteur-réseau) et rend les négociations lisibles par l'analyse de réseaux sociaux.
 
 extra_css:
   - stylesheets/extra.css
@@ -69,10 +69,10 @@ nav:
   - Accueil: index.md
   - Le dispositif:
       - Narragora: dispositif/presentation.md
-      - Cartographie du sociale:
-          - Introduction: dispositif/cartographie-du-sociale/cartographie-du-sociale.md
-          - Matériel de recherche: dispositif/cartographie-du-sociale/materiel-de-recherche.md
-          - Moyen d'analyse: dispositif/cartographie-du-sociale/moyen-danalyse.md
+      - Cartographie des controverses:
+          - Introduction: dispositif/cartographie-des-controverses/cartographie-des-controverses.md
+          - Matériel de recherche: dispositif/cartographie-des-controverses/materiel-de-recherche.md
+          - Moyen d'analyse: dispositif/cartographie-des-controverses/moyen-danalyse.md
       - Socle épistémologique:
           - Introduction: dispositif/socle-epistemologique/socle-epistemologique.md
           - Théorie de l'acteur-réseau: dispositif/socle-epistemologique/theorie-acteur-reseau.md

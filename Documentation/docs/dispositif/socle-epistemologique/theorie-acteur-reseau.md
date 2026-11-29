@@ -8,7 +8,7 @@ Cette partie expose successivement les concepts d'actants, d'événements de con
 
 ### Actants : la symétrie généralisée
 
-Suivre le réseau (cartographie sociale) suppose de mettre sur un même plan analytique tous ses éléments. Un rapport, une carte, un dispositif de mesure ou un règlement agissent au même titre qu'une collectivité ou qu'un habitant. Ils circonscrivent ce qui peut être dit, obligent à passer par eux pour raconter le territoire, font tenir ou échouer des associations (processus de traduction). L'ANT nomme **actants** ces membres du réseau, humains comme non-humains, et appelle à les analyser dans les mêmes termes[^ant-traduction].
+Suivre le réseau (cartographie des controverses) suppose de mettre sur un même plan analytique tous ses éléments. Un rapport, une carte, un dispositif de mesure ou un règlement agissent au même titre qu'une collectivité ou qu'un habitant. Ils circonscrivent ce qui peut être dit, obligent à passer par eux pour raconter le territoire, font tenir ou échouer des associations (processus de traduction). L'ANT nomme **actants** ces membres du réseau, humains comme non-humains, et appelle à les analyser dans les mêmes termes[^ant-traduction].
 
 La symétrie est traduite jusque dans la structure du graphe, un rapport n'y est pas une « source » rangée en annexe d'une affirmation, c'est un **nœud à part entière** du réseau. Tout actant est relié par des assertions à son égard et est doté d'une position (centralité, intermédiarité) au même titre qu'un acteur humain. C'est entre autres ce qui distingue une analyse réseau produite autour des personnes, de celle de l'ANT qui en étudiant les processus de traduction du territoire, révèle un réseau complexe d'association d'actants de diverses natures.
 

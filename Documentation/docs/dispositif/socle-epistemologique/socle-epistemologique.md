@@ -1,6 +1,6 @@
 # Socle épistémologique
 
-Le montage méthodologique de collecte des récits ([matériel de recherche](../cartographie-du-sociale/materiel-de-recherche.md)) jusqu'à leur modélisation ([moyen d'analyse](../cartographie-du-sociale/moyen-danalyse.md)) s'inscrit dans un positionnement épistémologique qui est présenté dans cette partie.
+Le montage méthodologique de collecte des récits ([matériel de recherche](../cartographie-des-controverses/materiel-de-recherche.md)) jusqu'à leur modélisation ([moyen d'analyse](../cartographie-des-controverses/moyen-danalyse.md) s'inscrit dans un positionnement épistémologique qui est présenté dans cette partie.
 
 Afin d'assurer la cohérence entre le recueil des vécus, l'analyse des négociations et leur modélisation par le réseau, Narragora s'appuie sur trois principes complémentaires : i) suivre les associations, ii) situer les savoirs et iii) articuler sans hiérarchiser.
 
@@ -25,8 +25,8 @@ Les trois registres coexistent dans un même formalisme, sans que l'un soit tran
 
 ## Cadres épistémiques retenus pour Narragora
 
-??? example "Un *bref* panorama épistémique de la cartographie sociale"
-    Les différentes pratiques de cartographie sociale se situe dans des courants épistémologiques différents :
+??? example "Un *bref* panorama épistémique de la cartographie des controverses"
+    Les différentes pratiques de cartographie des controverses se situent dans des courants épistémologiques différents :
     
     - **Le positivisme et l'analyse spatiale quantitative** : Approche objectiviste cherchant à dégager des lois générales d'organisation de l'espace à partir de données mesurables (SIG et cartographie statistique).
     - **La géographie critique et radicale** : Héritée du marxisme et du postcolonialisme, elle analyse l'espace comme un produit des rapports de pouvoir et du capitalisme (fondement de la contre-cartographie).

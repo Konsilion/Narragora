@@ -14,9 +14,11 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Assertion (acte d').** Toute affirmation portée par le graphe (toute proposition sur une relation entre deux entités) est un nœud **E13 Attribute Assignment** *signé*, avec *P14 carried out by* (qui dit ça ?) et *P4 has time-span* (quand ?). Il n'existe pas de triplet sémantique « nu ». Toute arête est portée par un acte. Le graphe ne stocke jamais du vrai ou du faux, mais des actes d'assertion, un même énoncé devient davantage un fait ou davantage une fiction selon le rapport des forces entre ceux qui le reprennent[^ant-latour2004] ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
+- **Assistant IA de cartographie des controverses.** L'identité de Narragora : il cartographie les controverses d'un territoire traversé par une thématique, et gère pour cela de la connaissance (ontologie, RAG, graphe peuplé). Voir **Cartographie des controverses** ([la démarche](../dispositif/cartographie-des-controverses/cartographie-des-controverses.md)).
+
 ## B
 
-- **Base de connaissance commune.** Un graphe de connaissances interrogeable, peuplé collectivement, où chaque affirmation est sourcée et située dans un récit, la réponse de Narragora à l'information territoriale dispersée et hétérogène ([présentation du dispositif](../dispositif/presentation.md)).
+- **Base de connaissance commune.** Un graphe de connaissances interrogeable, peuplé collectivement, où chaque affirmation est sourcée et située dans un récit, ce que gère Narragora pour cartographier les controverses ([présentation du dispositif](../dispositif/presentation.md)).
 
 ## C
 
@@ -25,6 +27,8 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 - **Chose négociée (*matter of concern*).** Un énoncé contesté. Dès qu'un autre actant pointe vers lui en le contestant, il devient une chose négociée. La distinction avec le fait établi n'est pas un jugement que porte l'enquêteur, c'est une propriété du réseau, observable en suivant les associations[^ant-latour2004] (voir **Fait établi**) ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
 - **Controverse.** Une controverse territoriale (la gestion de l'eau, un document d'urbanisme, un projet d'aménagement) se lit comme le **déploiement d'un réseau**, une succession de mesures, d'inscriptions et d'alliances qu'il s'agit de retracer sans présupposer lesquelles tiendront. Le graphe conserve la controverse. Une contradiction entre deux assertions n'est pas une erreur de saisie, c'est l'observable même de l'enquête ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
+
+- **Cartographie des controverses.** La méthode d'enquête qui constitue l'objet conceptuel de Narragora : explorer les arènes publiques pour saisir les tensions, les désaccords, les régimes de justification et les jeux d'alliances qui traversent une thématique dans un territoire. Née de la théorie de l'acteur-réseau, elle procède par un va-et-vient entre description, analyse et collecte. Narragora en est l'assistant IA ([la démarche](../dispositif/cartographie-des-controverses/cartographie-des-controverses.md), [matériel de recherche](../dispositif/cartographie-des-controverses/materiel-de-recherche.md)).
 
 - **Croyance.** Ce qu'un acteur tient pour vrai. `holdsBelief` relie un acteur (E39) à ce qu'il tient pour vrai. Le champ « qui croit quoi » est approfondi par CRMinf (classe **I2 Belief**, reliée par J4 *that* à sa proposition et par J5 *holds to be* à sa valeur) ([module narratif](../dispositif/ontologies/nont-narrative.md), [CIDOC CRM et extensions](../dispositif/ontologies/cidoc-crm.md)).
 
@@ -60,7 +64,7 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 ## N
 
-- **Narragora.** Le nom du dispositif documenté ici, composé de la **narration** (les récits par lesquels un territoire se raconte et se dispute) et de l'**agora** (l'espace où ces récits s'affrontent, se traduisent et se négocient). Dans toute la documentation, « le dispositif » désigne Narragora ([accueil](../index.md), [présentation](../dispositif/presentation.md)).
+- **Narragora.** Le nom du dispositif documenté ici, composé de la **narration** (les récits par lesquels un territoire se raconte et se dispute) et de l'**agora** (l'espace où ces récits s'affrontent, se traduisent et se négocient). Narragora est un **assistant IA de cartographie des controverses** : il cartographie les controverses d'un territoire traversé par une thématique, et gère pour cela de la connaissance (voir **Base de connaissance commune**, RAG). Dans toute la documentation, « le dispositif » désigne Narragora ([accueil](../index.md), [présentation](../dispositif/presentation.md)).
 
 - **Narration.** Le fait de raconter en mobilisant des récits (*Narrative*), une activité de création qui repose sur des objets informationnels. Portée par un support physique, la narration s'inscrit à son tour dans l'ontologie et devient ainsi un récit pour les narrations ultérieures. Une vague d'enquête est un acte de création d'une narration. L'agent cherche à raconter l'enquête dans une histoire, en mobilisant des récits autour d'événements. La narration fonde le peuplement du graphe ([logique système](../dispositif/logique-systeme/logique-systeme.md)).
 

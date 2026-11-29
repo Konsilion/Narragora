@@ -8,13 +8,13 @@ Les controverses territoriales (adaptation au changement climatique, gestion de 
 
 ## Ce que permet Narragora
 
-Narragora repose sur une **base de connaissance commune** (ontologie), couplée à la **[théorie de l'acteur-réseau](socle-epistemologique/theorie-acteur-reseau.md)**[^traduction], et aux **récits**[^narrative]. Cette ontologie permet une **gestion de la connaissance par CIDOC CRM**[^crm] et une formalisation des processus de traduction qui la fabrique.
+Narragora est un **assistant IA de cartographie des controverses**. Il gère pour cela une **base de connaissance commune** (ontologie), couplée à la **[théorie de l'acteur-réseau](socle-epistemologique/theorie-acteur-reseau.md)**[^traduction], et aux **récits**[^narrative]. Cette ontologie permet une **gestion de la connaissance par CIDOC CRM**[^crm] et une formalisation des processus de traduction qui la fabrique.
 
 Cela permet de :
 
 - [x] **Formaliser l'enquête** : décrire et documenter les différents événements ainsi que leurs effets sur la thématique enquêtée. L'enquête suit le schéma de la "vague d'enquête" : i) une stratégie, ii) des inscriptions remontées, iii) une narration qui raconte et base le peuplement de l'ontologie (graphe).
-- [x] **Diagnostiquer la structure du réseau** (centralisé ou non, cohésif ou fragmenté) : Un réseau très centralisé autour d'un acteur unique est fragile (départ de l'acteur pouvant engendré l'effondrement du réseau) oiu encore un réseau fragmenté en clusters étanches signale des communautés qui ne se parlent pas. Etudier le réseau en Social Network Analysis (SNA) c'est mener le diagnostic du lien social autour d'une thématique.
-- [x] **Etudier les dynamiques de collaboration** : identifier ce qui favorise ou freine la collaboration interdisciplinaire et transdisciplinaire. En suivant les inscriptions (documents, comptes rendus, courriels) qui circulent entre acteurs, on repère les points de passage obligés, les traductions réussies et les blocages. De plus, en repérerant la position de chaque actant dans le réseau, cela indique son pouvoir d'influence sur les résultats et la manifestation de ses intérêts. 
+- [x] **Diagnostiquer la structure du réseau** (centralisé ou non, cohésif ou fragmenté) : Un réseau très centralisé autour d'un acteur unique est fragile (départ de l'acteur pouvant engendrer l'effondrement du réseau) ou encore un réseau fragmenté en clusters étanches signale des communautés qui ne se parlent pas. Étudier le réseau en Social Network Analysis (SNA), c'est mener le diagnostic du lien social autour d'une thématique.
+- [x] **Étudier les dynamiques de collaboration** : identifier ce qui favorise ou freine la collaboration interdisciplinaire et transdisciplinaire. En suivant les inscriptions (documents, comptes rendus, courriels) qui circulent entre acteurs, on repère les points de passage obligés, les traductions réussies et les blocages. De plus, en repérant la position de chaque actant dans le réseau, cela indique son pouvoir d'influence sur les résultats et la manifestation de ses intérêts. 
 
 ### Le rendu opérationnel : network weaving
 
