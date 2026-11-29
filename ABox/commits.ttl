@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (240), synchronisés depuis git log
+# Commits (242), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2683,4 +2683,26 @@ nar:commit8f301f3bef21 a git:Commit ;
 nar:ts-commit8f301f3bef21 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T22:05:24+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T22:05:24+01:00"^^xsd:dateTime .
+
+nar:commit3cc6b7274524 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "3cc6b72745246d7ee8ee526b5c0df1c5320015d3"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit3cc6b7274524 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit3cc6b7274524 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T22:05:27+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T22:05:27+01:00"^^xsd:dateTime .
+
+nar:commitbf6fbaa1cd8b a git:Commit ;
+    rdfs:label "doctrine : la branche de la vague naît à l'ouverture, avant tout autre geste"@fr ;
+    git:hash "bf6fbaa1cd8bd0f291abb6ff48e7490fb1dd0e77"^^xsd:string ;
+    crm:P3_has_note "doctrine : la branche de la vague naît à l'ouverture, avant tout autre geste"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitbf6fbaa1cd8b ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitbf6fbaa1cd8b a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T22:20:59+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T22:20:59+01:00"^^xsd:dateTime .
 
