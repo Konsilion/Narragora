@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (182), synchronisés depuis git log
+# Commits (184), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2045,4 +2045,26 @@ nar:commit039a1465bd20 a git:Commit ;
 nar:ts-commit039a1465bd20 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T14:25:20+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T14:25:20+01:00"^^xsd:dateTime .
+
+nar:commit6279126882b3 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "6279126882b3430eb81132af4512ace6c7ecf3af"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit6279126882b3 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit6279126882b3 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T14:25:22+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T14:25:22+01:00"^^xsd:dateTime .
+
+nar:commitc6faf2060e7b a git:Commit ;
+    rdfs:label "outillage : contrôle systématique de la dérive du profil installé — reversement "@fr ;
+    git:hash "c6faf2060e7bac2bdd1d25f84b5a0b2d3c6ed586"^^xsd:string ;
+    crm:P3_has_note "outillage : contrôle systématique de la dérive du profil installé — reversement des 4 skills divergentes vers la source, script controler-derive-profil.py, règle du fait local hors des skills"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitc6faf2060e7b ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitc6faf2060e7b a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T14:45:43+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T14:45:43+01:00"^^xsd:dateTime .
 
