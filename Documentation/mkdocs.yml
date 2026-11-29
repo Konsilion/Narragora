@@ -87,6 +87,7 @@ nav:
       - Logiciels: installation/logiciels.md
   - Tutoriel:
       - Vue d'ensemble: tutoriel/index.md
+      - Créer une enquête: tutoriel/creer-enquete.md
       - Cas pratique: tutoriel/cas-pratique.md
       - Peupler l'ontologie: tutoriel/peupler-ontologie.md
   - Ressources:

@@ -6,13 +6,14 @@ title: Vue d'ensemble
 
 Cette page ouvre la section Tutoriel. Elle présente la grammaire d'une vague d'enquête avec Narragora, la répartition des rôles entre l'agent et l'humain, puis le parcours en sept étapes. La doctrine complète vit dans [la logique système](../dispositif/logique-systeme/logique-systeme.md). Cette page n'en porte que les échos utiles au parcours.
 
-La section compte trois pages.
+La section compte quatre pages.
 
 - **Cette vue d'ensemble**, la grammaire de la vague et le plan du parcours.
+- **[Créer une enquête](creer-enquete.md)**, l'ouverture d'une enquête sur le poste, du profil Enquête au câblage du périmètre.
 - **[Le cas pratique](cas-pratique.md)**, une vague d'enquête complète, du cadrage initial à la clôture de la vague, étape par étape avec les outils.
 - **[Peupler l'ontologie](peupler-ontologie.md)**, la grille de lecture (dépouiller, ancrer, proposer, situer) appliquée à chaque énoncé.
 
-Lisez d'abord cette page, qui sert de plan. Déroulez ensuite le cas pratique de haut en bas. Gardez la grille de peuplement à portée de main pendant l'étape 3.
+Lisez d'abord cette page, qui sert de plan. Ouvrez ensuite l'enquête avec [Créer une enquête](creer-enquete.md). Déroulez le cas pratique de haut en bas. Gardez la grille de peuplement à portée de main pendant l'étape 3.
 
 Le fil du cas pratique mobilise un cas d'illustration, à savoir la gestion de l'eau sur le territoire du SCoT grenoblois.
 
@@ -80,7 +81,7 @@ Les étapes 4 à 6 sont communes aux deux voies (voir [Qui fait quoi](#qui-fait-
 Avant une première vague, deux pages préparent le terrain.
 
 - **Le poste à installer.** Docker, git et Hermes Desktop, puis les comptes et clés des services en ligne. Le gestuel complet vit dans [Prérequis](../installation/prerequis.md).
-- **L'enquête à ouvrir.** Le profil Enquête au nom de l'enquête, le dépôt Git créé depuis le template officiel des enquêtes, la bibliothèque Zotero de groupe et l'instance LightRAG. Le gestuel complet vit dans [Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md).
+- **L'enquête à ouvrir.** Le profil Enquête au nom de l'enquête, le dépôt Git créé depuis le template officiel des enquêtes, la bibliothèque Zotero de groupe et l'instance LightRAG. Le gestuel complet vit dans [Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md), le parcours pas à pas dans [Créer une enquête](creer-enquete.md).
 - **Une enquête existante à rejoindre.** L'accès à la bibliothèque Zotero de groupe et au dépôt Git de l'enquête se demande à l'équipe. Le profil Enquête clone ensuite le dépôt ([Prérequis](../installation/prerequis.md), [Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md)).
 
 ---
