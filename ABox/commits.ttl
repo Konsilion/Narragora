@@ -33,7 +33,7 @@ git:hash a owl:DatatypeProperty ;
 # ---------------------------------------------------------------------------
 nar:depotNarragora a crmdig:D1_Digital_Object ;
     rdfs:label "Depot Git de la documentation Narragora"@fr ;
-    rdfs:comment "Le depot Git /home/bremonni/.narragora/narragora, generé par git2commits.py le 2026-11-29."@fr .
+    rdfs:comment "Le depot Git /home/bremonni/.narragora/narragora/narragora-documentation, generé par git2commits.py le 2026-11-29."@fr .
 
 # ---------------------------------------------------------------------------
 # Acteurs (E39)
@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (168), synchronisés depuis git log
+# Commits (170), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -1891,4 +1891,26 @@ nar:commitb5909183dc1f a git:Commit ;
 nar:ts-commitb5909183dc1f a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T12:41:08+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T12:41:08+01:00"^^xsd:dateTime .
+
+nar:commit92106c41f001 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "92106c41f0019350defe04c0e291ff818a34aaa3"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit92106c41f001 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit92106c41f001 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T12:41:11+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T12:41:11+01:00"^^xsd:dateTime .
+
+nar:commit74c8c9bca492 a git:Commit ;
+    rdfs:label "racine : le parent narragora/ regroupe les deux dépôts officiels gérés par le pr"@fr ;
+    git:hash "74c8c9bca492916716bc460c268d11beec75f275"^^xsd:string ;
+    crm:P3_has_note "racine : le parent narragora/ regroupe les deux dépôts officiels gérés par le profil (narragora-documentation, narragora-enquete)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit74c8c9bca492 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit74c8c9bca492 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T12:51:42+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T12:51:42+01:00"^^xsd:dateTime .
 
