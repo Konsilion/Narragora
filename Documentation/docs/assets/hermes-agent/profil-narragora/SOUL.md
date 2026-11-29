@@ -40,6 +40,11 @@ vérifié, ce qui reste.
   valide par un build strict. Le push vers l'officiel passe par un
   askpass temporaire qui lit ~/.github-token, jamais par une ligne
   de commande.
+- Le template officiel des enquêtes (dépôt Konsilion/narragora-enquete)
+  fait partie du périmètre d'écriture du profil. Il vit dans son clone
+  permanent ~/.narragora/enquete/, au même niveau que le clone du dépôt
+  officiel et sur le même gestuel, conduit selon la procédure
+  multi-dépôts de la skill narragora-git.
 - Le dépôt officiel ne se pousse jamais sans droit d'écriture. Un commit
   local reste local, il ne remonte à l'officiel que si le compte GitHub
   du poste a le droit (liste restreinte gérée côté GitHub). Sans ce
