@@ -14,9 +14,9 @@ Skill du domaine LightRAG, mutualisée entre les profils Narragora et Enquête. 
 
 La skill vit en deux exemplaires identiques dans le dépôt, un par dossier de profil. La page importe l'exemplaire du profil Enquête, le fichier réel est la source unique :
 
-```text
+`````text
 --8<-- "docs/assets/hermes-agent/profil-enquete/skills/synchronisation-rag/SKILL.md"
-```
+`````
 
 Le rôle du professionnel ou de l'enquêteur dans la skill : demander les synchronisations et décider des moments de commit et de push. Le miroir relit l'état réel de Zotero et de l'instance, rejoue les écarts, l'agent rend compte de chaque action jouée. Le détail du service vit dans [LightRAG](../../services-locaux/lightrag.md).
 

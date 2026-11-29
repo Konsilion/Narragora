@@ -22,8 +22,8 @@ Un profil Enquête correspond à **une enquête** (voir la [logique système](..
 
 Le fichier réel vit dans le dépôt, importé avec le profil (voir [l'installation de Narragora](../../../installation/hermes.md#3-lancer-linstallation-de-narragora)), il est la source unique de cette page :
 
-```text
+`````text
 --8<-- "docs/assets/hermes-agent/profil-enquete/SOUL.md"
-```
+`````
 
 L'identité se lit avec les deux autres fichiers du profil : [MEMORY.md](memory.md), les notes de l'agent, et [USER.md](user.md), le profil de l'enquêteur.

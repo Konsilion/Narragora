@@ -18,9 +18,9 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 
 `USER.md` n'est pas livré par la distribution, l'allowlist `distribution_owned` du manifest ne le revendique pas. Chaque profil installé garde le sien sur son poste, l'agent le remplit à mesure et aucune mise à jour (`hermes profile update`) ne l'écrase. Le dépôt tient une version de référence, elle illustre le portrait attendu du professionnel :
 
-```text
+`````text
 --8<-- "docs/assets/hermes-agent/profil-narragora/USER.md"
-```
+`````
 
 Le portrait s'étoffe ensuite de lui-même. À mesure que le professionnel travaille, l'agent y retient ce qui lui a été confié de durable.
 

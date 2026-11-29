@@ -14,7 +14,7 @@ Le template des enquêtes (`~/.narragora/officiel/enquete-template/`) naît de l
 
 ## Lire la bibliothèque Zotero d'une enquête
 
-Les clés vivent dans le `.env` du profil Enquête (`~/.narragora/.hermes` en dehors — concrètement `~/.hermes/profiles/<enquete>/.env`), clés `ZOTERO_API_KEY` et `ZOTERO_GROUP_ID`. Les lire en silence, ne jamais afficher leur valeur ni les écrire dans un fichier du dépôt.
+Les clés vivent dans le `.env` du profil Enquête (`~/.hermes/profiles/<enquete>/.env`), clés `ZOTERO_API_KEY` et `ZOTERO_GROUP_ID`. Les lire en silence, ne jamais afficher leur valeur ni les écrire dans un fichier du dépôt.
 
 Gestuel :
 1. `GET /groups/<id>/collections?limit=100` — l'arbre complet des collections, `data.parentCollection` donne l'arborescence, `data.name` le nom, `meta.numItems` le remplissage.

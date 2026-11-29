@@ -29,7 +29,7 @@ La clé API permet à Hermes d'accéder à la bibliothèque partagée sans conne
 
 ## 3. Brancher la clé
 
-Configurez la clé API et l'identifiant du groupe dans votre environnement Hermes (`~/.hermes/.env` sous Linux/macOS, `%LOCALAPPDATA%\hermes\.env` sous Windows) :
+Configurez la clé API et l'identifiant du groupe dans le `.env` du profil Enquête (`~/.hermes/profiles/<nom-enquete>/.env` sous Linux/macOS) :
 
 ```bash
 ZOTERO_API_KEY="votre_cle"

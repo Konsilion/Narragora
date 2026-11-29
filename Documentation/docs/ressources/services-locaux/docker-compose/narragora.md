@@ -12,9 +12,9 @@ La stack vit dans le dossier caché `~/.narragora/`, l'unique emplacement de tou
 
 ```text
 ~/.narragora/
-├── narragora/            # le parent des deux dépôts officiels gérés par le profil Narragora
-│   ├── narragora-documentation/    # le clone du dépôt officiel (documentation, profils, corpus LightRAG de la Documentation)
-│   └── narragora-enquete/          # le clone permanent du template officiel des enquêtes (Konsilion/narragora-enquete)
+├── officiel/             # le parent des deux dépôts officiels gérés par le profil Narragora
+│   ├── narragora/       # le clone du dépôt officiel (documentation, profils, corpus LightRAG de la Documentation)
+│   └── enquete-template/ # le clone permanent du template officiel des enquêtes (Konsilion/narragora-enquete)
 ├── docker-compose.yml    # la stack racine du poste, services mutualisés et blocs profilés d'enquête
 ├── .env                  # variables privées du poste (mots de passe, clés API), jamais versionné
 ├── .env.example          # gabarit des variables privées, versionné et complété au déploiement

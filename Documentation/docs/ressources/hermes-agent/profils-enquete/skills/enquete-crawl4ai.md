@@ -14,9 +14,9 @@ Skill du domaine collecte du profil Enquête. Elle porte l'usage du serveur Craw
 
 Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
-```text
+`````text
 --8<-- "docs/assets/hermes-agent/profil-enquete/skills/enquete-crawl4ai/SKILL.md"
-```
+`````
 
 La skill est appelée par la [Conduire la vague d'enquête](enquete-vague.md) à l'étape de collecte, elle ne se substitue pas à elle. Le détail du service (déploiement, jeton, réglage de profondeur) vit dans [Crawl4AI](../../../services-locaux/crawl4ai.md), le service appartient à la stack mutualisée du poste, déployée par le profil Narragora.
 

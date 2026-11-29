@@ -14,9 +14,9 @@ Skill du domaine LightRAG, mutualisée entre les profils Narragora et Enquête. 
 
 La skill vit en deux exemplaires identiques dans le dépôt, un par dossier de profil. La page importe l'exemplaire du profil Enquête, le fichier réel est la source unique :
 
-```text
+`````text
 --8<-- "docs/assets/hermes-agent/profil-enquete/skills/interroger-rag/SKILL.md"
-```
+`````
 
 Le rôle du professionnel ou de l'enquêteur dans la skill : formuler les questions sur le corpus. L'agent interroge l'instance LightRAG et restitue les résultats sourcés. Le détail du service vit dans [LightRAG](../../services-locaux/lightrag.md).
 

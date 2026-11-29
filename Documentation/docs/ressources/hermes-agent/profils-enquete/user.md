@@ -18,12 +18,12 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 
 `USER.md` n'est pas livré par la distribution, l'allowlist `distribution_owned` du manifest ne le revendique pas. Chaque profil Enquête installé garde le sien sur son poste, l'agent le remplit à mesure et aucune mise à jour (`hermes profile update`) ne l'écrase. Le dépôt tient une version de référence, elle illustre le portrait attendu de l'enquêteur :
 
-```text
+`````text
 --8<-- "docs/assets/hermes-agent/profil-enquete/USER.md"
-```
+`````
 
 Le portrait s'étoffe ensuite de lui-même. À mesure que l'enquêteur travaille, l'agent y retient ce qui lui a été confié de durable. Les rôles détaillés par étape sont dans le [cas pratique](../../../tutoriel/cas-pratique.md).
 
-Ces trois fichiers (identité, notes, portrait) configurent l'agent une fois pour toutes. La compétence opérationnelle, elle, vit dans les **skills** du profil, des documents de connaissance que l'agent charge à la demande quand l'étape en cours l'appelle ([documentation officielle](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills){: target="_blank"}). Le profil embarque huit skills, une par domaine de la vague d'enquête, chaque skill s'ouvrant après la procédure d'[Ouvrir une enquête](ouvrir-enquete.md). La première : [Établir la stratégie d'enquête](skills/enquete-strategie.md).
+Ces trois fichiers (identité, notes, portrait) configurent l'agent une fois pour toutes. La compétence opérationnelle, elle, vit dans les **skills** du profil, des documents de connaissance que l'agent charge à la demande quand l'étape en cours l'appelle ([documentation officielle](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills){: target="_blank"}). Le profil embarque une skill par domaine de la vague d'enquête, chaque skill s'ouvrant après la procédure d'[Ouvrir une enquête](ouvrir-enquete.md). La première : [Établir la stratégie d'enquête](skills/enquete-strategie.md).
 
-Les huit skills du profil sont **verrouillées** (`hermes curator lock`). L'agent ne peut les créer, les modifier ni les supprimer dans aucun type de session. C'est ce verrou qui rend le processus standard indépendant de l'appréciation de chacun. Les procédures ne se réécrivent pas en conversation, leur évolution appartient à l'équipe de Narragora.
+Les skills du profil sont **verrouillées** (`hermes curator lock`). L'agent ne peut les créer, les modifier ni les supprimer dans aucun type de session. C'est ce verrou qui rend le processus standard indépendant de l'appréciation de chacun. Les procédures ne se réécrivent pas en conversation, leur évolution appartient à l'équipe de Narragora.
