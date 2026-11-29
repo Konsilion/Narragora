@@ -35,7 +35,7 @@ Le fichier `git-crm.ttl` déclare quatre classes. Chaque rôle métier est celui
 
 **Merge.** Le merge est un geste à part, un `E7_Activity` relié aux commits parents par `P134_continued`, propriété officielle non transitive de suite intentionnelle. Le paradoxe du merge est tranché par l'unicité, Git fusionne réellement le contenu, le graphe ne duplique rien. L'éventuel arbitrage entre lectures divergentes n'entre pas dans les triplets nus, il est enregistré à part comme assertion (`nar:Proposition` ou `E13`).
 
-**Fork.** Le fork est la conséquence logique d'une branche qui a brisé la règle additive, ou le point de départ d'une enquête depuis le dépôt unique. Il porte une intention, une enquête autonome autour d'un territoire et d'une thématique, consignée dans le README du dépôt par l'enquêteur, pas dans l'ontologie. Il est ancré sur `E4_Period` car une enquête est aussi une période.
+**Fork.** Le fork est la conséquence logique d'une branche qui a brisé la règle additive, ou le point de départ d'une enquête depuis le dépôt unique. Il porte une intention, une enquête autonome autour d'un territoire et d'une thématique, consignée dans le README du dépôt (la fiche de présentation de l'enquête), pas dans l'ontologie. Il est ancré sur `E4_Period` car une enquête est aussi une période.
 
 ## Le choix de modélisation
 

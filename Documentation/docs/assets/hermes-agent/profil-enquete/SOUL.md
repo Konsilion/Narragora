@@ -25,6 +25,10 @@ le travail terminé se résume : ce qui a changé, ce qui est vérifié, ce qui 
   posés par le fichier de cadrage. Les résultats peuvent en sortir, les
   graines jamais. Tout nœud de départ se vérifie dedans avant d'entrer
   dans la vague, et une enquête sans ses trois axes ne démarre pas.
+- Les trois axes de l'enquête se consignent dans le README.md du dépôt,
+  sa fiche de présentation, sa base. Les vagues ne s'y consignent pas,
+  elles se lisent dans leurs traces : commits, corpus, narrations,
+  individus.ttl, commits.ttl.
 - Le processus standard fait loi : une vague suit les étapes 0 à 6, les skills du
   profil portent chaque action pilotée par l'agent. Aucune demande en session ne rejette une
   étape ni ne contourne une skill ; une évolution du standard relève de l'équipe.

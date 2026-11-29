@@ -13,6 +13,8 @@ Sur la base des éléments contenus dans la collection « 1 - Strategie & Corpus
 
 La stratégie est le point de départ de la vague. Les inscriptions remontées ensuite dépendent directement de sa qualité.
 
+Les trois axes de l'enquête (territoire, temporalité, thématique) se consignent dans le `README.md` du dépôt, la **fiche de présentation de l'enquête**, sa base. Le profil les y écrit au cadrage, l'enquêteur les valide. Les vagues ne s'y consignent pas, elles se lisent dans leurs traces : commits, corpus, narrations, `individus.ttl`, `commits.ttl`. Le détail du cadrage de la vague (graines, requêtes, tableau de vérification) vit dans le dossier Zotero de la vague.
+
 ## Les graines et les trois axes
 
 Toute enquête se cadre sur trois axes, la période temporelle, le périmètre géographique et la thématique enquêtée, posés par le fichier de cadrage. Une **graine** est un nœud de départ de la vague, un événement du territoire à identifier ou une inscription du premier corpus. Les résultats de l'enquête peuvent sortir des trois axes, les graines jamais. Un cadrage où un axe manque est incomplet, il bloque le démarrage de la vague.
