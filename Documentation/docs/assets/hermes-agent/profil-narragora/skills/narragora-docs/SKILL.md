@@ -24,6 +24,8 @@ Skill du domaine documentation du profil Narragora. Elle porte l'écriture, la r
 cd Documentation && zensical build --strict
 ```
 
+Le binaire `zensical` n'est pas sur le `PATH` par défaut du poste : il vit dans l'environnement conda `sna-docs` (`/home/<utilisateur>/miniconda3/envs/sna-docs/bin/zensical`), l'appeler par son chemin complet si la commande nue échoue. En cas de doute sur l'emplacement, `find / -name zensical -type f` hors `/proc` le localise.
+
 5. Vérifier l'état servi sur le site construit (dossier `site/`), pas au souvenir de la page. Le build doit passer sans erreur, c'est lui qui fait foi. Un changement non vérifié n'est pas livré.
 6. Après le build, signaler au professionnel tout avertissement restant, même non bloquant.
 7. Rendre compte au professionnel, le changement, le build et ce qui reste.
@@ -51,6 +53,7 @@ Chaque piège se vérifie avant le commit, dans la même passe que le changement
 12. La distribution d'un profil Hermes vit dans `docs/assets/hermes-agent/`, mais les profils déjà installés ne la relisent pas : une correction poussée ne corrige que les enquêtes à naître. Un profil installé se rafraîchit par `hermes profile update <profil>` (recharge les fichiers `distribution_owned`, préserve config, mémoires, `.env`), à exécuter et vérifier dans la même passe — le chargement n'ayant lieu qu'à la session suivante, la vérification se fait sur les fichiers du profil (`~/.hermes/profiles/<nom>/`), pas sur son comportement en session. La commande demande une confirmation interactive et s'annule sans réponse : la lancer en pipe (`yes | hermes profile update <profil>`), sinon la passe se croit faite alors qu'elle a été annulée.
 13. Le vocabulaire que le professionnel donne en posant la doctrine devient le vocabulaire consacré : l'appliquer tel quel dans toute la passe et grep les synonymes existants du site dans le même chantier, sinon le site porte deux noms pour un même concept (le sien dans les nouveaux passages, l'ancien dans les pages sœurs) et le lecteur croit à deux notions.
 14. Un titre nomme le périmètre réel de sa page, pas le nombre d'objets voisins. Une demande de renommage formulée comme une évidence (« il y en a deux, disons les repos ») se vérifie contre la source que la page embarque avant d'être appliquée : lire le fichier réel sous `docs/assets/` (le SKILL.md d'une page de skill, par exemple) et le dépôt concerné, puis comparer la couverture effective à la portée du titre proposé. Un titre élargi au-delà de la source promet une couverture que la page n'a pas — soit refuser l'élargissement en le fondant sur la source, soit étendre la source elle-même d'abord, en chantier à part.
+15. Une correction portée sur la copie installée d'un profil (`~/.hermes/profiles/<nom>/`) seule est perdue au prochain `hermes profile update` : reverser la même correction dans le fichier source versionné sous `docs/assets/hermes-agent/` dans la même passe, et grep la source pour le défaut avant de conclure — la copie et la source divergent silencieusement, chacune se croit corrigée (miroir du piège 12, direction inverse : c'est le profil installé qui perd à la mise à jour).
 
 ## Le rôle du professionnel
 
