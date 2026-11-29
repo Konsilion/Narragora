@@ -1,0 +1,66 @@
+---
+name: narragora-profils
+description: "Use when créer, mettre à jour, renommer ou fermer un profil Enquête."
+---
+
+# Gérer les profils Enquête
+
+Skill du domaine profils du profil Narragora. Elle porte le cycle de vie des profils Enquête du poste : création (ouverture), mise à jour, renommage, fermeture. L'ouverture détaillée geste après geste vit dans la référence d'ouverture de la skill `narragora-lightrag` ; cette skill porte la vue d'ensemble du cycle et les gestes qui n'y figurent pas.
+
+## Ce que fait l'agent
+
+1. Il ouvre une enquête : création complète du profil Enquête et de son périmètre, selon la référence d'ouverture. Il rend compte à la fin, le câblage du périmètre (clés, Zotero) revient au profil Enquête.
+2. Il met à jour un profil Enquête : rafraîchissement depuis la distribution officielle, contrôle de dérive avant et après.
+3. Il renomme un profil Enquête (`hermes profile rename <ancien> <nouveau>`) et recâble l'ensemble des attaches : dossier de travail, dépôt local, instance, banque mémoire, bloc compose.
+4. Il ferme une enquête sur ordre du professionnel : arrêt de l'instance, suppression du profil, de la banque mémoire et du bloc compose. Le dépôt local reste en place, il appartient à l'enquête.
+5. Il rend compte à chaque geste : ce qui est fait et vérifié, les écarts signalés, ce qui reste.
+
+## La procédure d'ouverture
+
+La référence complète vit dans la référence d'ouverture de la skill `narragora-lightrag` ([references/ouvrir-enquete.md](../narragora-lightrag/references/ouvrir-enquete.md)) — la suivre pas à pas. Vue d'ensemble :
+
+1. Vérifier la stack racine (Qdrant, réseau `narragora_commun`).
+2. Installer le profil depuis la distribution `profil-enquete` du dépôt (`hermes profile install … --name <nom-enquete> -y`, avec `CRAWL4AI_API_TOKEN` exporté).
+3. Appliquer le bloc modèle du poste, le `clarify_timeout` illimité, assembler le `.env` du profil, semer la mémoire.
+4. Créer ou rejoindre le dépôt (askpass pour le privé), fixer le `terminal.cwd` sur le clone dans `~/.narragora/enquetes/<nom-enquete>/`.
+5. Déployer l'instance LightRAG profilée (bloc compose, port attribué, health check).
+6. Créer et brancher la banque mémoire `hermes-<nom-enquete>` (trois gestes : plugin, config, `config.json`).
+7. Vérifier par un tour réel du profil Enquête, lancé depuis un dossier neutre.
+
+## La procédure de mise à jour
+
+1. Contrôler la dérive du profil avant tout geste : `python3 Documentation/docs/assets/hermes-agent/profil-narragora/tools/controler-derive-profil.py <nom-enquete>`. Une dérive détectée se signale au professionnel, il tranche (reversement vers la source ou suppression de la copie) avant la mise à jour.
+2. Rafraîchir : `yes | hermes profile update <nom-enquete>` (le pipe `yes |` passe la confirmation interactive, sans TTY la commande s'annule et la passe se croit faite alors qu'elle a été annulée).
+3. Vérifier la fidélité après : même contrôle de dérive, verdict « PROFIL FIDÈLE » attendu.
+4. Rendre compte : version de la distribution appliquée, fichiers rechargés, ce qui est préservé (config, mémoires, sessions, `.env`).
+
+## La procédure de renommage
+
+1. Renommer le profil : `hermes profile rename <ancien-nom> <nouveau-nom>`.
+2. Recâbler le dossier de travail : `hermes -p <nouveau-nom> config set terminal.cwd /home/<utilisateur>/.narragora/enquetes/<nouveau-nom>/` — le dépôt local se déplace (`mv ~/.narragora/enquetes/<ancien>/ ~/.narragora/enquetes/<nouveau>/`), et le dépôt distant porte le nom de l'enquête, son renommage se décide avec le professionnel.
+3. Recâbler l'instance LightRAG : nom du service, `profiles:`, montage bind et `env_file` dans le compose racine, port inchangé ou réattribué.
+4. Recâbler la banque mémoire : la banque `hermes-<ancien-nom>` se renomme par la paire upsert/création `PUT /v1/default/banks/hermes-<nouveau-nom>` puis suppression `DELETE /v1/default/banks/hermes-<ancien-nom>` (les verbes se lisent dans le `openapi.json` du serveur), et le `hindsight/config.json` du profil porte la nouvelle banque.
+5. Recâbler le `.env` du `RAG/` du dépôt : `WORKSPACE=enquete-<nouveau-nom>`.
+6. Vérifier : tour réel du profil depuis un dossier neutre, health de l'instance, stats de la banque.
+
+## La procédure de fermeture
+
+1. Recevoir l'ordre du professionnel, jamais fermer de sa propre initiative. S'assurer que le dépôt local est propre et poussé (les vagues non poussées se signalent, elles ne se ferment pas par-dessus).
+2. Arrêter l'instance : `docker compose -f ~/.narragora/docker-compose.yml --profile <nom-enquete> stop` (le service profilé s'éteint, le compose racine continue).
+3. Retirer le bloc service du compose racine (`--profile` retiré aussi, un bloc orphelin casse le fichier).
+4. Supprimer la banque mémoire : `DELETE /v1/default/banks/hermes-<nom-enquete>` sur le serveur du poste, vérifier son absence dans `GET /v1/default/banks`.
+5. Supprimer le profil : `hermes profile delete <nom-enquete> -y`. La purge de l'identité de session s'effectue par `hermes profile purge-identity <nom-enquete>` si la sortie le demande.
+6. Le dépôt local dans `~/.narragora/enquetes/<nom-enquete>/` reste en place : il appartient à l'enquête, la fermeture du profil ne détruit pas ses données. Son sort (archivage, conservation, suppression) revient au professionnel.
+7. Rendre compte : instance arrêtée et bloc retiré, banque supprimée, profil supprimé, dépôt conservé.
+
+## Les pièges
+
+- Le nom d'un profil Enquête se choisit une fois : il touche le profil Hermes, la banque mémoire, le workspace LightRAG, le bloc compose et souvent le dépôt distant. Un renommage recâble tout, rien ne suit automatiquement.
+- `hermes profile delete` ne demande pas si l'instance tourne : arrêter l'instance et retirer le bloc compose avant, sinon le conteneur orphelin survit au profil.
+- Le renommage de la banque mémoire n'est pas atomique : créer la nouvelle banque (upsert), vérifier son existence, rebrancher le `config.json`, et seulement alors supprimer l'ancienne — l'ordre inverse perd la mémoire du profil.
+- Le contrôle de dérive se joue avant la mise à jour, pas seulement après : une dérive non triée avant un `hermes profile update` est détruite par lui, sans retour.
+- Les dépôts d'enquête ne se suppriment jamais depuis le profil Narragora : le dépôt appartient à l'enquête, même fermée.
+
+## Le rôle du professionnel
+
+Décider de l'ouverture, du renommage et de la fermeture. L'agent exécute les gestes et rend compte ; la fermeture d'une enquête ne s'improvise pas en conversation, elle se décide, le dépôt en jeu n'appartient pas au dispositif.
