@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (236), synchronisés depuis git log
+# Commits (238), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2639,4 +2639,26 @@ nar:commit566c3e404858 a git:Commit ;
 nar:ts-commit566c3e404858 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T20:51:44+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T20:51:44+01:00"^^xsd:dateTime .
+
+nar:commitb54b50031e4c a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "b54b50031e4cfe481c4434aa9b3d2099c7fa784f"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitb54b50031e4c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitb54b50031e4c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T20:51:44+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T20:51:44+01:00"^^xsd:dateTime .
+
+nar:commita94340f3b4f8 a git:Commit ;
+    rdfs:label "docs : page tutoriel Créer une enquête, entrée de navigation et recâblage de la "@fr ;
+    git:hash "a94340f3b4f855e62f29766a59cf98a4f1ec5a4a"^^xsd:string ;
+    crm:P3_has_note "docs : page tutoriel Créer une enquête, entrée de navigation et recâblage de la vue d'ensemble"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commita94340f3b4f8 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commita94340f3b4f8 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T20:57:29+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T20:57:29+01:00"^^xsd:dateTime .
 
