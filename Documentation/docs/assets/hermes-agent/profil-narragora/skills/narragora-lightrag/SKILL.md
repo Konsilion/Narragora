@@ -55,6 +55,7 @@ La procédure d'ouverture complète, geste par geste avec les commandes, vit dan
 - Les clés manquantes du poste se donnent par script, jamais dans le chat : gabarit `templates/brancher-cles.sh` de la skill, le gestuel vit dans la référence d'ouverture.
 - L'authentification d'une instance suit la règle à trois postures et ses pièges, qui vivent dans la référence d'ouverture (section « Pièges d'authentification LightRAG »).
 - Retirer la clé d'une instance pour l'accès invité coupe l'accès programmatique qui la porte : avant de retirer une `LIGHTRAG_API_KEY`, vérifier qui la lit (la synchro `miroir.py` par en-tête `X-API-Key`, au premier chef) et s'assurer que le lecteur tolère l'absence de clé.
+- `RAG/data` d'un dépôt d'enquête finit possédé par l'uid 1000 du conteneur (l'entrypoint `chown -R` à chaque boot mais ne touche jamais les modes) ; l'umask du shell qui a cloné (077) y laisse le dossier en 700 et le fichier suivi `.gitkeep` en 600 — illisibles pour le compte du poste. Avant de déléguer au profil Enquête un geste git qui touche `RAG/`, vérifier que le compte lit tout l'arbre (`git -C <dépôt> status` sans avertissement ni erreur) : un fichier suivi illisible bloque le profil Enquête en plein geste, il n'a ni sudo ni Docker. La réparation des permissions côté poste (chmod/chown sur les fichiers du conteneur) revient au profil Narragora, même dans un dépôt d'enquête — le contenu du dépôt reste seul hors périmètre.
 
 ## Retrouver une clé sur le poste
 
