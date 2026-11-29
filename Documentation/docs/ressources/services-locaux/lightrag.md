@@ -1,6 +1,6 @@
-# LightRAG : la gestion de la connaissance
+# LightRAG : la consultation de la connaissance
 
-LightRAG est la **gestion de la connaissance documentaire** de Narragora. Le service indexe les corpus et répond aux questions en citant les documents sources. [Hindsight](hindsight.md) est la mémoire long terme de l'agent, [Qdrant](#qdrant-lindex-vectoriel) l'index vectoriel de ses instances. Le déploiement et le paramétrage de la stack vivent sur [La stack Narragora](docker-compose/narragora.md).
+LightRAG est la **consultation de la connaissance documentaire** de Narragora. Le service indexe les corpus et répond aux questions en citant les documents sources. [Hindsight](hindsight.md) est la mémoire long terme de l'agent, [Qdrant](#qdrant-lindex-vectoriel) l'index vectoriel de ses instances. Le déploiement et le paramétrage de la stack vivent sur [La stack Narragora](docker-compose/narragora.md).
 
 ## Présentation
 

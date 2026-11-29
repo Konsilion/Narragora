@@ -31,7 +31,7 @@ L'agent (modèle zai-glm-5-3, au niveau de raisonnement high) est l'orchestrateu
     </tr>
   </thead>
   <tbody>
-    <tr><td><strong>LightRAG</strong></td><td>Gestion de la connaissance</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--orange"></span></td></tr>
+    <tr><td><strong>LightRAG</strong></td><td>Consultation de la connaissance</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--orange"></span></td></tr>
     <tr><td><strong>Hindsight</strong></td><td>Mémoire long terme</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--jaune"></span></td></tr>
     <tr><td><strong>Crawl4ai</strong></td><td>Crawl / scrape</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--jaune"></span></td></tr>
     <tr><td><strong>individus_population.py</strong></td><td>Peuplement</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--rouge"></span></td></tr>
