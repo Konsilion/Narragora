@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (164), synchronisés depuis git log
+# Commits (166), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -1847,4 +1847,26 @@ nar:commit33a7d439985b a git:Commit ;
 nar:ts-commit33a7d439985b a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T05:04:40+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T05:04:40+01:00"^^xsd:dateTime .
+
+nar:commit032b6b4c510a a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "032b6b4c510ac1bb842cacde4db5db244adbced5"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit032b6b4c510a ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit032b6b4c510a a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T05:04:40+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T05:04:40+01:00"^^xsd:dateTime .
+
+nar:commitac25448a5a6c a git:Commit ;
+    rdfs:label "skills : le savoir-faire accumulé du profil reversé dans la distribution, la cor"@fr ;
+    git:hash "ac25448a5a6cf2a8bcf0b950061f485fad271a8d"^^xsd:string ;
+    crm:P3_has_note "skills : le savoir-faire accumulé du profil reversé dans la distribution, la correction multi-dépôts (template des enquêtes) portée dans la skill Git"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitac25448a5a6c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitac25448a5a6c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T05:07:43+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T05:07:43+01:00"^^xsd:dateTime .
 
