@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (228), synchronisés depuis git log
+# Commits (230), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2551,4 +2551,26 @@ nar:commitf0f770dfd518 a git:Commit ;
 nar:ts-commitf0f770dfd518 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T20:27:33+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T20:27:33+01:00"^^xsd:dateTime .
+
+nar:commit6879b4adb861 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "6879b4adb8615d33bffcbc3cc3410f24db484ab4"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit6879b4adb861 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit6879b4adb861 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T20:27:36+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T20:27:36+01:00"^^xsd:dateTime .
+
+nar:commit5908eeb9d05f a git:Commit ;
+    rdfs:label "docs : pièges 23-24 reversés depuis le profil installé (exclusion du cache de bu"@fr ;
+    git:hash "5908eeb9d05fb82af88549f2a14dd62d62a526c9"^^xsd:string ;
+    crm:P3_has_note "docs : pièges 23-24 reversés depuis le profil installé (exclusion du cache de build au grep, remplacement borné à une page)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit5908eeb9d05f ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit5908eeb9d05f a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T20:33:01+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T20:33:01+01:00"^^xsd:dateTime .
 
