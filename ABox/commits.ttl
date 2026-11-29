@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (242), synchronisés depuis git log
+# Commits (245), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2705,4 +2705,37 @@ nar:commitbf6fbaa1cd8b a git:Commit ;
 nar:ts-commitbf6fbaa1cd8b a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T22:20:59+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T22:20:59+01:00"^^xsd:dateTime .
+
+nar:commit13992c9b24fe a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "13992c9b24fe6b4102d4f6db7266a682169d01e1"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit13992c9b24fe ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit13992c9b24fe a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T22:20:59+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T22:20:59+01:00"^^xsd:dateTime .
+
+nar:commit0f3bf91dc081 a git:Commit ;
+    rdfs:label "docs : la vague passe par web_search du poste et l'init vérifie chaque clé contr"@fr ;
+    git:hash "0f3bf91dc081478bd0f0fb3cda7f82f2535324a5"^^xsd:string ;
+    crm:P3_has_note "docs : la vague passe par web_search du poste et l'init vérifie chaque clé contre son service vivant"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit0f3bf91dc081 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit0f3bf91dc081 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T23:37:11+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T23:37:11+01:00"^^xsd:dateTime .
+
+nar:commit94b63bb65d17 a git:Commit ;
+    rdfs:label "skills : reversement des leçons de la vague 1 de know-how-4c — collections cumul"@fr ;
+    git:hash "94b63bb65d174a733baa972012b680e0e6f94392"^^xsd:string ;
+    crm:P3_has_note "skills : reversement des leçons de la vague 1 de know-how-4c — collections cumulatives, pistes Brave sans crawl automatique, gestuel d'écriture Zotero, seuils et gestuel MinerU, crawl jamais automatique, hiérarchisation du compte rendu"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit94b63bb65d17 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit94b63bb65d17 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T23:37:13+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T23:37:13+01:00"^^xsd:dateTime .
 
