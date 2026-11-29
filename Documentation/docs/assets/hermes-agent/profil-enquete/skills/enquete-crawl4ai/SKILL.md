@@ -20,6 +20,8 @@ Skill du domaine collecte du profil Enquête. Elle porte l'usage du serveur Craw
 2. Il cible la collecte, une page donnée par requête, en crawl simple ou en deep-crawl borné quand la stratégie demande d'explorer les liens autour d'une page de départ.
 3. Il dépose le contenu ramassé dans la vague, chaque inscription rejoint la collection « 2 - Enquete & Corpus final » selon la procédure de la skill Conduire la vague d'enquête.
 
+Le crawl n'est jamais automatique : il ne démarre qu'à l'ordre explicite de l'enquêteur (« crawle/scrpe le web »), après sa relecture des pistes remontées par les requêtes Brave. Les requêtes seules ne déclenchent jamais le crawl, ni le scrap, ni aucun dépôt dans le corpus final.
+
 ## Le serveur du poste
 
 Le service est déjà déployé sur le poste à l'installation, rien à installer, rien à déployer. Le profil Enquête ne touche jamais à Docker, il interroge l'API locale du service, écoute en local sur le port 11235 :
@@ -28,7 +30,7 @@ Le service est déjà déployé sur le poste à l'installation, rien à installe
 curl -s http://localhost:11235/health
 ```
 
-Toute requête au-delà de la probe de santé porte le jeton du poste en en-tête `Authorization: Bearer`, la valeur vit dans le `.env` du profil, jamais dans le chat. Une requête sans jeton est rejetée (HTTP 401).
+Toute requête au-delà de la probe de santé porte le jeton du poste en en-tête `Authorization: Bearer`, la valeur vit dans le `.env` du profil, jamais dans le chat. Une requête sans jeton est rejetée (HTTP 401). Un jeton lu du `.env` peut garder ses guillemets (`CLE="valeur"`) : les retirer à la lecture, un jeton servi avec ses guillemets reçoit le même 401.
 
 ## La procédure de crawl
 
@@ -49,6 +51,8 @@ curl -s -X POST http://localhost:11235/crawl \
 ```
 
 La réponse porte un tableau `results`, chaque élément contient le Markdown dans `markdown` (objet avec `raw_markdown` et `fit_markdown`), les liens dans `links` (interne et externe), les métadonnées dans `metadata` (titre, description), et le statut dans `success`. La sortie brute est volumineuse (HTML, réseau, console), l'agent n'extrait du JSON que le Markdown et les métadonnées utiles à la vague.
+
+Deux pièges à l'extraction : quand `markdown.raw_markdown` et `fit_markdown` sont vides, le contenu complet vit dans `markdown_with_citations` (les sources en bas de page dans `references_markdown`) — l'y prendre avant de conclure à un échec du crawl. Et une page disparue est servie avec `success: true` et la page 404 du site en contenu : détecter le contenu 404 (bannière « page 404 », « cette page n'existe pas ») et confirmer une fois en navigateur réel avant de déclarer la source inaccessible.
 4. Explorer les liens autour d'une page de départ en deep-crawl borné, une seule URL de départ par requête, jamais dans `crawler_configs` :
 
 ```json

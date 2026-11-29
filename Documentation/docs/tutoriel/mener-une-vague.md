@@ -63,7 +63,7 @@ Dès l'ouverture de la vague, l'agent crée sa **branche Git** (`vague-N`) depui
     1. L'agent repart des graines vérifiées du fichier de cadrage, puis exécute les requêtes web (Brave Search) et collecte les URLs.
     2. Il crawl et scrape le web (Crawl4ai), en collectant des pages, PDF, comptes rendus, articles, rapports, contenus média.
     3. Les PDF sont convertis en Markdown (MinerU), qu'ils viennent du crawl ou du corpus initial.
-    4. Il dépose les inscriptions dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, et y déplace le corpus initial depuis la collection « 1 - Strategie & Corpus initial ».
+    4. Il dépose les inscriptions dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, et y réunit le corpus initial : les items de « 1 - Strategie & Corpus initial » y sont ajoutés sans être retirés de « 1 » (les collections Zotero se cumulent sur un même item).
 
     **Résultat : le corpus final de la vague**, inscriptions collectées et corpus initial réunis dans la collection « 2 - Enquete & Corpus final », dans Zotero. La collecte est entièrement portée par l'agent, le gestuel complet vit dans la skill [Conduire la vague d'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-vague.md).
 
@@ -78,7 +78,7 @@ Dès l'ouverture de la vague, l'agent crée sa **branche Git** (`vague-N`) depui
     1. L'enquêteur exécute lui-même les requêtes web et dépouille les résultats, source par source.
     2. Il collecte à la main les pages, PDF, comptes rendus, articles, rapports, contenus média.
     3. Les PDF utiles sont convertis en Markdown au cas par cas, au fil du dépouillement.
-    4. Il réunit le tout dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, et y déplace le corpus initial depuis la collection « 1 - Strategie & Corpus initial ».
+    4. Il réunit le tout dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, et y ajoute le corpus initial : les items de « 1 - Strategie & Corpus initial » y sont ajoutés sans être retirés de « 1 » (les collections Zotero se cumulent sur un même item).
 
     **Rôle humain : dépouiller et classer.** La collecte est plus lente mais l'enquêteur lit en même temps qu'il collecte, et repère d'emblée ce qui compte dans chaque source.
 
