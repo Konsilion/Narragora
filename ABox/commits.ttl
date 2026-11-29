@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (202), synchronisés depuis git log
+# Commits (204), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2265,4 +2265,26 @@ nar:commit5b5d1df0c7b3 a git:Commit ;
 nar:ts-commit5b5d1df0c7b3 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T16:14:38+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T16:14:38+01:00"^^xsd:dateTime .
+
+nar:commit4d73dc9ea6fd a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "4d73dc9ea6fd3d7d20ad570a230dd08423444fbe"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit4d73dc9ea6fd ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit4d73dc9ea6fd a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T16:14:38+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T16:14:38+01:00"^^xsd:dateTime .
+
+nar:commitd2c52940e34c a git:Commit ;
+    rdfs:label "docs : chantier de cohérence — chemins périmés de la stack, doctrine des clés (."@fr ;
+    git:hash "d2c52940e34c9a9300fc7517dfb5cfe896199aa3"^^xsd:string ;
+    crm:P3_has_note "docs : chantier de cohérence — chemins périmés de la stack, doctrine des clés (.env du profil), comptes en prose, verbatim des fichiers réels à fence 5 accents"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitd2c52940e34c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitd2c52940e34c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T16:55:31+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T16:55:31+01:00"^^xsd:dateTime .
 
