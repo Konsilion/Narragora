@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (178), synchronisés depuis git log
+# Commits (180), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2001,4 +2001,26 @@ nar:commit08695dbfdd4f a git:Commit ;
 nar:ts-commit08695dbfdd4f a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T13:54:05+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T13:54:05+01:00"^^xsd:dateTime .
+
+nar:commitc9df32975879 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "c9df32975879968410ad1b8126a53cd6fd07d9eb"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitc9df32975879 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitc9df32975879 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T13:54:05+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T13:54:05+01:00"^^xsd:dateTime .
+
+nar:commit43685933feaf a git:Commit ;
+    rdfs:label "hindsight : la banque d'un profil Enquête est créée et branchée par le profil Na"@fr ;
+    git:hash "43685933feafed0dce4f6fc23d09dd79c93b2a5c"^^xsd:string ;
+    crm:P3_has_note "hindsight : la banque d'un profil Enquête est créée et branchée par le profil Narragora à l'ouverture"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit43685933feaf ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit43685933feaf a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T14:12:45+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T14:12:45+01:00"^^xsd:dateTime .
 
