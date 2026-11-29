@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (220), synchronisés depuis git log
+# Commits (222), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2463,4 +2463,26 @@ nar:commit085e5403f9ec a git:Commit ;
 nar:ts-commit085e5403f9ec a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T20:13:47+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T20:13:47+01:00"^^xsd:dateTime .
+
+nar:commit108a4c87f1d8 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "108a4c87f1d8c2e8e44850e554df750da1336513"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit108a4c87f1d8 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit108a4c87f1d8 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T20:13:54+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T20:13:54+01:00"^^xsd:dateTime .
+
+nar:commitebb2c9a81c4e a git:Commit ;
+    rdfs:label "audit : reprise des corrections d'audit après la réécriture parallèle (stack rac"@fr ;
+    git:hash "ebb2c9a81c4ecac92dcd168f8b6e67c96863935b"^^xsd:string ;
+    crm:P3_has_note "audit : reprise des corrections d'audit après la réécriture parallèle (stack racine, WGS84 2003)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitebb2c9a81c4e ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitebb2c9a81c4e a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T20:25:16+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T20:25:16+01:00"^^xsd:dateTime .
 
