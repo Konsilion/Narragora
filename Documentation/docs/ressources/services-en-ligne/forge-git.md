@@ -10,8 +10,7 @@ title: Forge Git
 
 1. Créez un compte sur [github.com/signup](https://github.com/signup) si nécessaire.
 2. Demandez à l'équipe l'accès au **dépôt Git de votre enquête** (un administrateur de l'équipe vous l'accorde).
-
-Aucune clé API n'est à brancher. L'agent travaille avec git directement, les droits d'écriture portés par votre compte suffisent.
+3. Placez sur le poste un jeton d'accès personnel GitHub (fine-grained, lecture et écriture sur les dépôts du compte) dans `~/.github-token`, droits `600` : le dépôt de l'enquête est privé, tout geste réseau Git (cloner, tirer, pousser) s'authentifie par ce jeton, il ne s'affiche jamais (voir [Ouvrir une enquête](../hermes-agent/profils-enquete/ouvrir-enquete.md)).
 
 ## 2. Les dépôts de Narragora
 

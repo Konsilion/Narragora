@@ -26,7 +26,7 @@ python3 skills/synchronisation-rag/scripts/miroir.py sync --port <port>
 
 3. Le script lit la bibliothèque dans l'environnement du profil (`ZOTERO_GROUP_ID`, `ZOTERO_API_KEY`), et la clé de l'instance dans `RAG/.env` du dépôt (`LIGHTRAG_API_KEY`) quand elle existe — une instance locale sans authentification tourne sans clé, le script n'envoie alors aucun en-tête `X-API-Key`. Il résout le dossier « RAG » par nom à chaque exécution.
 
-4. Committer l'état du corpus (`git add RAG/`), puis pousser. Le corpus versionné est la base partagée, la communauté hérite de l'index sans repayer l'extraction LLM. Le professionnel décide des moments de commit et de push, l'agent rend compte.
+4. Committer l'état du corpus (`git add RAG/`), puis pousser par le gestuel authentifié de la skill Git du profil (le dépôt est privé, le push nu échoue). Le corpus versionné est la base partagée, la communauté hérite de l'index sans repayer l'extraction LLM. Le professionnel décide des moments de commit et de push, l'agent rend compte.
 
 5. Si le pull a amené du corpus, les vecteurs du poste sont à reconstruire par l'outil officiel `lightrag-rebuild-vdb` (service LightRAG arrêté, le gestuel vit dans le `README.md` du dossier `RAG/`). Le profil Enquête ne pilote jamais Docker, l'arrêt et la relance du service passent par le profil Narragora.
 
