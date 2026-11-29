@@ -9,7 +9,7 @@ Skill du domaine LightRAG du profil Narragora, propre au profil Narragora. Elle 
 
 ## Ce que fait l'agent
 
-1. Il déploie la stack Docker racine du poste dans le dossier caché `~/.narragora/`, l'unique emplacement de tout ce qui est Narragora sur le poste. Le clone du dépôt officiel vit dans `~/.narragora/officiel/narragora/`, la stack mutualisée à la racine, les dépôts des enquêtes dans `enquetes/`. Il part des modèles officiels de chaque service (l'instance LightRAG du corpus documentation, Qdrant, Crawl4AI, et Hindsight et sa base, portés par la skill `narragora-hindsight`). Les conteneurs gardent leurs données en local sur le poste.
+1. Il déploie la stack Docker racine du poste dans le dossier caché `~/.narragora/`, l'unique emplacement de tout ce qui est Narragora sur le poste. Le clone du dépôt officiel vit dans `~/.narragora/officiel/narragora/`, la stack racine du poste, les dépôts des enquêtes dans `enquetes/`. Il part des modèles officiels de chaque service (l'instance LightRAG du corpus documentation, Qdrant, Crawl4AI, et Hindsight et sa base, portés par la skill `narragora-hindsight`). Les conteneurs gardent leurs données en local sur le poste.
 2. Il vérifie chaque service par sa probe de santé. Le gestuel complet vit dans la documentation Narragora, section Services locaux, page La stack Narragora, section Vérifier la stack.
 3. La stack déployée et vérifiée, il installe le profil Enquête au nom choisi par le professionnel, lui applique le bloc modèle du poste et son niveau de raisonnement (le modèle de Narragora, au niveau high, s'applique à la création), puis conduit l'ouverture de l'enquête avec lui. La procédure d'ouverture vit dans la documentation Narragora, section Hermes Agent, page Ouvrir une enquête.
 

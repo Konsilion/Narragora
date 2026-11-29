@@ -12,7 +12,7 @@ metadata:
 
 # Crawler le web avec Crawl4AI
 
-Skill du domaine collecte du profil Enquête. Elle porte l'usage du serveur Crawl4AI du poste pour ramener les inscriptions depuis les URLs identifiées à la stratégie. Elle est appelée par la skill Conduire la vague d'enquête à l'étape de collecte, elle ne se substitue pas à elle. Le déploiement du service appartient à la stack mutualisée du poste, déployée par le profil Narragora.
+Skill du domaine collecte du profil Enquête. Elle porte l'usage du serveur Crawl4AI du poste pour ramener les inscriptions depuis les URLs identifiées à la stratégie. Elle est appelée par la skill Conduire la vague d'enquête à l'étape de collecte, elle ne se substitue pas à elle. Le déploiement du service appartient à la stack racine du poste, déployée par le profil Narragora.
 
 ## Ce que fait l'agent
 

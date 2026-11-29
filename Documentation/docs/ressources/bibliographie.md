@@ -78,4 +78,4 @@ Les modèles importés par le [pont ontologique](../dispositif/ontologies/bridge
 
 - W3C. 2026. *Time Ontology in OWL (OWL-Time)*. [w3.org/TR/owl-time](https://www.w3.org/TR/owl-time/).
 
-- W3C. *WGS84 Geo Positioning: an RDF Vocabulary*. [w3.org/2003/01/geo](https://www.w3.org/2003/01/geo/).
+- W3C. 2003. *WGS84 Geo Positioning: an RDF Vocabulary*. [w3.org/2003/01/geo](https://www.w3.org/2003/01/geo/).
