@@ -246,6 +246,43 @@ body[data-md-color-scheme="slate"] {
   font-family: var(--md-code-font, monospace);
   font-size: 0.78em;
 }
+/* Pastilles d'alternatives (page Logiciels) : à titre indicatif.
+   Couleurs fixes, pas de variables du thème : rouge/orange/jaune/vert
+   doivent se lire identiquement en clair et en sombre. */
+.pastille {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 50%;
+  vertical-align: middle;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+/* Variante carrée : pastilles « open source », pour les distinguer
+   des pastilles rondes « alternatives » dans les mêmes tableaux. */
+.pastille--carree {
+  border-radius: 0;
+}
+.pastille--vert { background: #43a047; }
+.pastille--jaune { background: #ffe082; }
+.pastille--orange { background: #fb8c00; }
+.pastille--rouge { background: #e53935; }
+/* Gris clair : les scripts conçus par Narragora (ni open source
+   externe, ni service fermé), dans la colonne open source. */
+.pastille--gris { background: #bdbdbd; }
+/* Cellule de pastille (page Logiciels) : centrée dans sa colonne.
+   Sélecteur volontairement plus fort que la règle du thème
+   (table:not([class]) td:not([align]) -> text-align:left), sinon le
+   thème reprend la main et les pastilles restent à gauche. */
+.md-typeset table:not([class]) td.pastille-col:not([align]),
+.md-typeset table:not([class]) th.pastille-col:not([align]) {
+  text-align: center;
+}
+/* Ligne de légende fusionnée (page Logiciels) : discrète, dernière du tableau. */
+.md-typeset tr.legende td {
+  font-size: 0.8em;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  text-align: left;
+}
 .tool-sep {
   font-size: 0.8em;
   color: var(--md-default-fg-color--lighter, rgba(120, 120, 130, 0.5));

@@ -16,7 +16,7 @@ Lisez d'abord cette page, qui sert de plan. Déroulez ensuite le cas pratique de
 
 Le fil du cas pratique mobilise un cas d'illustration, à savoir la gestion de l'eau sur le territoire du SCoT grenoblois.
 
-Narragora vaut pour tout couple territoire/thématique confié à une vague d'enquête. Le cas grenoblois n'en est qu'un exemple parmi d'autres.
+Narragora vaut pour tout triptyque territoire/thématique/temps confié à une enquête. Le cas grenoblois n'en est qu'un exemple parmi d'autres.
 
 ## La grammaire d'une vague
 
@@ -24,7 +24,7 @@ Une vague d'enquête est l'unité de travail de Narragora. Elle part d'une quest
 
 La grammaire tient en six mécanismes, chacun renvoyant à sa section de la logique système.
 
-- **Une branche par vague.** Chaque vague d'enquête est une nouvelle branche Git de l'enquête ([la grammaire Git du protocole](../dispositif/logique-systeme/logique-systeme.md#4-la-base-de-connaissance)).
+- **Une branche par vague.** Chaque vague d'enquête est une nouvelle branche Git de l'enquête ([la grammaire Git du protocole](../dispositif/logique-systeme/logique-systeme.md#la-base-de-connaissance)).
 - **Tout se déroule dans Zotero.** La vague vit de bout en bout dans la bibliothèque Zotero de groupe de l'enquête, avec l'humain dedans ([le flux d'une vague d'enquête](../dispositif/logique-systeme/logique-systeme.md#le-flux-dune-vague-denquete)).
 - **Deux racines.** La bibliothèque sépare les dossiers racines « en cours » et « terminées », les vagues en construction et de négociation d'un côté, les vagues mergées de l'autre ([le rôle de Zotero dans le flux](../dispositif/logique-systeme/logique-systeme.md#le-flux-dune-vague-denquete)).
 - **Des collections de phase.** Le dossier de la vague en cours porte les collections « 1 - Strategie & Corpus initial », « 2 - Enquete & Corpus final » et « 3 - Narration & Graphe », où les étapes déposent leurs résultats ([le flux d'une vague d'enquête](../dispositif/logique-systeme/logique-systeme.md#le-flux-dune-vague-denquete)). Le dossier est recopié depuis le gabarit `vague-template/` du dossier `Zotero/` du dépôt, qui porte la structure seule, aucune information d'état de la bibliothèque.

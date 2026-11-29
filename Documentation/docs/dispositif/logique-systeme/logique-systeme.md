@@ -4,7 +4,7 @@ title: Logique système
 
 # Comment s'organise Narragora
 
-Narragora s'organise en **quatre zones**, à savoir le cœur du système (Hermes Agent), les services informatiques auto-hébergés, les services externes, et la base de connaissances. Les flux distinguent ce qui est **piloté par l'agent IA** de ce qui est **piloté par l'humain** (human in the loop).
+Narragora s'organise en **quatre zones**, à savoir le cœur du système (Hermes Agent), les services locaux, les services en ligne, et la base de connaissance. Les flux distinguent ce qui est **piloté par l'agent IA** de ce qui est **piloté par l'humain** (human in the loop).
 
 ## Vue d'ensemble
 
@@ -19,28 +19,57 @@ Narragora s'organise en **quatre zones**, à savoir le cœur du système (Hermes
 
 L'agent (modèle zai-glm-5-3, au niveau de raisonnement high) est l'orchestrateur. Il est configuré par les **profils de Narragora** (le profil Enquête et le profil Narragora), qui l'accompagnent autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). Le profil Narragora gère le dispositif pour les enquêteurs qui créent des enquêtes et pour les mainteneurs qui ont un droit d'écriture sur le dépôt officiel. Ce droit se gère côté GitHub avec ses outils de gestion et de modération, le profil pointe sur ce dépôt comme il pointe sur Zotero. Le profil Narragora déploie la stack racine des services locaux à l'installation, il ajoute au compose racine le bloc profilé de chaque enquête ouverte, le profil Enquête ouvre et conduit les enquêtes. C'est lui qui pilote les autres services, formule les stratégies d'enquête et rédige les narrations.
 
-### 2. Les services informatiques auto-hébergés
+### 2. Les services locaux
 
-| Service | Rôle |
-|---|---|
-| **Zotero** | Le lieu de travail de la vague d'enquête : une bibliothèque de groupe par enquête, où chaque vague se déroule de bout en bout (inscriptions, corpus, narrations), avec l'humain dedans, le merge de sa branche Git ramenant le tout sur le dépôt à la clôture |
-| **Hindsight** | La mémoire long terme de l'agent (zai-glm-5-2 + mistral-embed) : actualisation du contexte entre les sessions |
-| **LightRAG** | La gestion de la connaissance documentaire : une instance par profil (une pour le profil Narragora, une par profil Enquête, bloc profilé de la stack racine), corpus mutualisé dans le dossier `RAG/` du dépôt (documents, graphe, index vectoriel local au poste) |
-| **Crawl4ai** | Le crawling et le scraping du web (pages, PDF, contenus média) : l'agent le déploie dans un conteneur Docker sur le poste, avec le reste de la stack |
-| **individus_population.py** | Le script de peuplement (zai-glm-5-3-Flash, multimodal) : transforme les narrations en entités et relations |
-| **Ontologies CIDOC CRM** | Le formalisme : `narragora-ontologie.ttl`, le pont qui importe le CIDOC CRM, ses extensions, le module narratif, le module Git du protocole d'enquête, et garantit la cohérence du graphe |
+<table>
+  <thead>
+    <tr>
+      <th>Outil</th>
+      <th>À quoi ça sert</th>
+      <th class="pastille-col">Open source</th>
+      <th class="pastille-col">Alternatives</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>LightRAG</strong></td><td>Gestion de la connaissance</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--orange"></span></td></tr>
+    <tr><td><strong>Hindsight</strong></td><td>Mémoire long terme</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--jaune"></span></td></tr>
+    <tr><td><strong>Crawl4ai</strong></td><td>Crawl / scrape</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--jaune"></span></td></tr>
+    <tr><td><strong>individus_population.py</strong></td><td>Peuplement</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--rouge"></span></td></tr>
+    <tr><td><strong>verif_individus.py</strong></td><td>Vérification (raisonneur, additivité, infos minimales)</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--rouge"></span></td></tr>
+    <tr><td><strong>commits_population.py</strong></td><td>Clôture de la vague dans <code>commits.ttl</code></td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--rouge"></span></td></tr>
+    <tr class="legende"><td colspan="4">Open source : <span class="pastille pastille--carree pastille--vert"></span> open source · <span class="pastille pastille--carree pastille--orange"></span> partiellement · <span class="pastille pastille--carree pastille--rouge"></span> fermé · <span class="pastille pastille--carree pastille--gris"></span> conçu par Narragora</td></tr>
+    <tr class="legende"><td colspan="4">Alternatives : <span class="pastille pastille--vert"></span> simple câblage · <span class="pastille pastille--jaune"></span> une skill à adapter · <span class="pastille pastille--orange"></span> des mécaniques à reprendre · <span class="pastille pastille--rouge"></span> pas d'alternative simple</td></tr>
+  </tbody>
+</table>
 
-### 3. Les services informatiques externes
+Les services tournent dans la stack Docker du poste, les trois scripts de la vague sont portés par le dépôt officiel cloné ([Installation](../../installation/logiciels.md)), le fonctionnement détaillé de chaque outil dans les pages de [Ressources](../../ressources/services-locaux/docker-compose/narragora.md).
 
-| Service | Rôle |
-|---|---|
-| **Brave Search** | La recherche web qui alimente les stratégies d'enquête |
-| **MinerU** | La conversion PDF → Markdown pour rendre les documents exploitables |
-| **Mistral AI** | Le fournisseur LLM (CNRS Emmy) |
-| **kumu.io** | La visualisation et la manipulation du graphe Social Network Analysis : l’humain y saisit et corrige à la main les entités et relations |
-| **GitHub** | La forge des dépôts Git (officiel et enquêtes), point de convergence de la base de connaissance |
+### 3. Les services en ligne
 
-### 4. La base de connaissance
+<table>
+  <thead>
+    <tr>
+      <th>Outil</th>
+      <th>À quoi ça sert</th>
+      <th class="pastille-col">Open source</th>
+      <th class="pastille-col">Alternatives</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Fournisseur LLM</strong></td><td>Le modèle qui fait tourner l'agent</td><td class="pastille-col"><span class="pastille pastille--carree pastille--orange"></span></td><td class="pastille-col"><span class="pastille pastille--vert"></span></td></tr>
+    <tr><td><strong>Brave Search</strong></td><td>Recherche web</td><td class="pastille-col"><span class="pastille pastille--carree pastille--rouge"></span></td><td class="pastille-col"><span class="pastille pastille--vert"></span></td></tr>
+    <tr><td><strong>MinerU</strong></td><td>PDF → Markdown</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--jaune"></span></td></tr>
+    <tr><td><strong>Kumu</strong></td><td>Visualisation et manipulation du graphe (saisie et correction manuelles)</td><td class="pastille-col"><span class="pastille pastille--carree pastille--rouge"></span></td><td class="pastille-col"><span class="pastille pastille--orange"></span></td></tr>
+    <tr><td><strong>Zotero</strong></td><td>Mémoire partagée</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--orange"></span></td></tr>
+    <tr><td><strong>Forge Git</strong></td><td>Hébergement des dépôts (officiel et enquêtes)</td><td class="pastille-col"><span class="pastille pastille--carree pastille--rouge"></span></td><td class="pastille-col"><span class="pastille pastille--vert"></span></td></tr>
+    <tr class="legende"><td colspan="4">Open source : <span class="pastille pastille--carree pastille--vert"></span> open source · <span class="pastille pastille--carree pastille--orange"></span> partiellement · <span class="pastille pastille--carree pastille--rouge"></span> fermé</td></tr>
+    <tr class="legende"><td colspan="4">Alternatives : <span class="pastille pastille--vert"></span> simple câblage · <span class="pastille pastille--jaune"></span> une skill à adapter · <span class="pastille pastille--orange"></span> des mécaniques à reprendre · <span class="pastille pastille--rouge"></span> pas d'alternative simple</td></tr>
+  </tbody>
+</table>
+
+Chaque service se branche par sa clé API à l'installation ([Installation](../../installation/logiciels.md)), le fonctionnement détaillé de chaque outil dans les pages de [Ressources](../../ressources/services-en-ligne/fournisseur-llm.md).
+
+### La base de connaissance
 
 La base de connaissance vit dans les **dépôts Git**. Le dépôt officiel de Narragora en est le point de convergence, il porte seul la documentation du dispositif. Chaque enquête vit dans son propre dépôt, créé depuis le template officiel des enquêtes et cloné dans `~/.narragora/enquetes/<nom-enquete>/`. Chacun porte le pont et ses imports locaux, l'ABox d'introspection `commits.ttl` et un `README.md`. Le graphe peuplé y vit dans `individus.ttl`, avec les récits `Narrative` qui justifient les assertions, source de vérité de Narragora versée après la vérification de l'agent. Le protocole d'enquête suit la grammaire Git, une saisie est un commit, une vague une branche, un territoire-thématique un fork, formalisée par le module Git du pont (voir le [pont ontologique](../../dispositif/ontologies/bridge-ontologic.md)). Chaque enquête correspond à un profil Enquête, dont le dossier de travail est le dépôt Git de l'enquête, et qui n'agit que dans ce périmètre ([SOUL.md du profil Enquête](../../ressources/hermes-agent/profils-enquete/soul.md), la procédure d'ouverture dans [Ouvrir une enquête](../../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md)).
 
@@ -66,7 +95,7 @@ Le flux se déroule en deux boucles.
 
 !!! note "Rôle de Zotero dans le flux"
 
-    Toute la vague se déroule dans la bibliothèque Zotero de l'enquête, étape par étape, avec l'humain dedans. Les étapes 1 à 3 y déposent leurs résultats dans le dossier de la vague (collections de phase « 1 - Strategie & Corpus initial », « 2 - Enquete & Corpus final », « 3 - Narration & Graphe »). Une distinction majeure, les dossiers racines « en cours » et « terminées », les vagues en construction et de négociation d'un côté, les vagues mergées de l'autre, qui ne peuvent plus être négociées. Seules les inscriptions intermédiaires portent de l'information sur le processus de traduction en cours, il n'est pas suivi dans l'ontologie pendant la vague. Le merge de la branche ramène enfin la vague sur le dépôt.
+    Toute la vague se déroule dans la bibliothèque Zotero de l'enquête, étape par étape, avec l'humain dedans. Les étapes de la boucle y déposent leurs résultats dans le dossier de la vague (collections de phase « 1 - Strategie & Corpus initial », « 2 - Enquete & Corpus final », « 3 - Narration & Graphe »). Une distinction majeure, les dossiers racines « en cours » et « terminées », les vagues en construction et de négociation d'un côté, les vagues mergées de l'autre, qui ne peuvent plus être négociées. Seules les inscriptions intermédiaires portent de l'information sur le processus de traduction en cours, il n'est pas suivi dans l'ontologie pendant la vague. Le merge de la branche ramène enfin la vague sur le dépôt.
 
     Ces informations d'état vivent dans la bibliothèque Zotero de l'enquête, jamais dans le dépôt Git : le dossier `Zotero/` du template officiel des enquêtes porte la logique du lien et le gabarit `vague-template/` seul, aucune racine, aucune note, aucun corpus.
 

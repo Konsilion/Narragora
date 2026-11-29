@@ -4,7 +4,7 @@ title: Forge Git
 
 # Forge Git : GitHub
 
-**GitHub** est la forge des dépôts Git de Narragora (le rôle du service dans Narragora, voir [Outils & usages](../../installation/outils.md#forge-git)). La base de connaissance vit dans les dépôts qu'il héberge, le dépôt officiel du dispositif et les dépôts des enquêtes.
+**GitHub** est la forge des dépôts Git de Narragora (le rôle du service dans Narragora, voir [la logique logicielle](../../dispositif/logique-systeme/logique-systeme.md#3-les-services-en-ligne)). La base de connaissance vit dans les dépôts qu'il héberge, le dépôt officiel du dispositif et les dépôts des enquêtes.
 
 ## 1. Créer le compte GitHub
 

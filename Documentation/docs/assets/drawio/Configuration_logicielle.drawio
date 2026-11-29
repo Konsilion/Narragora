@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="copilote">
   <diagram id="kh4c-config-1" name="Configuration logicielle kNOW-HOW+4C">
-    <mxGraphModel dx="2992" dy="5834" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
+    <mxGraphModel dx="1439" dy="4519" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -263,7 +263,7 @@
             <mxPoint x="3095" y="-1871.9299999999998" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="zCtjVD4dCC-kCkD5kwT--9" parent="1" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;verticalAlign=middle;overflow=hidden;strokeWidth=4;fontSize=19;" value="&lt;ol&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;TBox/&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;ABox/&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;README.md&lt;/span&gt;&lt;/li&gt;&lt;li&gt;RAG/&lt;/li&gt;&lt;/ol&gt;" vertex="1">
+        <mxCell id="zCtjVD4dCC-kCkD5kwT--9" parent="1" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;verticalAlign=middle;overflow=hidden;strokeWidth=4;fontSize=19;" value="&lt;ol&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;TBox/&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;ABox/&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;README.md&lt;/span&gt;&lt;/li&gt;&lt;li&gt;RAG/&lt;/li&gt;&lt;li&gt;Zotero/&lt;/li&gt;&lt;/ol&gt;" vertex="1">
           <mxGeometry height="171" width="212" x="247" y="-3156" as="geometry" />
         </mxCell>
         <mxCell id="zCtjVD4dCC-kCkD5kwT--10" edge="1" parent="1" source="zCtjVD4dCC-kCkD5kwT--3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=3;strokeColor=#4D4D4D;endArrow=none;endFill=0;dashed=1;dashPattern=1 1;" target="zCtjVD4dCC-kCkD5kwT--9">
@@ -272,7 +272,7 @@
             <mxPoint x="1002" y="-2905" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="zCtjVD4dCC-kCkD5kwT--11" parent="1" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;verticalAlign=middle;overflow=hidden;strokeWidth=4;fontSize=19;" value="&lt;ol&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;TBox/&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;ABox/&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;README.md&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;RAG/&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;" vertex="1">
+        <mxCell id="zCtjVD4dCC-kCkD5kwT--11" parent="1" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;verticalAlign=middle;overflow=hidden;strokeWidth=4;fontSize=19;" value="&lt;ol&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;TBox/&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;ABox/&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;README.md&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;RAG/&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;Zotero/&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;" vertex="1">
           <mxGeometry height="171" width="212" x="1601" y="-3051" as="geometry" />
         </mxCell>
         <mxCell id="zCtjVD4dCC-kCkD5kwT--15" connectable="0" parent="1" style="group;strokeColor=none;" value="" vertex="1">
@@ -346,7 +346,7 @@
             <mxPoint x="23" y="-21" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="5bAKaQuuCkUFtSxJYbLN-9" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="enquete-git" vertex="1">
+        <mxCell id="5bAKaQuuCkUFtSxJYbLN-9" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="enquete-mise-a-jour" vertex="1">
           <mxGeometry height="65" width="200" x="1500" y="-3132" as="geometry" />
         </mxCell>
         <mxCell id="5bAKaQuuCkUFtSxJYbLN-11" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="enquete-kumu" vertex="1">
@@ -573,6 +573,9 @@
         </mxCell>
         <mxCell id="JEF4aVgLvkai7k8tTEqB-53" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="enquete-crawl4ai" vertex="1">
           <mxGeometry height="65" width="200" x="2163" y="-1987" as="geometry" />
+        </mxCell>
+        <mxCell id="ozX2PG622SDF1GnENI2n-1" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;fontSize=17;" value="audit-documentation" vertex="1">
+          <mxGeometry height="65" width="200" x="418" y="-3285" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

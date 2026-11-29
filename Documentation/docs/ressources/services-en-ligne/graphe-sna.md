@@ -4,7 +4,7 @@ title: Graphe SNA
 
 # Graphe SNA : Kumu
 
-**Kumu** est la plateforme de visualisation du graphe Social Network Analysis (le rôle du service dans Narragora, voir [Outils & usages](../../installation/outils.md#kumu)).
+**Kumu** est la plateforme de visualisation du graphe Social Network Analysis (le rôle du service dans Narragora, voir [la logique logicielle](../../dispositif/logique-systeme/logique-systeme.md#3-les-services-en-ligne)).
 
 ## Créer le compte
 

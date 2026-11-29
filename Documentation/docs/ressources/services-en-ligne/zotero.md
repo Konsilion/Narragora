@@ -4,7 +4,7 @@ title: Zotero
 
 # Zotero : la mémoire partagée de Narragora
 
-Zotero est la **mémoire partagée de Narragora** : bibliothèque d'inscriptions, fichiers de contexte des agents, narrations et corpus des vagues. Chaque vague d'enquête s'y déroule de bout en bout, avec l'humain, avant d'être ramenée sur Git par le merge de sa branche (le rôle du service dans Narragora, voir [Outils & usages](../../installation/outils.md#zotero)).
+Zotero est la **mémoire partagée de Narragora** : bibliothèque d'inscriptions, fichiers de contexte des agents, narrations et corpus des vagues. Chaque vague d'enquête s'y déroule de bout en bout, avec l'humain, avant d'être ramenée sur Git par le merge de sa branche (le rôle du service dans Narragora, voir [la logique logicielle](../../dispositif/logique-systeme/logique-systeme.md#3-les-services-en-ligne)).
 
 ## 1. Rejoindre le groupe Zotero
 
@@ -29,7 +29,7 @@ La clé API permet à Hermes d'accéder à la bibliothèque partagée sans conne
 
 ## 3. Brancher la clé
 
-Configurez la clé API et l'identifiant du groupe dans le `.env` du profil Enquête (`~/.hermes/profiles/<nom-enquete>/.env` sous Linux/macOS) :
+Configurez la clé API et l'identifiant du groupe dans le `.env` du profil installé (`~/.hermes/profiles/<nom-du-profil>/.env` sous Linux/macOS, le profil Narragora à l'installation du poste, le profil Enquête à l'ouverture d'une enquête) :
 
 ```bash
 ZOTERO_API_KEY="votre_cle"

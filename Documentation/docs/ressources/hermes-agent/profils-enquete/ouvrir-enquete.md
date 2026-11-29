@@ -4,11 +4,11 @@ title: Ouvrir une enquête
 
 # Ouvrir une enquête
 
-Dans Narragora, une enquête s'ouvre en créant le profil Enquête qui la conduit. L'utilisateur le nomme. Le profil Narragora installe le profil Enquête (`hermes profile install Documentation/docs/assets/hermes-agent/profil-enquete --name`, lancé depuis la racine du clone), applique au nouveau profil le bloc modèle du poste et son niveau de raisonnement, règle le temps d'attente des questions à illimité sur le nouveau profil (la clé `agent.clarify_timeout`, voir [Hermes Desktop](../../../installation/hermes.md#4-regler-le-temps-dattente-des-questions)), puis sème sa mémoire avant sa première session (la version de référence de [MEMORY.md](memory.md), copiée du dépôt dans le dossier du nouveau profil). Il fixe ensuite le dossier de travail du profil sur le dépôt de l'enquête, par la clé officielle `terminal.cwd`. Il crée enfin la banque mémoire Hindsight du profil, `hermes-<nom-du-profil>`, et branche le profil dessus. Le profil câble alors le périmètre de l'enquête, le dépôt Git, la bibliothèque Zotero, les clés des services en ligne et l'instance LightRAG de l'enquête. Un profil Enquête correspond à **une enquête**. Le dossier de travail du profil **est** le dépôt Git de cette enquête. La place du dépôt dans la base de connaissance se lit dans la [logique système](../../../dispositif/logique-systeme/logique-systeme.md#4-la-base-de-connaissance).
+Dans Narragora, une enquête s'ouvre en créant le profil Enquête qui la conduit. L'utilisateur le nomme. Le profil Narragora installe le profil Enquête (`hermes profile install Documentation/docs/assets/hermes-agent/profil-enquete --name`, lancé depuis la racine du clone), applique au nouveau profil le bloc modèle du poste et son niveau de raisonnement, règle le temps d'attente des questions à illimité sur le nouveau profil (la clé `agent.clarify_timeout`, voir [Hermes Desktop](../../../installation/hermes.md#4-regler-le-temps-dattente-des-questions)), puis sème sa mémoire avant sa première session (la version de référence de [MEMORY.md](memory.md), copiée du dépôt dans le dossier du nouveau profil). Il fixe ensuite le dossier de travail du profil sur le dépôt de l'enquête, par la clé officielle `terminal.cwd`. Il crée enfin la banque mémoire Hindsight du profil, `hermes-<nom-enquete>`, et branche le profil dessus. Le profil câble alors le périmètre de l'enquête, le dépôt Git, la bibliothèque Zotero, les clés des services en ligne et l'instance LightRAG de l'enquête. Un profil Enquête correspond à **une enquête**. Le dossier de travail du profil **est** le dépôt Git de cette enquête. La place du dépôt dans la base de connaissance se lit dans la [logique système](../../../dispositif/logique-systeme/logique-systeme.md#la-base-de-connaissance).
 
 ## Nommer le profil
 
-Le nom du profil est choisi par l'utilisateur. C'est un mot unique, le nom de l'enquête. Le [profil Narragora](../profil-narragora/soul.md) comme le profil Enquête se créent au nom voulu.
+Le nom du profil Enquête est choisi par l'utilisateur. C'est un mot unique, le nom de l'enquête ; seul le profil Enquête s'installe sous ce nom, le [profil Narragora](../profil-narragora/soul.md) porte son nom fixe, `narragora`.
 
 ## Créer le dépôt ou le rejoindre
 
@@ -23,11 +23,11 @@ Le clone du dépôt vit dans `~/.narragora/enquetes/<nom-enquete>/`, qui est la 
 
 Le profil demande à l'utilisateur la bibliothèque de groupe Zotero de l'enquête. Chaque enquête compte **une bibliothèque de groupe**, jamais une bibliothèque personnelle. Le gestuel complet (création de la clé API, branchement de la bibliothèque) vit dans [Zotero](../../services-en-ligne/zotero.md), cette page ne le répète pas. C'est dans cette bibliothèque que les vagues de l'enquête se déroulent de bout en bout. La place de Zotero dans le flux se lit dans la [logique système](../../../dispositif/logique-systeme/logique-systeme.md).
 
-Le dépôt de l'enquête, lui, ne porte aucune information d'état de la bibliothèque : son dossier `Zotero/`, hérité du template officiel, porte la logique du lien et le gabarit `vague-template/` seul. Les racines « en cours » et « terminées », les notes et les corpus vivent dans la bibliothèque Zotero de l'enquête, recopiés depuis le gabarit à l'ouverture de chaque vague.
+Le dépôt de l'enquête, lui, ne porte aucune information d'état de la bibliothèque : son dossier `Zotero/`, hérité du template officiel, porte la logique du lien et le gabarit `vague-template/` seul. Les racines « en cours » et « terminées », les notes et les corpus vivent dans la bibliothèque Zotero de l'enquête, seul le gabarit `vague-template/` (la structure, aucune information d'état) est recopié à l'ouverture de chaque vague.
 
 ## Brancher les clés des services en ligne
 
-Le profil demande chaque clé des services en ligne (Brave Search, MinerU, etc.) puis la place dans le `.env` de Hermes, avec le jeton du serveur Crawl4AI du poste (CRAWL4AI_API_TOKEN, la valeur vit dans le `.env` de la stack). Le gestuel complet vit dans [Brave Search](../../services-en-ligne/brave-search.md), première page du branchement.
+Le profil demande chaque clé des services en ligne (Brave Search, MinerU, etc.) puis la place dans le `.env` de Hermes, avec le jeton du serveur Crawl4AI du poste (CRAWL4AI_API_TOKEN, la valeur vit dans le `.env` de la stack). Le branchement des services vit dans la section [Services en ligne](../../services-en-ligne/fournisseur-llm.md), à commencer par le [Fournisseur LLM](../../services-en-ligne/fournisseur-llm.md).
 
 ## Déployer l'instance LightRAG de l'enquête
 
@@ -39,7 +39,7 @@ La doctrine de mutualisation se lit dans [LightRAG](../../services-locaux/lightr
 
 ## Créer la banque mémoire Hindsight du profil
 
-Chaque profil Enquête a **sa banque mémoire** dans le Hindsight du poste, elle part de zéro avec l'enquête. C'est le profil Narragora qui la crée à l'ouverture, en même temps qu'il installe le profil et déploie l'instance LightRAG (voir [Hindsight](../../services-locaux/hindsight.md)) : banque `hermes-<nom-du-profil>`, branchement du profil par son fichier `hindsight/config.json`, vérification par un tour réel. Le profil Enquête ne crée rien, il consomme sa banque déjà en place.
+Chaque profil Enquête a **sa banque mémoire** dans le Hindsight du poste, elle part de zéro avec l'enquête. C'est le profil Narragora qui la crée à l'ouverture, en même temps qu'il installe le profil et déploie l'instance LightRAG (voir [Hindsight](../../services-locaux/hindsight.md)) : banque `hermes-<nom-enquete>`, branchement du profil par son fichier `hindsight/config.json`, vérification par un tour réel. Le profil Enquête ne crée rien, il consomme sa banque déjà en place.
 
 ## Enquête ouverte
 

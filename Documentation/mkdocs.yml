@@ -84,7 +84,7 @@ nav:
   - Installation:
       - Prérequis: installation/prerequis.md
       - Hermes Desktop: installation/hermes.md
-      - Usages des outils: installation/outils.md
+      - Logiciels: installation/logiciels.md
   - Tutoriel:
       - Vue d'ensemble: tutoriel/index.md
       - Cas pratique: tutoriel/cas-pratique.md
@@ -98,11 +98,11 @@ nav:
               - MEMORY.md: ressources/hermes-agent/profils-enquete/memory.md
               - USER.md: ressources/hermes-agent/profils-enquete/user.md
               - Skills:
-                  - Établir la stratégie d'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md
-                  - Conduire la vague d'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-vague.md
-                  - Crawler le web avec Crawl4AI: ressources/hermes-agent/profils-enquete/skills/enquete-crawl4ai.md
+                  - Stratégie d'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md
+                  - Vague d'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-vague.md
+                  - Crawler le web: ressources/hermes-agent/profils-enquete/skills/enquete-crawl4ai.md
                   - Piloter Kumu: ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md
-                  - Gérer le dépôt Git de l'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-git.md
+                  - Gérer le dépôt Git - Enquête: ressources/hermes-agent/profils-enquete/skills/enquete-git.md
                   - Mettre à jour le profil: ressources/hermes-agent/profils-enquete/skills/enquete-mise-a-jour.md
           - Profil Narragora:
               - SOUL.md: ressources/hermes-agent/profil-narragora/soul.md
@@ -112,7 +112,7 @@ nav:
                   - Gestion stack RAG: ressources/hermes-agent/profil-narragora/skills/narragora-lightrag.md
                   - Gestion Hindsight: ressources/hermes-agent/profil-narragora/skills/narragora-hindsight.md
                   - Gérer les profils Enquête: ressources/hermes-agent/profil-narragora/skills/narragora-profils.md
-                  - Gérer le dépôt Git de Narragora: ressources/hermes-agent/profil-narragora/skills/narragora-git.md
+                  - Gérer le dépôt Git - Narragora: ressources/hermes-agent/profil-narragora/skills/narragora-git.md
                   - Maintenir la documentation: ressources/hermes-agent/profil-narragora/skills/narragora-docs.md
                   - Auditer la documentation: ressources/hermes-agent/profil-narragora/skills/audit-documentation.md
           - Skills mutualisées:
@@ -120,24 +120,24 @@ nav:
               - Interroger RAG: ressources/hermes-agent/skills-mutualisees/interroger-rag.md
               - Synchronisation RAG: ressources/hermes-agent/skills-mutualisees/synchronisation-rag.md
               - Utiliser Hindsight: ressources/hermes-agent/skills-mutualisees/utiliser-hindsight.md
-      - Services Docker:
-          - La stack Narragora: ressources/services-locaux/docker-compose/narragora.md
-          - Services:
+      - Logiciels:
+          - Docker compose: ressources/services-locaux/docker-compose/narragora.md
+          - Services locaux:
               - LightRAG: ressources/services-locaux/lightrag.md
               - Hindsight: ressources/services-locaux/hindsight.md
               - Crawl4AI: ressources/services-locaux/crawl4ai.md
-      - Services en ligne:
-          - Fournisseur LLM: ressources/services-en-ligne/fournisseur-llm.md
-          - Recherche Web: ressources/services-en-ligne/brave-search.md
-          - Parsing PDF: ressources/services-en-ligne/mineru.md
-          - Graphe SNA: ressources/services-en-ligne/graphe-sna.md
-          - Médiathèque: ressources/services-en-ligne/zotero.md
-          - Forge Git: ressources/services-en-ligne/forge-git.md
+          - Services en ligne:
+              - Fournisseur LLM: ressources/services-en-ligne/fournisseur-llm.md
+              - Recherche Web: ressources/services-en-ligne/brave-search.md
+              - Parsing PDF: ressources/services-en-ligne/mineru.md
+              - Graphe SNA: ressources/services-en-ligne/graphe-sna.md
+              - Médiathèque: ressources/services-en-ligne/zotero.md
+              - Forge Git: ressources/services-en-ligne/forge-git.md
       - Ontologies:
           - Pont & Ontologies: ressources/ontologies/pont-ontologies.md
-          - Thésaurus: ressources/ontologies/thesaurus.md
-          - Maintenance: ressources/ontologies/maintenance.md
           - Intégrations locales:
               - NOnt: ressources/ontologies/integration-locale/nont.md
               - CRMgit: ressources/ontologies/integration-locale/crmgit.md
+          - Thésaurus: ressources/ontologies/thesaurus.md
+          - Maintenance: ressources/ontologies/maintenance.md
       - Bibliographie: ressources/bibliographie.md
