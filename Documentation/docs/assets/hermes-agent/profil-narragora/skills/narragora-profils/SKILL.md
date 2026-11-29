@@ -10,7 +10,7 @@ Skill du domaine profils du profil Narragora. Elle porte le cycle de vie des pro
 ## Ce que fait l'agent
 
 1. Il ouvre une enquête : création complète du profil Enquête et de son périmètre, selon la référence d'ouverture. Il rend compte à la fin, le câblage du périmètre (clés, Zotero) revient au profil Enquête.
-2. Il met à jour un profil Enquête : rafraîchissement depuis la distribution officielle, contrôle de dérive avant et après.
+2. Il met à jour un profil Enquête : rafraîchissement depuis la distribution officielle, contrôle de dérive avant et après. La maintenance du standard des profils Enquête (SOUL.md, skills, documentation du standard) lui appartient — le profil Enquête consomme son standard, il ne le maintient pas. Le profil Enquête garde la main sur son dépôt d'enquête (pull et push de collaboration avec l'équipe), jamais sur sa propre distribution.
 3. Il renomme un profil Enquête (`hermes profile rename <ancien> <nouveau>`) et recâble l'ensemble des attaches : dossier de travail, dépôt local, instance, banque mémoire, bloc compose.
 4. Il ferme une enquête sur ordre du professionnel : arrêt de l'instance, suppression du profil, de la banque mémoire et du bloc compose. Le dépôt local reste en place, il appartient à l'enquête.
 5. Il rend compte à chaque geste : ce qui est fait et vérifié, les écarts signalés, ce qui reste.

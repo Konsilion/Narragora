@@ -49,3 +49,7 @@ hermes profile update <nom-enquete>
 ## Le rôle de l'enquêteur
 
 Décider du rafraîchissement, en session ou à la demande de l'équipe. Il n'y a rien à régler d'autre, la commande est sans risque pour les données de l'enquête.
+
+## La division des responsabilités
+
+La maintenance du standard (cette distribution : `SOUL.md`, les skills, la documentation du standard) appartient au profil Narragora — le profil Enquête consomme son standard, il ne le maintient pas, et un profil déjà installé ne relit jamais sa distribution de lui-même : son rafraîchissement passe par le profil Narragora ou par cette commande à la demande de l'équipe. Le dépôt de l'enquête, lui, appartient à l'enquêteur et à son équipe : le profil Enquête en tient le pull et le push de collaboration (skill `enquete-git`), le standard ne touche jamais à ce dépôt, le dépôt ne touche jamais au standard — deux mondes, deux gestuels, aucune confusion.
