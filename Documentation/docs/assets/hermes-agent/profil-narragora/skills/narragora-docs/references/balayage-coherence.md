@@ -1,6 +1,6 @@
 # Le balayage de cohérence de la documentation
 
-Le chantier « vérifier que la documentation est cohérente » (chemins périmés, doublons, doctrine divergente) se conduit en passes systématiques, jamais page par page au fil de la lecture. Chaque passe grep tout `docs/` en excluant `site/`, `.git/`, `.cache` et l'ABox `commits.ttl` (faits historiques auto-générés, piège 1 du SKILL.md).
+Le chantier « vérifier que la documentation est cohérente » (chemins périmés, doublons, doctrine divergente) se conduit en passes systématiques, jamais page par page au fil de la lecture. Chaque passe grep tout `docs/` en excluant `site/`, `.git/`, `.cache` et l'ABox `commits.ttl` (faits historiques auto-générés, piège 1 des pièges d'édition).
 
 ## Les passes
 

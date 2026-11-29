@@ -44,6 +44,8 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Fait établi (*matter of fact*).** Un énoncé qui circule dans le réseau sans rencontrer de résistance et se comporte, en pratique, comme un fait établi, stabilisé faute de débat, jamais « vrai ». Dès qu'un autre actant le conteste, il devient **chose négociée**[^ant-latour2004] ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
+- **Fait local.** Un chemin propre au poste, un réglage propre à une machine, un secret — tout ce qu'une autre installation du dispositif ne retrouve pas. Une skill versionnée n'en porte jamais : le fait local vit dans la config du profil, son `.env` ou la mémoire de session, la skill le lit (règle complète : [skill narragora-git](hermes-agent/profil-narragora/skills/narragora-git.md), point 6).
+
 - **Fragment.** La portion exacte citée d'une inscription, localisée précisément dans le média qui la porte (passage de texte, plage d'un enregistrement, zone d'une image). Règle : **toute proposition doit pouvoir être citée. Sans fragment, elle n'est pas sourcée**. Le principe est indépendant du média, avec quatre classes symétriques (`TextFragment`, `ImageFragment`, `AudioFragment`, `VideoFragment`) sous `MediaFragment` (⊑ E73), localisées par `hasLocator` ([peupler l'ontologie](../tutoriel/peupler-ontologie.md), [module narratif](../dispositif/ontologies/nont-narrative.md)).
 
 ## H
