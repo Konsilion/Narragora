@@ -68,6 +68,8 @@ Le flux se déroule en deux boucles.
 
     Toute la vague se déroule dans la bibliothèque Zotero de l'enquête, étape par étape, avec l'humain dedans. Les étapes 1 à 3 y déposent leurs résultats dans le dossier de la vague (collections de phase « 1 - Strategie & Corpus initial », « 2 - Enquete & Corpus final », « 3 - Narration & Graphe »). Une distinction majeure, les dossiers racines « en cours » et « terminées », les vagues en construction et de négociation d'un côté, les vagues mergées de l'autre, qui ne peuvent plus être négociées. Seules les inscriptions intermédiaires portent de l'information sur le processus de traduction en cours, il n'est pas suivi dans l'ontologie pendant la vague. Le merge de la branche ramène enfin la vague sur le dépôt.
 
+    Ces informations d'état vivent dans la bibliothèque Zotero de l'enquête, jamais dans le dépôt Git : le dossier `Zotero/` du template officiel des enquêtes porte la logique du lien et le gabarit `vague-template/` seul, aucune racine, aucune note, aucun corpus.
+
 ---
 
 ## Rôles, qui fait quoi ?
