@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (217), synchronisés depuis git log
+# Commits (219), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2430,4 +2430,26 @@ nar:commit1b03724bfec2 a git:Commit ;
 nar:ts-commit1b03724bfec2 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T20:10:47+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T20:10:47+01:00"^^xsd:dateTime .
+
+nar:commit57ed1074f63b a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "57ed1074f63bdafdded474cc4a1d6fbe579ceb21"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit57ed1074f63b ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit57ed1074f63b a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T20:10:57+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T20:10:57+01:00"^^xsd:dateTime .
+
+nar:commit27e7392bbdd7 a git:Commit ;
+    rdfs:label "doctrine : LightRAG consulte la connaissance, il ne la gère plus (3 pages)"@fr ;
+    git:hash "27e7392bbdd787c87b7eb8f2ca5f30f580c44d95"^^xsd:string ;
+    crm:P3_has_note "doctrine : LightRAG consulte la connaissance, il ne la gère plus (3 pages)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit27e7392bbdd7 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit27e7392bbdd7 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T20:13:39+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T20:13:39+01:00"^^xsd:dateTime .
 
