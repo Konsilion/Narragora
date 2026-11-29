@@ -26,7 +26,7 @@ git add ABox/commits.ttl
 git commit -m "abox : commits.ttl régénéré"
 ```
 
-5. Pousser le chantier validé sur l'officiel, le remote est en HTTPS sans credential helper configuré, un `git push` nu échoue sur « could not read Username ». Passer par un askpass temporaire qui lit `~/.github-token`, jamais de token dans la ligne de commande, la sortie ou l'URL du remote :
+5. Pousser le chantier validé sur l'officiel, le remote est en HTTPS sans credential helper configuré, un `git push` nu échoue sur « could not read Username ». Même règle pour tout clone d'un dépôt privé (dépôt d'enquête notamment) : le clone anonyme échoue sur la même erreur. Passer par un askpass temporaire qui lit `~/.github-token`, jamais de token dans la ligne de commande, la sortie ou l'URL du remote :
 
 ```bash
 printf '#!/bin/sh\ncase "$1" in\n  *Username*) echo "token" ;;\n  *Password*) cat "$HOME/.github-token" ;;\nesac\n' > "${TMPDIR:-/tmp}/gh_askpass.sh"
@@ -35,10 +35,11 @@ GIT_ASKPASS="${TMPDIR:-/tmp}/gh_askpass.sh" GIT_TERMINAL_PROMPT=0 git push origi
 rm -f "${TMPDIR:-/tmp}/gh_askpass.sh"
 ```
 
-6. Vérifier le résultat du push par le SHA de sa sortie ou par l'API REST (`branches/main`), jamais par le seul code de sortie de la commande.
-7. Pour une question de modélisation, lire les fichiers réels de la pile ontologique (le pont et ses imports dans `TBox/`, l'ABox dans `ABox/`), citer les numéros de ligne, puis expliquer le concept avant l'exemple.
-8. Pour un changement d'ontologie demandé, identifier les fichiers concernés, proposer la modification, l'appliquer après accord, puis lancer la vérification de cohérence par raisonneur. Le détail des scripts de vérification vit dans la documentation Narragora, section Hermes Agent, pages skills du profil Enquête.
-9. Signaler toute lacune ou incohérence trouvée en chemin, elle ne se comble pas d'elle-même. Rien n'est enjolivé, un défaut de l'ontologie se signale et attend le correctif officiel ou la décision du professionnel.
+6. Vérifier le résultat du push par le SHA de sa sortie ou par l'API REST (`branches/main`), jamais par le seul code de sortie de la commande. Pour un fichier précis, vérifier le contenu servi par l'API contents (JSON, sans cache) plutôt que `raw.githubusercontent.com`, qui sert un cache CDN pouvant montrer l'ancien contenu quelques minutes après le push.
+7. Un chantier de correction peut toucher plusieurs dépôts officiels (dépôt Narragora et template des enquêtes notamment) : vérifier le droit d'écriture sur chacun par l'API (`collaborators/<compte>/permission`), appliquer la même correction des deux côtés dans la même passe, et vérifier chaque push séparément. Le clone de travail d'un dépôt officiel secondaire (template des enquêtes) vit dans le répertoire temporaire de session, purgé à la fin de la passe — jamais dans le clone permanent du dépôt principal. Vérifier le droit d'écriture par le compte du token, pas par un nom de compte supposé : le token peut servir sous un compte différent du compte système du poste. Les dépôts des enquêtes sous `~/.narragora/enquetes/` restent hors du périmètre : jamais de correction poussée depuis le profil Narragora, un écart hérité s'y signale au professionnel.
+8. Pour une question de modélisation, lire les fichiers réels de la pile ontologique (le pont et ses imports dans `TBox/`, l'ABox dans `ABox/`), citer les numéros de ligne, puis expliquer le concept avant l'exemple.
+9. Pour un changement d'ontologie demandé, identifier les fichiers concernés, proposer la modification, l'appliquer après accord, puis lancer la vérification de cohérence par raisonneur. Le détail des scripts de vérification vit dans la documentation Narragora, section Hermes Agent, pages skills du profil Enquête.
+10. Signaler toute lacune ou incohérence trouvée en chemin, elle ne se comble pas d'elle-même. Rien n'est enjolivé, un défaut de l'ontologie se signale et attend le correctif officiel ou la décision du professionnel.
 
 ## Le rôle du professionnel
 
