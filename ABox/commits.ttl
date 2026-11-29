@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (206), synchronisés depuis git log
+# Commits (208), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2309,4 +2309,26 @@ nar:commit03474f40ee28 a git:Commit ;
 nar:ts-commit03474f40ee28 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T16:56:23+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T16:56:23+01:00"^^xsd:dateTime .
+
+nar:commit5d42e1e33192 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "5d42e1e3319278145d57afd43cc665c5d2925ace"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit5d42e1e33192 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit5d42e1e33192 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T16:56:23+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T16:56:23+01:00"^^xsd:dateTime .
+
+nar:commit00d92d2e98d4 a git:Commit ;
+    rdfs:label "profil-narragora : skill audit-documentation (audit par sous-agents en lecture s"@fr ;
+    git:hash "00d92d2e98d4ce48f9f68632b5ec2ce7c6bb9845"^^xsd:string ;
+    crm:P3_has_note "profil-narragora : skill audit-documentation (audit par sous-agents en lecture seule, constats re-vérifiés, critères liens, cohérence, doublons, hygiène, logique, propositions datées), page de doc, nav, chaîne des skills recâblée, hygiène de narragora-docs (coquille UNIQUe, reversement de l'arbitrage délégué du piège 19)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit00d92d2e98d4 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit00d92d2e98d4 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T17:33:48+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T17:33:48+01:00"^^xsd:dateTime .
 
