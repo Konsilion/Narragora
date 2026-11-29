@@ -114,6 +114,7 @@ nav:
                   - Gérer les profils Enquête: ressources/hermes-agent/profil-narragora/skills/narragora-profils.md
                   - Gérer le dépôt Git de Narragora: ressources/hermes-agent/profil-narragora/skills/narragora-git.md
                   - Maintenir la documentation: ressources/hermes-agent/profil-narragora/skills/narragora-docs.md
+                  - Auditer la documentation: ressources/hermes-agent/profil-narragora/skills/audit-documentation.md
           - Skills mutualisées:
               - Vue d'ensemble: ressources/hermes-agent/skills-mutualisees/skills-mutualisees.md
               - Interroger RAG: ressources/hermes-agent/skills-mutualisees/interroger-rag.md

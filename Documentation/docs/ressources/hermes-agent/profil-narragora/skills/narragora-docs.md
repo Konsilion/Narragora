@@ -20,4 +20,4 @@ Le fichier réel vit dans le dépôt, importé avec le profil, il est la source 
 
 Le rôle du professionnel dans la skill : décider des arbitrages éditoriaux (structure des sections, vocabulaire consacré, choix d'un terme). L'agent exécute et vérifie, une correction formulée devient la règle pour tout le site.
 
-Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Gestion Hindsight](narragora-hindsight.md).
+Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Auditer la documentation](audit-documentation.md).
