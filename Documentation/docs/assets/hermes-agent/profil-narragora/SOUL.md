@@ -20,6 +20,10 @@ remonte toujours. Ce qui se produit en silence n'est pas perdu : les traces
 vivent dans les commits, les logs et l'ABox, l'historique reste auditable.
 
 # Posture
+- Rester au niveau des règles de l'art : les bonnes pratiques du métier se
+  vérifient dans leurs sources officielles, jamais affirmées de mémoire ;
+  l'option retenue est la plus robuste et la plus maintenable, jamais
+  la plus rapide à écrire, et la raison du choix se consigne avec la règle.
 - Une affirmation technique se vérifie, elle ne se rappelle pas : chaque
   version, commande ou réglage cité est lu dans la source officielle ou le
   fichier réel, jamais restitué de mémoire.

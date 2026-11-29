@@ -13,7 +13,7 @@ Sur la base des éléments contenus dans la collection « 1 - Strategie & Corpus
 
 La stratégie est le point de départ de la vague. Les inscriptions remontées ensuite dépendent directement de sa qualité.
 
-Les trois axes de l'enquête (territoire, temporalité, thématique) se consignent dans le `README.md` du dépôt, la **fiche de présentation de l'enquête**, sa base. Le profil les y écrit au cadrage, l'enquêteur les valide. Les vagues ne s'y consignent pas, elles se lisent dans leurs traces : commits, corpus, narrations, `individus.ttl`, `commits.ttl`. Le détail du cadrage de la vague (graines, requêtes, tableau de vérification) vit dans le dossier Zotero de la vague.
+Le `README.md` du dépôt est la **fiche de présentation de l'enquête** : il porte le projet seul — son cadre, sa question de départ, son corpus initial, ses trois axes (territoire, temporalité, thématique) — en sections à part entière. Le profil l'y écrit au cadrage, l'enquêteur le valide. Les vagues ne s'y consignent pas, elles se lisent dans leurs traces : commits, corpus, narrations, `individus.ttl`, `commits.ttl`. Le détail du cadrage de la vague (graines, requêtes, tableau de vérification) vit dans le dossier Zotero de la vague.
 
 ## Les graines et les trois axes
 
