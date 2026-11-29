@@ -20,7 +20,7 @@ Une inscription est une trace écrite ou matérielle par laquelle une position, 
 ## La procédure de collecte
 
 1. Relire le fichier de cadrage et reprendre ses graines vérifiées, les nœuds de départ de la vague (vérifiés contre les trois axes à la stratégie, tout écart constaté se signale à l'enquêteur avant toute requête).
-2. Exécuter les requêtes web du fichier de cadrage par Brave Search et collecter les URLs.
+2. Exécuter les requêtes web du fichier de cadrage par l'outil `web_search` du poste — le backend Brave Search du poste, qui porte la clé du `.env` du profil — et collecter les URLs. Jamais d'appel direct à l'API Brave depuis le code de la vague : la vague ne re-câble pas ce que le poste fournit déjà, l'appel direct duplique la gestion de la clé et échoue là où l'outil passe.
 3. Crawler et scraper le web par la skill Crawler le web avec Crawl4AI (serveur local du poste, port 11235), en collectant des pages, PDF, comptes rendus, articles, rapports, contenus média.
 4. Convertir les PDF en Markdown par MinerU, qu'ils viennent du crawl ou du corpus initial.
 5. Déposer les inscriptions collectées dans la collection « 2 - Enquete & Corpus final » du dossier de la vague (la bibliothèque se lit et s'écrit par l'API Zotero, le gestuel vit dans la skill Établir la stratégie d'enquête), et déplacer le corpus initial depuis la collection « 1 - Strategie & Corpus initial » (le déplacement, pas la copie, chaque inscription ne vit qu'à un endroit).

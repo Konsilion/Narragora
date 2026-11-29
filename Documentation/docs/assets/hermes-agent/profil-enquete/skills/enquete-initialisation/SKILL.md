@@ -11,7 +11,7 @@ Skill du domaine initialisation du profil Enquête. Elle porte la première sess
 
 1. Il écrit le `README.md` du dépôt, la **fiche de présentation de l'enquête** : le projet seul — son cadre, sa question de départ, son corpus initial, ses trois axes (territoire, temporalité, thématique) en sections à part entière. L'enquêteur valide la fiche, elle est le socle des vagues à venir.
 2. Il branche la bibliothèque Zotero de groupe de l'enquête, une bibliothèque de groupe, jamais personnelle. Le gestuel de la clé API et de l'identifiant du groupe vit dans la documentation Narragora, section Services en ligne, page Zotero, il ne se répète pas ici.
-3. Il initialise les clés des services en ligne dans le `.env` du profil : chaque clé manquante se donne par script à saisie masquée, jamais dans le chat, et son absence se signale à l'enquêteur, elle ne se devine pas.
+3. Il initialise les clés des services en ligne dans le `.env` du profil : chaque clé manquante se donne par script à saisie masquée, jamais dans le chat, et son absence se signale à l'enquêteur, elle ne se devine pas. Une clé déposée se vérifie ensuite contre son service vivant, pas sur sa seule présence dans le fichier : une clé refusée par son service est un branchement en échec, il se signale comme une absence.
 4. Il rend compte : fiche validée, bibliothèque branchée, clés en place, ce qui reste.
 
 ## La procédure
@@ -21,7 +21,7 @@ Skill du domaine initialisation du profil Enquête. Elle porte la première sess
 3. Écrire la fiche avec l'enquêteur, la faire valider, la committer : une saisie est un commit.
 4. Brancher la bibliothèque Zotero de groupe : clé API et identifiant du groupe dans le `.env` du profil, valeurs jamais affichées.
 5. Passer en revue les clés des services du `.env` du profil : chaque placeholder vide se donne par script à saisie masquée (`read -rs` sur `/dev/tty`), aucun secret ne transite par le chat, droits 600 sur le fichier.
-6. Vérifier : le dépôt est propre et poussé, la bibliothèque répond, aucune clé attendue ne manque. Rendre compte.
+6. Vérifier : le dépôt est propre et poussé, la bibliothèque répond, aucune clé attendue ne manque ni n'est refusée par son service — chaque clé branchée se teste par une requête réelle à son service, le geste de la recherche web vit dans la documentation Narragora, section Services en ligne, page Recherche Web. Une clé refusée remonte à l'enquêteur avant toute vague, pas pendant elle. Rendre compte.
 
 ## Les limites
 
