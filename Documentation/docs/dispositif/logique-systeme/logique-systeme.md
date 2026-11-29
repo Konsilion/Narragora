@@ -38,6 +38,7 @@ L'agent (modèle zai-glm-5-3, au niveau de raisonnement high) est l'orchestrateu
 | **MinerU** | La conversion PDF → Markdown pour rendre les documents exploitables |
 | **Mistral AI** | Le fournisseur LLM (CNRS Emmy) |
 | **kumu.io** | La visualisation et la manipulation du graphe Social Network Analysis : l’humain y saisit et corrige à la main les entités et relations |
+| **GitHub** | La forge des dépôts Git (officiel et enquêtes), point de convergence de la base de connaissance |
 
 ### 4. La base de connaissance
 

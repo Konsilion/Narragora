@@ -16,6 +16,7 @@ Aide-mémoire du poste installé, indiquant pour chaque outil de Narragora à qu
 | [verif_individus.py](#verif_individuspy) | Vérification (raisonneur, additivité, infos minimales) | Étape vérification (+ continu) | Agent seul (signalement), humain corrige dans Kumu |
 | [commits_population.py](#commits_populationpy) | Clôture de la vague dans `commits.ttl` | Clôture de la vague (merge) | Agent, après sa vérification, merge validé par l'humain |
 | [Kumu](#kumu) | Visualisation et manipulation du graphe (saisie et correction manuelles) | Étapes peuplement (alternative humaine) et analyse | Humain |
+| [Forge Git](#forge-git) | Hébergement des dépôts (officiel et enquêtes) | Tout au long | Humain et agent |
 | [Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md) | Câbler le périmètre d'une enquête | Ouverture d'une enquête | Agent (profil Enquête), arbitré par l'humain |
 
 ## Hermes Agent
@@ -69,6 +70,10 @@ Le script de clôture (`ABox/commits.ttl`). Utilisé uniquement à la clôture d
 La visualisation et la manipulation du graphe SNA font de la base de connaissance une carte lisible (acteurs, liens, clusters, positions). L'export Zotero → Kumu produit la carte, et le travail humain commence alors. Il s'agit de diagnostiquer la structure, comprendre les dynamiques, situer les acteurs, et concevoir les interventions (network weaving). Voir [la présentation](../dispositif/presentation.md#le-rendu-operationnel-network-weaving).
 
 Kumu est aussi la **surface de saisie manuelle** de Narragora, où l'enquêteur saisit et corrige, à la main, les entités et relations du graphe, en alternative humaine au script de peuplement. La saisie suit les mêmes exigences que le peuplement par l'agent, où toute affirmation renvoie à un fragment d'inscription et à son acte de signature E13. La [grille de peuplement](../tutoriel/peupler-ontologie.md) s'applique à l'identique. L'agent vérifie ensuite l'export comme pour toute saisie, avant que le merge de la vague ne ramène le résultat sur Git.
+
+## Forge Git
+
+L'hébergement des dépôts Git, le dépôt officiel de Narragora et les dépôts des enquêtes, fait de GitHub le point de convergence de la base de connaissance. La gestion et la modération des droits se font entièrement côté forge, avec ses outils de gestion et de modération (le détail sur [Forge Git](../ressources/services-en-ligne/forge-git.md)).
 
 ---
 
