@@ -8,7 +8,7 @@ hide:
 
 > **Un assistant IA de cartographie des controverses : il cartographie les récits et réseaux d'actants d'un territoire traversé par une thématique, pour diagnostiquer, comprendre et agir sur ces réseaux et accompagner les processus de traduction.**
 
-Narragora est un **assistant IA de cartographie des controverses**. Pour cartographier les controverses d'un territoire, il gère de la connaissance : une ontologie (CIDOC CRM et module narratif), un graphe peuplé, un corpus RAG. Il applique l'analyse de réseaux sociaux (SNA) à la théorie de l'acteur-réseau (ANT) pour étudier les narratives et la connaissance. En somme, Narragora permet une mise en système des processus de traduction au travers du concept d'inscription.
+Narragora est un **assistant IA de cartographie des controverses**. Pour cartographier les controverses d'un territoire, il gère de la connaissance : une ontologie (CIDOC CRM et module narratif), un graphe peuplé, un corpus RAG. Il applique l'analyse de réseaux sociaux (SNA) à la théorie de l'acteur-réseau (ANT) pour étudier les récits et la connaissance. En somme, Narragora permet une mise en système des processus de traduction au travers du concept d'inscription.
 
 Narragora est l'association de deux choses :
 

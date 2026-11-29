@@ -18,7 +18,7 @@ La *Narrative Ontology* (NOnt) du projet DL Narratives (dlnarratives.eu)[^onto-n
 - `causallyDependsOn` (Event → Event) : la chaîne causale, c'est-à-dire l'ordre de l'histoire (la *fabula*) ;
 - `isPresentedBefore` (Event → Event) : l'ordre de la présentation, celui du discours.
 
-Un récit peut raconter la fin avant le début (analepse), un entretien peut rapporter les faits dans le désordre du souvenir. Les deux ordres coexistent sur les mêmes événements, et l'écart entre eux est lui-même une information narrative (rubrique Fabula de l'analyse).
+Un récit peut raconter la fin avant le début (analepse), un entretien peut rapporter les faits dans le désordre du souvenir. Les deux ordres coexistent sur les mêmes événements, et l'écart entre eux est lui-même une information narrative.
 
 ## Propositions, sources et croyances
 
@@ -40,7 +40,7 @@ Un récit peut raconter la fin avant le début (analepse), un entretien peut rap
 
 **Publication et chargement.** Le fichier NOnt est publié en accès libre sur [`konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/narrative-ontology.ttl`](https://konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/narrative-ontology.ttl) et importé par le pont via son IRI. Dans Protégé, le catalog local résout ses imports (dont le CRM 7.1.1 du GitLab FORTH historique) sur les copies locales des versions épinglées, si bien qu'une seule copie physique du CRM (7.1.3) se charge.
 
-**OWL-Time.** Le module déclare `after` ≡ `time:after` et `before` ≡ `time:before`, alignées sur la documentation courante de la NOnt. Ces propriétés, de signature Instant → Instant, fondent le raisonnement temporel (relations d'Allen) sur les instants du récit. Leur versionInfo dit l'état connu. Aucune inférence ne traverse ce volet tant qu'aucune donnée ne l'utilise, ce qui se traduit visuellement par un cluster isolé dans les visualisateurs (WebVOWL). C'est un état officiel assumé, non corrigé localement.
+**OWL-Time.** Le module déclare `after` ≡ `time:after` et `before` ≡ `time:before`, alignées sur la documentation courante de la NOnt. Ces propriétés, de signature Instant → Instant, fondent le raisonnement temporel (relations d'Allen) sur les instants du récit. L'« état connu » du module vit dans ses commentaires d'entête. Aucune inférence ne traverse ce volet tant qu'aucune donnée ne l'utilise, ce qui se traduit visuellement par un cluster isolé dans les visualisateurs (WebVOWL). C'est un état officiel assumé, non corrigé localement.
 
 [^onto-nont]: Bartalesi, V., Meghini, C., & Metilli, D. (2016). *Steps Towards a Formal Ontology of Narratives Based on Narratology*. OASIcs, 7th Workshop on Computational Models of Narrative (CMN 2016). [DOI: 10.4230/OASIcs.CMN.2016.4](https://doi.org/10.4230/OASIcs.CMN.2016.4). Documentation du modèle : [dlnarratives.eu/ontology.html](https://dlnarratives.eu/ontology.html).
 

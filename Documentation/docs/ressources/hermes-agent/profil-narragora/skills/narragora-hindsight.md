@@ -18,6 +18,6 @@ Le fichier réel vit dans le dépôt, importé avec le profil, il est la source 
 --8<-- "docs/assets/hermes-agent/profil-narragora/skills/narragora-hindsight/SKILL.md"
 `````
 
-Le rôle du professionnel dans la skill : fournir la clé du LLM qui sert Hindsight. L'agent demande la clé au moment où le déploiement l'appelle, le professionnel la fournit et valide chaque étape dont l'agent rend compte. Le fonctionnement du service vit dans [Hindsight](../../../services-locaux/hindsight.md), le gestuel de la stack dans [La stack Narragora](../../../services-locaux/docker-compose/narragora.md).
+Le rôle du professionnel dans la skill : la section embarquée ci-dessus le porte. Le fonctionnement du service vit dans [Hindsight](../../../services-locaux/hindsight.md), le gestuel de la stack dans [La stack Narragora](../../../services-locaux/docker-compose/narragora.md).
 
-Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Utiliser Hindsight](../../skills-mutualisees/utiliser-hindsight.md).
+Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Gérer les profils Enquête](narragora-profils.md).

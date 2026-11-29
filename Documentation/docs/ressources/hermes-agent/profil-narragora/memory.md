@@ -23,7 +23,7 @@ pas leur place. Une consigne donnée en conversation pourrait amener l'agent
 La répartition :
 
 - les **principes de conduite** vivent dans [SOUL.md](soul.md), rédigé par l'humain et hors de portée de l'agent ;
-- la **procédure de chaque travail** vit dans les [skills du profil](user.md), verrouillées. Une demande faite en conversation ne réécrit pas le standard ;
+- la **procédure de chaque travail** vit dans les [skills du profil](skills/narragora-lightrag.md), verrouillées. Une demande faite en conversation ne réécrit pas le standard ;
 - `MEMORY.md` ne retient que des faits d'environnement : rien qui fasse autorité sur la conduite du travail.
 
 ## La version de référence

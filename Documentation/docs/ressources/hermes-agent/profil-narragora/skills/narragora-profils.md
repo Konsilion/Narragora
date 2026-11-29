@@ -4,7 +4,7 @@ title: Gérer les profils Enquête
 
 # Gérer les profils Enquête
 
-Skill du domaine profils du profil Narragora. Elle porte le cycle de vie des profils Enquête du poste : création (ouverture), mise à jour, renommage, fermeture. La procédure d'ouverture détaillée vit dans la skill [Gestion stack RAG](narragora-lightrag.md), cette skill porte la vue d'ensemble du cycle et les gestes qui n'y figurent pas.
+Skill du domaine profils du profil Narragora. Elle porte le cycle de vie des profils Enquête du poste : création (ouverture), mise à jour, renommage, fermeture. La procédure d'ouverture détaillée vit dans la skill [Gestion stack RAG](narragora-lightrag.md) ; la présente skill porte la vue d'ensemble du cycle et les gestes qui n'y figurent pas.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Hermes Agent</span>

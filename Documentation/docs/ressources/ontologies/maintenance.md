@@ -16,11 +16,11 @@ Le pont ne définit aucune classe métier, aucune propriété métier, aucun axi
 
 Ce choix garde le pont vérifiable mécaniquement. Le contrôle d'entailment est scriptable et donne un verdict binaire, et toute correction future des standards arrive toute seule avec la mise à jour de l'import épinglé. Un pont 100 % officiel a une maintenance quasi nulle. Après toute modification, le contrôle doit donner **N/N, zéro non-entailed**. Un seul non-entailed, c'est une invention, c'est un échec.
 
-## Anatomie du fichier (667 lignes, 947 triples)
+## Anatomie du fichier (672 lignes, 948 triples)
 
 | Section | Contenu | Convention |
 |---|---|---|
-| **En-tête** | bannière des versions ciblées, bloc `owl:Ontology` avec les 7 `owl:imports` | voir Statuts et Imports |
+| **En-tête** | bannière des versions ciblées, bloc `owl:Ontology` avec les 8 `owl:imports` | voir Statuts et Imports |
 | **0. Déclarations** | stubs de visibilité (26 classes CRM, 65 classes d'extension, 33 Q, 43 L, 77 O, 52 J, stubs GeoSPARQL et WGS84) | voir Le bloc 0 |
 | **A. Ancrages** | chaque classe et propriété d'extension ancrée sur le CRM de base | statut en commentaire, `official` ou `derived` |
 | **B. Liens inter-extensions** | CRMsci vers CRMinf, CRMdig vers CRMsci (classes et propriétés) | statut en commentaire |
@@ -81,9 +81,9 @@ Un stub porte sa déclaration de type et son libellé préfixé du code, rien d'
 
 Le pont asserte **tout ce que les officiels déclarent**, classes et propriétés, dans les deux sens. Le pont d'origine n'ancrait que les classes et les propriétés Q et L, les O et J manquaient parce que le premier milestone n'avait pas de propriétés dans son périmètre (un accident d'historique, pas une décision). La couverture complète a été tranchée lors de l'audit du 15/11 (« carré et robuste »).
 
-Ses chiffres exacts, pour vérifier une future édition. **129 stubs** au bloc 0 (77 O et 52 J, libellés officiels préfixés du code). **34 ancres** de propriétés O et J sur les P de la base en section A, dont J2 et J2i qui ont chacune trois super-propriétés officielles (P175, P175i, P185), c'est l'officiel, ne pas « simplifier ». **6 liens** O vers J en section B (O37, O38, O40 vers J33, J30, J28 et inverses). **18 généralisations inverses** P vers O en section C, réifiées `official-reverse` (P31→O18, P39→O24+O8, P40→O16+O39, P46→O25, P108→O17, P112→O1, P156→O15 et inverses), dont P39 et P40 qui pointent chacune vers deux O différents, officiel, asserter les deux.
+Ses chiffres exacts, pour vérifier une future édition. **129 stubs** au bloc 0 (77 O et 52 J, libellés officiels préfixés du code). **34 ancres** de propriétés O et J sur les P de la base en section A, dont J2 et J2i qui ont chacune trois super-propriétés officielles (P175, P175i, et P185 pour J2, P185i pour J2i), c'est l'officiel, ne pas « simplifier ». **6 liens** O vers J en section B (O37, O38, O40 vers J33, J30, J28 et inverses). **18 généralisations inverses** P vers O en section C, réifiées `official-reverse` (P31→O18, P39→O24+O8, P40→O16+O39, P46→O25, P108→O17, P112→O1, P156→O15 et inverses), dont P39 et P40 qui pointent chacune vers deux O différents, officiel, asserter les deux.
 
-Arithmétique de référence. 947 triples au total. 90 `subClassOf` et 91 `subPropertyOf`, soit **181 axiomes d'alignement**. 31 réifications en section C (13 classes et 18 propriétés).
+Arithmétique de référence. 948 triples au total. 90 `subClassOf` et 91 `subPropertyOf`, soit **181 axiomes d'alignement**. 31 réifications en section C (13 classes et 18 propriétés).
 
 ## Le rendez-vous d'inspection, l'ABox commits.ttl
 

@@ -86,7 +86,7 @@ Cette page regroupe les **ontologies et standards** mobilisés par Narragora : l
 
     ---
 
-    Les points géolocalisés : le vocabulaire W3C pour les positions latitude/longitude, importé par CRMgeo au côté de GeoSPARQL.
+    Les points géolocalisés : le vocabulaire W3C pour les positions latitude/longitude, importé par CRMgeo aux côtés de GeoSPARQL.
 
 </div>
 

@@ -6,9 +6,9 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Actant.** Toute entité du graphe (tout individu de l'ontologie) qui a un effet dans le social, humaine ou non-humaine, analysée dans les mêmes termes selon la symétrie généralisée[^ant-traduction]. Les personnes et organisations (les acteurs) sont les actants humains. Voir **Acteur**, **Actants non-humains** et **Symétrie généralisée** ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
-- **Acteur.** Dans Narragora, toute personne ou organisation engagée dans l'enquête. Les acteurs sont les actants humains, que le concept d'actant englobe ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
-
 - **Actants non-humains.** Rapports, cartes, dispositifs sont des nœuds à part entière, selon le principe de symétrie exposé dans la [théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md). Saisir un rapport comme nœud, et non comme simple source, revient à lui donner une position dans la controverse. Un rapport peut être un point de passage obligé, l'objet d'une dispute ou le support d'un ralliement.
+
+- **Acteur.** Dans Narragora, toute personne ou organisation engagée dans l'enquête. Les acteurs sont les actants humains, que le concept d'actant englobe ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
 - **Acteur-réseau (théorie de l'–, ANT).** Voir [théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md).
 
@@ -30,13 +30,15 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Cartographie des controverses.** La méthode d'enquête qui constitue l'objet conceptuel de Narragora : explorer les arènes publiques pour saisir les tensions, les désaccords, les régimes de justification et les jeux d'alliances qui traversent une thématique dans un territoire. Née de la théorie de l'acteur-réseau, elle procède par un va-et-vient entre description, analyse et collecte. Narragora en est l'assistant IA ([la démarche](../dispositif/cartographie-des-controverses/cartographie-des-controverses.md), [matériel de recherche](../dispositif/cartographie-des-controverses/materiel-de-recherche.md)).
 
-- **Croyance.** Ce qu'un acteur tient pour vrai. `holdsBelief` relie un acteur (E39) à ce qu'il tient pour vrai. Le champ « qui croit quoi » est approfondi par CRMinf (classe **I2 Belief**, reliée par J4 *that* à sa proposition et par J5 *holds to be* à sa valeur) ([module narratif](../dispositif/ontologies/nont-narrative.md), [CIDOC CRM et extensions](../dispositif/ontologies/cidoc-crm.md)).
+- **Croyance.** Ce qu'un acteur tient pour vrai. `holdsBelief` relie un acteur (E39) à ce qu'il tient pour vrai. Le champ « qui croit quoi » est approfondi par CRMinf (classe **I2 Belief**, reliée par J4 *that* à sa proposition ; la valeur de croyance est typée par P2 has type, J5 *holds to be* étant inutilisable en l'état, faute d'IRI officielle pour I6 Belief Value — le contournement vit dans [CIDOC CRM et extensions](../dispositif/ontologies/cidoc-crm.md)) ([module narratif](../dispositif/ontologies/nont-narrative.md), [CIDOC CRM et extensions](../dispositif/ontologies/cidoc-crm.md)).
 
 ## D
 
 - **Diagnostic de structure.** La forme du réseau est un diagnostic en soi. Un réseau très centralisé autour d'un acteur unique est fragile (départ de l'acteur = effondrement du réseau). Un réseau fragmenté en clusters étanches signale des communautés qui ne se parlent pas ([présentation de Narragora](../dispositif/presentation.md)).
 
 ## É
+
+- **Enquête.** Le projet de recherche au triptyque propre territoire/thématique/temps, posé au cadrage et consigné dans le `README.md` du dépôt. Elle se déroule en vagues, qui reprennent son triptyque sans le changer : changer un axe ouvre une nouvelle enquête ([Établir la stratégie d'enquête](hermes-agent/profils-enquete/skills/enquete-strategie.md)).
 
 - **Énoncé.** Le matériau de l'enquête (une phrase, un paragraphe, un compte rendu, un texte libre, une note de terrain). « Un énoncé n'est jamais une information flottante : c'est un ensemble de propositions que quelqu'un porte sur des événements, inscrites dans un récit. Peupler l'ontologie, c'est rendre explicites ces quatre dimensions » ([peupler l'ontologie](../tutoriel/peupler-ontologie.md), [cas pratique](../tutoriel/cas-pratique.md)).
 
@@ -108,7 +110,7 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 ## V
 
-- **Vague d'enquête.** Une nouvelle branche Git de l'enquête, qui se déroule de bout en bout dans la bibliothèque Zotero (une stratégie d'enquête, des inscriptions remontées, une narration, un peuplement du graphe), avec l'humain dedans. À la clôture, le merge de la branche ramène le tout sur Git, la vague devient négociable en retour uniquement par les vagues suivantes ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md), [logique système](../dispositif/logique-systeme/logique-systeme.md)).
+- **Vague d'enquête.** Une nouvelle branche Git de l'enquête, qui se déroule de bout en bout dans la bibliothèque Zotero (une stratégie d'enquête, des inscriptions remontées, une narration, un peuplement du graphe), avec l'humain dedans. À la clôture, le merge de la branche ramène le tout sur Git, la vague n'est plus négociable en retour, discutable uniquement par les vagues suivantes ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md), [logique système](../dispositif/logique-systeme/logique-systeme.md)).
 
 [^ant-traduction]: Akrich, M., Callon, M. et Latour, B. (dir.) (2006). *Sociologie de la traduction. Textes fondateurs*. Paris : Presses des Mines.
 

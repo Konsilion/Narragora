@@ -4,7 +4,7 @@ Ce tutoriel suit une vague d'enquête complète avec Narragora, du cadrage initi
 
 La vue d'ensemble du parcours se lit dans [la page d'entrée du tutoriel](index.md), la doctrine complète dans [la logique système](../dispositif/logique-systeme/logique-systeme.md).
 
-Le cas d'illustration, Narragora valant pour tout couple territoire/thématique confié à une vague d'enquête, est la question **« Quels acteurs se sont mobilisés autour de la gestion de l'eau sur le territoire du SCoT grenoblois ? »**
+Le cas d'illustration, Narragora valant pour tout triptyque territoire/thématique/temps confié à une enquête, est la question **« Quels acteurs se sont mobilisés autour de la gestion de l'eau sur le territoire du SCoT grenoblois ? »**
 
 Les étapes 0 à 3 existent en deux versions, **pilotée par l'agent** ou **pilotée par l'humain**. Choisissez la version avec les onglets de chaque étape.
 
@@ -18,7 +18,7 @@ On travaille toujours **à partir d'énoncés** (textes libres, comptes rendus, 
 
     > Un énoncé n'est jamais une information flottante : c'est un ensemble de propositions que quelqu'un porte sur des événements, inscrites dans un récit. Peupler l'ontologie, c'est rendre explicites ces quatre dimensions.
 
-La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée dans [Peupler l'ontologie](peupler-ontologie.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** de Narragora. Chaque étape pilotée par l'agent mobilise une **skill** du profil d'enquête, présentée dans la section [Ressources : Hermes Agent, Profils Enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md).
+La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée dans [Peupler l'ontologie](peupler-ontologie.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** de Narragora. Chaque étape pilotée par l'agent mobilise une **skill** du profil Enquête, présentée dans la section [Ressources : Hermes Agent, Profils Enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md).
 
 Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, `commits_population.py`) sont portés par la documentation, ils vivent dans le clone d'installation du poste (`~/.narragora/officiel/narragora/Documentation/docs/assets/hermes-agent/profil-enquete/tools/`).
 
@@ -32,7 +32,7 @@ Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, 
 
     L'enquêteur formule le prompt d'enquête et le dépose, avec le premier corpus, dans la collection « 1 - Strategie & Corpus initial » du dossier de la vague. À partir de ces éléments, l'agent propose un **fichier de cadrage**, le cahier des charges qui pilote la vague d'enquête, ses **trois axes de cadrage** (période temporelle, périmètre géographique, thématique enquêtée), ses requêtes web et ses **graines** (les nœuds de départ de la vague, événements du territoire et inscriptions du premier corpus). Il vérifie chaque graine contre les trois axes et dépose avec le cadrage son tableau de vérification, un verdict dedans ou dehors par axe et par graine.
 
-    **Rôle humain : corriger et valider le cadrage.** C'est la première intervention du human in the loop, on ajuste les requêtes et les graines, on en ajoute, on en retire, tout verdict dehors se tranche (ajuster la graine, la retirer ou élargir l'axe), jusqu'à validation.
+    **Rôle humain : corriger et valider le cadrage.** C'est la première intervention du human in the loop, on ajuste les requêtes et les graines, on en ajoute, on en retire, tout verdict dehors se tranche (ajuster la graine ou la retirer), jusqu'à validation. Changer un axe n'est pas un ajustement de vague, c'est l'ouverture d'une nouvelle enquête.
 
 === "Sans IA"
 
@@ -128,13 +128,13 @@ La vague ne démarre qu'une fois le cadrage validé par l'enquêteur, les trois 
 
     L’enquêteur saisit lui-même les **entités et relations** dans Kumu. La saisie part des énoncés et inscriptions de la vague, jamais des classes de l’ontologie (le [principe de travail](#le-principe-de-travail) vaut pour les deux voies). L’agent vérifie ensuite l’export.
 
-    **Rôle humain : saisir et sourcer.** La saisie manuelle suit la [grille de peuplement](peupler-ontologie.md) à l'identique, chaque affirmation renvoyant à un fragment d'inscription et à son acte de signature E13 (*P14* qui asserte, l'enquêteur qui saisit, *P4* la vague d'enquête).
+    **Rôle humain : saisir et sourcer.** La saisie manuelle suit la [grille de peuplement](peupler-ontologie.md) à l'identique, chaque affirmation renvoyant à un fragment d'inscription et à son acte de signature E13 (*P14* qui asserte, l'enquêteur qui saisit).
 
 La grille s'applique dans les deux voies.
 
 - **Dépouiller** : chaque mention de la narration est-elle typée correctement (événement, acteur, lieu, inscription, mesure) ?
 - **Ancrer** : chaque proposition est-elle rattachée à un événement, avec ses participants et ses effets ?
-- **Proposer** : chaque affirmation est-elle décomposée en proposition élémentaire, sourcée par un fragment, et reliée à son acte de signature **E13** (*P14* qui asserte, l'agent ou l'enquêteur, *P4* la vague d'enquête) ?
+- **Proposer** : chaque affirmation est-elle décomposée en proposition élémentaire, sourcée par un fragment, et reliée à son acte de signature **E13** (*P14* qui asserte, l'agent ou l'enquêteur) ?
 - **Situer** : chaque événement est-il rattaché au récit de l'enquête ?
 
 ## Étape 4 : Surveiller l'ontologie
@@ -145,7 +145,7 @@ La grille s'applique dans les deux voies.
 
 La vérification de cohérence est **portée par l'agent, et par lui seul**. Narragora doit rester accessible, et cette étape repose sur une logique informatique, pas sur la manipulation manuelle d'un éditeur d'ontologie.
 
-L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérification par le script `verif_individus.py` (raisonneur HermiT sur le pont ontologique complet), sans choix ni configuration de la part de l'utilisateur. Trois contrôles doivent être au vert avant la clôture.
+L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérification par le script `verif_individus.py` (raisonneur HermiT sur le pont ontologique complet), sans choix ni configuration de la part de l'enquêteur. Trois contrôles doivent être au vert avant la clôture.
 
 1. La **compatibilité avec le pont**.
 2. Le **caractère strictement additif** du peuplement (aucun individu ni triplet existant modifié ou retiré).
@@ -153,7 +153,7 @@ L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérifica
 
 ??? note "Sous le capot"
 
-    Les ontologies de Narragora (CIDOC CRM et ses extensions, module narratif, GeoSPARQL, OWL-Time) **embarquent les vocabulaires nécessaires**. L'agent mobilise le raisonneur adapté à ce que l'ontologie embarque.
+    Les ontologies de Narragora (CIDOC CRM et ses extensions, module narratif, GeoSPARQL, OWL-Time) **embarquent les vocabulaires de l'ontologie**, le thésaurus des types se chargeant à côté d'elles. L'agent mobilise le raisonneur adapté à ce que l'ontologie embarque.
 
 En cas d'incohérence détectée, l'agent **signale les triplets fautifs en précisant les informations incohérentes**. Il ne modifie jamais le fichier de sa propre main.
 

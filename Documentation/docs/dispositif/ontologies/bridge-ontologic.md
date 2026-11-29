@@ -26,7 +26,7 @@ La formalisation tient dans les **IRI** (*Internationalized Resource Identifier*
     - `A ⊑ B` : tout A est un B (A est une sous-classe de B). L'inférence ne remonte jamais la chaîne. Affirmer un A donne un B, jamais l'inverse.
     - `A ≡ B` : A et B couvrent exactement les mêmes individus. C'est une seule et même chose sous deux noms.
 
-Narragora mobilise dix modèles, dont neuf publiés et entretenus (le CIDOC CRM, ses quatre extensions, le module narratif, et trois standards externes importés par eux), plus le module Git propre à Narragora :
+Narragora mobilise dix modèles, dont neuf publiés et entretenus (le CIDOC CRM, ses quatre extensions, le module narratif, et trois standards externes — GeoSPARQL et WGS84 importés par CRMgeo, OWL-Time par le pont), plus le module Git propre à Narragora :
 
 | Modèle | Version chargée | Rôle dans Narragora |
 |---|---|---|
@@ -84,7 +84,7 @@ Le pont comporte enfin une section de **stubs de déclaration** (les classes E, 
 
 **Des affirmations sourcées, situées, critiquables.** « Tout est sourcé » est outillé. Chaque proposition porte son fragment, localisé au fragment de média près (RFC 5147, W3C Media Fragments). « Tout est situé dans un récit » l'est aussi. Chaque événement tient sa place dans un récit (partOfNarrative), avec son ordre causal et son ordre de présentation. Et tout reste critiquable. Deux propositions contradictoires coexistent sur le même événement, chacune traçable jusqu'à son fragment et à son énonciateur. Le graphe n'arbitre pas, il rend le désaccord documenté.
 
-**Des vocabulaires contrôlés (thesaurus).** Le thésaurus de données de Narragora (`thesaurus-narragora.ttl`), chargé à côté des ontologies dans Protégé et jamais importé par elles, fournit les individus E55_Type : les rôles des acteurs d'un récit, les types d'inscriptions, les valeurs de confiance pour le contournement I6, les artefacts territoriaux... Il complète les ontologies sans les modifier.
+**Des vocabulaires contrôlés (thesaurus).** Le thésaurus de données de Narragora (`thesaurus-narragora.ttl`), chargé à côté des ontologies dans Protégé et jamais importé par elles, fournit les individus E55_Type : les rôles des acteurs d'un récit, les types d'inscriptions et les valeurs de confiance pour le contournement I6. Il complète les ontologies sans les modifier.
 
 Ces capacités outillent les principes de la [présentation de Narragora](../presentation.md), selon lesquels « tout est sourcé » et « tout est situé dans un récit » ne reposent pas sur la seule discipline des enquêteurs, mais sur le socle lui-même.
 

@@ -53,7 +53,7 @@ L'instance Documentation monte le dossier `RAG/` du dépôt officiel par bind mo
 
 ## 4. Qui déploie, dans quel ordre
 
-C'est le profil Narragora qui déploie cette stack à l'installation, service après service, en suivant cette documentation (le récap de chaque service, avec son pilote, voir [Outils & usages](../../../installation/outils.md)) :
+C'est le profil Narragora qui déploie cette stack à l'installation, service après service, en suivant cette documentation (le récap de chaque service, avec son pilote, voir [Outils & usages](../../../installation/logiciels.md)) :
 
 1. Il déploie **la stack du profil Narragora** avec Hindsight, la mémoire long terme (voir [Hindsight](../hindsight.md)), puis crée la banque mémoire du profil, `hermes-narragora` (voir [Hindsight](../hindsight.md)).
 2. Il y déploie **l'instance LightRAG de la Documentation**, la gestion de la connaissance, et son Qdrant (voir [LightRAG](../lightrag.md)).

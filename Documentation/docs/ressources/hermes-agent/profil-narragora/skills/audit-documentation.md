@@ -20,4 +20,4 @@ Le fichier réel vit dans le dépôt, importé avec le profil, il est la source 
 
 Le rôle du professionnel dans la skill : trancher les arbitrages et décider des moments de commit et de push. L'agent audite, re-vérifie et corrige les erreurs confirmées.
 
-Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Gestion Hindsight](narragora-hindsight.md).
+Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Interroger RAG](../../skills-mutualisees/interroger-rag.md).

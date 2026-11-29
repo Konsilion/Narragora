@@ -4,14 +4,14 @@ title: Vue d'ensemble
 
 # Skills mutualisées
 
-Trois skills, un exemplaire identique par profil dans le dépôt. Narragora compte deux profils, le profil Narragora et le profil Enquête, et l'installation officielle ne sait pas partager un dossier entre deux distributions. Une mécanique commune aux deux profils vit donc en deux exemplaires, un par dossier de profil, au contenu générique. Cette section présente chaque mécanique une seule fois, l'exemplaire importé vient du dossier du profil Enquête dans le dépôt, les deux arbres sont tenus identiques.
+Trois skills, un exemplaire par profil dans le dépôt, tenus à l'identique. Narragora compte deux profils, le profil Narragora et le profil Enquête, et l'installation officielle ne sait pas partager un dossier entre deux distributions. Une mécanique commune aux deux profils vit donc en deux exemplaires, un par dossier de profil, au contenu générique. Cette section présente chaque mécanique une seule fois, l'exemplaire importé vient du dossier du profil Enquête dans le dépôt, les deux arbres sont tenus identiques.
 
-Les listes complètes des skills vivent dans les pages des profils, [Profils Enquête](../profils-enquete/soul.md) et [Profil Narragora](../profil-narragora/soul.md).
+Les listes complètes des skills vivent dans la navigation du site, sections **Skills** de [Profils Enquête](../profils-enquete/soul.md) et [Profil Narragora](../profil-narragora/soul.md).
 
 ## Les trois skills mutualisées
 
 - **Interroger RAG** : l'interrogation du corpus indexé dans l'instance LightRAG du profil.
-- **Synchronisation RAG** : le miroir entre le dossier « RAG » de la bibliothèque Zotero et le corpus LightRAG, un acte à la demande, jamais automatique.
+- **Synchronisation RAG** : le miroir entre le dossier Zotero « RAG » et le corpus LightRAG, un acte à la demande, jamais automatique.
 - **Utiliser Hindsight** : l'usage de la mémoire long terme du profil, sa banque dans le serveur Hindsight du poste.
 
 ## Pourquoi deux exemplaires

@@ -25,6 +25,7 @@ L'application ci-dessous est générée depuis le fichier Turtle. Chaque terme s
     ```
     cd docs/assets/apps/thesaurus_html
     /home/bremonni/venvs/ttl-graph/bin/python thesaurus_to_html.py
+    cd ../../../../..
     zensical build --strict
     ```
 

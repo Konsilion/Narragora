@@ -6,7 +6,7 @@ Ce guide méthodologique s'adresse à tous les participants d'une vague d'enquê
 
 > Un énoncé (une phrase, un paragraphe, un compte rendu) n'est jamais une information flottante : c'est un ensemble de propositions que quelqu'un porte sur des événements, inscrites dans un récit. Peupler l'ontologie, c'est rendre explicites ces quatre dimensions.
 
-Les classes mentionnées (Event, Acteur, Proposition, Narrative...) sont celles de l'ontologie de Narragora, ancrée sur le CIDOC CRM[^crm] et le module narratif[^narrative]. L'« inscription » est un terme opérationnel de Narragora (le genre d'une inscription relève du [thésaurus](../ressources/ontologies/thesaurus.md)), porté dans le graphe par les mêmes classes. La grille vaut quel que soit le canal de saisie, peuplement par le script de l'agent (voix « Avec IA ») ou saisie humaine dans Kumu (voir le [cas pratique, étape 3](cas-pratique.md#etape-3-peupler-lontologie)).
+Les classes mentionnées (Event, Acteur, Proposition, Narrative...) sont celles de l'ontologie de Narragora, ancrée sur le CIDOC CRM[^crm] et le module narratif[^narrative]. L'« inscription » est un terme opérationnel de Narragora (le genre d'une inscription relève du [thésaurus](../ressources/ontologies/thesaurus.md)), porté dans le graphe par les mêmes classes. La grille vaut quel que soit le canal de saisie, peuplement par le script de l'agent (voie « Avec IA ») ou saisie humaine dans Kumu (voir le [cas pratique, étape 3](cas-pratique.md#etape-3-peupler-lontologie)).
 
 ## Opération 1 : Dépouiller : de quoi parle ton énoncé ?
 
