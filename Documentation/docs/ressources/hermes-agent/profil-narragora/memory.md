@@ -26,9 +26,9 @@ La répartition :
 - la **procédure de chaque travail** vit dans les [skills du profil](user.md), verrouillées. Une demande faite en conversation ne réécrit pas le standard ;
 - `MEMORY.md` ne retient que des faits d'environnement : rien qui fasse autorité sur la conduite du travail.
 
-## La version du profil
+## La version de référence
 
-Le fichier réel vit dans le dépôt, il est la source unique de cette page :
+`MEMORY.md` n'est pas livré par la distribution, l'allowlist `distribution_owned` du manifest ne le revendique pas. Chaque profil installé garde le sien sur son poste, l'agent l'écrit à sa main et aucune mise à jour (`hermes profile update`) ne l'écrase. Le dépôt tient une version de référence, elle illustre les faits d'environnement attendus dans ce fichier :
 
 ```text
 --8<-- "docs/assets/hermes-agent/profil-narragora/MEMORY.md"

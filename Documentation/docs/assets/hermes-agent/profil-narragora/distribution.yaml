@@ -22,7 +22,5 @@ env_requires:
     required: true
 distribution_owned:
   - SOUL.md
-  - MEMORY.md
-  - USER.md
   - README.md
   - skills/

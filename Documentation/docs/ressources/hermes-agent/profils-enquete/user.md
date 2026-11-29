@@ -14,9 +14,9 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 - c'est l'agent qui le remplit, via l'outil `memory`, quand l'enquêteur lui confie un fait durable (« retiens que... »). Les deux systèmes ne se nourrissent pas l'un de l'autre. Éditer `SOUL.md` ne remplit pas le profil, et le profil ne change pas la voix de l'agent ;
 - comme `MEMORY.md`, il est borné (environ 1 375 caractères) et injecté figé au démarrage de chaque session.
 
-## La version de Narragora
+## La version de référence
 
-Le fichier réel vit dans le dépôt, il est la source unique de cette page :
+`USER.md` n'est pas livré par la distribution, l'allowlist `distribution_owned` du manifest ne le revendique pas. Chaque profil Enquête installé garde le sien sur son poste, l'agent le remplit à mesure et aucune mise à jour (`hermes profile update`) ne l'écrase. Le dépôt tient une version de référence, elle illustre le portrait attendu de l'enquêteur :
 
 ```text
 --8<-- "docs/assets/hermes-agent/profil-enquete/USER.md"

@@ -26,9 +26,9 @@ La répartition :
 - la **procédure de chaque étape** vit dans les [skills du profil](skills/enquete-strategie.md), verrouillées. Une demande faite en conversation ne réécrit pas le standard, son évolution relève de l'équipe ;
 - `MEMORY.md` ne retient que des faits d'environnement : rien qui fasse autorité sur la conduite de l'enquête.
 
-## La version de Narragora
+## La version de référence
 
-Le fichier réel vit dans le dépôt, il est la source unique de cette page :
+`MEMORY.md` n'est pas livré par la distribution, l'allowlist `distribution_owned` du manifest ne le revendique pas. Chaque profil Enquête installé garde le sien sur son poste, l'agent l'écrit à sa main et aucune mise à jour (`hermes profile update`) ne l'écrase. Le dépôt tient une version de référence. Le profil Narragora la copie dans le dossier du nouveau profil à l'ouverture de l'enquête (voir [Ouvrir une enquête](ouvrir-enquete.md)), sa mémoire part ainsi avec le contexte de l'enquête, jamais nue. Elle illustre les faits d'environnement attendus dans ce fichier :
 
 ```text
 --8<-- "docs/assets/hermes-agent/profil-enquete/MEMORY.md"
