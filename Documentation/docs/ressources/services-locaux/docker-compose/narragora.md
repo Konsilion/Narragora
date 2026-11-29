@@ -93,6 +93,6 @@ Le fichier complet de la stack vit dans le dépôt, avec les dossiers profils :
 Documentation/docs/assets/hermes-agent/profil-narragora/narragora-stack/docker-compose.yml
 ```
 
-C'est lui que le profil Narragora déploie à l'installation, adapté à l'API locale du poste. Il porte aussi, en exemple commenté, le bloc service profilé d'une instance d'enquête, que le profil Narragora recopie à l'ouverture de chaque enquête (voir [LightRAG](../lightrag.md)).
+C'est lui que le profil Narragora déploie à l'installation, adapté à l'API locale du poste. Il porte aussi, en exemple commenté, le bloc service profilé d'une instance d'enquête, que le profil Narragora recopie à la création de chaque enquête (voir [LightRAG](../lightrag.md)).
 
 [Fichier de la stack racine](../../../assets/hermes-agent/profil-narragora/narragora-stack/docker-compose.yml){: download="docker-compose.yml" }

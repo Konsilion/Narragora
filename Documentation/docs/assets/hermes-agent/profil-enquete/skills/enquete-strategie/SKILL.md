@@ -17,7 +17,7 @@ Le `README.md` du dépôt est la **fiche de présentation de l'enquête** : il p
 
 ## Les graines et les trois axes
 
-Toute enquête se cadre sur trois axes, la période temporelle, le périmètre géographique et la thématique enquêtée, posés par le fichier de cadrage : le triptyque territoire/thématique/temps, propre à l'enquête. Une **graine** est un nœud de départ de la vague, un événement du territoire à identifier ou une inscription du premier corpus. Les résultats de l'enquête peuvent sortir des trois axes, les graines jamais. Un cadrage où un axe manque est incomplet, il bloque le démarrage de la vague. Les vagues reprennent le triptyque de l'enquête sans le changer : changer un axe n'est pas un ajustement de vague, c'est l'ouverture d'une nouvelle enquête.
+Toute enquête se cadre sur trois axes, la période temporelle, le périmètre géographique et la thématique enquêtée, posés par le fichier de cadrage : le triptyque territoire/thématique/temps, propre à l'enquête. Une **graine** est un nœud de départ de la vague, un événement du territoire à identifier ou une inscription du premier corpus. Les résultats de l'enquête peuvent sortir des trois axes, les graines jamais. Un cadrage où un axe manque est incomplet, il bloque le démarrage de la vague. Les vagues reprennent le triptyque de l'enquête sans le changer : changer un axe n'est pas un ajustement de vague, c'est la création d'une nouvelle enquête.
 
 Chaque graine est vérifiée contre les trois axes avant d'entrer dans la vague. L'agent dépose avec le cadrage un tableau de vérification, une ligne par graine, un verdict dedans ou dehors par axe. Toute graine verdict dehors se signale à l'enquêteur, qui tranche seul (ajuster la graine ou la retirer).
 
@@ -36,7 +36,7 @@ Chaque graine est vérifiée contre les trois axes avant d'entrer dans la vague.
 - Aucune requête ne part sans le cadrage, et aucune vague ne démarre sans sa validation.
 - Une question de l'enquêteur qui n'est pas une demande d'action se répond sans menu : le menu n'est que la présentation des actions possibles, pas un barrage. Une demande d'action explicite s'exécute, sauf à contourner une étape du standard.
 - Le cadrage s'établit au premier échange de l'enquête : l'enquêteur arrive avec une question d'enquête ou un premier corpus, l'agent propose le cadrage dès ce premier message (étape 0), la création de la vague vient ensuite (étape 1 et suivantes).
-- Les résultats de l'enquête peuvent sortir des trois axes, les graines jamais. Un cadrage où un axe manque est incomplet, il bloque le démarrage. Les vagues reprennent le triptyque de l'enquête sans le changer : changer un axe n'est pas un ajustement de vague, c'est l'ouverture d'une nouvelle enquête.
+- Les résultats de l'enquête peuvent sortir des trois axes, les graines jamais. Un cadrage où un axe manque est incomplet, il bloque le démarrage. Les vagues reprennent le triptyque de l'enquête sans le changer : changer un axe n'est pas un ajustement de vague, c'est la création d'une nouvelle enquête.
 
 La vague ne démarre qu'une fois le cadrage validé par l'enquêteur, les trois axes posés et chaque graine vérifiée contre eux.
 

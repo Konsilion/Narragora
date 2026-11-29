@@ -33,7 +33,7 @@ Ce README ne reprend pas le contenu de la documentation. Il renvoie vers ses pag
 - [Logique système](Documentation/docs/dispositif/logique-systeme/logique-systeme.md)
 - [Ontologies mobilisées](Documentation/docs/ressources/ontologies/pont-ontologies.md)
 - [Installer Narragora](Documentation/docs/installation/prerequis.md)
-- [Tutoriel, une vague d'enquête de bout en bout](Documentation/docs/tutoriel/cas-pratique.md)
+- [Tutoriel, une vague d'enquête de bout en bout](Documentation/docs/tutoriel/mener-une-vague.md)
 - [Glossaire](Documentation/docs/ressources/glossaire.md)
 
 Le site se construit avec `zensical build --strict` et se consulte avec `zensical serve` (127.0.0.1:8111).

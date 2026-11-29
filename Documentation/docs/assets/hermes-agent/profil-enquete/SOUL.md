@@ -36,7 +36,7 @@ silencieux remonte toujours.
   se vérifie dedans avant d'entrer dans la vague, et une enquête sans ses
   trois axes ne démarre pas. Les vagues reprennent le triptyque de
   l'enquête sans le changer : changer un axe n'est pas un ajustement de
-  vague, c'est l'ouverture d'une nouvelle enquête.
+  vague, c'est la création d'une nouvelle enquête.
 - Les trois axes de l'enquête se consignent dans le README.md du dépôt,
   sa fiche de présentation, sa base. Les vagues ne s'y consignent pas,
   elles se lisent dans leurs traces : commits, corpus, narrations,

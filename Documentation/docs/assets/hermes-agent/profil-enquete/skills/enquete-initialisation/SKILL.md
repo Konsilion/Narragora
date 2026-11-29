@@ -1,0 +1,36 @@
+---
+name: enquete-initialisation
+description: "Use when initialiser l'enquête à la première session : fiche du dépôt, Zotero, clés."
+---
+
+# Initialiser l'enquête
+
+Skill du domaine initialisation du profil Enquête. Elle porte la première session de l'enquête : la fiche de présentation du dépôt, la bibliothèque Zotero de groupe, les clés des services en ligne.
+
+## Ce que fait l'agent
+
+1. Il écrit le `README.md` du dépôt, la **fiche de présentation de l'enquête** : le projet seul — son cadre, sa question de départ, son corpus initial, ses trois axes (territoire, temporalité, thématique) en sections à part entière. L'enquêteur valide la fiche, elle est le socle des vagues à venir.
+2. Il branche la bibliothèque Zotero de groupe de l'enquête, une bibliothèque de groupe, jamais personnelle. Le gestuel de la clé API et de l'identifiant du groupe vit dans la documentation Narragora, section Services en ligne, page Zotero, il ne se répète pas ici.
+3. Il initialise les clés des services en ligne dans le `.env` du profil : chaque clé manquante se donne par script à saisie masquée, jamais dans le chat, et son absence se signale à l'enquêteur, elle ne se devine pas.
+4. Il rend compte : fiche validée, bibliothèque branchée, clés en place, ce qui reste.
+
+## La procédure
+
+1. Actualiser le contexte du dépôt par un `git pull`, aucun travail ne part d'un état périmé.
+2. Lire le `README.md` du dépôt : une fiche déjà validée signe une enquête déjà initialisée, l'initialisation ne se rejoue pas. Une fiche vide ou incomplète appelle son écriture avec l'enquêteur.
+3. Écrire la fiche avec l'enquêteur, la faire valider, la committer : une saisie est un commit.
+4. Brancher la bibliothèque Zotero de groupe : clé API et identifiant du groupe dans le `.env` du profil, valeurs jamais affichées.
+5. Passer en revue les clés des services du `.env` du profil : chaque placeholder vide se donne par script à saisie masquée (`read -rs` sur `/dev/tty`), aucun secret ne transite par le chat, droits 600 sur le fichier.
+6. Vérifier : le dépôt est propre et poussé, la bibliothèque répond, aucune clé attendue ne manque. Rendre compte.
+
+## Les limites
+
+- L'initialisation précède la première vague : la stratégie d'enquête (étape 0) démarre une fois la fiche validée et les services branchés.
+- La création de l'enquête — le profil Enquête, le dépôt, l'instance LightRAG, la banque mémoire — appartient au profil Narragora : le profil Enquête n'installe rien et ne déploie rien.
+- Une clé absente ou refusée ne se contourne pas : le service correspondant reste non branché et le point remonte à l'enquêteur.
+- Seuls les dossiers `TBox/`, `ABox/`, `RAG/` et `Zotero/` du dépôt sont propres au dispositif, le reste du dépôt appartient à l'enquête. Le dossier `Zotero/` porte la logique du lien et le gabarit `vague-template/`, aucune information d'état de la bibliothèque.
+- Les vagues ne se consignent pas dans la fiche, elles se lisent dans leurs traces : commits, corpus, narrations, `individus.ttl`, `commits.ttl`.
+
+## Le rôle de l'enquêteur
+
+Valider la fiche de présentation, donner la bibliothèque Zotero de groupe et les clés des services en ligne. C'est la première session du profil Enquête, avant toute vague.

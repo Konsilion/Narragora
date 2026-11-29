@@ -5,11 +5,11 @@ description: "Use when créer, mettre à jour, renommer ou fermer un profil Enqu
 
 # Gérer les profils Enquête
 
-Skill du domaine profils du profil Narragora. Elle porte le cycle de vie des profils Enquête du poste : création (ouverture), mise à jour, renommage, fermeture. L'ouverture détaillée geste après geste vit dans la référence d'ouverture de la skill `narragora-lightrag` ; cette skill porte la vue d'ensemble du cycle et les gestes qui n'y figurent pas.
+Skill du domaine profils du profil Narragora. Elle porte le cycle de vie des profils Enquête du poste : création, mise à jour, renommage, fermeture. La création détaillée geste après geste vit dans la référence de création de la skill `narragora-lightrag` ; cette skill porte la vue d'ensemble du cycle et les gestes qui n'y figurent pas.
 
 ## Ce que fait l'agent
 
-1. Il ouvre une enquête : création complète du profil Enquête et de son périmètre, selon la référence d'ouverture. Il rend compte à la fin, le câblage du périmètre (clés, Zotero) revient au profil Enquête.
+1. Il crée une enquête : création complète du profil Enquête et de son équipe (dépôt, instance LightRAG, banque mémoire), selon la référence de création. Il rend compte à la fin, l'initialisation de l'enquête (fiche du dépôt, Zotero, clés) revient au profil Enquête à sa première session.
 2. Il met à jour un profil Enquête : rafraîchissement depuis la distribution officielle, contrôle de dérive avant et après. La maintenance du standard des profils Enquête (SOUL.md, skills, documentation du standard) lui appartient — le profil Enquête consomme son standard, il ne le maintient pas. Le profil Enquête garde la main sur son dépôt d'enquête (pull et push de collaboration avec l'équipe), jamais sur sa propre distribution.
 3. Il renomme un profil Enquête (`hermes profile rename <ancien> <nouveau>`) et recâble l'ensemble des attaches : dossier de travail, dépôt local, instance, banque mémoire, bloc compose.
 4. Il ferme une enquête sur ordre du professionnel : arrêt de l'instance, suppression du profil, de la banque mémoire et du bloc compose. Le dépôt local reste en place, il appartient à l'enquête.
@@ -17,9 +17,9 @@ Skill du domaine profils du profil Narragora. Elle porte le cycle de vie des pro
 
 Tout geste de cette skill se fonde sur les commandes réelles lues de leur `--help`, et tout verbe API se lit dans l'`openapi.json` du serveur visé avant d'être cité — la procédure décrit le poste tel qu'il fonctionne, jamais un gestuel deviné.
 
-## La procédure d'ouverture
+## La procédure de création
 
-La référence complète vit dans la référence d'ouverture de la skill `narragora-lightrag` ([references/ouvrir-enquete.md](../narragora-lightrag/references/ouvrir-enquete.md)) — la suivre pas à pas. Vue d'ensemble :
+La référence complète vit dans la référence de création de la skill `narragora-lightrag` ([references/creer-enquete.md](../narragora-lightrag/references/creer-enquete.md)) — la suivre pas à pas. Vue d'ensemble :
 
 1. Vérifier la stack racine (Qdrant, réseau `narragora_commun`).
 2. Installer le profil depuis la distribution `profil-enquete` du dépôt (`hermes profile install … --name <nom-enquete> -y`, avec `CRAWL4AI_API_TOKEN` exporté).
@@ -67,4 +67,4 @@ La référence complète vit dans la référence d'ouverture de la skill `narrag
 
 ## Le rôle du professionnel
 
-Décider de l'ouverture, du renommage et de la fermeture. L'agent exécute les gestes et rend compte ; la fermeture d'une enquête ne s'improvise pas en conversation, elle se décide, le dépôt en jeu n'appartient pas au dispositif.
+Décider de la création, du renommage et de la fermeture. L'agent exécute les gestes et rend compte ; la fermeture d'une enquête ne s'improvise pas en conversation, elle se décide, le dépôt en jeu n'appartient pas au dispositif.

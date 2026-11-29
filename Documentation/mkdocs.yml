@@ -88,17 +88,18 @@ nav:
   - Tutoriel:
       - Vue d'ensemble: tutoriel/index.md
       - Créer une enquête: tutoriel/creer-enquete.md
-      - Cas pratique: tutoriel/cas-pratique.md
+      - Mener une vague: tutoriel/mener-une-vague.md
+      - Scinder une enquête: tutoriel/scinder-enquete.md
       - Peupler l'ontologie: tutoriel/peupler-ontologie.md
   - Ressources:
       - Glossaire: ressources/glossaire.md
       - Hermes Agent:
           - Profils Enquête:
-              - Ouvrir une enquête: ressources/hermes-agent/profils-enquete/ouvrir-enquete.md
               - SOUL.md: ressources/hermes-agent/profils-enquete/soul.md
               - MEMORY.md: ressources/hermes-agent/profils-enquete/memory.md
               - USER.md: ressources/hermes-agent/profils-enquete/user.md
               - Skills:
+                  - Initialiser l'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md
                   - Stratégie d'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md
                   - Vague d'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-vague.md
                   - Crawler le web: ressources/hermes-agent/profils-enquete/skills/enquete-crawl4ai.md

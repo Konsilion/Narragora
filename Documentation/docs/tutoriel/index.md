@@ -6,14 +6,15 @@ title: Vue d'ensemble
 
 Cette page ouvre la section Tutoriel. Elle présente la grammaire d'une vague d'enquête avec Narragora, la répartition des rôles entre l'agent et l'humain, puis le parcours en sept étapes. La doctrine complète vit dans [la logique système](../dispositif/logique-systeme/logique-systeme.md). Cette page n'en porte que les échos utiles au parcours.
 
-La section compte quatre pages.
+La section compte cinq pages.
 
 - **Cette vue d'ensemble**, la grammaire de la vague et le plan du parcours.
-- **[Créer une enquête](creer-enquete.md)**, l'ouverture d'une enquête sur le poste, du profil Enquête au câblage du périmètre.
-- **[Le cas pratique](cas-pratique.md)**, une vague d'enquête complète, du cadrage initial à la clôture de la vague, étape par étape avec les outils.
+- **[Créer une enquête](creer-enquete.md)**, la mise en place d'une enquête sur le poste : la création par le profil Narragora, l'initialisation par le profil Enquête.
+- **[Le cas pratique](mener-une-vague.md)**, une vague d'enquête complète, du cadrage initial à la clôture de la vague, étape par étape avec les outils.
+- **[Scinder une enquête](scinder-enquete.md)**, le moment où le travail en cours cesse d'être une vague et devient une nouvelle enquête.
 - **[Peupler l'ontologie](peupler-ontologie.md)**, la grille de lecture (dépouiller, ancrer, proposer, situer) appliquée à chaque énoncé.
 
-Lisez d'abord cette page, qui sert de plan. Ouvrez ensuite l'enquête avec [Créer une enquête](creer-enquete.md). Déroulez le cas pratique de haut en bas. Gardez la grille de peuplement à portée de main pendant l'étape 3.
+Lisez d'abord cette page, qui sert de plan. Mettez ensuite l'enquête en place avec [Créer une enquête](creer-enquete.md). Déroulez le cas pratique de haut en bas. Gardez la grille de peuplement à portée de main pendant l'étape 3.
 
 Le fil du cas pratique mobilise un cas d'illustration, à savoir la gestion de l'eau sur le territoire du SCoT grenoblois.
 
@@ -64,13 +65,13 @@ Le parcours compte sept étapes, numérotées de 0 à 6. Chaque ligne du tableau
 
 | Étape | Outil principal |
 |---|---|
-| **0.** [Établir la stratégie d'enquête](cas-pratique.md#etape-0-etablir-la-strategie-denquete) | Hermes Agent, ou moteur de recherche |
-| **1.** [Enquêter sur le web](cas-pratique.md#etape-1-enqueter-sur-le-web) | Brave Search, Crawl4ai et MinerU, ou collecte manuelle |
-| **2.** [Mettre en récit](cas-pratique.md#etape-2-mettre-en-recit) | Hermes Agent, ou carnet de l'enquêteur |
-| **3.** [Peupler l'ontologie](cas-pratique.md#etape-3-peupler-lontologie) | `individus_population.py`, ou saisie dans Kumu |
-| **4.** [Surveiller l'ontologie](cas-pratique.md#etape-4-surveiller-lontologie) | `verif_individus.py`, l'agent vérifie seul |
-| **5.** [Visualiser le graphe](cas-pratique.md#etape-5-visualiser-le-graphe) | Kumu |
-| **6.** [Clôturer la vague](cas-pratique.md#etape-6-cloturer-la-vague) | Merge de la branche, consigné par `commits_population.py` |
+| **0.** [Établir la stratégie d'enquête](mener-une-vague.md#etape-0-etablir-la-strategie-denquete) | Hermes Agent, ou moteur de recherche |
+| **1.** [Enquêter sur le web](mener-une-vague.md#etape-1-enqueter-sur-le-web) | Brave Search, Crawl4ai et MinerU, ou collecte manuelle |
+| **2.** [Mettre en récit](mener-une-vague.md#etape-2-mettre-en-recit) | Hermes Agent, ou carnet de l'enquêteur |
+| **3.** [Peupler l'ontologie](mener-une-vague.md#etape-3-peupler-lontologie) | `individus_population.py`, ou saisie dans Kumu |
+| **4.** [Surveiller l'ontologie](mener-une-vague.md#etape-4-surveiller-lontologie) | `verif_individus.py`, l'agent vérifie seul |
+| **5.** [Visualiser le graphe](mener-une-vague.md#etape-5-visualiser-le-graphe) | Kumu |
+| **6.** [Clôturer la vague](mener-une-vague.md#etape-6-cloturer-la-vague) | Merge de la branche, consigné par `commits_population.py` |
 
 Les étapes 0 à 3 se lisent dans la voie choisie, via les onglets du cas pratique.
 
@@ -81,11 +82,11 @@ Les étapes 4 à 6 sont communes aux deux voies (voir [Qui fait quoi](#qui-fait-
 Avant une première vague, deux pages préparent le terrain.
 
 - **Le poste à installer.** Docker, git et Hermes Desktop, puis les comptes et clés des services en ligne. Le gestuel complet vit dans [Prérequis](../installation/prerequis.md).
-- **L'enquête à ouvrir.** Le profil Enquête au nom de l'enquête, le dépôt Git créé depuis le template officiel des enquêtes, la bibliothèque Zotero de groupe et l'instance LightRAG. Le gestuel complet vit dans [Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md), le parcours pas à pas dans [Créer une enquête](creer-enquete.md).
-- **Une enquête existante à rejoindre.** L'accès à la bibliothèque Zotero de groupe et au dépôt Git de l'enquête se demande à l'équipe. Le profil Enquête clone ensuite le dépôt ([Prérequis](../installation/prerequis.md), [Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md)).
+- **L'enquête à mettre en place.** Le profil Enquête au nom de l'enquête, le dépôt Git créé depuis le template officiel des enquêtes, la bibliothèque Zotero de groupe et l'instance LightRAG. Le gestuel complet vit dans les skills : création [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md), initialisation ([Initialiser l'enquête](../../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md)), le parcours pas à pas dans [Créer une enquête](creer-enquete.md).
+- **Une enquête existante à rejoindre.** L'accès à la bibliothèque Zotero de groupe et au dépôt Git de l'enquête se demande à l'équipe. Le profil Narragora clone ensuite le dépôt ([Prérequis](../installation/prerequis.md), [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md)).
 
 ---
 
 !!! tip "Dérouler le parcours"
 
-    Ouvrez [le cas pratique](cas-pratique.md) et déroulez la première vague de bout en bout, du prompt initial au merge de la branche.
+    Ouvrez [le cas pratique](mener-une-vague.md) et déroulez la première vague de bout en bout, du prompt initial au merge de la branche.

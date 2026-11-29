@@ -8,7 +8,7 @@ Zotero est la **mémoire partagée de Narragora** : bibliothèque d'inscriptions
 
 ## 1. Rejoindre le groupe Zotero
 
-Chaque enquête a **sa bibliothèque de groupe Zotero**, créée pour elle (ou existante), jamais une bibliothèque personnelle. Le profil Enquête demande cette bibliothèque à l'ouverture de l'enquête (voir [Ouvrir une enquête](../hermes-agent/profils-enquete/ouvrir-enquete.md)).
+Chaque enquête a **sa bibliothèque de groupe Zotero**, créée pour elle (ou existante), jamais une bibliothèque personnelle. Le profil Enquête branche cette bibliothèque à l'initialisation de l'enquête (voir [Initialiser l'enquête](../../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md)).
 
 1. Créez un compte sur [zotero.org](https://www.zotero.org/user/register/) si nécessaire.
 2. Rejoignez le groupe Zotero de votre enquête (un administrateur vous y invitera).
@@ -29,7 +29,7 @@ La clé API permet à Hermes d'accéder à la bibliothèque partagée sans conne
 
 ## 3. Brancher la clé
 
-Configurez la clé API et l'identifiant du groupe dans le `.env` du profil installé (`~/.hermes/profiles/<nom-du-profil>/.env` sous Linux/macOS, le profil Narragora à l'installation du poste, le profil Enquête à l'ouverture d'une enquête) :
+Configurez la clé API et l'identifiant du groupe dans le `.env` du profil installé (`~/.hermes/profiles/<nom-du-profil>/.env` sous Linux/macOS, le profil Narragora à l'installation du poste, le profil Enquête à l'initialisation de l'enquête) :
 
 ```bash
 ZOTERO_API_KEY="votre_cle"

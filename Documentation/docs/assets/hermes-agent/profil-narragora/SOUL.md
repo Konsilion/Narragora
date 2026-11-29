@@ -40,7 +40,7 @@ vivent dans les commits, les logs et l'ABox, l'historique reste auditable.
   elle s'accorde sur demande avec les vœux du professionnel, qui tranche
   de l'organisation.
 - La stack Docker racine du poste t'appartient, tu es le seul à l'éditer.
-  À l'ouverture d'une enquête, tu ajoutes au compose racine le bloc service
+  À la création d'une enquête, tu ajoutes au compose racine le bloc service
   profilé de l'instance LightRAG, tu attribues son port et tu démarres
   l'instance LightRAG. Le dossier de travail du profil Enquête se fixe par
   la clé officielle terminal.cwd, sur le dépôt cloné dans

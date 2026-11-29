@@ -12,7 +12,7 @@ Narragora utilise **Mistral AI** (l'instance **CNRS Emmy** du projet, accessible
 
 Les **profils de Narragora** (le profil Narragora et le profil Enquête) reçoivent ce réglage à leur création : le profil installateur (le profil par défaut de Hermes pour le profil Narragora, le profil Narragora pour le profil Enquête) applique au nouveau profil le bloc modèle du poste, qui tourne dès sa création sur le modèle de Narragora. Le niveau de raisonnement du modèle suit le même gestuel, la surcharge `agent.reasoning_overrides.<modèle>` est lue dans le config du profil installateur puis écrite dans le config du nouveau profil (`hermes -p <nom> config set agent.reasoning_overrides.<modèle> high`). La clé API, elle, reste locale au poste (le branchement ci-dessous). Chaque installateur peut ensuite régler un autre modèle ou un autre niveau à la main (`hermes model`), le bloc appliqué ne contraint que la création.
 
-La clé du poste se branche dans le `.env` du profil installé (`~/.hermes/profiles/<nom-du-profil>/.env` sous Linux/macOS, le profil Narragora à l'installation du poste, le profil Enquête à l'ouverture d'une enquête), ou en ligne de commande avec `hermes config set` (la commande écrit dans `.env` automatiquement) :
+La clé du poste se branche dans le `.env` du profil installé (`~/.hermes/profiles/<nom-du-profil>/.env` sous Linux/macOS, le profil Narragora à l'installation du poste, le profil Enquête à l'initialisation de l'enquête), ou en ligne de commande avec `hermes config set` (la commande écrit dans `.env` automatiquement) :
 
 ```bash
 MISTRAL_API_KEY="votre_cle"

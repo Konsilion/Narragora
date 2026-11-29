@@ -9,7 +9,7 @@ title: Parsing PDF
 ## Créer la clé API
 
 1. Créez un compte sur [mineru.net](https://mineru.net) et générez une clé API depuis votre espace.
-2. Branchez-la dans le `.env` du profil installé (`~/.hermes/profiles/<nom-du-profil>/.env` sous Linux/macOS, le profil Narragora à l'installation du poste, le profil Enquête à l'ouverture d'une enquête), ou en ligne de commande avec `hermes config set` (la commande écrit dans `.env` automatiquement) :
+2. Branchez-la dans le `.env` du profil installé (`~/.hermes/profiles/<nom-du-profil>/.env` sous Linux/macOS, le profil Narragora à l'installation du poste, le profil Enquête à l'initialisation de l'enquête), ou en ligne de commande avec `hermes config set` (la commande écrit dans `.env` automatiquement) :
 
 ```bash
 MINERU_API_KEY="votre_cle"

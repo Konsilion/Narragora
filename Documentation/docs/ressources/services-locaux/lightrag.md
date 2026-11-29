@@ -13,7 +13,7 @@ Narragora compte une **instance LightRAG par profil**, et le corpus de chaque in
 | Documentation | le profil Narragora | la documentation de Narragora | le dépôt officiel, dossier `RAG/` |
 | Enquête | un profil Enquête | le dossier « RAG » de l'enquête | le dépôt de l'enquête, dossier `RAG/` |
 
-L'instance de la Documentation gère la connaissance de Narragora lui-même, le corpus documentaire de Narragora, ses pages et sa littérature. L'instance d'une enquête est déployée à l'ouverture de cette enquête (voir [Ouvrir une enquête](../hermes-agent/profils-enquete/ouvrir-enquete.md)). Elle gère le corpus qui lui est propre.
+L'instance de la Documentation gère la connaissance de Narragora lui-même, le corpus documentaire de Narragora, ses pages et sa littérature. L'instance d'une enquête est déployée à la création de cette enquête (voir [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md)). Elle gère le corpus qui lui est propre.
 
 C'est la doctrine de la **mutualisation**. Le dossier `RAG/` du dépôt porte le corpus mutualisé (dans `data/`, le KV, le graphe et le statut des documents en fichiers JSON versionnés), les variables officielles épinglées (`env/.env.lightrag`) et le gabarit des variables privées (`.env.example`, les clés API du poste ne quittent jamais le poste). Les **vecteurs** ne sont pas mutualisés. Ils vivent dans le [Qdrant](#qdrant-lindex-vectoriel) du poste, un conteneur de la [stack Narragora](docker-compose/narragora.md), chaque corpus isolé par son `WORKSPACE`. Qdrant apporte l'index vectoriel de production, un HNSW persistant. Le stockage natif de LightRAG, NanoVectorDB, tiendrait tout en RAM. Un document importé par un membre, une fois committé et poussé, arrive chez tous déjà indexé, sans que personne repaye l'extraction LLM. Seuls les vecteurs se reconstruisent localement après un pull. Le gestuel complet (pull, reconstruction des vecteurs, import, commit, push, résolution d'un conflit d'ingestion) vit dans le `README.md` du dossier `RAG/` du dépôt.
 
@@ -41,7 +41,7 @@ Le dossier `enquetes/` regroupe, sous la même racine cachée que la stack racin
 
 | Service | Image | Rôle |
 |---|---|---|
-| `lightrag-<nom-enquete>` | `ghcr.io/hkuds/lightrag` (épinglé `v1.5.8`) | L'instance LightRAG de l'enquête, API locale sur le port attribué à l'ouverture, démarrée par `docker compose --profile <nom-enquete> up -d` |
+| `lightrag-<nom-enquete>` | `ghcr.io/hkuds/lightrag` (épinglé `v1.5.8`) | L'instance LightRAG de l'enquête, API locale sur le port attribué à la création, démarrée par `docker compose --profile <nom-enquete> up -d` |
 
 Le bloc vit dans le compose racine, étiqueté `profiles: [<nom-enquete>]`. Un `docker compose down` nu ne touche pas les services profilés, les services mutualisés du poste ne s'arrêtent jamais avec une enquête. Le service ne porte pas de nom de conteneur figé, le compose le nomme depuis son projet.
 
@@ -55,7 +55,7 @@ Le service monte le dossier `RAG/` du dépôt de l'enquête par bind mount, le c
 
 ### Qui déploie
 
-C'est le profil Narragora qui déploie l'instance à l'ouverture de l'enquête, juste après la création ou le ralliement du dépôt (voir [Ouvrir une enquête](../hermes-agent/profils-enquete/ouvrir-enquete.md)). Il ajoute le bloc service profilé au compose racine, attribue le port, puis démarre par `docker compose --profile <nom-enquete> up -d`. La stack racine est alors déjà en place, le Qdrant mutualisé et le réseau `narragora_commun` existent. Le profil Enquête, lui, ne pilote jamais Docker, il interroge son API locale.
+C'est le profil Narragora qui déploie l'instance à la création de l'enquête, juste après la création ou le ralliement du dépôt (voir [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md)). Il ajoute le bloc service profilé au compose racine, attribue le port, puis démarre par `docker compose --profile <nom-enquete> up -d`. La stack racine est alors déjà en place, le Qdrant mutualisé et le réseau `narragora_commun` existent. Le profil Enquête, lui, ne pilote jamais Docker, il interroge son API locale.
 
 ### Vérifier l'instance
 
@@ -80,7 +80,7 @@ Le bloc service profilé vit en exemple commenté dans le fichier de la stack ra
 Documentation/docs/assets/hermes-agent/profil-narragora/narragora-stack/docker-compose.yml
 ```
 
-C'est lui que le profil Narragora recopie et adapte à l'ouverture de l'enquête, le compose déployé divergeant du gabarit à chaque ouverture (état assumé, l'audit du poste vérifie les blocs attendus par enquête ouverte, pas la comparaison au gabarit). Le lien de téléchargement du fichier vit sur [La stack Narragora](docker-compose/narragora.md).
+C'est lui que le profil Narragora recopie et adapte à la création de l'enquête, le compose déployé divergeant du gabarit à chaque création (état assumé, l'audit du poste vérifie les blocs attendus par enquête ouverte, pas la comparaison au gabarit). Le lien de téléchargement du fichier vit sur [La stack Narragora](docker-compose/narragora.md).
 
 ??? note "Alternatives potentielles"
 
@@ -88,7 +88,7 @@ C'est lui que le profil Narragora recopie et adapte à l'ouverture de l'enquête
 
 ## Installation & vérification
 
-Rien à installer à la main. Les instances LightRAG, à commencer par celle de la documentation, tournent en Docker, sur le poste, dans la [stack racine du poste](docker-compose/narragora.md) déployée à l'installation, les instances d'enquête comme blocs profilés de cette même stack, déployés à l'ouverture. Le gestuel complet de vérification vit sur [La stack Narragora](docker-compose/narragora.md#5-verifier-la-stack), la probe propre au service :
+Rien à installer à la main. Les instances LightRAG, à commencer par celle de la documentation, tournent en Docker, sur le poste, dans la [stack racine du poste](docker-compose/narragora.md) déployée à l'installation, les instances d'enquête comme blocs profilés de cette même stack, déployés à la création. Le gestuel complet de vérification vit sur [La stack Narragora](docker-compose/narragora.md#5-verifier-la-stack), la probe propre au service :
 
 ```bash
 curl -s http://127.0.0.1:9621/health

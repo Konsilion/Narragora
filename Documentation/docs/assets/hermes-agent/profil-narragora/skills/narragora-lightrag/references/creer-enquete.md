@@ -1,10 +1,10 @@
-# Ouvrir une enquête
+# Créer une enquête
 
-La procédure d'ouverture d'une enquête, geste après geste, exécutée par le profil Narragora. La référence doctrine reste la page Ouvrir une enquête de la documentation Narragora ; ce fichier porte l'exécution concrète et ses pièges.
+La procédure de création d'une enquête, geste après geste, exécutée par le profil Narragora : le profil Enquête, le dépôt, l'instance LightRAG, la banque Hindsight. L'initialisation de l'enquête elle-même — la fiche du dépôt, la bibliothèque Zotero, les clés des services — revient au profil Enquête à sa première session (skill `enquete-initialisation` de sa distribution) ; ce fichier porte l'exécution concrète de la création et ses pièges.
 
 ## Le périmètre
 
-Un profil Enquête, un dépôt Git créé depuis le template officiel, une bibliothèque Zotero de groupe, une instance LightRAG profilée, une banque Hindsight. Le câblage du périmètre (clés, Zotero) revient au profil Enquête une fois que le profil Narragora a installé le profil, fixé le dossier de travail, déployé l'instance et créé et branché la banque mémoire.
+Un profil Enquête, un dépôt Git créé depuis le template officiel, une instance LightRAG profilée, une banque Hindsight. L'initialisation du périmètre (fiche du dépôt, clés, Zotero) revient au profil Enquête une fois que le profil Narragora a installé le profil, fixé le dossier de travail, créé ou rejoint le dépôt, déployé l'instance et créé et branché la banque mémoire.
 
 ## La procédure
 

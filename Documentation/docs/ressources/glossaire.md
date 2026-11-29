@@ -38,9 +38,9 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 ## É
 
-- **Enquête.** Le projet de recherche au triptyque propre territoire/thématique/temps, posé au cadrage et consigné dans le `README.md` du dépôt. Elle se déroule en vagues, qui reprennent son triptyque sans le changer : changer un axe ouvre une nouvelle enquête ([Établir la stratégie d'enquête](hermes-agent/profils-enquete/skills/enquete-strategie.md)).
+- **Enquête.** Le projet de recherche au triptyque propre territoire/thématique/temps, posé au cadrage et consigné dans le `README.md` du dépôt. Elle se déroule en vagues, qui reprennent son triptyque sans le changer : changer un axe appelle la création d'une nouvelle enquête ([Établir la stratégie d'enquête](hermes-agent/profils-enquete/skills/enquete-strategie.md)).
 
-- **Énoncé.** Le matériau de l'enquête (une phrase, un paragraphe, un compte rendu, un texte libre, une note de terrain). « Un énoncé n'est jamais une information flottante : c'est un ensemble de propositions que quelqu'un porte sur des événements, inscrites dans un récit. Peupler l'ontologie, c'est rendre explicites ces quatre dimensions » ([peupler l'ontologie](../tutoriel/peupler-ontologie.md), [cas pratique](../tutoriel/cas-pratique.md)).
+- **Énoncé.** Le matériau de l'enquête (une phrase, un paragraphe, un compte rendu, un texte libre, une note de terrain). « Un énoncé n'est jamais une information flottante : c'est un ensemble de propositions que quelqu'un porte sur des événements, inscrites dans un récit. Peupler l'ontologie, c'est rendre explicites ces quatre dimensions » ([peupler l'ontologie](../tutoriel/peupler-ontologie.md), [cas pratique](../tutoriel/mener-une-vague.md)).
 
 - **Événement.** Ce que l'enquête saisit de la controverse, les événements où les actants renégocient leurs associations au fil du processus de traduction (réunions, débats, décisions, signatures de conventions). Pivot **E5** du CIDOC CRM (nœud daté et situé auquel le reste du graphe s'accroche). Par l'axiome d'ancrage **Event ≡ E5_Event**, tout événement saisi par l'enquête est, par inférence, un **atome de récit**, auquel s'appliquent les propriétés narratives du module NOnt ([CIDOC CRM et extensions](../dispositif/ontologies/cidoc-crm.md), [module narratif](../dispositif/ontologies/nont-narrative.md)).
 
@@ -92,13 +92,13 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 ## R
 
-- **Récit (*Narrative*).** La mise en récit, « ce qui est raconté », qui se compose d'événements. Distinct de la fabula (la suite chronologique des événements) et de la narration (l'acte de raconter). Un même ensemble d'événements admet des récits concurrents. Le compte rendu de la mairie propose un récit parmi d'autres, les opposants en produisent un autre, sur les mêmes événements ([module narratif](../dispositif/ontologies/nont-narrative.md), [cas pratique](../tutoriel/cas-pratique.md)).
+- **Récit (*Narrative*).** La mise en récit, « ce qui est raconté », qui se compose d'événements. Distinct de la fabula (la suite chronologique des événements) et de la narration (l'acte de raconter). Un même ensemble d'événements admet des récits concurrents. Le compte rendu de la mairie propose un récit parmi d'autres, les opposants en produisent un autre, sur les mêmes événements ([module narratif](../dispositif/ontologies/nont-narrative.md), [cas pratique](../tutoriel/mener-une-vague.md)).
 
 - **Rôle.** Toute participation porte un rôle (organisateur, scribe, expert...). Un événement relie par `hadParticipant` un couple actant-rôle (*ActorWithRole*, qui pointe l'actant E39 par *hasSubject* et son rôle par *hasRole* vers la classe `Role`) ([module narratif](../dispositif/ontologies/nont-narrative.md), [peupler l'ontologie](../tutoriel/peupler-ontologie.md)).
 
 ## S
 
-- **Stratégie d'enquête.** La liste des requêtes web à mener pour identifier les événements du territoire liés au sujet de l'enquête. Dans la version IA, l'agent la propose. Dans la version manuelle, l'enquêteur l'établit lui-même. Dans les deux cas, l'humain corrige et arbitre. C'est la première intervention du *human in the loop* ([cas pratique](../tutoriel/cas-pratique.md)).
+- **Stratégie d'enquête.** La liste des requêtes web à mener pour identifier les événements du territoire liés au sujet de l'enquête. Dans la version IA, l'agent la propose. Dans la version manuelle, l'enquêteur l'établit lui-même. Dans les deux cas, l'humain corrige et arbitre. C'est la première intervention du *human in the loop* ([cas pratique](../tutoriel/mener-une-vague.md)).
 
 - **Symétrie généralisée.** Suivre le réseau suppose de mettre sur un même plan analytique tous ses éléments, analysés dans les mêmes termes[^ant-traduction]. Cette symétrie se traduit jusque dans la structure du graphe. Un rapport n'y est pas une « source » rangée en annexe d'une affirmation, c'est un **nœud à part entière**, relié par des assertions signées, doté d'une position (centralité, intermédiarité) au même titre qu'un acteur humain. C'est aussi ce qui distingue l'analyse produite d'une simple analyse de réseaux sociaux entre personnes ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 

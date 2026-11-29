@@ -33,7 +33,7 @@ Une inscription est une trace écrite ou matérielle par laquelle une position, 
 - La collecte et la mise en récit sont les étapes 1 et 2 de la vague, entièrement portées par l'agent, sans validation technique de l'enquêteur en cours de route.
 - La vague ne se crée pas d'elle-même : une fois le cadrage validé (étape 0), l'agent propose à l'enquêteur de créer la vague et de lancer la collecte, l'enquêteur tranche. Une vague déjà en cours se poursuit, sans en ouvrir une seconde. Le dossier de la vague, créé à l'ouverture par la skill Établir la stratégie d'enquête depuis le gabarit `vague-template/` (la structure seule, aucune information d'état), reçoit ensuite les résultats de la vague.
 - Le peuplement et la vérification qui suivent appartiennent à la skill Piloter Kumu (étapes 3 à 5).
-- Seuls les nœuds de départ (les graines) sont tenus aux trois axes de cadrage, vérifiés à la stratégie. Les inscriptions et événements remontés en cours de vague peuvent s'en écarter, ce sont des résultats. La vague reprend le triptyque de l'enquête sans le changer : changer un axe n'est pas un ajustement de vague, c'est l'ouverture d'une nouvelle enquête.
+- Seuls les nœuds de départ (les graines) sont tenus aux trois axes de cadrage, vérifiés à la stratégie. Les inscriptions et événements remontés en cours de vague peuvent s'en écarter, ce sont des résultats. La vague reprend le triptyque de l'enquête sans le changer : changer un axe n'est pas un ajustement de vague, c'est la création d'une nouvelle enquête.
 
 ## Le rôle de l'enquêteur
 

@@ -10,7 +10,7 @@ title: Forge Git
 
 1. Créez un compte sur [github.com/signup](https://github.com/signup) si nécessaire.
 2. Demandez à l'équipe l'accès au **dépôt Git de votre enquête** (un administrateur de l'équipe vous l'accorde).
-3. Placez sur le poste un jeton d'accès personnel GitHub (fine-grained, lecture et écriture sur les dépôts du compte) dans `~/.github-token`, droits `600` : le dépôt de l'enquête est privé, tout geste réseau Git (cloner, tirer, pousser) s'authentifie par ce jeton, il ne s'affiche jamais (voir [Ouvrir une enquête](../hermes-agent/profils-enquete/ouvrir-enquete.md)).
+3. Placez sur le poste un jeton d'accès personnel GitHub (fine-grained, lecture et écriture sur les dépôts du compte) dans `~/.github-token`, droits `600` : le dépôt de l'enquête est privé, tout geste réseau Git (cloner, tirer, pousser) s'authentifie par ce jeton, il ne s'affiche jamais (voir [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md)).
 
 ## 2. Les dépôts de Narragora
 
@@ -24,7 +24,7 @@ La gestion et la modération des droits se font entièrement côté GitHub, avec
 
 ## 3. Vérifier les droits d'écriture
 
-À l'ouverture d'une enquête existante, le profil Enquête clone le dépôt puis vérifie vos droits d'écriture par un **test de push réel**, avant toute autre action (voir [Ouvrir une enquête](../hermes-agent/profils-enquete/ouvrir-enquete.md)). Si les droits manquent, il s'arrête et le dit.
+À la création d'une enquête existante, le profil Narragora clone le dépôt puis vérifie vos droits d'écriture par un **test de push réel**, avant toute autre action (voir [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md)). Si les droits manquent, il s'arrête et le dit.
 
 ??? note "Alternatives potentielles"
 

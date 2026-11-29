@@ -32,7 +32,7 @@ Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, 
 
     L'enquêteur formule le prompt d'enquête et le dépose, avec le premier corpus, dans la collection « 1 - Strategie & Corpus initial » du dossier de la vague. À partir de ces éléments, l'agent propose un **fichier de cadrage**, le cahier des charges qui pilote la vague d'enquête, ses **trois axes de cadrage** (période temporelle, périmètre géographique, thématique enquêtée), ses requêtes web et ses **graines** (les nœuds de départ de la vague, événements du territoire et inscriptions du premier corpus). Il vérifie chaque graine contre les trois axes et dépose avec le cadrage son tableau de vérification, un verdict dedans ou dehors par axe et par graine.
 
-    **Rôle humain : corriger et valider le cadrage.** C'est la première intervention du human in the loop, on ajuste les requêtes et les graines, on en ajoute, on en retire, tout verdict dehors se tranche (ajuster la graine ou la retirer), jusqu'à validation. Changer un axe n'est pas un ajustement de vague, c'est l'ouverture d'une nouvelle enquête.
+    **Rôle humain : corriger et valider le cadrage.** C'est la première intervention du human in the loop, on ajuste les requêtes et les graines, on en ajoute, on en retire, tout verdict dehors se tranche (ajuster la graine ou la retirer), jusqu'à validation. Changer un axe n'est pas un ajustement de vague, c'est la création d'une nouvelle enquête.
 
 === "Sans IA"
 

@@ -5,11 +5,11 @@ description: "Use when interroger le corpus de l'instance LightRAG du profil."
 
 # Interroger RAG
 
-Skill du domaine LightRAG, commune aux profils Narragora et Enquête. Elle porte l'interrogation du corpus du profil, indexé dans son instance LightRAG locale. L'instance visée est celle du profil qui l'appelle, l'instance de la Documentation pour le profil Narragora (port 9621), celle de l'enquête pour un profil Enquête (port attribué à l'ouverture de l'enquête).
+Skill du domaine LightRAG, commune aux profils Narragora et Enquête. Elle porte l'interrogation du corpus du profil, indexé dans son instance LightRAG locale. L'instance visée est celle du profil qui l'appelle, l'instance de la Documentation pour le profil Narragora (port 9621), celle de l'enquête pour un profil Enquête (port attribué à la création de l'enquête).
 
 ## Ce que fait l'agent
 
-1. Il interroge l'instance LightRAG du profil, sur le port de son instance (9621 pour la Documentation, le port attribué à l'ouverture pour une enquête). Le service tourne en Docker, dans la stack racine du poste (déploiement porté par le profil Narragora).
+1. Il interroge l'instance LightRAG du profil, sur le port de son instance (9621 pour la Documentation, le port attribué à la création pour une enquête). Le service tourne en Docker, dans la stack racine du poste (déploiement porté par le profil Narragora).
 2. La synchronisation du corpus est un acte à la demande, jamais automatique, elle est portée par la skill `synchronisation-rag`, appelée depuis celle-ci.
 
 ## La procédure d'interrogation

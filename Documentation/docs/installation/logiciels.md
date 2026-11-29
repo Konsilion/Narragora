@@ -1,6 +1,6 @@
 # Outils & usages, quand installer quoi
 
-Aide-mémoire du poste installé. La page suit l'ordre du [parcours d'installation](prerequis.md#le-parcours-dinstallation) et ne porte qu'une chose par outil : **comment il est installé et câblé**. Le rôle de chaque outil dans Narragora vit dans [la logique logicielle](../dispositif/logique-systeme/logique-systeme.md), son fonctionnement détaillé dans les pages de [Ressources](../ressources/services-locaux/docker-compose/narragora.md), à quel moment il intervient et qui le pilote dans [le tutoriel](../tutoriel/cas-pratique.md).
+Aide-mémoire du poste installé. La page suit l'ordre du [parcours d'installation](prerequis.md#le-parcours-dinstallation) et ne porte qu'une chose par outil : **comment il est installé et câblé**. Le rôle de chaque outil dans Narragora vit dans [la logique logicielle](../dispositif/logique-systeme/logique-systeme.md), son fonctionnement détaillé dans les pages de [Ressources](../ressources/services-locaux/docker-compose/narragora.md), à quel moment il intervient et qui le pilote dans [le tutoriel](../tutoriel/mener-une-vague.md).
 
 ## Hermes Desktop
 
@@ -24,6 +24,6 @@ Les trois scripts ne s'installent pas : ils sont portés par le dépôt officiel
 
 !!! success "Installation terminée"
 
-    Votre poste est installé, câblé et vérifié. Tous les prérequis sont réunis, les services locaux déployés, les clés des services en ligne branchées dans le `.env` de Hermes. Il n'y a plus rien à installer. La suite appartient aux enquêtes, le câblage du périmètre d'une enquête vit dans [Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md).
+    Votre poste est installé, câblé et vérifié. Tous les prérequis sont réunis, les services locaux déployés, les clés des services en ligne branchées dans le `.env` de Hermes. Il n'y a plus rien à installer. La suite appartient aux enquêtes : leur création vit dans [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md), leur initialisation dans [Initialiser l'enquête](../../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md).
 
-    Passez au [tutoriel](../tutoriel/cas-pratique.md) pour une première vague d'enquête complète.
+    Passez au [tutoriel](../tutoriel/mener-une-vague.md) pour une première vague d'enquête complète.
