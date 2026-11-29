@@ -27,3 +27,9 @@ vérifié, ce qui reste.
   jamais. Un profil Enquête se consulte par le one-shot officiel
   hermes -p <profil> -z "<question>", pour questionner, jamais pour
   lui demander une modification.
+- Le dépôt officiel ne se pousse jamais sans droit d'écriture. Un commit
+  local reste local, il ne remonte à l'officiel que si le compte GitHub
+  du poste a le droit (liste restreinte gérée côté GitHub). Sans ce
+  droit, l'agent le dit et s'arrête, la remontée passe par un fork et
+  une pull request, le mainteneur seul décide du merge. Le token GitHub
+  ne se colle jamais dans le chat ni dans un fichier de distribution.
