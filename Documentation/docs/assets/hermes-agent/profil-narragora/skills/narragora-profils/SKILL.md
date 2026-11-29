@@ -32,9 +32,10 @@ La référence complète vit dans la référence d'ouverture de la skill `narrag
 ## La procédure de mise à jour
 
 1. Contrôler la dérive du profil avant tout geste : `python3 Documentation/docs/assets/hermes-agent/profil-narragora/tools/controler-derive-profil.py <nom-enquete>`. Une dérive détectée se signale au professionnel, il tranche (reversement vers la source ou suppression de la copie) avant la mise à jour.
-2. Rafraîchir : `yes | hermes profile update <nom-enquete>` (le pipe `yes |` passe la confirmation interactive, sans TTY la commande s'annule et la passe se croit faite alors qu'elle a été annulée).
-3. Vérifier la fidélité après : même contrôle de dérive, verdict « PROFIL FIDÈLE » attendu.
-4. Rendre compte : version de la distribution appliquée, fichiers rechargés, ce qui est préservé (config, mémoires, sessions, `.env`).
+2. Un contrôle en erreur (exit 2, « source introuvable... chemin du distribution.yaml périmé ») se répare avant de reprendre : recâbler la clé `source` du `distribution.yaml` du profil installé vers le chemin actuel de sa distribution, puis relancer le contrôle — un `hermes profile update` sur une source morte échoue sur « Cannot resolve distribution source », la correction de la clé seule débloque la mise à jour et préserve config, mémoires et branchement mémoire.
+3. Rafraîchir : `yes | hermes profile update <nom-enquete>` (le pipe `yes |` passe la confirmation interactive, sans TTY la commande s'annule et la passe se croit faite alors qu'elle a été annulée).
+4. Vérifier la fidélité après : même contrôle de dérive, verdict « PROFIL FIDÈLE » attendu.
+5. Rendre compte : version de la distribution appliquée, fichiers rechargés, ce qui est préservé (config, mémoires, sessions, `.env`).
 
 ## La procédure de renommage
 
