@@ -16,7 +16,7 @@ Skill du domaine Git du profil Narragora. Elle porte le travail sur le dépôt o
 ## La procédure de chantier Git
 
 1. Travailler dans le clone permanent du dépôt officiel, `~/.narragora/officiel/narragora/`, le clone d'installation du poste est le dossier de travail, aucun second clone ne s'ouvre pour le maintien. Le template officiel des enquêtes vit pareillement dans son clone permanent, `~/.narragora/officiel/enquete-template/`, créé par un simple `git clone` à la première passe qui l'exige s'il est absent. À la première session, configurer l'identification Git locale de chaque clone (`git config user.name`, `git config user.email`), un clone frais n'en porte pas et les commits y prendraient une identité auto-générée de la machine.
-2. Avant toute action, actualiser le contexte du dépôt officiel par un `git pull`, aucun travail ne part d'un état périmé.
+2. Avant toute action, actualiser le contexte par un `git pull` dans chaque clone officiel concerné (dépôt Narragora comme template des enquêtes), aucun travail ne part d'un état périmé.
 3. Réserver chaque chantier à son objet. Un commit porte un chantier et un seul, son message nomme le chantier.
 4. Après tout commit de session, régénérer l'ABox d'introspection. Le script `git2commits.py` vit dans la documentation Narragora, dossier assets du profil Enquête, section tools, il s'appelle avec le dépôt cible explicite, le clone permanent du poste :
 
@@ -42,6 +42,10 @@ rm -f "${TMPDIR:-/tmp}/gh_askpass.sh"
 10. Pour une question de modélisation, lire les fichiers réels de la pile ontologique (le pont et ses imports dans `TBox/`, l'ABox dans `ABox/`), citer les numéros de ligne, puis expliquer le concept avant l'exemple.
 11. Pour un changement d'ontologie demandé, identifier les fichiers concernés, proposer la modification, l'appliquer après accord, puis lancer la vérification de cohérence par raisonneur. Le détail des scripts de vérification vit dans la documentation Narragora, section Hermes Agent, pages skills du profil Enquête.
 12. Signaler toute lacune ou incohérence trouvée en chemin, elle ne se comble pas d'elle-même. Rien n'est enjolivé, un défaut de l'ontologie se signale et attend le correctif officiel ou la décision du professionnel.
+
+## Le template des enquêtes
+
+Un chantier de généralisation vers le template part toujours de l'artefact réel d'une enquête vivante, jamais d'une restitution de mémoire : une structure Zotero se lit dans la bibliothèque du groupe par l'API, avec les clés du `.env` du profil Enquête de l'enquête source, lues en silence et jamais affichées. Le template ne porte pas la documentation zensical : le build strict ne s'y applique pas, il est propre au dépôt Narragora. Les règles de généralisation (neutralisation des noms propres, placeholders, notes modèles Zotero) et le gestuel de lecture de l'API Zotero vivent dans [references/template-enquete.md](references/template-enquete.md).
 
 ## L'outillage du dépôt
 

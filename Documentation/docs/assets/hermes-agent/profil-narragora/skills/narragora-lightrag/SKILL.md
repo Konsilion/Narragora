@@ -57,6 +57,15 @@ La procédure d'ouverture complète, geste par geste avec les commandes, vit dan
 - L'authentification d'une instance suit une règle à trois postures : ni clé ni comptes = accès invité (webui sans login, API sans en-tête) ; clé `LIGHTRAG_API_KEY` sans `AUTH_ACCOUNTS` = la webui refuse l'invité (écran « Configuration des comptes requise ») ; comptes = login JWT. Changer de posture se fait dans le `.env` du `RAG/` puis par `docker compose restart <service>` — un `up -d` ne recrée pas le conteneur quand seul le `.env` monté en bind a changé. La probe `/health` non authentifiée ne fait pas foi sur la posture : son `auth_mode` ne reflète que les comptes JWT, pas la clé, une instance à clé seule s'y affiche `disabled` alors que la webui est verrouillée. Vérifier la posture réelle dans un navigateur ou par une requête API sans en-tête.
 - Retirer la clé d'une instance pour l'accès invité coupe l'accès programmatique qui la porte : avant de retirer une `LIGHTRAG_API_KEY`, vérifier qui la lit (la synchro `miroir.py` par en-tête `X-API-Key`, au premier chef) et s'assurer que le lecteur tolère l'absence de clé.
 
+## Retrouver une clé sur le poste
+
+Une question du professionnel sur l'existence ou l'origine d'une clé (« tu as défini X ») ne s'accepte pas et ne se récuse pas de mémoire : elle se tranche par lecture exhaustive du poste, puis se rend comme constat lu — rien à corriger, ou l'écart et son emplacement exact.
+
+- Grepper le préfixe large, insensible à la casse (`CRAWL`, pas la forme supposée) dans tous les porteurs : `.env` de la stack (`~/.narragora/.env`), `.env` de chaque profil (`~/.hermes/profiles/<profil>/.env`), `.env` racine de Hermes, `distribution.yaml` des sources officielles et des profils installés, compose racine, `hermes vault list` — en masquant toute valeur (`sed 's/=.*/=***/'`), une recherche de clé ne fait jamais remonter une valeur.
+- `search_files` omet les fichiers porteurs de secrets (`.env`) : une recherche de clé passe par le terminal, sinon l'absence constatée peut être un artéfact de l'outil, pas du poste.
+- Une ligne commentée du `.env` racine de Hermes (`# FIRECRAWL_API_KEY=…`) est une ligne standard de l'installateur, désactivée : elle ne se rapporte ni comme clé du poste ni comme geste du profil.
+- Une clé exigée se lit dans le `env_requires` du `distribution.yaml` de la distribution du profil visé, jamais dans celui d'un autre profil : le manifest narragora omet `CRAWL4AI_API_TOKEN` à dessein (le profil maintient le dispositif, il n'interroge pas Crawl4AI), le manifest profil-enquete l'exige — un « ne matche aucun manifest » se vérifie d'abord contre le bon manifest.
+
 ## Le rôle du professionnel
 
 Fournir les clés API. L'agent demande chaque clé au moment où le déploiement l'appelle, le professionnel la fournit. Il valide chaque étape dont l'agent rend compte. Le dossier de travail du profil Narragora reste le dossier standard d'un profil Hermes, la stack vit dans `~/.narragora/`.
