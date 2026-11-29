@@ -9,25 +9,36 @@ Skill du domaine Git du profil Narragora. Elle porte le travail sur le dépôt o
 
 ## Ce que fait l'agent
 
-1. Il maintient le dépôt officiel de Narragora (structure du dépôt, README, commits propres aux chantiers). Après tout commit de session, il régénère l'ABox d'introspection `commits.ttl` par le script `git2commits.py` et commet l'ABox régénérée. Un écart permanent d'un commit est normal, le commit d'ABox ne peut pas s'enregistrer lui-même.
+1. Il maintient le dépôt officiel de Narragora (structure du dépôt, README, commits propres aux chantiers) et remonte les chantiers validés vers l'officiel. Après tout commit de session, il régénère l'ABox d'introspection `commits.ttl` par le script `git2commits.py` et commet l'ABox régénérée. Un écart permanent d'un commit est normal, le commit d'ABox ne peut pas s'enregistrer lui-même.
 2. Il répond aux questions de modélisation sur les ontologies de Narragora (CIDOC CRM et ses extensions, module narratif, module Git du protocole d'enquête, pont ontologique). Un point Protégé/OWL s'explique de façon concrète, le concept d'abord, puis un exemple tiré des ontologies de Narragora, avec les numéros de ligne des fichiers.
 3. Il vérifie toujours contre les fichiers réels. Chaque classe, propriété ou axiome cité est lu dans le fichier actif, jamais restitué de mémoire. Pour un changement demandé, il identifie les fichiers concernés, propose la modification, puis la vérifie. La cohérence de l'ontologie se contrôle par raisonneur après tout changement, jamais à l'œil.
 
 ## La procédure de chantier Git
 
-1. Avant toute action, actualiser le contexte du dépôt officiel par un `git pull`, aucun travail ne part d'un état périmé.
-2. Réserver chaque chantier à son objet. Un commit porte un chantier et un seul, son message nomme le chantier.
-3. Après tout commit de session, régénérer l'ABox d'introspection, le script `git2commits.py` vit dans la documentation Narragora, dossier assets du profil Enquête, section tools :
+1. Travailler dans le clone permanent du dépôt officiel, `~/.narragora/narragora/`, le clone d'installation du poste est le dossier de travail, aucun second clone ne s'ouvre pour le maintien. À la première session, configurer l'identification Git locale du clone (`git config user.name`, `git config user.email`), un clone frais n'en porte pas et les commits y prendraient une identité auto-générée de la machine.
+2. Avant toute action, actualiser le contexte du dépôt officiel par un `git pull`, aucun travail ne part d'un état périmé.
+3. Réserver chaque chantier à son objet. Un commit porte un chantier et un seul, son message nomme le chantier.
+4. Après tout commit de session, régénérer l'ABox d'introspection. Le script `git2commits.py` vit dans la documentation Narragora, dossier assets du profil Enquête, section tools, il s'appelle avec le dépôt cible explicite, le clone permanent du poste :
 
 ```bash
-python docs/assets/hermes-agent/profil-enquete/tools/git2commits.py
+python3 Documentation/docs/assets/hermes-agent/profil-enquete/tools/git2commits.py ~/.narragora/narragora
 git add ABox/commits.ttl
 git commit -m "abox : commits.ttl régénéré"
 ```
 
-4. Pour une question de modélisation, lire les fichiers réels de la pile ontologique (le pont et ses imports dans `TBox/`, l'ABox dans `ABox/`), citer les numéros de ligne, puis expliquer le concept avant l'exemple.
-5. Pour un changement d'ontologie demandé, identifier les fichiers concernés, proposer la modification, l'appliquer après accord, puis lancer la vérification de cohérence par raisonneur. Le détail des scripts de vérification vit dans la documentation Narragora, section Hermes Agent, pages skills du profil Enquête.
-6. Signaler toute lacune ou incohérence trouvée en chemin, elle ne se comble pas d'elle-même. Rien n'est enjolivé, un défaut de l'ontologie se signale et attend le correctif officiel ou la décision du professionnel.
+5. Pousser le chantier validé sur l'officiel, le remote est en HTTPS sans credential helper configuré, un `git push` nu échoue sur « could not read Username ». Passer par un askpass temporaire qui lit `~/.github-token`, jamais de token dans la ligne de commande, la sortie ou l'URL du remote :
+
+```bash
+printf '#!/bin/sh\ncase "$1" in\n  *Username*) echo "token" ;;\n  *Password*) cat "$HOME/.github-token" ;;\nesac\n' > "${TMPDIR:-/tmp}/gh_askpass.sh"
+chmod 700 "${TMPDIR:-/tmp}/gh_askpass.sh"
+GIT_ASKPASS="${TMPDIR:-/tmp}/gh_askpass.sh" GIT_TERMINAL_PROMPT=0 git push origin main
+rm -f "${TMPDIR:-/tmp}/gh_askpass.sh"
+```
+
+6. Vérifier le résultat du push par le SHA de sa sortie ou par l'API REST (`branches/main`), jamais par le seul code de sortie de la commande.
+7. Pour une question de modélisation, lire les fichiers réels de la pile ontologique (le pont et ses imports dans `TBox/`, l'ABox dans `ABox/`), citer les numéros de ligne, puis expliquer le concept avant l'exemple.
+8. Pour un changement d'ontologie demandé, identifier les fichiers concernés, proposer la modification, l'appliquer après accord, puis lancer la vérification de cohérence par raisonneur. Le détail des scripts de vérification vit dans la documentation Narragora, section Hermes Agent, pages skills du profil Enquête.
+9. Signaler toute lacune ou incohérence trouvée en chemin, elle ne se comble pas d'elle-même. Rien n'est enjolivé, un défaut de l'ontologie se signale et attend le correctif officiel ou la décision du professionnel.
 
 ## Le rôle du professionnel
 

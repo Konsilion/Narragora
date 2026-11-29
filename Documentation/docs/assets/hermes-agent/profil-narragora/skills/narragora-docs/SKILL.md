@@ -17,7 +17,7 @@ Skill du domaine documentation du profil Narragora. Elle porte l'écriture, la r
 
 1. Lire la page visée et ses voisines avant d'écrire, les conventions du site se lisent dans les fichiers réels du site (les pages dans `Documentation/docs/`, la navigation dans le `mkdocs.yml` du dossier `Documentation/`).
 2. Appliquer le changement dans les fichiers, une information vit à un seul endroit, chaque autre mention est un lien vers elle. Le vocabulaire consacré du dispositif se respecte, la documentation Narragora, section Ressources, page Glossaire le définit.
-3. Mettre la navigation à jour en même temps que les fichiers. Une page déplacée ou supprimée voit ses liens recâblés dans toutes les directions, `grep` sur l'ancien chemin pour les retrouver.
+3. Mettre la navigation à jour en même temps que les fichiers. Une page déplacée ou supprimée voit ses liens recâblés dans toutes les directions, `grep` sur l'ancien chemin pour les retrouver. Le grep vaut pour toute ancienne doctrine ou phrase renommée, sur tout le dossier avant commit, liens et ancres cassés compris.
 4. Valider le chantier par un build propre du site, depuis le dossier `Documentation/` :
 
 ```bash
@@ -32,6 +32,16 @@ cd Documentation && zensical build --strict
 
 - Une correction formulée par le professionnel devient la règle pour tout le site, pas seulement la page qui l'a provoquée, l'agent l'applique ensuite de lui-même.
 - Aucun fait ne se documente deux fois, un doublon repéré se réduit à un lien vers la page qui porte l'information.
+
+## Les pièges d'édition
+
+Chaque piège se vérifie avant le commit, dans la même passe que le changement.
+
+1. Le grep d'ancienne doctrine exclut `site/`, `.git/` et l'ABox `ABox/commits.ttl`, qui enregistre des faits historiques auto-générés, pas de la prose à corriger.
+2. L'arbre de travail du mainteneur peut porter des éditions en cours sans lien avec la passe (diagramme drawio retouché, GIF régénéré). Jamais de `git add -A` sans tri. Un `git status` les révèle, on les signale au professionnel et il tranche.
+3. Insérer une étape au milieu d'une liste numérotée décale toutes les suivantes. Renuméroter la suite dans la même passe.
+4. Une phrase de plus d'une soixantaine de mots contredit le style du site. Scinder plutôt que rallonger.
+5. Une même commande citée en plusieurs endroits porte le même placeholder partout. `<profil>` sur une copie et `<nom>` sur une autre est un écart, le lecteur croit à deux gestuels.
 
 ## Le rôle du professionnel
 
