@@ -21,8 +21,9 @@ Skill du domaine audit du profil Narragora. Elle porte l'audit complet de cohér
 3. Lancer les sous-agents en parallèle et les laisser finir. Un sous-agent ne retourne que des constats, jamais un correctif.
 4. Re-vérifier chaque constat depuis la session principale, grep la phrase citée, lire le fichier et son contexte. Le constat survit ou tombe, rien ne se corrige sur la foi du sous-agent seul.
 5. Corriger les erreurs confirmées selon la procédure de chantier de la skill narragora-docs, grep de l'ancienne phrase sur tout le dépôt avant commit, gabarits et blocs fence compris. Une correction sur un fichier de distribution alimente sa page par inclusion, la retouche double de l'ancien gestuel n'existe plus. Seuil de délégation : jusqu'à quinze constats confirmés par zone, la session principale patche elle-même ; au-delà pour une zone, elle délègue sa correction à un sous-agent de correction, un par zone, mandaté avec les constats re-vérifiés de sa zone et la discipline de chantier de la skill narragora-docs (le fichier lié `references/pieges-edition.md` est donné au mandat, lu avant d'écrire). La re-vérification des corrections, le grep de clôture et le build ne se délèguent jamais.
-6. Clôturer par le build strict complet après purge de `site/`, puis sonder le HTML servi des pages d'embarquement touchées, le build strict ne voit pas les casses de rendu (piège 19 de narragora-docs).
+6. Clôturer par le build strict complet après purge de `site/`, puis sonder le HTML servi des pages d'embarquement touchées, le build strict ne voit pas les casses de rendu (piège 19 de narragora-docs). Si des fichiers de distribution (`docs/assets/hermes-agent/`) ont été corrigés, rafraîchir les profils installés (`yes | hermes profile update <profil>`) et passer le contrôle de dérive — un profil installé qui garde l'ancienne doctrine est un résiduel de l'audit.
 7. Rendre compte, le compte des constats par classe, les corrections appliquées, les arbitrages ouverts, le build, et ce qui reste.
+8. Si un chantier parallèle committe sur l'arbre pendant ou après la passe, rejouer les sondes des corrections et le grep de clôture sur l'arbre committé — une réécriture réintroduit des défauts dans des fichiers que la correction n'avait pas touchés, et l'audit ne se referme qu'une fois l'intégration vérifiée.
 
 ## Les critères de l'audit
 
@@ -45,6 +46,8 @@ Chaque critère se vérifie sur les fichiers réels du dépôt, jamais au souven
 - L'arbre de travail peut porter des chantiers étrangers, jamais de `git add -A` (piège 2 de narragora-docs).
 - Le build est incrémental, purger `site/` avant le build de clôture (piège 10 de narragora-docs).
 - Une correction limitée à la page d'origine laisse la phrase fausse dans les pages sœurs et les gabarits, le grep de l'ancienne phrase couvre tout le dépôt (pièges 6 à 8 de narragora-docs).
+- Une correction de vocabulaire consacré se grep par **terme**, pas par phrase : les occurrences sœurs vivent dans d'autres fichiers sous des tournures différentes, la phrase exacte corrigée ne les attrape pas.
+- Un constat « fichier absent » se re-vérifie par `search_files (target='files')` avant d'être cru : un renommage de fichier ou de dossier pendant la passe rend le chemin cité périmé sans que le fichier ait disparu.
 - Le compte rendu d'audit se fonde sur les constats re-vérifiés et le build, jamais sur l'impression de lecture des sous-agents.
 
 ## Le rôle du professionnel
