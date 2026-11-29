@@ -51,7 +51,7 @@ Le service monte le dossier `RAG/` du dépôt de l'enquête par bind mount, le c
 
 **Les variables officielles** de l'instance (backends de stockage, URL de Qdrant, embedding épinglé) vivent dans `RAG/env/.env.lightrag` du dépôt de l'enquête, versionnées, sans secret. Le service les charge par `env_file`.
 
-**Les variables privées du poste** vivent dans le `.env` du dossier `RAG/` du dépôt (le `WORKSPACE` propre à l'enquête, `LIGHTRAG_API_KEY`, les clés du LLM et de l'embedding), couvert par le `.gitignore` du template du dépôt. Aucune n'est versionnée. Le port attribué est distinct de `9621`, celui de l'instance de la Documentation, et des ports des autres enquêtes du poste, il vit littéralement dans le bloc service du compose racine.
+**Les variables privées du poste** vivent dans le `.env` du dossier `RAG/` du dépôt (le `WORKSPACE` propre à l'enquête, la clé `LIGHTRAG_API_KEY` — facultative, une instance sans clé ni comptes tourne en accès invité, sa webui s'ouvre sans login —, les clés du LLM et de l'embedding), couvert par le `.gitignore` du template du dépôt. Aucune n'est versionnée. Le port attribué est distinct de `9621`, celui de l'instance de la Documentation, et des ports des autres enquêtes du poste, il vit littéralement dans le bloc service du compose racine.
 
 ### Qui déploie
 
