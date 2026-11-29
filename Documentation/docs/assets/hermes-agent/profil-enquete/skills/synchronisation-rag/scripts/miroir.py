@@ -69,6 +69,9 @@ def lr_key(rag_dir):
 
     Candidats : --rag-dir, le dossier courant, puis le clone officiel
     doctrine (~/.narragora/narragora/RAG), présent sur tout poste installé.
+    Une instance locale sans authentification (ni LIGHTRAG_API_KEY ni
+    AUTH_ACCOUNTS dans son .env) tourne sans clé : None est alors légitime,
+    aucune requête n'enverra d'en-tête X-API-Key.
     """
     v = os.environ.get("LIGHTRAG_API_KEY")
     if v:
@@ -84,8 +87,10 @@ def lr_key(rag_dir):
             continue
         m = re.search(r"^LIGHTRAG_API_KEY=(.+)$", open(p).read(), re.M)
         if m:
-            return m.group(1).strip().strip('"').strip("'")
-    sys.exit("LIGHTRAG_API_KEY absente (ni environnement, ni .env du dépôt)")
+            k = m.group(1).strip().strip('"').strip("'")
+            if k and not k.startswith("#"):
+                return k
+    return None
 
 
 def main_cli():
@@ -185,7 +190,8 @@ def ztelecharge_md(ent, fichier_cible):
 def lr_req(path, payload=None, method=None):
     data = json.dumps(payload).encode() if payload is not None else None
     req = urllib.request.Request(LR_BASE + path, data=data, method=method or ("POST" if data else "GET"))
-    req.add_header("X-API-Key", LRKEY)
+    if LRKEY:
+        req.add_header("X-API-Key", LRKEY)
     if data:
         req.add_header("Content-Type", "application/json")
     try:
