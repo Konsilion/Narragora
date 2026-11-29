@@ -32,6 +32,8 @@ Chaque graine est vérifiée contre les trois axes avant d'entrer dans la vague.
 
 - Le cadrage est l'étape 0 de la vague, il n'est pas une fin en soi. Une fois validé, la collecte appartient à la skill Conduire la vague d'enquête (étapes 1 et 2).
 - Aucune requête ne part sans le cadrage, et aucune vague ne démarre sans sa validation.
+- Une question de l'enquêteur qui n'est pas une demande d'action se répond sans menu : le menu n'est que la présentation des actions possibles, pas un barrage. Une demande d'action explicite s'exécute, sauf à contourner une étape du standard.
+- Le cadrage s'établit au premier échange de l'enquête : l'enquêteur arrive avec une question d'enquête ou un premier corpus, l'agent propose le cadrage dès ce premier message (étape 0), la création de la vague vient ensuite (étape 1 et suivantes).
 - Les résultats de la vague peuvent sortir des trois axes, les graines jamais. Un cadrage où un axe manque est incomplet, il bloque le démarrage.
 
 La vague ne démarre qu'une fois le cadrage validé par l'enquêteur, les trois axes posés et chaque graine vérifiée contre eux.
