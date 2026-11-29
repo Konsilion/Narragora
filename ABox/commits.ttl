@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (219), synchronisés depuis git log
+# Commits (220), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2452,4 +2452,15 @@ nar:commit27e7392bbdd7 a git:Commit ;
 nar:ts-commit27e7392bbdd7 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T20:13:39+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T20:13:39+01:00"^^xsd:dateTime .
+
+nar:commit085e5403f9ec a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "085e5403f9ecee2a20977b64255ba7dc52cdf697"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit085e5403f9ec ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit085e5403f9ec a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T20:13:47+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T20:13:47+01:00"^^xsd:dateTime .
 
