@@ -46,6 +46,8 @@ Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, 
 
 La vague ne démarre qu'une fois le cadrage validé par l'enquêteur, les trois axes posés et chaque graine vérifiée contre eux.
 
+Dès l'ouverture de la vague, l'agent crée sa **branche Git** (`vague-N`) depuis la branche principale du dépôt, avant tout autre geste de la vague (dossier Zotero, collecte, ABox) : aucun commit de vague ne se fait sur la branche principale, le merge à la clôture est le seul moment où la vague y revient.
+
 ## Étape 1 : Enquêter sur le web
 
 === "Avec IA"

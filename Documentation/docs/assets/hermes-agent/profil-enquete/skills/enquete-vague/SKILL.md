@@ -23,7 +23,7 @@ Une inscription est une trace écrite ou matérielle par laquelle une position, 
 2. Exécuter les requêtes web du fichier de cadrage par Brave Search et collecter les URLs.
 3. Crawler et scraper le web par la skill Crawler le web avec Crawl4AI (serveur local du poste, port 11235), en collectant des pages, PDF, comptes rendus, articles, rapports, contenus média.
 4. Convertir les PDF en Markdown par MinerU, qu'ils viennent du crawl ou du corpus initial.
-5. Déposer les inscriptions collectées dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, et déplacer le corpus initial depuis la collection « 1 - Strategie & Corpus initial » (le déplacement, pas la copie, chaque inscription ne vit qu'à un endroit).
+5. Déposer les inscriptions collectées dans la collection « 2 - Enquete & Corpus final » du dossier de la vague (la bibliothèque se lit et s'écrit par l'API Zotero, le gestuel vit dans la skill Établir la stratégie d'enquête), et déplacer le corpus initial depuis la collection « 1 - Strategie & Corpus initial » (le déplacement, pas la copie, chaque inscription ne vit qu'à un endroit).
 6. Typer chaque inscription selon le thésaurus de Narragora (article de presse, entretien, carte...).
 7. Rédiger la narration à partir des inscriptions, l'histoire de la mobilisation (qui a fait quoi, quand, avec quels effets), chaque affirmation renvoie à une inscription. La déposer dans la collection « 3 - Narration & Graphe ».
 8. Rendre compte à l'enquêteur du corpus final et de la narration déposés.
