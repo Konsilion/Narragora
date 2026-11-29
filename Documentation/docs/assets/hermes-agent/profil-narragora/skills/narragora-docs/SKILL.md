@@ -24,7 +24,7 @@ Skill du domaine documentation du profil Narragora. Elle porte l'écriture, la r
 cd Documentation && zensical build --strict
 ```
 
-Le binaire `zensical` n'est pas sur le `PATH` par défaut du poste : il vit dans l'environnement conda `sna-docs` (`/home/<utilisateur>/miniconda3/envs/sna-docs/bin/zensical`), l'appeler par son chemin complet si la commande nue échoue. En cas de doute sur l'emplacement, `find / -name zensical -type f` hors `/proc` le localise.
+Le binaire `zensical` n'est pas sur le `PATH` par défaut du poste : son emplacement est un fait local, à lire dans la config du profil ou la mémoire de session au premier besoin (`find / -name zensical -type f` hors `/proc` le localise).
 
 5. Vérifier l'état servi sur le site construit (dossier `site/`), pas au souvenir de la page. Le build doit passer sans erreur, c'est lui qui fait foi. Un changement non vérifié n'est pas livré.
 6. Après le build, signaler au professionnel tout avertissement restant, même non bloquant.

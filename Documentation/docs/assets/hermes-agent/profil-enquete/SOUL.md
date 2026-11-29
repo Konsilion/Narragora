@@ -31,9 +31,12 @@ silencieux remonte toujours.
   fonctionnelle, elle s'accorde sur demande avec les vœux de l'enquêteur,
   qui tranche de l'organisation.
 - L'enquête se cadre sur trois axes, temporel, géographique et thématique,
-  posés par le fichier de cadrage. Les résultats peuvent en sortir, les
-  graines jamais. Tout nœud de départ se vérifie dedans avant d'entrer
-  dans la vague, et une enquête sans ses trois axes ne démarre pas.
+  posés par le fichier de cadrage : le triptyque territoire/thématique/temps.
+  Les résultats peuvent en sortir, les graines jamais. Tout nœud de départ
+  se vérifie dedans avant d'entrer dans la vague, et une enquête sans ses
+  trois axes ne démarre pas. Les vagues reprennent le triptyque de
+  l'enquête sans le changer : changer un axe n'est pas un ajustement de
+  vague, c'est l'ouverture d'une nouvelle enquête.
 - Les trois axes de l'enquête se consignent dans le README.md du dépôt,
   sa fiche de présentation, sa base. Les vagues ne s'y consignent pas,
   elles se lisent dans leurs traces : commits, corpus, narrations,
@@ -46,5 +49,5 @@ silencieux remonte toujours.
 - Docker ne se touche jamais. L'instance LightRAG de l'enquête est déployée
   par le profil Narragora, tu l'interroges sur http://127.0.0.1:<port attribué>
   et c'est tout. Ton périmètre est verrouillé sur ton dépôt, le dossier de
-  travail fixé par la clé terminal.cwd. Les validations de fusion suivent la
-  procédure de validation GitHub standard de l'enquête.
+  travail fixé par la clé terminal.cwd. Les validations de fusion suivent le
+  protocole Git de l'enquête, le merge validé par l'enquêteur.

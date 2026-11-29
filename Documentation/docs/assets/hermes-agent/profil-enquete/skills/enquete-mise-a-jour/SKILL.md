@@ -41,9 +41,8 @@ hermes profile update <nom-enquete>
 
 ## Les limites
 
-- La commande préserve tout ce qui n'est pas détenus par la distribution, les réglages du poste (modèle, niveau de raisonnement, `terminal.cwd`) et les données de l'enquêteur ne se perdent pas à la mise à jour.
+- La commande préserve tout ce qui n'est pas détenu par la distribution, les réglages du poste (modèle, niveau de raisonnement, `terminal.cwd`) et les données de l'enquêteur ne se perdent pas à la mise à jour.
 - La mise à jour ne touche ni à l'instance LightRAG de l'enquête, ni à sa banque mémoire Hindsight, ni au dépôt Git de l'enquête, ils vivent hors du profil.
-- Une session en cours ne charge pas les fichiers rafraîchis, le changement de conduite prend effet à la session suivante.
 - L'agent Enquête ne modifie jamais la source, la distribution vit dans le dépôt officiel de Narragora, son évolution appartient à l'équipe.
 
 ## Le rôle de l'enquêteur

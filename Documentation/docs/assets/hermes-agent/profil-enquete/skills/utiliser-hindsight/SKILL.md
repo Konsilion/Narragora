@@ -15,7 +15,7 @@ Skill du domaine mémoire, commune aux profils Narragora et Enquête. Elle porte
 
 ## La procédure mémoire
 
-1. Vérifier le service avant de s'en servir, Hindsight écoute en local sur le port retenu au déploiement, 8888 par défaut (le serveur tourne en Docker dans la stack mutualisée du poste, déployée par le profil Narragora) :
+1. Vérifier le service avant de s'en servir, Hindsight écoute en local sur le port retenu au déploiement, 8888 par défaut (le serveur tourne en Docker dans la stack racine du poste, déployée par le profil Narragora) :
 
 ```bash
 curl -s http://localhost:8888/health

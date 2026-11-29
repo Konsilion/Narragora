@@ -33,4 +33,4 @@ En cas d'incohérence, il ne modifie jamais le fichier de sa propre main. Il ide
 
 ## Le rôle de l'enquêteur
 
-Valider et corriger dans Kumu. L'enquêteur valide les entités et relations proposées par le script, saisit et corrige à la main dans Kumu (en alternative ou en complément du script), puis demande à l'agent de vérifier le fichier récupéré (`verif_individus.py`), jusqu'à validation. À la clôture de la vague, une fois les trois contrôles au vert, l'agent consigne le regroupement vers la branche principale dans `commits.ttl` (`commits_population.py`).
+Valider et corriger dans Kumu. L'enquêteur valide les entités et relations proposées par le script, saisit et corrige à la main dans Kumu (en alternative ou en complément du script), puis demande à l'agent de vérifier le fichier récupéré (`verif_individus.py`), jusqu'à validation. À la clôture de la vague, une fois les trois contrôles au vert et le merge validé par l'enquêteur, l'agent consigne le regroupement vers la branche principale dans `commits.ttl` (`commits_population.py`).

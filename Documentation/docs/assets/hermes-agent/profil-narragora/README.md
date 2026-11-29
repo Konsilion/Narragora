@@ -1,6 +1,6 @@
 # Profil Narragora
 
-Le profil Narragora accompagne le professionnel qui construit et maintient Narragora (documentation, ontologies, outillage), jamais les enquêtes elles-mêmes. Il déploie la stack Docker racine du poste dans le dossier caché `~/.narragora/`, pilote le corpus documentaire, ajoute au compose racine le bloc profilé de chaque enquête ouverte, maintient le dépôt officiel et exploite sa mémoire long terme Hindsight (port 8888). La stack en place, il invite à ouvrir une enquête par un profil Enquête.
+Le profil Narragora accompagne le professionnel qui construit et maintient Narragora (documentation, ontologies, outillage), jamais les enquêtes elles-mêmes. Il déploie la stack Docker racine du poste dans le dossier caché `~/.narragora/`, pilote le corpus documentaire, ajoute au compose racine le bloc profilé de chaque enquête ouverte, maintient le dépôt officiel et exploite sa mémoire long terme Hindsight (port retenu au déploiement, 8888 par défaut). La stack en place, il invite à ouvrir une enquête par un profil Enquête.
 
 ## Installation
 
@@ -18,4 +18,4 @@ Le dossier local `Documentation/docs/assets/hermes-agent/profil-narragora/` sert
 
 ## Les clés
 
-Les clés des services (MISTRAL_API_KEY, BRAVE_API_KEY, ZOTERO_API_KEY et ZOTERO_GROUP_ID, MINERU_API_KEY) vivent dans le `.env` du profil, jamais dans le chat. Crawl4AI se règle par le `.env` de la stack dans `~/.narragora/`.
+Les clés des services (MISTRAL_API_KEY, BRAVE_SEARCH_API_KEY, ZOTERO_API_KEY et ZOTERO_GROUP_ID, MINERU_API_KEY) vivent dans le `.env` du profil, jamais dans le chat. Crawl4AI se règle par le `.env` de la stack dans `~/.narragora/`.

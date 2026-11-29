@@ -11,7 +11,7 @@ Skill du domaine mémoire du profil Narragora, propre au profil Narragora. Elle 
 
 1. Il déploie le serveur Hindsight et sa base dans la stack racine du poste, en premier dans l'ordre de déploiement, à partir du modèle officiel (compose external-pg de vectorize-io/hindsight). Hindsight porte les mémoires de tous les profils du poste, une banque mémoire par profil, le profil Narragora comme les profils Enquête.
 2. Il vérifie le service par sa probe de santé, sur le port retenu au déploiement.
-3. Il crée la banque mémoire d'un profil au moment où le profil se met en place, la banque naît avec le profil, jamais après coup. La sienne, `hermes-narragora`, à l'installation du profil Narragora, celle d'un profil Enquête, `hermes-<nom-du-profil>`, à l'ouverture de l'enquête, créée et branchée par le profil Narragora en même temps que l'instance LightRAG. Le profil Enquête ne crée rien, il consomme sa banque déjà en place.
+3. Il crée la banque mémoire d'un profil au moment où le profil se met en place, la banque naît avec le profil, jamais après coup. La sienne, `hermes-narragora`, à l'installation du profil Narragora, celle d'un profil Enquête, `hermes-<nom-enquete>`, à l'ouverture de l'enquête, créée et branchée par le profil Narragora en même temps que l'instance LightRAG. Le profil Enquête ne crée rien, il consomme sa banque déjà en place.
 
 ## La procédure de déploiement
 
@@ -36,7 +36,7 @@ curl -s http://localhost:8888/health
 {
   "mode": "local_external",
   "api_url": "http://localhost:8889",
-  "banks": { "hermes": { "bankId": "hermes-<nom-du-profil>", "budget": "mid", "enabled": true } }
+  "banks": { "hermes": { "bankId": "hermes-<nom-enquete>", "budget": "mid", "enabled": true } }
 }
 ```
 

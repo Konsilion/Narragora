@@ -8,7 +8,7 @@ env_requires:
   - name: MISTRAL_API_KEY
     description: Clé API Mistral, le LLM des services du poste
     required: true
-  - name: BRAVE_API_KEY
+  - name: BRAVE_SEARCH_API_KEY
     description: Clé API Brave Search, la recherche web
     required: true
   - name: ZOTERO_API_KEY

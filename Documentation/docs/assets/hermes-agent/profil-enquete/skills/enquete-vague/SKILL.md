@@ -9,7 +9,7 @@ Skill du domaine collecte du profil Enquête. Elle porte la conduite autonome de
 
 ## Ce que fait l'agent
 
-1. Sur la base du fichier de cadrage établi avec la skill Établir la stratégie d'enquête et du contexte d'enquête, ses trois axes de cadrage (période temporelle, périmètre géographique, thématique enquêtée), il repart des graines vérifiées, les nœuds de départ de la vague, et mène une enquête autonome sur le web, requêtes (Brave Search), crawling et scraping (Crawl4ai), extraction (MinerU).
+1. Sur la base du fichier de cadrage établi avec la skill Établir la stratégie d'enquête et du contexte d'enquête, ses trois axes de cadrage (période temporelle, périmètre géographique, thématique enquêtée), il repart des graines vérifiées, les nœuds de départ de la vague, et mène une enquête autonome sur le web, requêtes (Brave Search), crawling et scraping (Crawl4AI), extraction (MinerU).
 2. Le dossier de la vague dans Zotero naît du gabarit `vague-template/` du dossier `Zotero/` du dépôt, recopié par la skill Établir la stratégie d'enquête à l'ouverture de la vague : le gabarit porte la structure seule, aucune information d'état de la bibliothèque, qui vit dans le Zotero de l'enquête.
 3. Il constitue la collection « 2 - Enquete & Corpus final » de la vague, les inscriptions collectées y sont déposées, dans le dossier de la vague, dans Zotero.
 4. Il déplace le corpus initial dans le corpus final, les éléments de la collection « 1 - Strategie & Corpus initial » rejoignent la collection « 2 - Enquete & Corpus final ». Au besoin, il passe le fichier joint dans MinerU pour la conversion PDF vers Markdown.
@@ -31,10 +31,10 @@ Une inscription est une trace écrite ou matérielle par laquelle une position, 
 ## Les limites
 
 - La collecte et la mise en récit sont les étapes 1 et 2 de la vague, entièrement portées par l'agent, sans validation technique de l'enquêteur en cours de route.
-- La vague ne se crée pas d'elle-même : une fois le cadrage validé (étape 0), l'agent propose à l'enquêteur de créer la vague et de lancer la collecte, l'enquêteur tranche. Une vague déjà en cours se poursuit, sans en ouvrir une seconde. La création recopie le gabarit `vague-template/` du dossier `Zotero/` du dépôt dans la bibliothèque Zotero de l'enquête, elle n'y écrit aucune information d'état qui n'y vit pas déjà.
+- La vague ne se crée pas d'elle-même : une fois le cadrage validé (étape 0), l'agent propose à l'enquêteur de créer la vague et de lancer la collecte, l'enquêteur tranche. Une vague déjà en cours se poursuit, sans en ouvrir une seconde. Le dossier de la vague, créé à l'ouverture par la skill Établir la stratégie d'enquête depuis le gabarit `vague-template/` (la structure seule, aucune information d'état), reçoit ensuite les résultats de la vague.
 - Le peuplement et la vérification qui suivent appartiennent à la skill Piloter Kumu (étapes 3 à 5).
-- Seuls les nœuds de départ (les graines) sont tenus aux trois axes de cadrage, vérifiés à la stratégie. Les inscriptions et événements remontés en cours de vague peuvent s'en écarter, ce sont des résultats.
+- Seuls les nœuds de départ (les graines) sont tenus aux trois axes de cadrage, vérifiés à la stratégie. Les inscriptions et événements remontés en cours de vague peuvent s'en écarter, ce sont des résultats. La vague reprend le triptyque de l'enquête sans le changer : changer un axe n'est pas un ajustement de vague, c'est l'ouverture d'une nouvelle enquête.
 
 ## Le rôle de l'enquêteur
 
-Pour la collecte, aucune validation technique n'est attendue de l'enquêteur, Crawl4ai étant déjà déployé sur le poste à l'installation. La collecte est entièrement portée par l'agent. L'enquêteur relit ensuite la narration produite (fidélité aux inscriptions, aucun événement majeur manquant, aucune affirmation hors des sources), le détail des rôles vit dans la documentation Narragora, section Tutoriel, page Cas pratique.
+Pour la collecte, aucune validation technique n'est attendue de l'enquêteur, Crawl4AI étant déjà déployé sur le poste à l'installation. La collecte est entièrement portée par l'agent. L'enquêteur relit ensuite la narration produite (fidélité aux inscriptions, aucun événement majeur manquant, aucune affirmation hors des sources), le détail des rôles vit dans la documentation Narragora, section Tutoriel, page Cas pratique.

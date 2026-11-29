@@ -13,7 +13,7 @@ Le chantier « vérifier que la documentation est cohérente » (chemins périm�
 
 ## Les pièges du balayage lui-même
 
-- Sonder le HTML servi sur une phrase **unique au fichier embarqué** (sa ligne `description:` du frontmatter), jamais sur sa première phrase de prose : la page d'embarquement la reprend souvent en introduction, et le test croit à une fuite là où c'est la prose de la page (piège 20 du SKILL.md).
+- Sonder le HTML servi sur une phrase **unique au fichier embarqué** (sa ligne `description:` du frontmatter), jamais sur sa première phrase de prose : la page d'embarquement la reprend souvent en introduction, et le test croit à une fuite là où c'est la prose de la page (piège 20 des pièges d'édition, [pieges-edition.md](pieges-edition.md)).
 - Le build est incrémental : un balayage qui passe sur `site/` sans purge préalable sonde un site périmé. Purger `site/`, rebuild complet, puis sonder.
 - Une « dérive » constatée entre la source et une copie installée se lit d'abord en direction : une copie strictement en retard (aucune ligne propre à la copie) est un rattrapage par `hermes profile update`, pas un tranchage — la règle vit dans la skill narragora-git.
 

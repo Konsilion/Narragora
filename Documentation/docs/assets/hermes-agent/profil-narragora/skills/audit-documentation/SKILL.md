@@ -38,6 +38,8 @@ Chaque critère se vérifie sur les fichiers réels du dépôt, jamais au souven
 
 ## Les pièges
 
+- Le transcript d'un sous-agent masque les chaînes à forme de secret (noms de variables d'API, jetons) : un constat de « placeholder cassé » cité depuis un transcript peut être un artefact de ce masquage. La re-vérification se fait sur les octets réels du fichier, par sondes booléennes (« la ligne contient-elle la variable ? »), jamais sur le texte du transcript.
+
 - Un sous-agent qui patche, commite ou build casse le protocole, ses changements se rejettent et sa zone se re-audite.
 - Un constat sans citation exacte, fichier, ligne, phrase, ne se re-vérifie pas, il tombe d'office.
 - L'arbre de travail peut porter des chantiers étrangers, jamais de `git add -A` (piège 2 de narragora-docs).

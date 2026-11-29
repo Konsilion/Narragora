@@ -13,7 +13,7 @@ Un profil Enquête, un dépôt Git créé depuis le template officiel, une bibli
 3. **Installer le profil Enquête** depuis la racine du clone :
 
 ```bash
-CRAWL4AI_API_TOKEN="$(grep -E '^CRAWL4AI_API_TOKEN=' ~/.narragora/.env | cut -d= -2-)" \
+CRAWL4AI_API_TOKEN="$(grep -E '^CRAWL4AI_API_TOKEN=' ~/.narragora/.env | cut -d= -f2-)" \
   hermes profile install Documentation/docs/assets/hermes-agent/profil-enquete --name <nom-enquete> -y
 ```
 

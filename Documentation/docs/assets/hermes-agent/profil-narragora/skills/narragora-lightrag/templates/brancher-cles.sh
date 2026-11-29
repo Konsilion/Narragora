@@ -11,7 +11,7 @@ set -euo pipefail
 PROFILE="<nom-enquete>"
 ENV_FILE="$HOME/.hermes/profiles/${PROFILE}/.env"
 
-KEY_SPECS='BRAVE_API_KEY|masquee|Clé API Brave Search
+KEY_SPECS='BRAVE_SEARCH_API_KEY|masquee|Clé API Brave Search
 MINERU_API_KEY|masquee|Clé API MinerU
 ZOTERO_GROUP_ID|visible|ID de la bibliothèque de groupe Zotero de l\u2019enquête'
 
