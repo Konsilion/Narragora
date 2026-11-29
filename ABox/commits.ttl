@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (184), synchronisés depuis git log
+# Commits (186), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2067,4 +2067,26 @@ nar:commitc6faf2060e7b a git:Commit ;
 nar:ts-commitc6faf2060e7b a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T14:45:43+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T14:45:43+01:00"^^xsd:dateTime .
+
+nar:commita0c1cb31d69b a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "a0c1cb31d69b652f3f7c703f3716c7be383cd35b"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commita0c1cb31d69b ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commita0c1cb31d69b a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T14:45:44+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T14:45:44+01:00"^^xsd:dateTime .
+
+nar:commitb58438248e00 a git:Commit ;
+    rdfs:label "skills : reversement de la doctrine de session parallèle — périmètre du contrôle"@fr ;
+    git:hash "b58438248e003278a9a8d37362961da3c22cb3d3"^^xsd:string ;
+    crm:P3_has_note "skills : reversement de la doctrine de session parallèle — périmètre du contrôle de dérive, clôture de chantier par le contrôle, nommage et conventions des scripts du dépôt"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitb58438248e00 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitb58438248e00 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T14:50:30+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T14:50:30+01:00"^^xsd:dateTime .
 
