@@ -33,7 +33,7 @@ git:hash a owl:DatatypeProperty ;
 # ---------------------------------------------------------------------------
 nar:depotNarragora a crmdig:D1_Digital_Object ;
     rdfs:label "Depot Git de la documentation Narragora"@fr ;
-    rdfs:comment "Le depot Git /home/bremonni/.narragora/narragora/narragora-documentation, generé par git2commits.py le 2026-11-29."@fr .
+    rdfs:comment "Le depot Git /home/bremonni/.narragora/officiel/documentation, generé par git2commits.py le 2026-11-29."@fr .
 
 # ---------------------------------------------------------------------------
 # Acteurs (E39)
@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (174), synchronisés depuis git log
+# Commits (176), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -1957,4 +1957,26 @@ nar:commit217d0ad6515f a git:Commit ;
 nar:ts-commit217d0ad6515f a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T13:00:16+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T13:00:16+01:00"^^xsd:dateTime .
+
+nar:commita5d4e01149b9 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "a5d4e01149b92c494a206bbe09f27951ff1d2103"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commita5d4e01149b9 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commita5d4e01149b9 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T13:00:16+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T13:00:16+01:00"^^xsd:dateTime .
+
+nar:commitfe1e21cd2f30 a git:Commit ;
+    rdfs:label "chemins : le dossier narragora/ devient officiel/, clones documentation et enque"@fr ;
+    git:hash "fe1e21cd2f302c2bbd371688c96218bac1867c6a"^^xsd:string ;
+    crm:P3_has_note "chemins : le dossier narragora/ devient officiel/, clones documentation et enquete-template"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitfe1e21cd2f30 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitfe1e21cd2f30 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T13:37:36+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T13:37:36+01:00"^^xsd:dateTime .
 
