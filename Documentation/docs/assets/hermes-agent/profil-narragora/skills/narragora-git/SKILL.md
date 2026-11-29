@@ -15,13 +15,13 @@ Skill du domaine Git du profil Narragora. Elle porte le travail sur le dépôt o
 
 ## La procédure de chantier Git
 
-1. Travailler dans le clone permanent du dépôt officiel, `~/.narragora/narragora/`, le clone d'installation du poste est le dossier de travail, aucun second clone ne s'ouvre pour le maintien. Le template officiel des enquêtes vit pareillement dans son clone permanent, `~/.narragora/enquete/`, créé par un simple `git clone` à la première passe qui l'exige s'il est absent. À la première session, configurer l'identification Git locale de chaque clone (`git config user.name`, `git config user.email`), un clone frais n'en porte pas et les commits y prendraient une identité auto-générée de la machine.
+1. Travailler dans le clone permanent du dépôt officiel, `~/.narragora/narragora/narragora-documentation/`, le clone d'installation du poste est le dossier de travail, aucun second clone ne s'ouvre pour le maintien. Le template officiel des enquêtes vit pareillement dans son clone permanent, `~/.narragora/narragora/narragora-enquete/`, créé par un simple `git clone` à la première passe qui l'exige s'il est absent. À la première session, configurer l'identification Git locale de chaque clone (`git config user.name`, `git config user.email`), un clone frais n'en porte pas et les commits y prendraient une identité auto-générée de la machine.
 2. Avant toute action, actualiser le contexte du dépôt officiel par un `git pull`, aucun travail ne part d'un état périmé.
 3. Réserver chaque chantier à son objet. Un commit porte un chantier et un seul, son message nomme le chantier.
 4. Après tout commit de session, régénérer l'ABox d'introspection. Le script `git2commits.py` vit dans la documentation Narragora, dossier assets du profil Enquête, section tools, il s'appelle avec le dépôt cible explicite, le clone permanent du poste :
 
 ```bash
-python3 Documentation/docs/assets/hermes-agent/profil-enquete/tools/git2commits.py ~/.narragora/narragora
+python3 Documentation/docs/assets/hermes-agent/profil-enquete/tools/git2commits.py ~/.narragora/narragora/narragora-documentation
 git add ABox/commits.ttl
 git commit -m "abox : commits.ttl régénéré"
 ```
