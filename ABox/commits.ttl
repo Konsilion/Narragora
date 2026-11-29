@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (192), synchronisés depuis git log
+# Commits (194), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2155,4 +2155,26 @@ nar:commite0fc60bc3d3b a git:Commit ;
 nar:ts-commite0fc60bc3d3b a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T15:03:25+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T15:03:25+01:00"^^xsd:dateTime .
+
+nar:commit01479b8ea56c a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "01479b8ea56c94075181b7e1f158650ca9c727c9"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit01479b8ea56c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit01479b8ea56c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T15:03:25+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T15:03:25+01:00"^^xsd:dateTime .
+
+nar:commitfe8e70f2788a a git:Commit ;
+    rdfs:label "skills : reversement du geste de réparation d'un contrôle de dérive en exit 2 — "@fr ;
+    git:hash "fe8e70f2788adca4fc7f6abb6c3fc96dca54f59c"^^xsd:string ;
+    crm:P3_has_note "skills : reversement du geste de réparation d'un contrôle de dérive en exit 2 — source du distribution.yaml périmée, recâblage avant mise à jour"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitfe8e70f2788a ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitfe8e70f2788a a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T15:15:39+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T15:15:39+01:00"^^xsd:dateTime .
 
