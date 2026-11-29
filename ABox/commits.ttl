@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (198), synchronisés depuis git log
+# Commits (200), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2221,4 +2221,26 @@ nar:commit765ccc3ae340 a git:Commit ;
 nar:ts-commit765ccc3ae340 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T15:26:26+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T15:26:26+01:00"^^xsd:dateTime .
+
+nar:commitf0093122d5ce a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "f0093122d5ce40b6efc3165800a7406a95acae05"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitf0093122d5ce ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitf0093122d5ce a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T15:26:26+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T15:26:26+01:00"^^xsd:dateTime .
+
+nar:commit53dd8dfd1228 a git:Commit ;
+    rdfs:label "zotero : le dossier Zotero du template porte la logique et le gabarit seul, aucu"@fr ;
+    git:hash "53dd8dfd122895919d098173c99ab3f710ff7c62"^^xsd:string ;
+    crm:P3_has_note "zotero : le dossier Zotero du template porte la logique et le gabarit seul, aucune information d'état de la bibliothèque"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit53dd8dfd1228 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit53dd8dfd1228 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T16:14:07+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T16:14:07+01:00"^^xsd:dateTime .
 
