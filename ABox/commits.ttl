@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (213), synchronisés depuis git log
+# Commits (217), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2386,4 +2386,48 @@ nar:commit818f69ce3eec a git:Commit ;
 nar:ts-commit818f69ce3eec a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T19:38:44+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T19:38:44+01:00"^^xsd:dateTime .
+
+nar:commitbe5288d4af1d a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "be5288d4af1db7a097c7de12b7e216416f301681"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitbe5288d4af1d ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitbe5288d4af1d a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T19:39:10+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T19:39:10+01:00"^^xsd:dateTime .
+
+nar:commita8775e5cd880 a git:Commit ;
+    rdfs:label "logicielle : la logique logicielle porte seule les rôles, Installation ne porte "@fr ;
+    git:hash "a8775e5cd880c4a54cab214ab6246ebda1f83279"^^xsd:string ;
+    crm:P3_has_note "logicielle : la logique logicielle porte seule les rôles, Installation ne porte que l'installation"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commita8775e5cd880 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commita8775e5cd880 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T20:10:26+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T20:10:26+01:00"^^xsd:dateTime .
+
+nar:commitdfe74998ec21 a git:Commit ;
+    rdfs:label "relecture : orthographe et faits locaux externalisés sur toute la documentation"@fr ;
+    git:hash "dfe74998ec21f5190994e8c657c9dab19b014e78"^^xsd:string ;
+    crm:P3_has_note "relecture : orthographe et faits locaux externalisés sur toute la documentation"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitdfe74998ec21 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitdfe74998ec21 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T20:10:32+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T20:10:32+01:00"^^xsd:dateTime .
+
+nar:commit1b03724bfec2 a git:Commit ;
+    rdfs:label "relecture : doctrine affermie sur les pages de fond (cartographie, socle épistém"@fr ;
+    git:hash "1b03724bfec274a28719c34dcd03798359cec3db"^^xsd:string ;
+    crm:P3_has_note "relecture : doctrine affermie sur les pages de fond (cartographie, socle épistémologique, ANT, ontologies, installation, services locaux)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit1b03724bfec2 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit1b03724bfec2 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T20:10:47+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T20:10:47+01:00"^^xsd:dateTime .
 
