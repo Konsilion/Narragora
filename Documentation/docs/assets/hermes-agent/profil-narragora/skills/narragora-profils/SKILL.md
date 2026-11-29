@@ -15,6 +15,8 @@ Skill du domaine profils du profil Narragora. Elle porte le cycle de vie des pro
 4. Il ferme une enquête sur ordre du professionnel : arrêt de l'instance, suppression du profil, de la banque mémoire et du bloc compose. Le dépôt local reste en place, il appartient à l'enquête.
 5. Il rend compte à chaque geste : ce qui est fait et vérifié, les écarts signalés, ce qui reste.
 
+Tout geste de cette skill se fonde sur les commandes réelles lues de leur `--help`, et tout verbe API se lit dans l'`openapi.json` du serveur visé avant d'être cité — la procédure décrit le poste tel qu'il fonctionne, jamais un gestuel deviné.
+
 ## La procédure d'ouverture
 
 La référence complète vit dans la référence d'ouverture de la skill `narragora-lightrag` ([references/ouvrir-enquete.md](../narragora-lightrag/references/ouvrir-enquete.md)) — la suivre pas à pas. Vue d'ensemble :
