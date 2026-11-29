@@ -30,6 +30,17 @@ curl -s http://localhost:8888/health
 ```
 
 5. Créer la banque mémoire du profil par l'API du service, l'appel crée la banque si elle manque, la met à jour sinon, la probe `curl -s http://localhost:8888/v1/default/banks` la liste. Pointer Hermes sur le serveur du poste, la mémoire fonctionne sans autre réglage.
+6. Brancher un profil sur le serveur et sa banque par le fichier `hindsight/config.json` du profil, `~/.hermes/profiles/<nom-du-profil>/hindsight/config.json`, lu par le plugin Hindsight avant tout autre réglage. Trois valeurs y suffisent, le mode `local_external`, l'adresse `api_url` du serveur du poste (8889 à la place de 8888 si le port a été décalé au déploiement) et la banque `bankId` sous `banks`. Le bloc modèle du profil reste dans son `config.yaml`, ce fichier ne porte que la mémoire :
+
+```json
+{
+  "mode": "local_external",
+  "api_url": "http://localhost:8889",
+  "banks": { "hermes": { "bankId": "hermes-<nom-du-profil>", "budget": "mid", "enabled": true } }
+}
+```
+
+7. Vérifier le branchement par un tour réel du profil, puis par les stats de sa banque, `curl -s http://localhost:8889/v1/default/banks/<banque>/stats`, un échange retenu y apparaît en document. La vérification se fait sur la banque du profil, jamais sur celle d'un autre.
 
 ## La gestion courante
 
