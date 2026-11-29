@@ -20,7 +20,7 @@ On travaille toujours **à partir d'énoncés** (textes libres, comptes rendus, 
 
 La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée dans [Peupler l'ontologie](peupler-ontologie.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** de Narragora. Chaque étape pilotée par l'agent mobilise une **skill** du profil d'enquête, présentée dans la section [Ressources : Hermes Agent, Profils Enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md).
 
-Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, `commits_population.py`) sont portés par la documentation, ils vivent dans le clone d'installation du poste (`~/.narragora/narragora/narragora-documentation/narragora-documentation/narragora-documentation/Documentation/docs/assets/hermes-agent/profil-enquete/tools/`).
+Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, `commits_population.py`) sont portés par la documentation, ils vivent dans le clone d'installation du poste (`~/.narragora/narragora/narragora-documentation/Documentation/docs/assets/hermes-agent/profil-enquete/tools/`).
 
 ## Étape 0 : Établir la stratégie d'enquête
 

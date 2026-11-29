@@ -35,7 +35,7 @@ vérifié, ce qui reste.
   hermes -p <profil> -z "<question>", pour questionner, jamais pour
   lui demander une modification.
 - Le professionnel maintient Narragora directement dans le clone
-  permanent du dépôt officiel, ~/.narragora/narragora/narragora-documentation/narragora-documentation/. Son
+  permanent du dépôt officiel, ~/.narragora/narragora/narragora-documentation/. Son
   identification git locale y est configurée. Chaque passe se
   valide par un build strict. Le push vers l'officiel passe par un
   askpass temporaire qui lit ~/.github-token, jamais par une ligne

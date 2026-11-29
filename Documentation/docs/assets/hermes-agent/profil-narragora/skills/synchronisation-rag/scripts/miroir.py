@@ -68,7 +68,7 @@ def lr_key(rag_dir):
     """Clé de l'instance : LIGHTRAG_API_KEY, sinon le .env privé du dépôt.
 
     Candidats : --rag-dir, le dossier courant, puis le clone officiel
-    doctrine (~/.narragora/narragora/narragora-documentation/narragora-documentation/narragora-documentation/RAG), présent sur tout poste installé.
+    doctrine (~/.narragora/narragora/narragora-documentation/RAG), présent sur tout poste installé.
     Une instance locale sans authentification (ni LIGHTRAG_API_KEY ni
     AUTH_ACCOUNTS dans son .env) tourne sans clé : None est alors légitime,
     aucune requête n'enverra d'en-tête X-API-Key.
@@ -80,7 +80,7 @@ def lr_key(rag_dir):
     if rag_dir:
         candidats.append(rag_dir)
     candidats.append(os.getcwd())
-    candidats.append(os.path.expanduser("~/.narragora/narragora/narragora-documentation/narragora-documentation/narragora-documentation/RAG"))
+    candidats.append(os.path.expanduser("~/.narragora/narragora/narragora-documentation/RAG"))
     for base in candidats:
         p = os.path.join(base, ".env") if os.path.basename(base) != ".env" else base
         if not os.path.isfile(p):
