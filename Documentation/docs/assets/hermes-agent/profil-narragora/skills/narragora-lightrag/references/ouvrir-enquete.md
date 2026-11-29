@@ -4,7 +4,7 @@ La procédure d'ouverture d'une enquête, geste après geste, exécutée par le 
 
 ## Le périmètre
 
-Un profil Enquête, un dépôt Git créé depuis le template officiel, une bibliothèque Zotero de groupe, une instance LightRAG profilée, une banque Hindsight. Le câblage du périmètre (clés, Zotero, banque) revient au profil Enquête une fois que le profil Narragora a installé le profil, fixé le dossier de travail et déployé l'instance.
+Un profil Enquête, un dépôt Git créé depuis le template officiel, une bibliothèque Zotero de groupe, une instance LightRAG profilée, une banque Hindsight. Le câblage du périmètre (clés, Zotero) revient au profil Enquête une fois que le profil Narragora a installé le profil, fixé le dossier de travail, déployé l'instance et créé et branché la banque mémoire.
 
 ## La procédure
 
@@ -48,7 +48,8 @@ docker compose -f ~/.narragora/docker-compose.yml --profile <nom-enquete> up -d
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:<port>/health   # doit répondre 200
 ```
 
-13. **Rendre compte.** Ce qui est fait et vérifié, les écarts signalés (clés vides du poste, ACL en lieu de chgrp), et ce qui reste : le câblage du périmètre (clés, Zotero, banque Hindsight `hermes-<nom-enquete>`) revient au profil Enquête, interrogé par son one-shot officiel `hermes -p <nom-enquete> -z "…"`.
+13. **Créer la banque mémoire Hindsight et brancher le profil.** Selon la skill `narragora-hindsight` : créer la banque `hermes-<nom-enquete>` par l'API du serveur du poste, installer le plugin Hindsight dans le nouveau profil (`hermes -p <nom-enquete> plugins install hindsight --yes-deps --enable`), l'activer dans son config (`hermes -p <nom-enquete> config set plugins.enabled '[hindsight]'`), écrire son `hindsight/config.json` sur le serveur du poste et la banque, puis vérifier par un tour réel du profil que le tour s'y inscrit.
+14. **Rendre compte.** Ce qui est fait et vérifié, les écarts signalés (clés vides du poste, ACL en lieu de chgrp), et ce qui reste : le câblage du périmètre (clés, Zotero) revient au profil Enquête, interrogé par son one-shot officiel `hermes -p <nom-enquete> -z "…"`.
 
 ## Pièges
 

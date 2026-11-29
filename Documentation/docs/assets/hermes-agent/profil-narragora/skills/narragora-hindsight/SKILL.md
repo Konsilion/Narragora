@@ -11,7 +11,7 @@ Skill du domaine mémoire du profil Narragora, propre au profil Narragora. Elle 
 
 1. Il déploie le serveur Hindsight et sa base dans la stack racine du poste, en premier dans l'ordre de déploiement, à partir du modèle officiel (compose external-pg de vectorize-io/hindsight). Hindsight porte les mémoires de tous les profils du poste, une banque mémoire par profil, le profil Narragora comme les profils Enquête.
 2. Il vérifie le service par sa probe de santé, sur le port retenu au déploiement.
-3. Il crée la banque mémoire d'un profil au moment où le profil se met en place, la banque naît avec le profil, jamais après coup. La sienne, `hermes-narragora`, à l'installation du profil Narragora, celle d'un profil Enquête, `hermes-<nom-du-profil>`, à l'ouverture de l'enquête.
+3. Il crée la banque mémoire d'un profil au moment où le profil se met en place, la banque naît avec le profil, jamais après coup. La sienne, `hermes-narragora`, à l'installation du profil Narragora, celle d'un profil Enquête, `hermes-<nom-du-profil>`, à l'ouverture de l'enquête, créée et branchée par le profil Narragora en même temps que l'instance LightRAG. Le profil Enquête ne crée rien, il consomme sa banque déjà en place.
 
 ## La procédure de déploiement
 
@@ -29,8 +29,8 @@ docker compose -f ~/.narragora/docker-compose.yml up -d hindsight-db hindsight
 curl -s http://localhost:8888/health
 ```
 
-5. Créer la banque mémoire du profil par l'API du service, l'appel crée la banque si elle manque, la met à jour sinon, la probe `curl -s http://localhost:8888/v1/default/banks` la liste. Pointer Hermes sur le serveur du poste, la mémoire fonctionne sans autre réglage.
-6. Brancher un profil sur le serveur et sa banque par le fichier `hindsight/config.json` du profil, `~/.hermes/profiles/<nom-du-profil>/hindsight/config.json`, lu par le plugin Hindsight avant tout autre réglage. Trois valeurs y suffisent, le mode `local_external`, l'adresse `api_url` du serveur du poste (8889 à la place de 8888 si le port a été décalé au déploiement) et la banque `bankId` sous `banks`. Le bloc modèle du profil reste dans son `config.yaml`, ce fichier ne porte que la mémoire :
+5. Créer la banque mémoire du profil par l'API du service, l'appel `PUT /v1/default/banks/<banque>` crée la banque si elle manque, la met à jour sinon, la probe `curl -s http://localhost:8888/v1/default/banks` la liste. Pointer Hermes sur le serveur du poste, la mémoire fonctionne sans autre réglage.
+6. Brancher un profil sur le serveur et sa banque par le fichier `hindsight/config.json` du profil, `~/.hermes/profiles/<nom-du-profil>/hindsight/config.json`, lu par le plugin Hindsight avant tout autre réglage. Le plugin doit être installé dans le profil et activé dans son config, sinon le fichier n'est jamais lu : l'installation d'un profil ne reprend ni les plugins ni les réglages d'un autre profil, chacun porte les siens. L'installer par `hermes -p <nom-du-profil> plugins install hindsight --yes-deps --enable`, l'activer par `hermes -p <nom-du-profil> config set plugins.enabled '[hindsight]'`. Trois valeurs suffisent dans le fichier, le mode `local_external`, l'adresse `api_url` du serveur du poste (8889 à la place de 8888 si le port a été décalé au déploiement) et la banque `bankId` sous `banks`. Le bloc modèle du profil reste dans son `config.yaml`, ce fichier ne porte que la mémoire :
 
 ```json
 {
