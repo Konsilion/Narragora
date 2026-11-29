@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (234), synchronisés depuis git log
+# Commits (236), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2617,4 +2617,26 @@ nar:commit7c6000d4f665 a git:Commit ;
 nar:ts-commit7c6000d4f665 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T20:46:58+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T20:46:58+01:00"^^xsd:dateTime .
+
+nar:commitaa539722ae49 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "aa539722ae49343d1d600962a2dad80c2ebd48e8"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitaa539722ae49 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitaa539722ae49 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T20:46:58+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T20:46:58+01:00"^^xsd:dateTime .
+
+nar:commit566c3e404858 a git:Commit ;
+    rdfs:label "skills : reversement des pièges appris du chantier RAG/data (template vs enquête"@fr ;
+    git:hash "566c3e40485897ccba0e98246f28111dd4582385"^^xsd:string ;
+    crm:P3_has_note "skills : reversement des pièges appris du chantier RAG/data (template vs enquêtes vivantes, permissions conteneur, compte rendu proportionné)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit566c3e404858 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit566c3e404858 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T20:51:44+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T20:51:44+01:00"^^xsd:dateTime .
 
