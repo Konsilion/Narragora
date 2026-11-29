@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (158), synchronisés depuis git log
+# Commits (160), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -1781,4 +1781,26 @@ nar:commit516074f04e02 a git:Commit ;
 nar:ts-commit516074f04e02 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T04:23:26+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T04:23:26+01:00"^^xsd:dateTime .
+
+nar:commit7c0a00ae5335 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "7c0a00ae5335a72aa456c8c23bb96c6ea6c381eb"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit7c0a00ae5335 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit7c0a00ae5335 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T04:23:26+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T04:23:26+01:00"^^xsd:dateTime .
+
+nar:commit29ec252d8370 a git:Commit ;
+    rdfs:label "docs : temps d'attente des questions illimité (agent.clarify_timeout), gestuel à"@fr ;
+    git:hash "29ec252d8370370a5517995b68805e70b99b9d6a"^^xsd:string ;
+    crm:P3_has_note "docs : temps d'attente des questions illimité (agent.clarify_timeout), gestuel à la création des profils"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit29ec252d8370 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit29ec252d8370 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T04:34:43+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T04:34:43+01:00"^^xsd:dateTime .
 
