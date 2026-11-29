@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (245), synchronisés depuis git log
+# Commits (247), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2738,4 +2738,26 @@ nar:commit94b63bb65d17 a git:Commit ;
 nar:ts-commit94b63bb65d17 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T23:37:13+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T23:37:13+01:00"^^xsd:dateTime .
+
+nar:commit5c30f41aa7ff a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "5c30f41aa7ff63446236a3c8fe09d70695fc564a"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit5c30f41aa7ff ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit5c30f41aa7ff a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T23:37:15+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T23:37:15+01:00"^^xsd:dateTime .
+
+nar:commit3a4d579f0deb a git:Commit ;
+    rdfs:label "skills : le taggage du corpus final en deux étages (provenance, recoupements thé"@fr ;
+    git:hash "3a4d579f0deb6b3ea211359f0e15e20be2756ecf"^^xsd:string ;
+    crm:P3_has_note "skills : le taggage du corpus final en deux étages (provenance, recoupements thématiques) devient doctrine de fin de collecte"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit3a4d579f0deb ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit3a4d579f0deb a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T23:39:32+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T23:39:32+01:00"^^xsd:dateTime .
 
