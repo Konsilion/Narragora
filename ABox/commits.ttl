@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (200), synchronisés depuis git log
+# Commits (202), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2243,4 +2243,26 @@ nar:commit53dd8dfd1228 a git:Commit ;
 nar:ts-commit53dd8dfd1228 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T16:14:07+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T16:14:07+01:00"^^xsd:dateTime .
+
+nar:commitc9bcaf3a8b0a a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "c9bcaf3a8b0ad5413f0cbe98cb962dae0aa891aa"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitc9bcaf3a8b0a ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitc9bcaf3a8b0a a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T16:14:09+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T16:14:09+01:00"^^xsd:dateTime .
+
+nar:commit5b5d1df0c7b3 a git:Commit ;
+    rdfs:label "profil-narragora : reversement des additions pures semées en session parallèle ("@fr ;
+    git:hash "5b5d1df0c7b3ec72a3d353f6502b4f55ee211f1c"^^xsd:string ;
+    crm:P3_has_note "profil-narragora : reversement des additions pures semées en session parallèle (piège 17 de la doctrine, template des enquêtes, lecture des clés du poste)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit5b5d1df0c7b3 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit5b5d1df0c7b3 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T16:14:38+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T16:14:38+01:00"^^xsd:dateTime .
 
