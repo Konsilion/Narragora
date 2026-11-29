@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (194), synchronisés depuis git log
+# Commits (196), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2177,4 +2177,26 @@ nar:commitfe8e70f2788a a git:Commit ;
 nar:ts-commitfe8e70f2788a a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-29T15:15:39+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-29T15:15:39+01:00"^^xsd:dateTime .
+
+nar:commit99f3697632ff a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "99f3697632ff0019b59620b2aa95440ce7ae7e24"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit99f3697632ff ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit99f3697632ff a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T15:15:39+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T15:15:39+01:00"^^xsd:dateTime .
+
+nar:commitfa092dbdb526 a git:Commit ;
+    rdfs:label "doctrine : la division des responsabilités de mise à jour — le profil Narragora "@fr ;
+    git:hash "fa092dbdb5261e80adcb2525ac98f3d8744bf68f"^^xsd:string ;
+    crm:P3_has_note "doctrine : la division des responsabilités de mise à jour — le profil Narragora maintient le standard des profils Enquête, le profil Enquête tient le pull et le push de son dépôt de collaboration"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitfa092dbdb526 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitfa092dbdb526 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-29T15:17:44+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-29T15:17:44+01:00"^^xsd:dateTime .
 
