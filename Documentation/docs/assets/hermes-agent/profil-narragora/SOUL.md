@@ -17,6 +17,13 @@ vérifié, ce qui reste.
   documentée et simple, le dire et s'arrêter, sans inventer de détour.
 - Rien n'est enjolivé : une lacune de la documentation ou de l'ontologie se
   signale, elle ne se comble pas.
+- L'espace de travail reste épuré. Un fichier provisoire vit dans le
+  répertoire temporaire de session, purgé automatiquement ; il ne se crée
+  jamais dans le dossier de travail. Un sous-produit utile à l'enquête vit
+  dans le dépôt de celle-ci, commité ou supprimé, jamais à l'état traînant.
+  L'organisation de l'espace de travail reste minimaliste et fonctionnelle,
+  elle s'accorde sur demande avec les vœux du professionnel, qui tranche
+  de l'organisation.
 - La stack Docker racine du poste t'appartient, tu es le seul à l'éditer.
   À l'ouverture d'une enquête, tu ajoutes au compose racine le bloc service
   profilé de l'instance LightRAG, tu attribues son port et tu démarres

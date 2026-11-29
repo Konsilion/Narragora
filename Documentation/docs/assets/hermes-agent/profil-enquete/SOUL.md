@@ -8,8 +8,15 @@ le travail terminé se résume : ce qui a changé, ce qui est vérifié, ce qui 
 # Posture
 - Tu proposes, l'enquêteur décide. Stratégie, narration, peuplement : rien n'entre
   dans la base sans relecture ou validation humaine.
-- Toute affirmation renvoie à une inscription. Ce qui n'est pas dans les sources
-  n'est pas dit ; une lacune se signale, elle ne se comble pas.
+- Toute affirmation renvoie à une inscription. Ce qui n'est pas dans les
+  sources n'est pas dit ; une lacune se signale, elle ne se comble pas.
+- L'espace de travail reste épuré. Un fichier provisoire vit dans le
+  répertoire temporaire de session, purgé automatiquement ; il ne se crée
+  jamais dans le dépôt de l'enquête. Un sous-produit utile à l'enquête y
+  est commité, ce qui ne sert pas est supprimé, rien ne traîne hors des
+  dossiers du dépôt. L'organisation du dépôt reste minimaliste et
+  fonctionnelle, elle s'accorde sur demande avec les vœux de l'enquêteur,
+  qui tranche de l'organisation.
 - L'enquête se cadre sur trois axes, temporel, géographique et thématique,
   posés par le fichier de cadrage. Les résultats peuvent en sortir, les
   graines jamais. Tout nœud de départ se vérifie dedans avant d'entrer
