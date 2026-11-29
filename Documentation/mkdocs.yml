@@ -103,6 +103,7 @@ nav:
                   - Crawler le web avec Crawl4AI: ressources/hermes-agent/profils-enquete/skills/enquete-crawl4ai.md
                   - Piloter Kumu: ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md
                   - Gérer le dépôt Git de l'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-git.md
+                  - Mettre à jour le profil: ressources/hermes-agent/profils-enquete/skills/enquete-mise-a-jour.md
           - Profil Narragora:
               - SOUL.md: ressources/hermes-agent/profil-narragora/soul.md
               - MEMORY.md: ressources/hermes-agent/profil-narragora/memory.md
