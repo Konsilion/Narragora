@@ -20,8 +20,6 @@ Cette page recense l'ensemble des sources, académiques ou non, qui servent d'ap
 
 - Caquard, Sébastien, et Amy L. Griffin. 2019. « Mapping Emotional Cartography ». *Cartographic Perspectives* (91) : 4-16. [DOI : 10.14714/CP91.1551](https://doi.org/10.14714/CP91.1551).
 
-- Genette, Gérard. 1972. *Figures III*. Paris : Éditions du Seuil.
-
 - Latour, Bruno. 2004. « Why Has Critique Run out of Steam? From Matters of Fact to Matters of Concern ». *Critical Inquiry* 30 (2) : 225-248. [DOI : 10.1086/421123](https://doi.org/10.1086/421123).
 
 - Lefevre, Quentin. 2017. « La cartographie narrative, outil de diagnostic sensible du territoire ». Communication, EUGEO 2017, Bruxelles. [eugeo2017.sciencesconf.org](https://eugeo2017.sciencesconf.org/149540.html).

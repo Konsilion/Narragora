@@ -12,12 +12,12 @@ Le nom du profil est choisi par l'utilisateur. C'est un mot unique, le nom de l'
 
 ## Créer le dépôt ou le rejoindre
 
-L'enquête vit dans un dépôt Git, créé depuis le template du dépôt officiel de Narragora (<https://github.com/Konsilion/Narragora>), cloné dans `~/.narragora/enquetes/<nom-enquete>/`, la racine du dépôt sur le poste.
+L'enquête vit dans un dépôt Git, créé depuis le template officiel des enquêtes (<https://github.com/Konsilion/narragora-enquete>), cloné dans `~/.narragora/enquetes/<nom-enquete>/`, la racine du dépôt sur le poste. La documentation du dispositif ne voyage pas dans les dépôts d'enquête, elle vit dans le dépôt officiel de Narragora.
 
 - **L'enquête existe déjà.** Son dépôt existe en ligne. Le profil clone le dépôt, puis vérifie ses droits d'écriture par un test de push réel, avant toute autre action. Si les droits manquent, il s'arrête et le dit.
-- **L'enquête est nouvelle.** Aucun dépôt n'existe. Le profil crée le dépôt en ligne, depuis le template du dépôt officiel, à l'hébergeur indiqué par l'utilisateur, puis le clone sur le poste.
+- **L'enquête est nouvelle.** Aucun dépôt n'existe. Le profil crée le dépôt en ligne, depuis le template officiel des enquêtes, à l'hébergeur indiqué par l'utilisateur, puis le clone sur le poste.
 
-Le clone du dépôt vit dans `~/.narragora/enquetes/<nom-enquete>/`, qui est la racine du dépôt Git de l'enquête. C'est le dossier de travail du profil Enquête, fixé par le geste officiel `hermes -p <nom-enquete> config set terminal.cwd /home/<utilisateur>/.narragora/enquetes/<nom-enquete>/`. L'agent y vit, les fichiers de l'enquête y vivent. Les narrations vivent dans la bibliothèque Zotero de l'enquête, le merge de la branche ramène le résultat de la vague sur le dépôt. La contrainte vaut pour les enquêtes ouvertes après cette doctrine, les clones existants restent où ils sont.
+Le clone du dépôt vit dans `~/.narragora/enquetes/<nom-enquete>/`, qui est la racine du dépôt Git de l'enquête. C'est le dossier de travail du profil Enquête, fixé par le geste officiel `hermes -p <nom-enquete> config set terminal.cwd /home/<utilisateur>/.narragora/enquetes/<nom-enquete>/`. L'agent y vit, les fichiers de l'enquête y vivent. Le `README.md` du dépôt est la porte d'entrée de l'enquête, les enquêteurs se l'approprient dès l'ouverture (sujet, périmètre, équipe, questions de départ), seuls les dossiers `TBox/`, `ABox/` et `RAG/` sont propres au dispositif. Les narrations vivent dans la bibliothèque Zotero de l'enquête, le merge de la branche ramène le résultat de la vague sur le dépôt. La contrainte vaut pour les enquêtes ouvertes après cette doctrine, les clones existants restent où ils sont.
 
 ## Connecter la bibliothèque Zotero
 
@@ -25,15 +25,15 @@ Le profil demande à l'utilisateur la bibliothèque de groupe Zotero de l'enquê
 
 ## Brancher les clés des services en ligne
 
-Le profil demande chaque clé des services en ligne (Brave Search, MinerU, etc.) puis la place dans le `.env` de Hermes. Le gestuel complet vit dans [Brave Search](../../services-en-ligne/brave-search.md), première page du branchement.
+Le profil demande chaque clé des services en ligne (Brave Search, MinerU, etc.) puis la place dans le `.env` de Hermes, avec le jeton du serveur Crawl4AI du poste (CRAWL4AI_API_TOKEN, la valeur vit dans le `.env` de la stack). Le gestuel complet vit dans [Brave Search](../../services-en-ligne/brave-search.md), première page du branchement.
 
 ## Déployer l'instance LightRAG de l'enquête
 
-Chaque profil Enquête a **son instance LightRAG**, sur un port distinct de `9621`, celui de l'instance de la Documentation. L'instance vit dans la **stack racine du poste** (`~/.narragora/docker-compose.yml`), comme un bloc service profilé au nom de l'enquête (attribut officiel `profiles`), monté sur le dossier `RAG/` du dépôt de l'enquête. C'est le profil Narragora qui ajoute le bloc, attribue le port et démarre l'instance à l'ouverture (voir [Docker compose – Enquêteur](../../services-locaux/docker-compose/enqueteur.md)). Le profil Enquête ne touche pas à Docker, il interroge son API locale sur `http://127.0.0.1:<port attribué>`.
+Chaque profil Enquête a **son instance LightRAG**, sur un port distinct de `9621`, celui de l'instance de la Documentation. L'instance vit dans la **stack racine du poste** (`~/.narragora/docker-compose.yml`), comme un bloc service profilé au nom de l'enquête (attribut officiel `profiles`), monté sur le dossier `RAG/` du dépôt de l'enquête. C'est le profil Narragora qui ajoute le bloc, attribue le port et démarre l'instance à l'ouverture (voir [LightRAG](../../services-locaux/lightrag.md#linstance-dune-enquete)). Le profil Enquête ne touche pas à Docker, il interroge son API locale sur `http://127.0.0.1:<port attribué>`.
 
 Son corpus est mutualisé entre les membres de l'enquête. Après un pull, chaque membre reconstruit ses vecteurs avec l'outil officiel `lightrag-rebuild-vdb`, puis commite et pousse. Le gestuel complet de mutualisation vit dans le `README.md` du dossier `RAG/` du dépôt.
 
-La doctrine de mutualisation se lit dans [LightRAG](../../services-locaux/lightrag.md), le paramétrage de l'instance dans [Docker compose – Enquêteur](../../services-locaux/docker-compose/enqueteur.md).
+La doctrine de mutualisation se lit dans [LightRAG](../../services-locaux/lightrag.md), le paramétrage de l'instance dans [LightRAG, l'instance d'une enquête](../../services-locaux/lightrag.md#linstance-dune-enquete).
 
 ## Créer la banque mémoire Hindsight du profil
 

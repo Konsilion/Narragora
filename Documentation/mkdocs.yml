@@ -100,6 +100,7 @@ nav:
               - Skills:
                   - Établir la stratégie d'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md
                   - Conduire la vague d'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-vague.md
+                  - Crawler le web avec Crawl4AI: ressources/hermes-agent/profils-enquete/skills/enquete-crawl4ai.md
                   - Piloter Kumu: ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md
                   - Gérer le dépôt Git de l'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-git.md
           - Profil Narragora:
@@ -108,32 +109,32 @@ nav:
               - USER.md: ressources/hermes-agent/profil-narragora/user.md
               - Skills:
                   - Gestion stack RAG: ressources/hermes-agent/profil-narragora/skills/narragora-lightrag.md
+                  - Gestion Hindsight: ressources/hermes-agent/profil-narragora/skills/narragora-hindsight.md
                   - Gérer le dépôt Git de Narragora: ressources/hermes-agent/profil-narragora/skills/narragora-git.md
                   - Maintenir la documentation: ressources/hermes-agent/profil-narragora/skills/narragora-docs.md
-                  - Gestion Hindsight: ressources/hermes-agent/profil-narragora/skills/narragora-hindsight.md
           - Skills mutualisées:
               - Vue d'ensemble: ressources/hermes-agent/skills-mutualisees/skills-mutualisees.md
               - Interroger RAG: ressources/hermes-agent/skills-mutualisees/interroger-rag.md
               - Synchronisation RAG: ressources/hermes-agent/skills-mutualisees/synchronisation-rag.md
               - Utiliser Hindsight: ressources/hermes-agent/skills-mutualisees/utiliser-hindsight.md
-      - Services locaux:
-          - Hindsight: ressources/services-locaux/hindsight.md
-          - LightRAG: ressources/services-locaux/lightrag.md
-          - Crawl4AI: ressources/services-locaux/crawl4ai.md
-          - Docker compose:
-              - Narragora: ressources/services-locaux/docker-compose/narragora.md
-              - Enquêteur: ressources/services-locaux/docker-compose/enqueteur.md
+      - Services Docker:
+          - La stack Narragora: ressources/services-locaux/docker-compose/narragora.md
+          - Services:
+              - LightRAG: ressources/services-locaux/lightrag.md
+              - Hindsight: ressources/services-locaux/hindsight.md
+              - Crawl4AI: ressources/services-locaux/crawl4ai.md
       - Services en ligne:
           - Fournisseur LLM: ressources/services-en-ligne/fournisseur-llm.md
           - Recherche Web: ressources/services-en-ligne/brave-search.md
           - Parsing PDF: ressources/services-en-ligne/mineru.md
           - Graphe SNA: ressources/services-en-ligne/graphe-sna.md
-          - Zotero: ressources/services-en-ligne/zotero.md
+          - Médiathèque: ressources/services-en-ligne/zotero.md
+          - Forge Git: ressources/services-en-ligne/forge-git.md
       - Ontologies:
           - Pont & Ontologies: ressources/ontologies/pont-ontologies.md
           - Thésaurus: ressources/ontologies/thesaurus.md
           - Maintenance: ressources/ontologies/maintenance.md
-          - Intégration locale:
+          - Intégrations locales:
               - NOnt: ressources/ontologies/integration-locale/nont.md
               - CRMgit: ressources/ontologies/integration-locale/crmgit.md
       - Bibliographie: ressources/bibliographie.md

@@ -39,7 +39,10 @@ Pièges owlready2 traités (tous rencontrés et vérifiés sur ce poste) :
     drapeau ignore_unsupported_datatypes obligatoire.
 
 Usage :
-  verif_individus.py [--vague <id>] [--ref <individus_avant.ttl>] [--rapide] [--individus <fichier.ttl>]
+  verif_individus.py [--depot <chemin>] [--vague <id>] [--ref <individus_avant.ttl>] [--rapide] [--individus <fichier.ttl>]
+  --depot : le dépôt Git de l'enquête vérifiée (TBox, thésaurus, ABox), requis quand le script
+            vit hors du dépôt (ex. le clone d'installation du poste). Défaut : le dépôt
+            qui porte le script.
   --vague : l'ID de vague contrôlé (ex. "vague 1") pour le contrôle iii.
   --ref   : fichier « avant » (défaut : git show HEAD:ABox/individus.ttl).
   --rapide : saute HermiT (contrôles ii et iii seulement), pour itérer vite.
@@ -54,26 +57,26 @@ import sys
 import tempfile
 
 # ----------------------------------------------------------------- constantes
-REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../../.."))
+REPO_DEFAUT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../../.."))
 SCRATCH = os.path.join(os.path.expanduser("~"), ".hermes", "cache",
                        "scratch", "verif_individus")
 
-# (libellé, IRI interne = clé owlready2, chemin source, lecture seule)
+# (libellé, IRI interne = clé owlready2, chemin source relatif au dépôt, lecture seule)
 FICHIERS = [
-    ("crm",       "http://www.cidoc-crm.org/cidoc-crm/",                    REPO + "/TBox/Imports/CIDOC_CRM_v7.1.3.rdf"),
-    ("crmsci",    "http://www.cidoc-crm.org/extensions/crmsci/",            REPO + "/TBox/Imports/CRMsci_v3.2.rdf"),
-    ("crminf",    "http://www.cidoc-crm.org/extensions/crminf/",            REPO + "/TBox/Imports/CRMinf_v1.2.1.rdf"),
-    ("crmgeo",    "http://www.cidoc-crm.org/extensions/crmgeo/",            REPO + "/TBox/Imports/CRMgeo_v2.0.1.rdf"),
-    ("crmdig",    "http://www.cidoc-crm.org/extensions/crmdig/",            REPO + "/TBox/Imports/CRMdig_v5.0.rdf"),
-    ("geosparql", "http://www.opengis.net/ont/geosparql",                   REPO + "/TBox/Imports/GeoSPARQL_v1.1.ttl"),
-    ("wgs84",     "http://www.w3.org/2003/01/geo/wgs84_pos#",                REPO + "/TBox/Imports/WGS84_pos_v1.22.rdf"),
-    ("time",      "http://www.w3.org/2006/time",                            REPO + "/TBox/Imports/OWL-Time_v2026.ttl"),
-    ("nont",      "https://dlnarratives.eu/ontology",                        REPO + "/TBox/Imports/Imports_Locaux/narrative-ontology.ttl"),
-    ("git",       "https://konsilion.github.io/Narragora/git",       REPO + "/TBox/Imports/Imports_Locaux/git-crm.ttl"),
-    ("pont",      "http://example.org/ontology/sna-onto-bridge",             REPO + "/TBox/narragora-ontologie.ttl"),
-    ("thesaurus", "https://konsilion.github.io/Narragora/thesaurus", REPO + "/ABox/Thesaurus/thesaurus-narragora.ttl"),
-    ("commits",   "http://example.org/narragora-abox/commits",               REPO + "/ABox/commits.ttl"),
-    ("individus", "http://example.org/narragora-abox/individus",             REPO + "/ABox/individus.ttl"),
+    ("crm",       "http://www.cidoc-crm.org/cidoc-crm/",                    "TBox/Imports/CIDOC_CRM_v7.1.3.rdf"),
+    ("crmsci",    "http://www.cidoc-crm.org/extensions/crmsci/",            "TBox/Imports/CRMsci_v3.2.rdf"),
+    ("crminf",    "http://www.cidoc-crm.org/extensions/crminf/",            "TBox/Imports/CRMinf_v1.2.1.rdf"),
+    ("crmgeo",    "http://www.cidoc-crm.org/extensions/crmgeo/",            "TBox/Imports/CRMgeo_v2.0.1.rdf"),
+    ("crmdig",    "http://www.cidoc-crm.org/extensions/crmdig/",            "TBox/Imports/CRMdig_v5.0.rdf"),
+    ("geosparql", "http://www.opengis.net/ont/geosparql",                   "TBox/Imports/GeoSPARQL_v1.1.ttl"),
+    ("wgs84",     "http://www.w3.org/2003/01/geo/wgs84_pos#",                "TBox/Imports/WGS84_pos_v1.22.rdf"),
+    ("time",      "http://www.w3.org/2006/time",                            "TBox/Imports/OWL-Time_v2026.ttl"),
+    ("nont",      "https://dlnarratives.eu/ontology",                        "TBox/Imports/Imports_Locaux/narrative-ontology.ttl"),
+    ("git",       "https://konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/git-crm.ttl", "TBox/Imports/Imports_Locaux/git-crm.ttl"),
+    ("pont",      "http://example.org/ontology/sna-onto-bridge",             "TBox/narragora-ontologie.ttl"),
+    ("thesaurus", "https://konsilion.github.io/Narragora/ABox/Thesaurus/thesaurus-narragora.ttl", "ABox/Thesaurus/thesaurus-narragora.ttl"),
+    ("commits",   "http://example.org/narragora-abox/commits",               "ABox/commits.ttl"),
+    ("individus", "http://example.org/narragora-abox/individus",             "ABox/individus.ttl"),
 ]
 
 OWL_IMPORTS = "http://www.w3.org/2002/07/owl#imports"
@@ -132,18 +135,20 @@ def compter(world, pred_iri, obj_iri):
 
 
 # ----------------------------------------------------------------- contrôle i
-def controle_raisonneur(individus_path=None):
+def controle_raisonneur(individus_path=None, depot=None):
     """Charge TBox + thésaurus + ABox dans owlready2, verdict HermiT."""
     import owlready2
     from owlready2.base import OwlReadyInconsistentOntologyError
 
+    repo = depot if depot else REPO_DEFAUT
     os.makedirs(SCRATCH, exist_ok=True)
     verrouiller_web()
     patch_bug_owlready2()
 
     world = owlready2.World()
     log("== i) Chargement TBox + thésaurus + ABox (owlready2) ==")
-    for libelle, iri, src in FICHIERS:
+    for libelle, iri, rel in FICHIERS:
+        src = os.path.join(repo, rel)
         # l'individus.ttl vérifié est celui de l'argument, pas celui du dépôt
         if libelle == "individus" and individus_path:
             src = individus_path
@@ -380,6 +385,8 @@ def main():
 
 def _main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--depot", default=None,
+                    help="dépôt Git de l'enquête vérifiée (défaut : le dépôt qui porte le script)")
     ap.add_argument("--vague", default=None)
     ap.add_argument("--ref", default=None)
     ap.add_argument("--rapide", action="store_true")
@@ -387,15 +394,17 @@ def _main():
                     help="individus.ttl à vérifier (défaut : ABox/individus.ttl du dépôt)")
     args = ap.parse_args()
 
+    repo = args.depot if args.depot else REPO_DEFAUT
+
     individus = (args.individus if args.individus
-                 else os.path.join(REPO, "ABox", "individus.ttl"))
+                 else os.path.join(repo, "ABox", "individus.ttl"))
 
     # référence « avant » : défaut = version au dernier commit Git
     ref = args.ref
     if ref is None:
         try:
             avant = subprocess.run(
-                ["git", "-C", REPO, "show", "HEAD:ABox/individus.ttl"],
+                ["git", "-C", repo, "show", "HEAD:ABox/individus.ttl"],
                 capture_output=True, text=True, check=True).stdout
             fd, ref = tempfile.mkstemp(suffix=".ttl")
             with os.fdopen(fd, "w", encoding="utf-8") as f:
@@ -419,7 +428,7 @@ def _main():
     if args.rapide:
         log("== i) sauté (--rapide) ==")
     else:
-        ok1, _ = controle_raisonneur(individus)
+        ok1, _ = controle_raisonneur(individus, depot=repo)
         ok_global = ok_global and ok1
 
     if ok_global:

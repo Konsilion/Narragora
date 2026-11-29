@@ -5,7 +5,7 @@ description: "Use when agir sur le dépôt Git de l'enquête."
 
 # Gérer le dépôt Git de l'enquête
 
-Skill du domaine Git du profil Enquête. Elle porte l'usage du dépôt Git de l'enquête, créé depuis le template du dépôt officiel de Narragora, seul dépôt sur lequel le profil agit.
+Skill du domaine Git du profil Enquête. Elle porte l'usage du dépôt Git de l'enquête, créé depuis le template officiel des enquêtes, seul dépôt sur lequel le profil agit.
 
 ## Ce que fait l'agent
 

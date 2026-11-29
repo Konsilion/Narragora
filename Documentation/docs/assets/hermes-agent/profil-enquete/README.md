@@ -1,6 +1,6 @@
 # Profil Enquête
 
-Le profil Enquête est le compagnon d'enquête de Narragora. Un profil Enquête correspond à une enquête, son dossier de travail est le dépôt Git de l'enquête, créé depuis le template du dépôt officiel et cloné dans `~/.narragora/enquetes/<nom-enquete>/`. Il conduit la vague d'enquête de bout en bout, de la stratégie au graphe Kumu, étapes 0 à 6, et exploite sa mémoire long terme Hindsight (port 8888). Il n'agit que dans le périmètre de cette enquête, il ne touche jamais à Docker.
+Le profil Enquête est le compagnon d'enquête de Narragora. Un profil Enquête correspond à une enquête, son dossier de travail est le dépôt Git de l'enquête, créé depuis le template officiel des enquêtes et cloné dans `~/.narragora/enquetes/<nom-enquete>/`. Il conduit la vague d'enquête de bout en bout, de la stratégie au graphe Kumu, étapes 0 à 6, et exploite sa mémoire long terme Hindsight (port 8888). Il n'agit que dans le périmètre de cette enquête, il ne touche jamais à Docker.
 
 ## Installation
 
@@ -14,4 +14,4 @@ Le manifest porte le nom générique `enquete`, l'option `--name` installe le pr
 
 ## Les clés
 
-Les clés des services (MISTRAL_API_KEY, BRAVE_API_KEY, ZOTERO_API_KEY et ZOTERO_GROUP_ID, MINERU_API_KEY) vivent dans le `.env` du profil, jamais dans le chat.
+Les clés des services (MISTRAL_API_KEY, BRAVE_API_KEY, ZOTERO_API_KEY et ZOTERO_GROUP_ID, MINERU_API_KEY, CRAWL4AI_API_TOKEN) vivent dans le `.env` du profil, jamais dans le chat.

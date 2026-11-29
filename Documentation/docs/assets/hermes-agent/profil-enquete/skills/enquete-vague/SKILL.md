@@ -20,7 +20,7 @@ Une inscription est une trace écrite ou matérielle par laquelle une position, 
 
 1. Relire le fichier de cadrage et reprendre ses graines vérifiées, les nœuds de départ de la vague (vérifiés contre les trois axes à la stratégie, tout écart constaté se signale à l'enquêteur avant toute requête).
 2. Exécuter les requêtes web du fichier de cadrage par Brave Search et collecter les URLs.
-3. Crawler et scraper le web par Crawl4ai (serveur local du poste, port 11235), en collectant des pages, PDF, comptes rendus, articles, rapports, contenus média.
+3. Crawler et scraper le web par la skill Crawler le web avec Crawl4AI (serveur local du poste, port 11235), en collectant des pages, PDF, comptes rendus, articles, rapports, contenus média.
 4. Convertir les PDF en Markdown par MinerU, qu'ils viennent du crawl ou du corpus initial.
 5. Déposer les inscriptions collectées dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, et déplacer le corpus initial depuis la collection « 1 - Strategie & Corpus initial » (le déplacement, pas la copie, chaque inscription ne vit qu'à un endroit).
 6. Typer chaque inscription selon le thésaurus de Narragora (article de presse, entretien, carte...).

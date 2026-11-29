@@ -2,7 +2,7 @@
 
 Narragora est un dispositif d'enquête semi-automatique. Il conduit des enquêtes par vagues, met en graphe les récits de l'enquête sur le socle du CIDOC CRM, et rend le social lisible par l'analyse de réseaux (Social Network Analysis, SNA).
 
-Ce dépôt est le **dépôt officiel** de Narragora, son point de convergence. Chaque enquête vit dans un dépôt créé depuis le template de ce dépôt, selon la grammaire Git du protocole d'enquête (voir la [logique système](Documentation/docs/dispositif/logique-systeme/logique-systeme.md)).
+Ce dépôt est le **dépôt officiel** de Narragora, son point de convergence. Il porte seul la documentation du dispositif, chaque enquête vit dans un dépôt créé depuis le template officiel des enquêtes (<https://github.com/Konsilion/narragora-enquete>), selon la grammaire Git du protocole d'enquête (voir la [logique système](Documentation/docs/dispositif/logique-systeme/logique-systeme.md)).
 
 ## Contenu du dépôt
 

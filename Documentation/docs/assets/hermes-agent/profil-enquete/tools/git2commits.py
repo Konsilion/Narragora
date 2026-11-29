@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """git2commits.py : synchronise l'ABox commits.ttl avec git log (Narragora).
 
-Doctrine du module git-crm v2 (https://konsilion.github.io/Narragora/git) :
+Doctrine du module git-crm v2 (https://konsilion.github.io/Narragora/TBox/Imports/Imports_Locaux/git-crm.ttl) :
   - un individu git:Commit par commit du dépôt
   - message  -> crm:P3_has_note
   - auteur   -> git:auteur (rdfs:subPropertyOf crm:P14_carried_out_by), vers un individu E39_Actor

@@ -1,6 +1,6 @@
 # Hindsight : la mémoire long terme
 
-Hindsight est la **mémoire long terme** de l'agent dans Narragora. La mémoire traverse les étapes de l'enquête et les sessions, et chaque profil, le profil Narragora comme le profil Enquête, y dispose de sa **banque mémoire propre**. Le déploiement et le paramétrage de la stack vivent sur [Docker compose – Narragora](docker-compose/narragora.md).
+Hindsight est la **mémoire long terme** de l'agent dans Narragora. La mémoire traverse les étapes de l'enquête et les sessions, et chaque profil, le profil Narragora comme le profil Enquête, y dispose de sa **banque mémoire propre**. Le déploiement et le paramétrage de la stack vivent sur [La stack Narragora](docker-compose/narragora.md).
 
 ## Présentation
 
@@ -23,7 +23,7 @@ Là où `MEMORY.md` porte les règles stables du profil, toujours dans le contex
 
 ## Installation & vérification
 
-Rien à installer à la main. Hindsight tourne en Docker, sur le poste, dans la [stack du profil Narragora](docker-compose/narragora.md) déployée à l'installation. Hermes pointe sur ce serveur local (mode `local_external`). La mémoire fonctionne sans autre réglage de votre part. Le gestuel complet de vérification vit sur [Docker compose – Narragora](docker-compose/narragora.md#5-verifier-la-stack), la probe propre au service (8888 par défaut, si le poste a déjà un Hindsight le déploiement retient le premier port libre suivant, voir [Docker compose – Narragora](docker-compose/narragora.md)) :
+Rien à installer à la main. Hindsight tourne en Docker, sur le poste, dans la [stack Narragora](docker-compose/narragora.md) déployée à l'installation. Hermes pointe sur ce serveur local (mode `local_external`). La mémoire fonctionne sans autre réglage de votre part. Le gestuel complet de vérification vit sur [La stack Narragora](docker-compose/narragora.md#5-verifier-la-stack), la probe propre au service (8888 par défaut, si le poste a déjà un Hindsight le déploiement retient le premier port libre suivant, voir [La stack Narragora](docker-compose/narragora.md)) :
 
 ```bash
 curl -s http://localhost:8888/health

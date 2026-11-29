@@ -16,7 +16,7 @@ La *Narrative Ontology* (NOnt) du projet DL Narratives (dlnarratives.eu)[^onto-n
 **Les ordres du récit.** Deux propriétés sur `Event` portent la structure temporelle du récit :
 
 - `causallyDependsOn` (Event → Event) : la chaîne causale, c'est-à-dire l'ordre de l'histoire (la *fabula*) ;
-- `isPresentedBefore` (Event → Event) : l'ordre de la présentation, celui du discours[^onto-genette].
+- `isPresentedBefore` (Event → Event) : l'ordre de la présentation, celui du discours.
 
 Un récit peut raconter la fin avant le début (analepse), un entretien peut rapporter les faits dans le désordre du souvenir. Les deux ordres coexistent sur les mêmes événements, et l'écart entre eux est lui-même une information narrative (rubrique Fabula de l'analyse).
 
@@ -43,7 +43,5 @@ Un récit peut raconter la fin avant le début (analepse), un entretien peut rap
 **OWL-Time.** Le module déclare `after` ≡ `time:after` et `before` ≡ `time:before`, alignées sur la documentation courante de la NOnt. Ces propriétés, de signature Instant → Instant, fondent le raisonnement temporel (relations d'Allen) sur les instants du récit. Leur versionInfo dit l'état connu. Aucune inférence ne traverse ce volet tant qu'aucune donnée ne l'utilise, ce qui se traduit visuellement par un cluster isolé dans les visualisateurs (WebVOWL). C'est un état officiel assumé, non corrigé localement.
 
 [^onto-nont]: Bartalesi, V., Meghini, C., & Metilli, D. (2016). *Steps Towards a Formal Ontology of Narratives Based on Narratology*. OASIcs, 7th Workshop on Computational Models of Narrative (CMN 2016). [DOI: 10.4230/OASIcs.CMN.2016.4](https://doi.org/10.4230/OASIcs.CMN.2016.4). Documentation du modèle : [dlnarratives.eu/ontology.html](https://dlnarratives.eu/ontology.html).
-
-[^onto-genette]: Genette, G. (1972). *Figures III*. Seuil.
 
 [^onto-mediafrag]: *Media Fragments URI 1.0*. W3C. [w3.org/TR/media-frags](https://www.w3.org/TR/media-frags/) ; *RFC 5147, URI Fragment Identifiers for the text/plain Media Type*. IETF. [rfc-editor.org/rfc/rfc5147](https://www.rfc-editor.org/rfc/rfc5147)

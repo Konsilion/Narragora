@@ -10,7 +10,7 @@ Narragora s'organise en **quatre zones**, à savoir le cœur du système (Hermes
 
 <figure markdown>
   ![Configuration logicielle de Narragora](../../assets/gifs/Configuration_logicielle.gif){ loading=lazy }
-  <figcaption>Configuration logicielle de Narragora (Social Network Analysis), montrant les quatre zones du dispositif et les flux, pilotés par l'agent IA ou par l'humain (human in the loop).</figcaption>
+  <figcaption>Configuration logicielle de Narragora.</figcaption>
 </figure>
 
 ## Les quatre zones
@@ -42,7 +42,7 @@ L'agent (modèle zai-glm-5-3, au niveau de raisonnement high) est l'orchestrateu
 
 ### 4. La base de connaissance
 
-La base de connaissance vit dans les **dépôts Git**. Le dépôt officiel de Narragora en est le point de convergence, chaque enquête vit dans son propre dépôt, créé depuis le template du dépôt officiel et cloné dans `~/.narragora/enquetes/<nom-enquete>/`. Chacun porte le pont et ses imports locaux, la documentation (`docs/`), l'ABox d'introspection `commits.ttl` et un `README.md`. Le graphe peuplé y vit dans `individus.ttl`, avec les récits `Narrative` qui justifient les assertions, source de vérité de Narragora versée après la vérification de l'agent. Le protocole d'enquête suit la grammaire Git, une saisie est un commit, une vague une branche, un territoire-thématique un fork, formalisée par le module Git du pont (voir le [pont ontologique](../../dispositif/ontologies/bridge-ontologic.md)). Chaque enquête correspond à un profil Enquête, dont le dossier de travail est le dépôt Git de l'enquête, et qui n'agit que dans ce périmètre ([SOUL.md du profil Enquête](../../ressources/hermes-agent/profils-enquete/soul.md), la procédure d'ouverture dans [Ouvrir une enquête](../../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md)).
+La base de connaissance vit dans les **dépôts Git**. Le dépôt officiel de Narragora en est le point de convergence, il porte seul la documentation du dispositif. Chaque enquête vit dans son propre dépôt, créé depuis le template officiel des enquêtes et cloné dans `~/.narragora/enquetes/<nom-enquete>/`. Chacun porte le pont et ses imports locaux, l'ABox d'introspection `commits.ttl` et un `README.md`. Le graphe peuplé y vit dans `individus.ttl`, avec les récits `Narrative` qui justifient les assertions, source de vérité de Narragora versée après la vérification de l'agent. Le protocole d'enquête suit la grammaire Git, une saisie est un commit, une vague une branche, un territoire-thématique un fork, formalisée par le module Git du pont (voir le [pont ontologique](../../dispositif/ontologies/bridge-ontologic.md)). Chaque enquête correspond à un profil Enquête, dont le dossier de travail est le dépôt Git de l'enquête, et qui n'agit que dans ce périmètre ([SOUL.md du profil Enquête](../../ressources/hermes-agent/profils-enquete/soul.md), la procédure d'ouverture dans [Ouvrir une enquête](../../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md)).
 
 ## Le flux d'une vague d'enquête
 
@@ -62,7 +62,7 @@ Le flux se déroule en deux boucles.
 1. **Narration de l'enquête**, l'enquêteur relit la narration produite et la corrige.
 2. **Déclarations justificatives / Entités & relations corrigées**, chaque affirmation de la narration doit être justifiée par un fragment d'inscription et reliée à son acte de signature E13. La règle complète vit dans la skill [Piloter Kumu](../../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md). L'enquêteur valide ou corrige les entités et relations proposées.
 
-3. **Merge de la vague vers le dépôt Git**, le `.ttl` peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues), la vague est ramenée sur le dépôt Git de l'enquête, créé depuis le template du dépôt officiel de Narragora, par le **merge de sa branche**. La vague vit dans Zotero pendant toute sa durée, le merge la consigne sur Git.
+3. **Merge de la vague vers le dépôt Git**, le `.ttl` peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues), la vague est ramenée sur le dépôt Git de l'enquête, créé depuis le template officiel des enquêtes, par le **merge de sa branche**. La vague vit dans Zotero pendant toute sa durée, le merge la consigne sur Git.
 
 !!! note "Rôle de Zotero dans le flux"
 
@@ -83,6 +83,10 @@ Le flux se déroule en deux boucles.
 | Cohérence (surveillance de l'ontologie) | **Vérifie seul**, signale les triplets fautifs | **Corrige dans Kumu** (l'agent revalide l'export) |
 | Merge de la vague (dépôt Git) | **Fait** (merge de la branche), après sa propre vérification | **Valide le merge** |
 | Visualisation (Kumu) | Exporte | **Interprète, anime** |
+
+!!! note "Le raisonneur prend du temps"
+
+    Le contrôle de cohérence complet (raisonneur HermiT) charge le pont, ses imports, le thésaurus et les ABox, puis raisonne sur l'ensemble. La durée croît avec la taille de l'ABox, de quelques minutes à la première vague à davantage au fil de l'enquête. En cours de vague, l'agent itère en mode rapide (contrôles d'additivité et d'informations minimales, quasi immédiats), le passage complet du raisonneur se fait **une fois, à la clôture de la vague**, en tâche de fond.
 
 Votre poste de travail à installer est présenté dans [les prérequis](../../installation/prerequis.md).
 

@@ -20,7 +20,7 @@ On travaille toujours **à partir d'énoncés** (textes libres, comptes rendus, 
 
 La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée dans [Peupler l'ontologie](peupler-ontologie.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** de Narragora. Chaque étape pilotée par l'agent mobilise une **skill** du profil d'enquête, présentée dans la section [Ressources : Hermes Agent, Profils Enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md).
 
-Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, `commits_population.py`) sont portés par la documentation, dans `docs/assets/hermes-agent/profil-enquete/tools/`.
+Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, `commits_population.py`) sont portés par la documentation, ils vivent dans le clone d'installation du poste (`~/.narragora/narragora/Documentation/docs/assets/hermes-agent/profil-enquete/tools/`).
 
 ## Étape 0 : Établir la stratégie d'enquête
 
@@ -189,7 +189,7 @@ L'export vers Kumu, alimenté depuis la collection « 3 - Narration & Graphe » 
 
 Une fois les trois contrôles au vert et le graphe relu, la vague peut être clôturée.
 
-1. L'agent procède au **merge de la branche de la vague** vers la branche principale du dépôt Git de l'enquête (créé depuis le template du dépôt officiel).
+1. L'agent procède au **merge de la branche de la vague** vers la branche principale du dépôt Git de l'enquête (créé depuis le template officiel des enquêtes).
 2. Le script `commits_population.py` consigne le regroupement vers la branche principale dans `commits.ttl`.
 3. Dans Zotero, le dossier de la vague quitte la racine « en cours » et rejoint la racine « terminées ».
 

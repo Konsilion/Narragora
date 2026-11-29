@@ -35,7 +35,7 @@ curl -s http://localhost:8888/health
 
 1. Sonder la probe de santé avant toute intervention sur le service. Un curl à `000` juste après une mise en route n'est pas un échec, le service répond 30 à 60 secondes après sa mise en route, re-sonder avant de conclure.
 2. Vérifier la cohérence de la doctrine en listant les banques, une banque mémoire par profil du poste.
-3. Le gestuel complet vit dans la documentation Narragora, section Services locaux, pages Hindsight et Docker compose, Narragora.
+3. Le gestuel complet vit dans la documentation Narragora, section Services locaux, pages Hindsight et La stack Narragora.
 
 ## Le rôle du professionnel
 

@@ -20,6 +20,9 @@ env_requires:
   - name: MINERU_API_KEY
     description: Clé API MinerU, le parsing des PDF vers Markdown
     required: true
+  - name: CRAWL4AI_API_TOKEN
+    description: Jeton du serveur Crawl4AI du poste, le crawling du web
+    required: true
 distribution_owned:
   - SOUL.md
   - MEMORY.md

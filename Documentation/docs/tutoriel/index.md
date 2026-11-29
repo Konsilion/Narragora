@@ -28,7 +28,7 @@ La grammaire tient en six mécanismes, chacun renvoyant à sa section de la logi
 - **Tout se déroule dans Zotero.** La vague vit de bout en bout dans la bibliothèque Zotero de groupe de l'enquête, avec l'humain dedans ([le flux d'une vague d'enquête](../dispositif/logique-systeme/logique-systeme.md#le-flux-dune-vague-denquete)).
 - **Deux racines.** La bibliothèque sépare les dossiers racines « en cours » et « terminées », les vagues en construction et de négociation d'un côté, les vagues mergées de l'autre ([le rôle de Zotero dans le flux](../dispositif/logique-systeme/logique-systeme.md#le-flux-dune-vague-denquete)).
 - **Des collections de phase.** Le dossier de la vague en cours porte les collections « 1 - Strategie & Corpus initial », « 2 - Enquete & Corpus final » et « 3 - Narration & Graphe », où les étapes déposent leurs résultats ([le flux d'une vague d'enquête](../dispositif/logique-systeme/logique-systeme.md#le-flux-dune-vague-denquete)).
-- **La clôture par merge.** Le merge de la branche ramène la vague sur le dépôt Git de l'enquête, créé depuis le template du dépôt officiel ([la boucle pilotée par l'humain](../dispositif/logique-systeme/logique-systeme.md#boucle-pilotee-par-lhumain)).
+- **La clôture par merge.** Le merge de la branche ramène la vague sur le dépôt Git de l'enquête, créé depuis le template officiel des enquêtes ([la boucle pilotée par l'humain](../dispositif/logique-systeme/logique-systeme.md#boucle-pilotee-par-lhumain)).
 - **Non négociable après le merge.** La vague mergée ne se renégocie plus, discutable uniquement par les vagues suivantes ([le rôle de Zotero dans le flux](../dispositif/logique-systeme/logique-systeme.md#le-flux-dune-vague-denquete)).
 
 Les termes du parcours (vague, inscription, narration, récit) sont définis dans le [glossaire](../ressources/glossaire.md).
@@ -80,7 +80,7 @@ Les étapes 4 à 6 sont communes aux deux voies (voir [Qui fait quoi](#qui-fait-
 Avant une première vague, deux pages préparent le terrain.
 
 - **Le poste à installer.** Docker, git et Hermes Desktop, puis les comptes et clés des services en ligne. Le gestuel complet vit dans [Prérequis](../installation/prerequis.md).
-- **L'enquête à ouvrir.** Le profil Enquête au nom de l'enquête, le dépôt Git créé depuis le template du dépôt officiel, la bibliothèque Zotero de groupe et l'instance LightRAG. Le gestuel complet vit dans [Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md).
+- **L'enquête à ouvrir.** Le profil Enquête au nom de l'enquête, le dépôt Git créé depuis le template officiel des enquêtes, la bibliothèque Zotero de groupe et l'instance LightRAG. Le gestuel complet vit dans [Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md).
 - **Une enquête existante à rejoindre.** L'accès à la bibliothèque Zotero de groupe et au dépôt Git de l'enquête se demande à l'équipe. Le profil Enquête clone ensuite le dépôt ([Prérequis](../installation/prerequis.md), [Ouvrir une enquête](../ressources/hermes-agent/profils-enquete/ouvrir-enquete.md)).
 
 ---

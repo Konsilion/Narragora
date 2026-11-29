@@ -1,7 +1,7 @@
 # Stack Docker du profil Narragora — les services mutualisés du poste.
 # Rédigé à partir des modèles officiels : compose external-pg de vectorize-io/hindsight,
 # image officielle ghcr.io/hkuds/lightrag, images officielles qdrant/qdrant et unclecode/crawl4ai.
-# Déploiement et lecture : documentation de Narragora, page « Docker compose – Narragora ».
+# Déploiement et lecture : documentation de Narragora, page « La stack Narragora ».
 # Aucun conteneur ne porte de nom figé : le compose les nomme depuis son projet
 # (narragora-hindsight-db-1, ...), un conteneur homonyme d'un autre projet du
 # poste ne peut donc pas bloquer le déploiement. Les services restent joignables
@@ -32,12 +32,12 @@ services:
     ports:
       # Port publié réglé au déploiement : 8888 par défaut, ou le premier port
       # libre suivant (8889, puis 8890, ...) si un autre Hindsight occupe déjà
-      # le poste (variable HINDSIGHT_PORT du .env, page Docker compose – Narragora).
+      # le poste (variable HINDSIGHT_PORT du .env, page La stack Narragora).
       - "127.0.0.1:${HINDSIGHT_PORT:-8888}:8888"   # API — localhost only
       # Control Plane (Web UI) — localhost only. Port publié réglé au déploiement
       # sur la même règle que l'API : 9999 par défaut, ou le premier port libre
       # suivant (10000, puis 10001, ...) si un autre Hindsight occupe déjà le poste
-      # (variable HINDSIGHT_CP_PORT du .env, page Docker compose – Narragora).
+      # (variable HINDSIGHT_CP_PORT du .env, page La stack Narragora).
       - "127.0.0.1:${HINDSIGHT_CP_PORT:-9999}:9999"
     environment:
       HINDSIGHT_API_WORKER_ID: hindsight-narragora
