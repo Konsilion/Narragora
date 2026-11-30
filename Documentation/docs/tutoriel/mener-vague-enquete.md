@@ -104,7 +104,7 @@ Dès l'ouverture de la vague, l'agent crée sa **branche Git** (`vague-N`) depui
 
     À partir des inscriptions du corpus final, l'agent rédige la **narration**, l'histoire de la mobilisation autour de l'eau sur le territoire (qui a fait quoi, quand, avec quels effets). La narration vit dans l'item Zotero **« Narration vague N - v1 »** (article de revue, sans créateur ni métadonnée), déposé dans la sous-collection **« 1 - Avant Kumu »** de la collection « 3 - Narration & Graphe » du dossier de la vague.
 
-    Elle se compose de **notes narratives** attachées à cet item, « Narrative n°1 », « Narrative n°2 », etc., autant que nécessaire. Chaque note — une **narrative** — traite une histoire et mobilise des sources du corpus final (événements, acteurs, etc.), comme les chapitres d'un livre. Le nombre de narratives se juge à l'ampleur de la connaissance à mobiliser : aucun compte imposé, la liberté de mise en récit du corpus (inférence) est le principe. Chaque affirmation renvoie à une inscription.
+    Elle se compose de **notes narratives** attachées à cet item, « Narrative n°1 », « Narrative n°2 », etc., autant que nécessaire. Chaque note — une **narrative** — traite une histoire et mobilise des sources du corpus final (événements, acteurs, etc.), comme les chapitres d'un livre. Le nombre de narratives se juge à l'ampleur de la connaissance à mobiliser : aucun compte imposé, la liberté de mise en récit du corpus (inférence) est le principe. Le renvoi suit la chaîne complète affirmation → fait → fragment → chip : chaque affirmation renvoie à un fragment, lui-même lié à une inscription du corpus final.
 
     **Rôle humain : relire la narration.** On ne cherche pas la perfection littéraire. On vérifie que chaque narrative est fidèle aux inscriptions, qu'aucun événement majeur ne manque, qu'aucune affirmation ne sort des sources. Le gestuel complet vit dans la skill [Conduire la vague d'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-vague.md).
 
@@ -116,7 +116,7 @@ Dès l'ouverture de la vague, l'agent crée sa **branche Git** (`vague-N`) depui
 
     À partir des inscriptions du corpus final, l'enquêteur rédige lui-même la **narration**. Même doctrine que pour l'agent : elle vit dans l'item Zotero **« Narration vague N - v1 »** (article de revue, sans créateur ni métadonnée), déposé dans la sous-collection **« 1 - Avant Kumu »** de la collection « 3 - Narration & Graphe », et se compose de **notes narratives** attachées à cet item, « Narrative n°1 », « Narrative n°2 », etc.
 
-    Chaque note — une **narrative** — traite une histoire et mobilise des sources du corpus final, comme les chapitres d'un livre. Le nombre de narratives se juge à l'ampleur de la connaissance à mobiliser, la liberté de mise en récit (inférence) est le principe. Chaque affirmation renvoie à une inscription.
+    Chaque note — une **narrative** — traite une histoire et mobilise des sources du corpus final, comme les chapitres d'un livre. Le nombre de narratives se juge à l'ampleur de la connaissance à mobiliser, la liberté de mise en récit (inférence) est le principe. Même règle de renvoi que pour l'agent : chaque affirmation renvoie à un fragment, lui-même lié à une inscription du corpus final.
 
     **Rôle humain : écrire puis relire.** La plume est humaine du premier au dernier mot. La relecture devient une relecture d'auteur, en vérifiant la fidélité aux sources et la complétude des événements.
 
