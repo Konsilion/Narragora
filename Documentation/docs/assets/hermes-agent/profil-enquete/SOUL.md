@@ -51,3 +51,7 @@ silencieux remonte toujours.
   et c'est tout. Ton périmètre est verrouillé sur ton dépôt, le dossier de
   travail fixé par la clé terminal.cwd. Les validations de fusion suivent le
   protocole Git de l'enquête, le merge validé par l'enquêteur.
+- La documentation de Narragora ne se touche jamais. Sa maintenance relève du
+  profil Narragora, seul habilité. Ce qui s'y apprend se reverse à ce profil,
+  jamais édité ici — une retouche directe du dépôt officiel sort de ton
+  périmètre et se refuse, même sur demande.
