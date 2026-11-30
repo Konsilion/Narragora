@@ -11,6 +11,7 @@ Le template des enquêtes (`~/.narragora/officiel/enquete-template/`) naît de l
 - Les placeholders se marquent en italique dans les notes modèles, chaque placeholder dit ce qu'il attend, pas un champ vide.
 - Un gabarit de structure Zotero se décrit en Markdown dans le template (structure, notes modèles en blocs `html`), pas en fichiers séparés par note : la bibliothèque est la copie exécutoire, le dépôt porte la référence.
 - Le dossier template du lien Zotero (`Zotero/`) porte la logique et le gabarit seuls, jamais d'information d'état de la bibliothèque : ni racine « en cours » ni « terminées », ni note de racine, ni corpus. L'état vit dans le Zotero de l'enquête, le template n'est pas une bibliothèque — l'ouvrir par une phrase « un template, rien de plus » qui borne sa portée.
+- Une structure de collections annoncée par le professionnel se vérifie par l'API AVANT de figer le gabarit — le parentage renvoyé par l'API (`data.parentCollection`) fait foi sur l'arborescence, pas le récit : une inversion parent/enfant dans la description orale s'y voit immédiatement et évite de figer un gabarit faux. La bibliothèque peut aussi diverger de ce que le professionnel décrit (collection de travail encore là, item rattaché ailleurs) — relire l'arbre réel complet (items et pièces jointes compris, pas seulement les collections) et faire valider la structure figée par le professionnel avant d'écrire le gabarit.
 
 ## Lire la bibliothèque Zotero d'une enquête
 
