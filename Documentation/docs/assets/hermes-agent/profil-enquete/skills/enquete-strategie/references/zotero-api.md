@@ -17,6 +17,7 @@ Gestuel de lecture et d'écriture de la bibliothèque Zotero de groupe par l'API
 ## Les pièges
 
 - Ne jamais recopier une clé de collection à la main d'un appel à l'autre : une clé mal retranscrite renvoie un 404 indistinguable d'une collection absente. Construire le dictionnaire nom → clé dans le même programme et piocher dedans.
+- `ZOTERO_GROUP_ID` est l'ID numérique du groupe, jamais son nom ou son slug : un slug dans l'URL renvoie 400 « Invalid group ID ». L'ID numérique se lit sur la page du groupe (zotero.org/group/<slug>) ou par `/users/<userID>/groups` avec la clé API.
 - Le `zotero.sqlite` local (`~/Zotero/`) n'est qu'un instantané de synchronisation : ses identifiants numériques (`collectionID`) ne sont pas les clés de l'API, et son état peut prendre du retard sur la bibliothèque de groupe. L'API est la source de vérité ; l'instantané ne sert qu'à l'exploration en lecture, jamais à écrire.
 - Une section de note encore en italique `<em>` ou entre `<...>` est un placeholder du gabarit, pas du contenu : diagnostiquer rempli/vide section par section avant de reprendre une vague, et le dire à l'enquêteur.
 - Dans un script qui itère, ne jamais réutiliser le nom de la variable qui porte la clé API : une boucle `for key, url in ...` écrase la clé et l'API répond ensuite 403 « Invalid key ». Nommer les secrets distinctement (`ZKEY`).
