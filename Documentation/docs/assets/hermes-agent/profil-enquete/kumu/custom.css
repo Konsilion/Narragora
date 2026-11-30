@@ -32,7 +32,17 @@
    v) palette Okabe-Ito (référence daltonienne, Okabe et Ito 2008), étendue
       aux onze types — chaque type a sa teinte propre, les paires sémantiques
       (Événement/Période, Document/Fragment, Récit/Proposition) se
-      distinguent par la clarté et la bordure assombrie.
+      distinguent par la clarté et la bordure assombrie ;
+   vi) leçon du 01/12/2026 (carte de test) : pas de filtre sur le champ
+      Tags — un filtre par valeurs de champ masque les éléments sans valeur
+      dans le champ (guide Filter de docs.kumu.io : « ignores elements
+      that lack any tags »), or les tags du thésaurus (types d'inscription
+      thsna:, rôles thnar:) ne couvrent que les documents et les
+      participations : le filtre masquait toutes les autres entités et,
+      avec elles, toutes les relations — il ne restait que les entités
+      taguées, orphelines de leurs voisins. Le champ Tags reste dans
+      l'export (lecture au popover et sélection manuelle dans Kumu),
+      il ne se filtre pas.
    Sommaire :
    1. Réglages de vue (@settings)
    2. Couleurs par type d'entité (onze types)
@@ -379,12 +389,13 @@ connection {
       niveau de @controls, jamais entre deux contrôles d'une même
       région.
       Filtres (bas droite) : par type d'entité, par type de relation, par
-      tag (thésaurus : types d'inscription thsna:, rôles narratifs thnar:,
-      valeurs de confiance), par vague de création, puis tableau de bord
-      SNA recalculé à chaque filtrage.
-      Les quatre filtres sont des dropdowns (as: dropdown), chacun avec
-      son libellé affiché au-dessus : Type, Relation et Tags à choix
-      multiple, Vague à choix simple.
+      vague de création, puis tableau de bord SNA recalculé à chaque
+      filtrage. Pas de filtre Tags (leçon vi en tête de fichier) : un tel
+      filtre masquerait les entités sans tag — personnes, événements,
+      lieux, récits, propositions.
+      Les trois filtres sont des dropdowns (as: dropdown), chacun avec
+      son libellé affiché au-dessus : Type et Relation à choix multiple,
+      Vague à choix simple.
       Garantie d'affichage total de chaque filtre : les dropdowns à choix
       multiple portent « default: select-all » — toutes les valeurs sont
       sélectionnées par défaut, la carte affiche tout (pattern documenté,
@@ -437,15 +448,6 @@ connection {
       multiple: true;
       default: select-all;
       label: "Relation";
-    }
-
-    filter {
-      target: element;
-      by: "Tags";
-      as: dropdown;
-      multiple: true;
-      default: select-all;
-      label: "Tags";
     }
 
     filter {
