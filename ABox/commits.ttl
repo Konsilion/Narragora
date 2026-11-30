@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (281), synchronisés depuis git log
+# Commits (283), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -3134,4 +3134,26 @@ nar:commit2be59e59305f a git:Commit ;
 nar:ts-commit2be59e59305f a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-30T20:22:41+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-30T20:22:41+01:00"^^xsd:dateTime .
+
+nar:commit31bbcfe268fc a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "31bbcfe268fcf4352e2f14a6335e20f6e2e28442"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit31bbcfe268fc ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit31bbcfe268fc a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-30T20:22:41+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-30T20:22:41+01:00"^^xsd:dateTime .
+
+nar:commit9f6f54afa69c a git:Commit ;
+    rdfs:label "profil-enquete : reversement des apprentissages de la vague 1 know-how-4c"@fr ;
+    git:hash "9f6f54afa69c815f3f76a3a8fb47761906cea789"^^xsd:string ;
+    crm:P3_has_note "profil-enquete : reversement des apprentissages de la vague 1 know-how-4c"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit9f6f54afa69c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit9f6f54afa69c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-30T21:45:17+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-30T21:45:17+01:00"^^xsd:dateTime .
 
