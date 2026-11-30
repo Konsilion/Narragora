@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (285), synchronisés depuis git log
+# Commits (287), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -3178,4 +3178,26 @@ nar:commit71213eb53e18 a git:Commit ;
 nar:ts-commit71213eb53e18 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-01T00:17:27+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-01T00:17:27+01:00"^^xsd:dateTime .
+
+nar:commitf744195f2e7c a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "f744195f2e7cc4f3adc27a02e9fa76aa7b088429"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitf744195f2e7c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitf744195f2e7c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T00:18:09+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T00:18:09+01:00"^^xsd:dateTime .
+
+nar:commit5bbefd8dce68 a git:Commit ;
+    rdfs:label "profil-enquete : custom.css Kumu — retrait du filtre Tags (masque les entités sa"@fr ;
+    git:hash "5bbefd8dce684f571884ccc00f69f84ae85fe80c"^^xsd:string ;
+    crm:P3_has_note "profil-enquete : custom.css Kumu — retrait du filtre Tags (masque les entités sans tag)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit5bbefd8dce68 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit5bbefd8dce68 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T00:22:57+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T00:22:57+01:00"^^xsd:dateTime .
 
