@@ -4,7 +4,7 @@ title: Créer une enquête
 
 # Créer une enquête
 
-Cette page du tutoriel met une enquête sur le poste : le profil Enquête qui la conduit, son dépôt Git, sa bibliothèque Zotero, son instance LightRAG et sa banque mémoire. Elle se lit après [l'installation du poste](../installation/prerequis.md) et avant [le cas pratique](mener-une-vague.md), qui suppose l'enquête en place.
+Cette page du tutoriel met une enquête sur le poste : le profil Enquête qui la conduit, son dépôt Git, sa bibliothèque Zotero, son instance LightRAG et sa banque mémoire. Elle se lit après [l'installation du poste](../installation/prerequis.md) et avant [Mener la vague d'enquête](mener-vague-enquete.md), qui suppose l'enquête en place.
 
 Une enquête vit sur un triptyque propre territoire, thématique, temps, consigné dans la `README.md` de son dépôt au cadrage ([glossaire](../ressources/glossaire.md)).
 
@@ -43,7 +43,7 @@ La bibliothèque Zotero de l'enquête ne se confond pas avec le dépôt : les co
 
 ## Première session
 
-L'enquête initialisée (fiche validée, bibliothèque branchée, clés en place), l'enquête commence par sa première vague : ouvrez une session du profil Enquête (`<nom-enquete>`) et déroulez le [cas pratique](mener-une-vague.md), qui suit une vague complète de l'étape 0 à l'étape 6.
+L'enquête initialisée (fiche validée, bibliothèque branchée, clés en place), l'enquête commence par sa première vague : ouvrez une session du profil Enquête (`<nom-enquete>`) et déroulez [Mener la vague d'enquête](mener-vague-enquete.md), qui suit une vague complète de l'étape 0 à l'étape 6.
 
 Le lecteur qui vient d'une enquête existante garde l'essentiel : le dépôt est déjà sur le poste, la bibliothèque déjà connectée, la première session reprend la documentation là où elle en est.
 

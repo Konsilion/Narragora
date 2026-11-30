@@ -1,4 +1,4 @@
-# Cas pratique : une vague d'enquête de bout en bout
+# Mener la vague d'enquête de bout en bout
 
 Ce tutoriel suit une vague d'enquête complète avec Narragora, du cadrage initial à la clôture de la vague. La vague d'enquête se déroule dans la bibliothèque Zotero de l'enquête, étape par étape, et le merge de sa branche Git ramène le tout sur le dépôt à la clôture.
 

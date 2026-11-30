@@ -88,7 +88,7 @@ nav:
   - Tutoriel:
       - Vue d'ensemble: tutoriel/index.md
       - Créer une enquête: tutoriel/creer-enquete.md
-      - Mener une vague: tutoriel/mener-une-vague.md
+      - Mener la vague d'enquête: tutoriel/mener-vague-enquete.md
       - Clôturer une vague: tutoriel/cloturer-une-vague.md
       - Scinder une enquête: tutoriel/scinder-enquete.md
       - Peupler l'ontologie: tutoriel/peupler-ontologie.md

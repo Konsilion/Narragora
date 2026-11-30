@@ -22,7 +22,7 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 --8<-- "docs/assets/hermes-agent/profil-enquete/USER.md"
 `````
 
-Le portrait s'étoffe ensuite de lui-même. À mesure que l'enquêteur travaille, l'agent y retient ce qui lui a été confié de durable. Les rôles détaillés par étape sont dans le [cas pratique](../../../tutoriel/mener-une-vague.md).
+Le portrait s'étoffe ensuite de lui-même. À mesure que l'enquêteur travaille, l'agent y retient ce qui lui a été confié de durable. Les rôles détaillés par étape sont dans [Mener la vague d'enquête](../../../tutoriel/mener-vague-enquete.md).
 
 Ces trois fichiers (identité, notes, portrait) configurent l'agent une fois pour toutes. La compétence opérationnelle, elle, vit dans les **skills** du profil, des documents de connaissance que l'agent charge à la demande quand l'étape en cours l'appelle ([documentation officielle](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills){: target="_blank"}). Le profil embarque une skill par domaine de travail — les domaines de la vague d'enquête et le domaine maintenance —, chaque skill s'ouvrant après l'initialisation de l'enquête (skill [Initialiser l'enquête](skills/enquete-initialisation.md)). La première : [Établir la stratégie d'enquête](skills/enquete-strategie.md).
 

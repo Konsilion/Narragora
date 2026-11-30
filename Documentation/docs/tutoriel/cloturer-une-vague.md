@@ -4,14 +4,14 @@ title: Clôturer une vague
 
 # Clôturer une vague
 
-Cette page du tutoriel porte la clôture d'une vague d'enquête, le moment où le travail de la vague quitte sa branche pour rejoindre la branche principale du dépôt Git de l'enquête. Elle se lit après le [cas pratique](mener-une-vague.md), dont l'étape 6 y renvoie.
+Cette page du tutoriel porte la clôture d'une vague d'enquête, le moment où le travail de la vague quitte sa branche pour rejoindre la branche principale du dépôt Git de l'enquête. Elle se lit après [Mener la vague d'enquête](mener-vague-enquete.md), dont l'étape 6 y renvoie.
 
 ## Quand clôturer
 
 La clôture se fait **à la demande explicite de l'enquêteur**, jamais à l'initiative de l'agent. Trois conditions la précèdent, toutes vérifiées :
 
 1. **Le retour de Kumu est validé.** L'enquêteur a travaillé dans Kumu, l'agent a mis à jour `individus.ttl` du diff entre `import-kumu.xlsx` et `export-kumu.xlsx`, et `verif_individus.py` est au vert.
-2. **La narration est raccordée.** La version consolidée « Narration - v2 » est déposée dans la sous-collection « 2 - Apres Kumu » du dossier de la vague, relue et validée par l'enquêteur ([raccordement de la narration](mener-une-vague.md#etape-5-visualiser-le-graphe)).
+2. **La narration est raccordée.** La version consolidée « Narration - v2 » est déposée dans la sous-collection « 2 - Apres Kumu » du dossier de la vague, relue et validée par l'enquêteur ([raccordement de la narration](mener-vague-enquete.md#etape-5-visualiser-le-graphe)).
 3. **Tout est conforme.** L'enquêteur a validé que l'ensemble est conforme, il demande la clôture.
 
 La clôture n'est enclenchable que lorsque la narration et l'ontologie sont raccord — pas avant.
