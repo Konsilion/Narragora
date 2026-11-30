@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (249), synchronisés depuis git log
+# Commits (251), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2782,4 +2782,26 @@ nar:commit12a9ba68a801 a git:Commit ;
 nar:ts-commit12a9ba68a801 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-30T10:24:37+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-30T10:24:37+01:00"^^xsd:dateTime .
+
+nar:commit5a1c9dab77ab a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "5a1c9dab77ab38e73a108bde2bf76fa042b2c4f8"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit5a1c9dab77ab ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit5a1c9dab77ab a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-30T10:24:38+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-30T10:24:38+01:00"^^xsd:dateTime .
+
+nar:commit577da66031ed a git:Commit ;
+    rdfs:label "rag : miroir trois états par tag narragoRAG — présence importe, tag indexe, abse"@fr ;
+    git:hash "577da66031ed61ef1024726c3befa84e2b930cdb"^^xsd:string ;
+    crm:P3_has_note "rag : miroir trois états par tag narragoRAG — présence importe, tag indexe, absence désactive (cache LLM préservé, registre RAG/registre_narragoRAG.json), amorce du RAG en fin de corpus final, doctrine lightrag/glossaire/tutoriel alignées"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit577da66031ed ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit577da66031ed a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-30T12:02:42+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-30T12:02:42+01:00"^^xsd:dateTime .
 
