@@ -68,13 +68,34 @@ python3 tools/creer-fragments.py faits.json --group <valeur du .env> --collectio
 3. Récupérer les clés des fragments créés (sortie `--json` ou relire la collection « Fragments » par l'API) : les chips de citation les citent, leur CSL JSON alimente le registre des notes (gestuel : [citations-narration.md](citations-narration.md)).
 4. **Sauvegarder la sortie `--json`** : elle alimente le peuplement (argument `--fragments` du script de peuplement, le raccord vit dans la skill Piloter Kumu). Le gestuel : fichier texte (JSON) déposé avec les autres fichiers de travail de la vague, jamais dans le dépôt git de l'enquête tant que la vague n'est pas clôturée.
 
+## La reprise d'une narration à l'ancienne doctrine
+
+Une narration dont les chips pointent l'inscription directement (doctrine antérieure) se migre vers la chaîne fragments sans réécriture de zéro :
+
+1. **Inventaire des chips** : décoder chaque `data-citation` de chaque note (`unquote` puis JSON, `citationItems[].uris[]`), relever la clé d'inscription visée et le `locator` éventuel. Vérifier chaque clé contre la collection du corpus final : tout chip hors corpus est un écart de doctrine à rendre à l'enquêteur **avant toute écriture**.
+2. **Un fait par chip** : l'affirmation que le chip source devient le `fait`, la citation se copie verbatim du `.md` de l'inscription, la localisation se relève dans le document — le `locator` de l'ancien chip n'est qu'un indice de page à vérifier contre la pagination du markdown, jamais une valeur à recopier. Déléguer l'extraction note par note à des sous-agents (gestuel : [narration-corpus.md](narration-corpus.md)), en leur fournissant le relevé chip par chip. Quand le document visé par un chip n'atteste pas l'affirmation (chip pointant la mauvaise inscription), ne pas forcer le fait : re-sourcer sur ce que le document atteste réellement, signaler l'écart à l'enquêteur, et ajuster la phrase de la note à la réécriture pour qu'elle dise ce que le fragment atteste.
+3. **Créer les fragments** par le script, puis **réécrire chaque note** : chips remplacés par des chips pointant les fragments, registre CSL repeuplé depuis le CSL JSON des fragments, PUT sur la note existante avec version à jour (gestuel : [citations-narration.md](citations-narration.md)).
+4. **Construire le mapping chip → fragment par position** : la sortie `--json` du script suit l'ordre du lot, qui suit l'ordre des chips par note — apparier par position après avoir vérifié par paires que `inscription_key`, `citation` et `localisation` correspondent entre le lot et la sortie, avant de remplacer le moindre chip.
+
 ## Le fragment côté « 2 - Apres Kumu »
 
 La consolidation de la v2 peut créer de nouveaux fragments : les faits issus de la mise à jour passent par le même script, vers la collection « Fragments » du côté « 2 - Apres Kumu » (sous « Narratives »). La numérotation et la déduplication y suivent les mêmes règles, chaque fragment restant lié à son inscription du corpus final.
+
+## Le retitrage d'un fragment (correction de numérotation)
+
+Le retrait d'un fragment laisse un trou dans la série (« Fragment 2 » en tête après la perte du « 1 »). La correction privilégiée est **minimale, jamais une renumérotation générale** : décaler le fragment que l'enquêteur désigne dans le trou, tout le reste de la série reste en place. Toujours proposer le retitrage et laisser l'enquêteur arbitrer quel fragment décale.
+
+- relire l'item complet par l'API (GET), modifier uniquement le `title`, puis PUT versionné (`If-Unmodified-Since-Version`) avec le **JSON complet de `data`** — l'API Zotero refuse un PUT partiel (« 'itemType' property not provided ») ; retirer `key` et `version` du corps envoyé ;
+- relire l'item après écriture : titre conforme, champ `extra` (Type/Citation Narragora) intact ;
+- mettre à jour le registre sauvegardé (la sortie `--json` du script, champ `fragment_titre`) — le peuplement s'y raccorde par la **clé** du fragment, qui ne change pas ;
+- rien d'autre ne bouge : les chips de citation des notes pointent la clé du fragment, pas son titre — la narration n'est pas à réécrire.
 
 ## Les pièges
 
 - La citation est **verbatim** : une citation reformulée casse la déduplication exacte et fausse le fragment — la copier du document, ponctuation comprise.
 - Ne pas confondre les clés dans l'appel : `--collection` reçoit la collection « Fragments » de la vague, `--corpus` la collection du corpus final — l'inversion rejette tous les faits.
 - Ne pas créer de fragment à la main quand le script échoue : corriger le JSON et relancer, l'idempotence rend le relancement sûr.
+- Un fragment prototype posé à la main (sans ligne « Citation Narragora » dans son `extra`) compte pour la numérotation à la suite mais pas pour la déduplication : la numérotation repart après lui, il ne se recrée ni ne se modifie. Son retrait n'appartient qu'à l'enquêteur ; le retrait propre va dans l'ordre : retirer la relation `dc:relation` côté inscription (GET de l'inscription, retrait de l'URI du fragment de la liste des relations, PUT versionné), puis `DELETE /items/<clé>` versionné de l'item — un DELETE sans retrait préalable de la relation laisse une référence morte côté inscription.
+- La ligne « Type Narragora : <libellé> (thsna:<Terme>) » d'une inscription doit rester seule sur sa ligne et close à la parenthèse : tout texte ajouté après (annotation « graine », commentaire) casse le parse du type par le script et rend `inscription_type` null dans la sortie `--json` — le raccord ABox du peuplement s'en trouve amputé pour tous les faits de cette inscription.
 - La clé API ne s'affiche jamais dans la sortie, un compte rendu ou un commit — elle vit dans le `.env` du profil.
+- Un trou de numérotation ne se comble pas d'office : la renumérotation générale casse le mapping positionnel lot ↔ sortie du gestuel de reprise et ouvre des collisions de déduplication — proposer le retitrage minimal d'un seul fragment (section « Le retitrage d'un fragment ») et laisser l'enquêteur choisir lequel.

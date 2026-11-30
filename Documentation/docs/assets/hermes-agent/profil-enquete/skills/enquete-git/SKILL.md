@@ -21,6 +21,8 @@ Skill du domaine Git du profil Enquête. Elle porte l'usage du dépôt Git de l'
 git pull
 ```
 
+Une branche de vague fraîchement créée peut ne pas avoir d'information de suivi distant : le `git pull` nu y échoue sur « Pas d'information de suivi distant » — tirer par `git pull origin <branche-de-vague>` explicite, jamais en concluant que le dépôt est inaccessible.
+
 2. Le dépôt de l'enquête est privé, le clone est en HTTPS sans credential helper configuré : tout geste réseau Git (le `git pull` du point précédent comme le push, fetch ou ls-remote compris) échoue sur « could not read Username » sans jeton. Cet échec est le comportement attendu d'un dépôt privé, pas une anomalie ni un blocage : il ne se signale pas comme une panne et ne se rejoue pas à nu — passer directement par l'askpass. Passer par un askpass temporaire qui lit `~/.github-token`, jamais de token dans la ligne de commande, la sortie ou l'URL du remote :
 
 ```bash
