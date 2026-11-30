@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (259), synchronisés depuis git log
+# Commits (261), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -2892,4 +2892,26 @@ nar:commit6ece993e8fd9 a git:Commit ;
 nar:ts-commit6ece993e8fd9 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-30T12:46:52+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-30T12:46:52+01:00"^^xsd:dateTime .
+
+nar:commitd11d6b0d3492 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "d11d6b0d34925a125d46afd8e3d8055f577df85f"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitd11d6b0d3492 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitd11d6b0d3492 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-30T12:46:55+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-30T12:46:55+01:00"^^xsd:dateTime .
+
+nar:commit3604b9c7b4b6 a git:Commit ;
+    rdfs:label "tutoriel : mener-une-vague renommée mener-vague-enquete, désignation « cas prati"@fr ;
+    git:hash "3604b9c7b4b6d0b8535586db85e8ad99f2d1171c"^^xsd:string ;
+    crm:P3_has_note "tutoriel : mener-une-vague renommée mener-vague-enquete, désignation « cas pratique » purgée, vue d'ensemble élargie à l'enquête"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit3604b9c7b4b6 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit3604b9c7b4b6 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-30T13:01:39+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-30T13:01:39+01:00"^^xsd:dateTime .
 
