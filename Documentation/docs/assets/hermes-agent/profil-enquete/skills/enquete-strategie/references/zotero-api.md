@@ -41,3 +41,7 @@ Les dépôts (cadrage, inscriptions, narrations) passent par la même API en éc
 - `DELETE /items/<key>` exige aussi `If-Unmodified-Since-Version` à la version **courante** de l'item (412 avec une version périmée).
 
 Seuls des fichiers texte (`.md`, `.json`) sont joints — jamais de PDF binaire (l'espace de stockage en ligne est limité) ; le PDF d'une inscription convertie par MinerU se supprime après dépôt du `.md`.
+
+## Les citations natives dans les notes
+
+Les notes narratives de la vague portent des **chips de citation Zotero natifs** (la forme que produit « Insérer une citation » dans l'éditeur de notes) : `<span class="citation" data-citation="…">` pointant l'item cité par son URI, registre CSL `data-citation-items` sur le `<div>` racine de la note. Ce gestuel ne vit pas ici : il vit dans la skill Conduire la vague, référence `enquete-vague/references/citations-narration.md`.

@@ -9,7 +9,7 @@ Skill du domaine graphe du profil Enquête. Elle porte le cycle complet du graph
 
 ## Le peuplement
 
-Le peuplement est lancé une fois la narration complète : **toutes** les narratives rédigées et relues par l'enquêteur. Le script reçoit la narration en **fichier markdown** : l'agent réunit les notes narratives de l'item « Narration vague N - v1 » en un markdown passé au script.
+Le peuplement est lancé une fois la narration complète : **toutes** les narratives rédigées et relues par l'enquêteur. Le script reçoit la narration en **fichier markdown** : l'agent réunit les notes narratives de l'item « Narration vague N - v1 » en un markdown passé au script, les chips de citation native ramenés à leur rendu texte `(Auteur, année, p. X)` — le gestuel des chips vit dans la skill Conduire la vague, référence [citations-narration.md](../enquete-vague/references/citations-narration.md).
 
 Le script de peuplement (modèle zai-glm-5-3-Flash, multimodal) propose des entités et relations (acteurs, événements, participations, inscriptions, positions...). Les résultats sont stockés à **deux endroits** : `ABox/individus.ttl` (écriture **strictement additive**, aucune modification ni suppression de l'existant) et `import-kumu.xlsx`, **dérivé** d'`individus.ttl` (équivalence exacte, format d'import Kumu, feuilles `Elements` et `Connections`). Le script est porté par la documentation, il vit dans le clone d'installation du poste (`~/.narragora/officiel/narragora/Documentation/docs/assets/hermes-agent/profil-enquete/tools/`), comme les autres outils de vague. Les deux pièces jointes sont déposées avec l'item « Narration vague N - v1 », dans la sous-collection « 1 - Avant Kumu » de la collection « 3 - Narration & Graphe » du dossier de la vague. Le fichier n'est validé qu'après la relecture de l'enquêteur.
 
@@ -38,7 +38,7 @@ La surveillance couvre aussi les modifications apportées au graphe dans Kumu, p
 
 ## Le raccordement de la narration
 
-Après le retour de Kumu validé (vérification au vert), l'agent examine ce qui a changé dans le peuplement et l'impact sur les narratives. Il propose la mise à jour de la narration pour la mettre en accord avec le nouveau `individus.ttl` : version consolidée **« Narration vague N - v2 »**, déposée dans la sous-collection « 2 - Apres Kumu » de la collection « 3 - Narration & Graphe ». L'enquêteur relit et valide.
+Après le retour de Kumu validé (vérification au vert), l'agent examine ce qui a changé dans le peuplement et l'impact sur les narratives. Il propose la mise à jour de la narration pour la mettre en accord avec le nouveau `individus.ttl` : version consolidée **« Narration vague N - v2 »**, déposée dans la sous-collection « 2 - Apres Kumu » de la collection « 3 - Narration & Graphe », mêmes chips de citation native que la v1 (le format de renvoi ne change pas d'une version à l'autre). L'enquêteur relit et valide.
 
 La clôture de la vague n'est enclenchable qu'une fois la narration et l'ontologie raccord — pas avant. La clôture elle-même appartient à la skill Gérer le dépôt Git de l'enquête.
 
