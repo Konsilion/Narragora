@@ -65,6 +65,8 @@ Une question du professionnel sur l'existence ou l'origine d'une clé (« tu as 
 - `search_files` omet les fichiers porteurs de secrets (`.env`) : une recherche de clé passe par le terminal, sinon l'absence constatée peut être un artéfact de l'outil, pas du poste.
 - Une ligne commentée du `.env` racine de Hermes (`# FIRECRAWL_API_KEY=…`) est une ligne standard de l'installateur, désactivée : elle ne se rapporte ni comme clé du poste ni comme geste du profil.
 - Une clé exigée se lit dans le `env_requires` du `distribution.yaml` de la distribution du profil visé, jamais dans celui d'un autre profil : le manifest narragora omet `CRAWL4AI_API_TOKEN` à dessein (le profil maintient le dispositif, il n'interroge pas Crawl4AI), le manifest profil-enquete l'exige — un « ne matche aucun manifest » se vérifie d'abord contre le bon manifest.
+- Une clé présente dans un `.env` ne certifie rien de sa validité : une valeur refusée par son service (Brave : `SUBSCRIPTION_TOKEN_INVALID`) est un branchement en échec, équivalent à une absence. Une clé qui doit être branchée se teste par une requête réelle à son service (curl en direct, ou l'outil du poste qui la porte), jamais conclue sur la seule présence — et la forme de la valeur (longueur, préfixe attendu du service, ex. `BSA` pour Brave) se sonde sans l'afficher : une valeur de forme fausse signe une saisie ou un copier-coller raté, elle remonte au professionnel comme une clé à redonner.
+- La présence d'une même clé dans plusieurs porteurs ne certifie pas une même valeur : comparer par empreinte (md5 de la valeur, jamais la valeur), trois `.env` peuvent porter trois valeurs différentes dont aucune n'est la bonne.
 
 ## Le rôle du professionnel
 
