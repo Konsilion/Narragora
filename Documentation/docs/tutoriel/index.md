@@ -6,11 +6,12 @@ title: Vue d'ensemble
 
 Cette page ouvre la section Tutoriel. Elle présente la grammaire d'une vague d'enquête avec Narragora, la répartition des rôles entre l'agent et l'humain, puis le parcours en sept étapes. La doctrine complète vit dans [la logique système](../dispositif/logique-systeme/logique-systeme.md). Cette page n'en porte que les échos utiles au parcours.
 
-La section compte cinq pages.
+La section compte six pages.
 
 - **Cette vue d'ensemble**, la grammaire de la vague et le plan du parcours.
 - **[Créer une enquête](creer-enquete.md)**, la mise en place d'une enquête sur le poste : la création par le profil Narragora, l'initialisation par le profil Enquête.
 - **[Le cas pratique](mener-une-vague.md)**, une vague d'enquête complète, du cadrage initial à la clôture de la vague, étape par étape avec les outils.
+- **[Clôturer une vague](cloturer-une-vague.md)**, la séquence de clôture détaillée : les commits de la vague, le merge vers la branche principale et le contrôle d'additivité.
 - **[Scinder une enquête](scinder-enquete.md)**, le moment où le travail en cours cesse d'être une vague et devient une nouvelle enquête.
 - **[Peupler l'ontologie](peupler-ontologie.md)**, la grille de lecture (dépouiller, ancrer, proposer, situer) appliquée à chaque énoncé.
 
@@ -44,12 +45,13 @@ Les étapes 0 à 3 existent en deux voies, **Avec IA** et **Sans IA**, présent�
 | **Avec IA** | L'agent propose la stratégie d'enquête, collecte les inscriptions sur le web, rédige la narration et peuple l'ontologie. L'humain corrige et valide à chaque étape. |
 | **Sans IA** | L'enquêteur établit la stratégie, collecte à la main, rédige au carnet et saisit les entités et relations dans Kumu. L'agent vérifie ensuite l'export. |
 
-L'humain reste dans la boucle dans les deux voies (human in the loop). Il intervient à quatre moments clés.
+L'humain reste dans la boucle dans les deux voies (human in the loop). Il intervient à cinq moments clés.
 
 1. **Corriger la stratégie** d'enquête, à l'étape 0.
 2. **Relire la narration**, à l'étape 2.
 3. **Valider les entités et relations** du peuplement, à l'étape 3.
 4. **Corriger dans Kumu** les incohérences signalées par l'agent, à l'étape 4.
+5. **Demander la clôture** et valider le merge, à l'étape 6.
 
 ??? note "Ce que l'agent porte seul"
 
@@ -71,7 +73,7 @@ Le parcours compte sept étapes, numérotées de 0 à 6. Chaque ligne du tableau
 | **3.** [Peupler l'ontologie](mener-une-vague.md#etape-3-peupler-lontologie) | `individus_population.py`, ou saisie dans Kumu |
 | **4.** [Surveiller l'ontologie](mener-une-vague.md#etape-4-surveiller-lontologie) | `verif_individus.py`, l'agent vérifie seul |
 | **5.** [Visualiser le graphe](mener-une-vague.md#etape-5-visualiser-le-graphe) | Kumu |
-| **6.** [Clôturer la vague](mener-une-vague.md#etape-6-cloturer-la-vague) | Merge de la branche, consigné par `commits_population.py` |
+| **6.** [Clôturer la vague](cloturer-une-vague.md) | Merge de la branche, consigné par `commits_population.py` |
 
 Les étapes 0 à 3 se lisent dans la voie choisie, via les onglets du cas pratique.
 

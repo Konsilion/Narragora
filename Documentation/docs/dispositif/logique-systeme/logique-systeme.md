@@ -91,7 +91,7 @@ Le flux se déroule en deux boucles.
 1. **Narration de l'enquête**, l'enquêteur relit la narration produite et la corrige.
 2. **Déclarations justificatives / Entités & relations corrigées**, chaque affirmation de la narration doit être justifiée par un fragment d'inscription et reliée à son acte de signature E13. La règle complète vit dans la skill [Piloter Kumu](../../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md). L'enquêteur valide ou corrige les entités et relations proposées.
 
-3. **Merge de la vague vers le dépôt Git**, le `.ttl` peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues), la vague est ramenée sur le dépôt Git de l'enquête, créé depuis le template officiel des enquêtes, par le **merge de sa branche**. La vague vit dans Zotero pendant toute sa durée, le merge la consigne sur Git.
+3. **Merge de la vague vers le dépôt Git**, le `.ttl` peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues) et la narration raccordée après le retour de Kumu, la vague est ramenée sur le dépôt Git de l'enquête, créé depuis le template officiel des enquêtes, par le **merge de sa branche** — à la demande explicite de l'enquêteur, la séquence détaillée vit dans [Clôturer une vague](../../tutoriel/cloturer-une-vague.md). La vague vit dans Zotero pendant toute sa durée, le merge la consigne sur Git.
 
 !!! note "Rôle de Zotero dans le flux"
 
@@ -112,7 +112,7 @@ Le flux se déroule en deux boucles.
 | Entités & relations | Propose | **Valide**, ou saisit directement dans **Kumu** |
 | Peuplement (`individus.ttl`) | Fait (`individus_population.py`) | **Valide (entités & relations)**, ou saisit via **Kumu** |
 | Cohérence (surveillance de l'ontologie) | **Vérifie seul**, signale les triplets fautifs | **Corrige dans Kumu** (l'agent revalide l'export) |
-| Merge de la vague (dépôt Git) | **Fait** (merge de la branche), après sa propre vérification | **Valide le merge** |
+| Merge de la vague (dépôt Git) | **Fait** (merge de la branche), après sa propre vérification, **à la demande explicite de l'enquêteur** | **Demande la clôture et valide le merge** |
 | Visualisation (Kumu) | Exporte | **Interprète, anime** |
 
 !!! note "Le raisonneur prend du temps"
