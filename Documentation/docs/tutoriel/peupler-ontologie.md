@@ -49,6 +49,8 @@ Découpe l'énoncé en phrases élémentaires, chacune devenant une **propositio
 
 **Toute proposition doit pouvoir être citée. Sans fragment, elle n'est pas sourcée.**
 
+La chaîne de citation vit d'un bout à l'autre : affirmation → fait extrait → fragment → chip de citation pointant le fragment. Dans le peuplement par le script, le fragment peuplé est le fragment Zotero créé depuis le fait (gestuel : [skill Conduire la vague, référence fragments-narration](../ressources/hermes-agent/profils-enquete/skills/enquete-vague.md)), le chip décodé par le script, et c'est la **clé Zotero** du fragment qui fait l'identité du `TextFragment` peuplé dans l'ABox — la citation en est le contenu, pas la clé. Une proposition sans fragment, ou de clé hors du registre des fragments de la vague, est rejetée par le script. Le détail technique vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md).
+
 Chaque proposition peuplée porte en outre l'ID de la vague d'enquête (le détail des contrôles vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md)).
 
 ??? example "Exemple (suite)"

@@ -9,7 +9,19 @@ Skill du domaine graphe du profil Enquête. Elle porte le cycle complet du graph
 
 ## Le peuplement
 
-Le peuplement est lancé une fois la narration complète : **toutes** les narratives rédigées et relues par l'enquêteur. Le script reçoit la narration en **fichier markdown** : l'agent réunit les notes narratives de l'item « Narration vague N - v1 » en un markdown passé au script, les chips de citation native ramenés à leur rendu texte `(Auteur, année, p. X)` — le gestuel des chips vit dans la skill Conduire la vague, référence [citations-narration.md](../enquete-vague/references/citations-narration.md).
+Le peuplement est lancé une fois la narration complète : **toutes** les narratives rédigées et relues par l'enquêteur. Le script reçoit la narration en **fichier markdown** : l'agent réunit les notes narratives de l'item « Narration vague N - v1 » en un markdown passé au script, les chips de citation natives **telles quelles** — le script les décode en mémoire, le fichier n'est jamais modifié. Le gestuel des chips vit dans la skill Conduire la vague, référence [citations-narration.md](../enquete-vague/references/citations-narration.md).
+
+L'appel reçoit en outre `--fragments` : la sortie `--json` de `creer-fragments.py`, le registre des fragments Zotero de la vague, sauvegardée par la vague à la création des fragments (gestuel : [fragments-narration.md](../enquete-vague/references/fragments-narration.md)). Sans lui, le peuplement s'exécute sans raccord, avec l'avertissement « raccord Zotero absent ».
+
+Avec un registre, le raccord Zotero-ABox est un miroir complet : toute inscription et tout fragment du registre vivent dans l'ABox.
+
+- Par fragment : un `:TextFragment` (label « Fragment N — titre de l'inscription »), la citation exacte en `crm:P190_has_symbolic_content`, la localisation en `crm:P3_has_note`, `crm:P106i_forms_part_of` vers l'inscription, `crm:P48_has_preferred_identifier` vers son identifiant. L'identité du TextFragment vit par la **clé Zotero** du fragment — la citation est le contenu, pas la clé.
+- Par item Zotero peuplé (inscription ou fragment) : un nœud `crm:E42_Identifier` portant l'URI Zotero de l'item (`http://zotero.org/groups/<GID>/items/<CLÉ>`). Les nœuds E42 ne sont pas exportés vers Kumu (plomberie).
+- Les propositions portent `:hasFragment` en sus de `:hasSource`.
+- Le TextFragment « Narration source » (le texte de la narration, `hasLocator` `file://`) reste distinct : texte de la vague, pas fragment de citation.
+- Les tags Zotero du corpus final restent hors ABox : ils servent l'affichage dans Zotero, le peuplement ne les lit pas.
+
+Une proposition sans fragment, ou de clé hors registre, est **rejetée** (doctrine : sans fragment, pas de proposition sourcée). Pour que le rapprochement par titre tienne, le message au modèle reçoit en tête la table `[[FRAGMENT:CLÉ]]` → titre exact de l'inscription. Le raccord est vérifié par le contrôle iv de `verif_individus.py` (section [Surveillance](#la-surveillance-de-la-coherence) ci-dessous).
 
 Le script de peuplement (modèle zai-glm-5-3-Flash, multimodal) propose des entités et relations (acteurs, événements, participations, inscriptions, positions...). Les résultats sont stockés à **deux endroits** : `ABox/individus.ttl` (écriture **strictement additive**, aucune modification ni suppression de l'existant) et `import-kumu.xlsx`, **dérivé** d'`individus.ttl` (équivalence exacte, format d'import Kumu, feuilles `Elements` et `Connections`). Le script est porté par la documentation, il vit dans le clone d'installation du poste (`~/.narragora/officiel/narragora/Documentation/docs/assets/hermes-agent/profil-enquete/tools/`), comme les autres outils de vague. Les deux pièces jointes sont déposées avec l'item « Narration vague N - v1 », dans la sous-collection « 1 - Avant Kumu » de la collection « 3 - Narration & Graphe » du dossier de la vague. Le fichier n'est validé qu'après la relecture de l'enquêteur.
 
@@ -26,11 +38,12 @@ La saisie et la correction manuelles s'appuient sur le template d'import (xlsx �
 
 ## La surveillance de la cohérence
 
-Après la mise à jour de `individus.ttl`, l'agent lance le script `verif_individus.py` (raisonneur HermiT sur le pont ontologique complet), sans choix ni configuration de la part de l'enquêteur. Trois contrôles :
+Après la mise à jour d'`individus.ttl`, l'agent lance le script `verif_individus.py` (raisonneur HermiT sur le pont ontologique complet), sans choix ni configuration de la part de l'enquêteur. Quatre contrôles :
 
 1. La compatibilité avec le pont (raisonneur).
 2. Le caractère strictement additif (aucun individu ni triplet existant modifié ou retiré).
 3. Les informations minimales du template d'import Kumu (label, type, description, source) et l'ID de vague renseigné sur chaque nouvelle entrée.
+4. Le **raccord Zotero** : toute proposition porte `:hasFragment` vers un `:TextFragment`, tout fragment Zotero (portant `P48`) porte sa citation (`P190`) et son inscription (`P106i`), tout nœud `E42` porte une URI Zotero bien formée.
 
 Au vert, rien n'a été cassé dans Kumu. Sinon, l'agent signale les triplets fautifs, en précisant les informations fautives — il ne modifie jamais le fichier de sa propre main. La correction se fait par l'humain, directement dans Kumu, et le cycle se refait : nouvel `export-kumu.xlsx`, nouvelle mise à jour, nouvelle vérification, jusqu'à validation.
 
@@ -44,4 +57,4 @@ La clôture de la vague n'est enclenchable qu'une fois la narration et l'ontolog
 
 ## Le rôle de l'enquêteur
 
-Travailler dans Kumu et valider. L'enquêteur valide les entités et relations proposées par le script, saisit et corrige à la main dans Kumu (en alternative ou en complément du script), fournit l'export à l'agent, corrige les triplets fautifs signalés jusqu'aux trois contrôles au vert, puis relit et valide la narration consolidée (« Narration vague N - v2 »). La clôture suit à sa demande explicite, par la skill Gérer le dépôt Git de l'enquête.
+Travailler dans Kumu et valider. L'enquêteur valide les entités et relations proposées par le script, saisit et corrige à la main dans Kumu (en alternative ou en complément du script), fournit l'export à l'agent, corrige les triplets fautifs signalés jusqu'aux quatre contrôles au vert, puis relit et valide la narration consolidée (« Narration vague N - v2 »). La clôture suit à sa demande explicite, par la skill Gérer le dépôt Git de l'enquête.

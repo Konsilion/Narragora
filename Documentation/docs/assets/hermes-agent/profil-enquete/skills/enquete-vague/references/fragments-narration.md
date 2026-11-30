@@ -66,6 +66,7 @@ python3 tools/creer-fragments.py faits.json --group <valeur du .env> --collectio
 1. Relire la sortie : une ligne par fait (créé / déjà ancré / erreur), puis le bilan. **Exit 0 exigé.**
 2. Un fait en erreur **bloque la rédaction** : corriger le JSON de faits et relancer — le script est idempotent, les fragments déjà posés ne sont pas dupliqués.
 3. Récupérer les clés des fragments créés (sortie `--json` ou relire la collection « Fragments » par l'API) : les chips de citation les citent, leur CSL JSON alimente le registre des notes (gestuel : [citations-narration.md](citations-narration.md)).
+4. **Sauvegarder la sortie `--json`** : elle alimente le peuplement (argument `--fragments` du script de peuplement, le raccord vit dans la skill Piloter Kumu). Le gestuel : fichier texte (JSON) déposé avec les autres fichiers de travail de la vague, jamais dans le dépôt git de l'enquête tant que la vague n'est pas clôturée.
 
 ## Le fragment côté « 2 - Apres Kumu »
 

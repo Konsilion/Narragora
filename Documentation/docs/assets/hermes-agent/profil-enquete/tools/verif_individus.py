@@ -18,6 +18,17 @@ n'écrive dans commits.ttl :
        et chaque entrée NOUVELLE porte l'ID de sa vague (par convention
        P9i_forms_part_of vers l'individu nar:vague<N> de la vague, ou
        l'appartenance au bloc de la vague).
+  iv) RACCORD ZOTERO (fragments de citation, cf. individus_population.py
+      --fragments) : toute proposition :Proposition porte :hasFragment vers
+      un individu typé :TextFragment ; tout :TextFragment portant
+      crm:P48_has_preferred_identifier (fragment Zotero) porte
+      crm:P190_has_symbolic_content ET crm:P106i_forms_part_of vers un
+      individu typé crm:E73_Information_Object ou crmdig:D1_Digital_Object ;
+      tout nœud crm:E42_Identifier porte un P190 bien formé (URI
+      http://zotero.org/groups/<GID>/items/<CLÉ>, GID et CLÉ alphanumériques,
+      regex ancrée). Le TextFragment « Narration source » (sans P48 : texte
+      de la narration elle-même, rôle distinct) est exempté de fait des
+      contrôles sur les fragments Zotero.
 
 Le dépôt n'est JAMAIS écrit : tout le travail intermédiaire vit dans un
 scratch (conversion RDF/XML pour owlready2).
@@ -372,6 +383,78 @@ def sujets_du_dernier_bloc_vague(fichier):
     return sujets
 
 
+# ----------------------------------------------------------------- contrôle iv
+RE_URI_ZOTERO = re.compile(
+    r"^uri http://zotero\.org/groups/([A-Za-z0-9]+)/items/([A-Za-z0-9]+)$")
+NONT = "https://dlnarratives.eu/ontology#"
+CRM = "http://www.cidoc-crm.org/cidoc-crm/"
+CRMDIG = "http://www.cidoc-crm.org/extensions/crmdig/"
+
+
+def controle_raccord_zotero(apres):
+    """Raccord Zotero : propositions sourcées, fragments Zotero complets,
+    identifiants E42 bien formés (cf. docstring, contrôle iv)."""
+    from rdflib import Graph, RDF, URIRef
+    g = Graph()
+    g.parse(apres, format="turtle")
+    erreurs = []
+
+    def types_de(s):
+        return set(g.objects(s, RDF.type))
+
+    TEXTFRAGMENT = URIRef(NONT + "TextFragment")
+    PROPOSITION = URIRef(NONT + "Proposition")
+    HASFRAGMENT = URIRef(NONT + "hasFragment")
+    P48 = URIRef(CRM + "P48_has_preferred_identifier")
+    P190 = URIRef(CRM + "P190_has_symbolic_content")
+    P106I = URIRef(CRM + "P106i_forms_part_of")
+    E42 = URIRef(CRM + "E42_Identifier")
+    E73 = URIRef(CRM + "E73_Information_Object")
+    D1 = URIRef(CRMDIG + "D1_Digital_Object")
+
+    # 1. toute proposition porte :hasFragment vers un :TextFragment
+    propositions = set(g.subjects(RDF.type, PROPOSITION))
+    for s in sorted(propositions, key=str):
+        cibles = list(g.objects(s, HASFRAGMENT))
+        if not cibles:
+            erreurs.append(f"proposition sans :hasFragment : {s}")
+            continue
+        for o in cibles:
+            if TEXTFRAGMENT not in types_de(o):
+                erreurs.append(f":hasFragment de {s} ne vise pas un :TextFragment : {o}")
+
+    # 2. tout :TextFragment Zotero (portant P48) porte P190 et P106i vers E73/D1
+    for s in sorted(set(g.subjects(RDF.type, TEXTFRAGMENT)), key=str):
+        if not list(g.objects(s, P48)):
+            continue  # « Narration source » (sans P48) : exempté de fait
+        if not list(g.objects(s, P190)):
+            erreurs.append(f"fragment Zotero sans crm:P190_has_symbolic_content : {s}")
+        cibles = list(g.objects(s, P106I))
+        if not cibles:
+            erreurs.append(f"fragment Zotero sans crm:P106i_forms_part_of : {s}")
+        for o in cibles:
+            if not (types_de(o) & {E73, D1}):
+                erreurs.append(f"crm:P106i_forms_part_of de {s} ne vise pas un "
+                               f"E73_Information_Object/D1_Digital_Object : {o}")
+
+    # 3. tout nœud E42 porte un P190 bien formé (URI Zotero ancrée)
+    for s in sorted(set(g.subjects(RDF.type, E42)), key=str):
+        valeurs = [str(v) for v in g.objects(s, P190)]
+        if not valeurs:
+            erreurs.append(f"crm:E42_Identifier sans crm:P190_has_symbolic_content : {s}")
+        elif not any(RE_URI_ZOTERO.match(v) for v in valeurs):
+            erreurs.append(f"crm:P190_has_symbolic_content mal formé (uri Zotero "
+                           f"attendue) : {s} → {valeurs}")
+
+    log(f"== iv) Raccord Zotero : {len(propositions)} proposition(s), "
+        f"{len(set(g.subjects(RDF.type, TEXTFRAGMENT)))} fragment(s), "
+        f"{len(set(g.subjects(RDF.type, E42)))} identifiant(s) — "
+        f"{len(erreurs)} erreur(s) ==")
+    for e in erreurs[:15]:
+        log(f"  {e}")
+    return not erreurs, erreurs
+
+
 # ----------------------------------------------------------------- main
 def main():
     try:
@@ -423,6 +506,10 @@ def _main():
     # iii) infos minimales + vague
     ok3, _ = controle_infos_minimales(individus, args.vague)
     ok_global = ok_global and ok3
+
+    # iv) raccord Zotero (fragments, identifiants E42)
+    ok4, _ = controle_raccord_zotero(individus)
+    ok_global = ok_global and ok4
 
     # i) raisonner (le plus coûteux, en dernier, sauf --rapide)
     if args.rapide:

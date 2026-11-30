@@ -24,6 +24,6 @@ Le fichier réel vit dans le dépôt, importé avec le profil, il est la source 
 
 Chaque assertion renvoie à un fragment d'inscription, c'est la [grille de peuplement](../../../../tutoriel/peupler-ontologie.md) : dépouiller, ancrer, proposer, situer. La saisie manuelle s'appuie sur le [template d'import Kumu](../../../../assets/hermes-agent/profil-enquete/kumu/import_kumu_template.xlsx), le détail du service vit dans [Graphe SNA](../../../services-en-ligne/graphe-sna.md).
 
-Le rôle de l'enquêteur dans la skill : valider et corriger dans Kumu, jusqu'aux trois contrôles au vert.
+Le rôle de l'enquêteur dans la skill : valider et corriger dans Kumu, jusqu'aux quatre contrôles au vert.
 
 Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Gérer le dépôt Git de l'enquête](enquete-git.md).

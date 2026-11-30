@@ -25,12 +25,14 @@ ne peut donc apparaître par construction, et une garde balaye le JSON brut
 contre la liste exacte du thésaurus (thsna:), les rôles contre thnar:.
 
 VOCABULAIRE ÉMIS (classes : crm:E39_Actor, crm:E53_Place, crm:E52_Time-Span,
-crm:E4_Period, crm:E73_Information_Object, crmdig:D1_Digital_Object,
-NOnt : Event≡E5, Narrative, ActorWithRole, Role, Proposition, TextFragment ;
-propriétés : crm:P3_has_note, P4_has_time-span, P2_has_type, P7_took_place_at,
-P10_falls_within, P82a_begin_of_the_begin, P82b_end_of_the_end, P129_is_about ;
-NOnt : partOfNarrative, hadParticipant, hasSubject, hasRole, hasDescription,
-hasEntity, isPresentedBefore, isAboutLAU, hasText, hasSource, hasLocator,
+crm:E4_Period, crm:E73_Information_Object, crm:E42_Identifier,
+crmdig:D1_Digital_Object, NOnt : Event≡E5, Narrative, ActorWithRole, Role,
+Proposition, TextFragment ; propriétés : crm:P3_has_note, P4_has_time-span,
+P2_has_type, P7_took_place_at, P10_falls_within, P82a_begin_of_the_begin,
+P82b_end_of_the_end, P129_is_about, P48_has_preferred_identifier,
+P190_has_symbolic_content, P106i_forms_part_of ; NOnt : partOfNarrative,
+hadParticipant, hasSubject, hasRole, hasDescription, hasEntity,
+isPresentedBefore, isAboutLAU, hasText, hasSource, hasLocator, hasFragment,
 propSubject, propPredicate, propObject).
 ATTENTION : le module NOnt local (https://dlnarratives.eu/ontology#) utilise le
 préfixe VIDE « : » — le bloc appendé déclare donc, si elle manque,
@@ -50,6 +52,56 @@ verif_individus.py peut donc vérifier que tout individu ajouté par la vague
 porte nar:deVague = l'ID exact. La propriété nar:deVague (owl:AnnotationProperty)
 est déclarée une seule fois (dans le premier bloc qui l'utilise, seulement si
 elle n'existe pas déjà dans le fichier — append pur).
+
+RACCORD ZOTERO (--fragments, optionnel)
+--------------------------------------
+--fragments reçoit le JSON imprimé par creer-fragments.py --json (objet
+« bilan » + « faits ») : c'est le REGISTRE des fragments Zotero de la vague
+(faits de statut « cree » ou « deja_ancre »). Sans --fragments, comportement
+inchangé et avertissement « raccord Zotero absent ».
+  - Décodage des chips : dans le markdown de narration, tout span HTML
+    <span class="citation" data-citation="..."> (payload
+    encodeURIComponent(JSON), citationItems[0].uris[0], dernier segment
+    après /items/) est remplacé EN MÉMOIRE par le marqueur [[FRAGMENT:CLE]]
+    avant l'appel LLM — le fichier narration n'est jamais modifié. Une chip
+    pointant hors registre produit un avertissement ; une clé du registre
+    jamais citée produit un avertissement informationnel.
+  - Chaque proposition porte « fragment_key » : la clé du marqueur qui la
+    source (doctrine : sans fragment, pas de proposition sourcée). Une
+    proposition sans fragment_key ou de clé hors registre est REJETÉE avec
+    avertissement explicite.
+  - Miroir complet : toute inscription et tout fragment du registre vivent
+    dans l'ABox. Les inscriptions LLM sont rapprochées du registre par titre
+    (normalisation : minuscules, accents aplatis, ponctuation et espaces
+    réduits, année finale « (AAAA) » du label LLM retirée pour comparer) ;
+    une inscription appariée porte sa clé Zotero ; une inscription du
+    registre non appariée est ÉMISE comme individu à part (E73, label
+    inscription_titre, P2_has_type thsna:TYPE si présent, rdfs:comment
+    « inscription citée par les fragments Zotero de la vague »).
+    Le rapprochement par titre ne tient que si le LLM reprend les titres
+    exacts : quand un registre est passé, appeler_llm injecte en tête du
+    message utilisateur la table « [[FRAGMENT:CLE]] -> titre exact » et le
+    PROMPT_SYSTEME ordonne de reprendre ces titres exacts comme labels.
+  - Émission : par fragment du registre, nar:frag-<clémin> a :TextFragment
+    (label « fragment_titre — inscription_titre », P190 = citation exacte,
+    P3_has_note « Localisation : … », P106i_forms_part_of vers l'inscription,
+    P48_has_preferred_identifier vers nar:id-<clémin>) ; par item Zotero
+    peuplé, un nœud crm:E42_Identifier nar:id-<clémin> (label « Clé Zotero
+    <CLÉ> », P190 « uri http://zotero.org/groups/<GID>/items/<CLÉ> »),
+    l'IRI passant par EspaceSlugs (idempotence contre le fichier existant).
+    Les propositions portent :hasFragment vers nar:frag-<clémin> EN SUS de
+    :hasSource (décision du professionnel : plus verbeux assumé). Le
+    TextFragment « Narration source » (frag-vague, hasLocator file://,
+    :hasText) reste TEL QUEL : c'est le texte de la narration elle-même,
+    rôle distinct du fragment de citation.
+
+Note de modélisation : le domaine déclaré de :hasFragment est
+crm:E73_Information_Object et :Proposition n'est ancrée que sur :Entity —
+l'assertion a pour effet d'inférer chaque proposition porteuse comme E73 au
+niveau de l'individu (sans disjointness, aucune incohérence ; le commentaire
+du module NOnt sur :Proposition, « citable par hasFragment », fait de cet
+usage l'usage intendu ; même situation préexistante avec :hasSource, déjà
+émis aujourd'hui sur les propositions).
 
 IDEMPOTENCE (append pur, jamais de réécriture)
 ----------------------------------------------
@@ -87,7 +139,12 @@ complet est re-parsé (rdflib), puis :
 USAGE
 -----
     python individus_population.py NARRATION.md --vague "vague 1" \
-        [--ttl individus.ttl] [--kumu kumu-individus.xlsx] [--dry-run]
+        [--ttl individus.ttl] [--kumu kumu-individus.xlsx] \
+        [--fragments fragments.json] [--dry-run]
+
+--fragments : sortie --json de creer-fragments.py (registre des fragments
+Zotero de la vague) — active le raccord Zotero-ABox (fragments :TextFragment,
+identifiants E42, hasFragment sur les propositions).
 
 Interpréteur cible : ~/miniconda3/envs/sna-docs/bin/python (rdflib + openpyxl).
 Aucune écriture hors du fichier ttl (append) et du fichier xlsx demandés.
@@ -102,6 +159,7 @@ import sys
 import time
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 
 import openpyxl
@@ -223,7 +281,8 @@ Schéma JSON STRICT à produire :
     {"slug": "slug-lisible", "label": "Intitulé court de l'affirmation", "texte": "l'affirmation reformulée en 1 phrase, avec son porteur",
      "event_sujet": "slug de l'événement dont cette proposition rend compte",
      "predicat": "PREDICAT_AUTORISE", "objet_slug": "slug de l'entité objet",
-     "source_slug": "slug de l'inscription qui la porte, ou null"}
+     "source_slug": "slug de l'inscription qui la porte, ou null",
+     "fragment_key": "CLÉ du marqueur [[FRAGMENT:CLÉ]] qui source l'affirmation (OBLIGATOIRE : sans fragment, pas de proposition sourcée)"}
   ]
 }
 
@@ -231,6 +290,8 @@ Contraintes ABSOLUES :
 - "type" d'inscription : une valeur EXACTE de cette liste : JournalArticle, MagazineArticle, Report, Book, BookSection, NewspaperArticle, Webpage, Interview, Thesis, Presentation, Map, Document, Email, Note, Preprint, ConferencePaper, Dataset, Software, BlogPost, Podcast, RadioBroadcast, TVBroadcast, Film, AudioRecording, VideoRecording, Manuscript, Letter, Patent, Hearing, Case, Bill, Standard, Statute, Artwork, Attachment, DictionaryEntry, EncyclopediaArticle, ForumPost, InstantMessage.
 - "role" de participant : une valeur EXACTE de : Organisateur, Scribe, Expert.
 - "predicat" de proposition : une valeur EXACTE de : crm:P129_is_about, crm:P67_refers_to, crm:P12_occurred_in_the_presence_of, crm:P14_carried_out_by, crm:P7_took_place_at, crm:P10_falls_within, :hasEntity, :causallyDependsOn, :isPresentedBefore, :partOfNarrative.
+- "fragment_key" de proposition : la CLÉ (8 caractères alphanumériques) d'un marqueur [[FRAGMENT:CLÉ]] présent dans la narration. OBLIGATOIRE : toute affirmation sourcée par un marqueur [[FRAGMENT:CLE]] doit porter la clé de ce marqueur ; sans fragment, pas de proposition sourcée.
+- Quand le message utilisateur commence par une « Table des fragments cités », les labels des inscriptions citées par ces fragments REPRENSENT LES TITRES EXACTS de la table, l'année de la narration pouvant suivre le titre entre parenthèses.
 - Les slugs : minuscules, mots séparés par des tirets, stables et référencés : tout slug cité (lieu_slug, acteur_slug, entites, sujets, event_sujet, objet_slug, source_slug, presente_avant, cause) DOIT être défini dans acteurs, lieux, inscriptions ou evenements.
 - N'utilise AUCUNE classe d'ontologie, AUCUN IRI : uniquement les champs ci-dessus.
 - Extrais uniquement ce que la narration dit ; n'invente pas de dates. Une controverse = deux propositions distinctes (une par porteur).
@@ -346,15 +407,143 @@ def iris_existants(texte_ttl):
 
 
 # --------------------------------------------------------------------------- #
+# Raccord Zotero (--fragments) : registre, chips, rapprochement par titre
+# --------------------------------------------------------------------------- #
+RE_CHIP_CITATION = re.compile(
+    r"<span\b[^>]*\bcitation\b[^>]*\bdata-citation\b[^>]*>|"
+    r"<span\b[^>]*\bdata-citation\b[^>]*\bcitation\b[^>]*>", re.I)
+URI_ITEM_ZOTERO = re.compile(r"/items/([A-Za-z0-9]+)")
+ANNEE_FINALE_RE = re.compile(r"\s*\((?:[^\d)]*\d{4}[^\d)]*)\)\s*$")
+
+
+def charger_registre(chemin):
+    """Charge le registre des fragments Zotero (sortie --json de
+    creer-fragments.py) : dict clé fragment -> fait, ordre des faits conservé.
+    Seuls les faits de statut « cree » ou « deja_ancre » (avec fragment_key)
+    composent le registre.
+    """
+    with open(chemin, encoding="utf-8") as f:
+        contenu = json.load(f)
+    if isinstance(contenu, dict) and "faits" in contenu:
+        contenu = contenu["faits"]
+    if not isinstance(contenu, list):
+        raise SystemExit("ERREUR : le fichier --fragments n'est pas le JSON "
+                         "attendu (objet « bilan »+« faits » ou liste).")
+    registre, ordonne = {}, []
+    for fait in contenu:
+        if not isinstance(fait, dict) or fait.get("statut") not in ("cree", "deja_ancre"):
+            continue
+        cle = (fait.get("fragment_key") or "").strip()
+        if not cle:
+            continue
+        if cle in registre:
+            continue
+        registre[cle] = fait
+        ordonne.append(cle)
+    return registre, ordonne
+
+
+def cle_depuis_data_citation(payload):
+    """Clé Zotero du payload encodeURIComponent(JSON) d'une chip de citation.
+
+    citationItems -> premier élément -> uris -> premier élément -> dernier
+    segment après /items/. Renvoie None si le payload est illisible.
+    """
+    try:
+        data = json.loads(payload)
+        uri = data["citationItems"][0]["uris"][0]
+        m = URI_ITEM_ZOTERO.search(uri)
+        return m.group(1) if m else None
+    except (ValueError, KeyError, IndexError, TypeError):
+        return None
+
+
+def decoder_chips(narration, registre, av):
+    """Remplace EN MÉMOIRE chaque chip de citation par [[FRAGMENT:CLE]].
+
+    Le fichier narration n'est jamais modifié. Une chip hors registre produit
+    un avertissement (la chip est quand même remplacée par un marqueur : le
+    LLM ne voit jamais de HTML cru) ; un marqueur [[FRAGMENT:X]] déjà présent
+    dans le texte est décodé pareillement.
+    Renvoie (narration_avec_marqueurs, cles_vues:set).
+    """
+    cles_vues = set()
+    remplacements = []  # (debut, fin, texte)
+
+    for m in RE_CHIP_CITATION.finditer(narration):
+        balise = m.group(0)
+        m_data = re.search(r'data-citation="([^"]*)"', balise)
+        if not m_data:
+            continue
+        payload = m_data.group(1)
+        payload = urllib.parse.unquote(payload)
+        cle = cle_depuis_data_citation(payload)
+        if cle:
+            cles_vues.add(cle)
+            if cle not in registre:
+                av.append(f"chip pointant un fragment hors registre : {cle}")
+        remplacements.append((m.start(), m.end(),
+                              f"[[FRAGMENT:{cle}]]" if cle else "[[FRAGMENT:]]"))
+
+    # marqueurs déjà présents dans le texte (chips décodées d'une passe amont)
+    for m in re.finditer(r"\[\[FRAGMENT:([A-Za-z0-9]+)\]\]", narration):
+        cle = m.group(1)
+        cles_vues.add(cle)
+        if cle not in registre:
+            av.append(f"marqueur [[FRAGMENT:{cle}]] hors registre (chip pointant un fragment hors registre).")
+
+    texte = narration
+    for debut, fin, rem in sorted(remplacements, reverse=True):
+        texte = texte[:debut] + rem + texte[fin:]
+
+    if registre:
+        jamais_citees = sorted(set(registre) - cles_vues)
+        for cle in jamais_citees:
+            av.append(f"fragment du registre jamais cité dans la narration : {cle}")
+    return texte, cles_vues
+
+
+def normaliser_titre(titre):
+    """Normalisation de rapprochement : minuscules, accents aplatis,
+    ponctuation et espaces réduits à un séparateur unique."""
+    s = unicodedata.normalize("NFKD", titre or "")
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    s = s.lower()
+    s = re.sub(r"[^a-z0-9]+", " ", s)
+    return s.strip()
+
+
+def titre_pour_rapprochement(label_llm):
+    """Label LLM « Titre (année) » → « Titre » pour comparer aux
+    inscription_titre du registre (l'année finale entre parenthèses est
+    retirée du côté LLM uniquement)."""
+    return ANNEE_FINALE_RE.sub("", label_llm or "").strip()
+
+
+# --------------------------------------------------------------------------- #
 # Appel LLM
 # --------------------------------------------------------------------------- #
-def appeler_llm(narration, cle, max_tentatives=3):
+def appeler_llm(narration, cle, registre=None, max_tentatives=3):
     """Appel chat/completions en mode json_object ; renvoie (json_str, durée, usage).
 
     Le modèle renvoie message.content soit en chaîne, soit en liste de blocs
     (thinking/text) : seuls les blocs texte sont concaténés. Si la réponse est
     tronquée (finish_reason=length), la tentative compte comme échouée.
+
+    Avec un registre (--fragments), le message utilisateur porte en tête la
+    table des fragments cités (clé → titre exact de l'inscription) : le LLM
+    doit reprendre ces titres exacts dans ses labels d'inscription, le
+    rapprochement par titre en dépend.
     """
+    if registre:
+        lignes_registre = "\n".join(
+            f"  [[FRAGMENT:{cle}]] -> {registre[cle]['inscription_titre']}"
+            for cle in sorted(registre))
+        narration = (
+            "Table des fragments cités ci-dessous (clé du marqueur -> titre "
+            "EXACT de l'inscription Zotero source). Reprends ces titres EXACTS "
+            "comme labels des inscriptions correspondantes.\n"
+            + lignes_registre + "\n\n---\n\n" + narration)
     payload = {
         "model": MODELE,
         "messages": [
@@ -498,6 +687,7 @@ def normaliser(data, avertissements):
             "event_sujet": champ(pr, "event_sujet"),
             "predicat": pred, "objet_slug": champ(pr, "objet_slug"),
             "source_slug": champ(pr, "source_slug"),
+            "fragment_key": champ(pr, "fragment_key"),
         })
     narrative = data.get("narrative") if isinstance(data.get("narrative"), dict) else {}
     narrative = {
@@ -513,9 +703,25 @@ def normaliser(data, avertissements):
 # --------------------------------------------------------------------------- #
 # Résolution des slugs → IRI uniques
 # --------------------------------------------------------------------------- #
-def resoudre(donnees, espace, av):
-    """Attribue un IRI unique à chaque entrée et traduit toutes les références."""
+def resoudre(donnees, espace, av, registre=None, ordre_registre=None):
+    """Attribue un IRI unique à chaque entrée et traduit toutes les références.
+
+    Raccord Zotero (registre de creer-fragments.py --json) :
+      - chaque inscription LLM appariée par titre à une inscription_titre du
+        registre porte sa clé Zotero (« zotero_key ») ;
+      - les inscriptions du registre NON appariées sont ÉMISES comme
+        individus à part (miroir complet : toute inscription du registre vit
+        dans l'ABox) ;
+      - chaque proposition doit porter une fragment_key dans le registre,
+        sinon elle est REJETÉE (doctrine : sans fragment, pas de proposition
+        sourcée) ;
+      - les IRI des fragments (frag-<clémin>) et identifiants (id-<clémin>)
+      Zotero passent par l'espace de slugs : unicité et idempotence contre
+      le fichier existant (append pur).
+    """
     ids = {}  # slug LLM -> IRI (sans le préfixe nar:)
+    registre = registre or {}
+    ordre_registre = ordre_registre or list(registre)
 
     def iri_de(base):
         return espace.unique(base)
@@ -528,6 +734,32 @@ def resoudre(donnees, espace, av):
         i["iri"] = ids[i["slug"]] = iri_de(i["slug"])
     for e in donnees["evenements"]:
         e["iri"] = ids[e["slug"]] = iri_de(e["slug"])
+
+    # -- Raccord Zotero : appariement par titre inscriptions LLM <-> registre.
+    par_titre = {}
+    for cle_frag, fait in registre.items():
+        t = normaliser_titre(fait.get("inscription_titre") or "")
+        if t and t not in par_titre:
+            par_titre[t] = cle_frag
+    apparies = {}  # clé inscription registre -> IRI de l'inscription ABox
+    for i in donnees["inscriptions"]:
+        titre_cmp = titre_pour_rapprochement(i["label"])
+        cle_frag = par_titre.get(normaliser_titre(titre_cmp))
+        i["zotero_key"] = None
+        i["zotero_inscription_key"] = None
+        i["zotero_id_iri"] = None
+        if cle_frag:
+            fait = registre[cle_frag]
+            i["zotero_inscription_key"] = fait.get("inscription_key")
+            if fait.get("inscription_key") not in apparies:
+                apparies[fait.get("inscription_key")] = i["iri"]
+                i["zotero_key"] = fait.get("inscription_key")
+            else:
+                av.append(f"Inscription « {i['label']} » : inscription Zotero "
+                          f"{fait.get('inscription_key')} déjà appariée, miroir non dupliqué.")
+        elif registre:
+            av.append(f"Inscription « {i['label']} » : aucune inscription du "
+                      f"registre Zotero ne porte ce titre.")
 
     def ref(slug):
         return ids.get((slug or "").strip(), "")
@@ -572,8 +804,22 @@ def resoudre(donnees, espace, av):
         if not sujet or not objet:
             av.append(f"Proposition « {pr['label']} » ignorée (sujet/objet non résolu).")
             continue
+        fcle = (pr.get("fragment_key") or "").strip()
+        if registre:
+            # raccord actif : sans fragment dans le registre, pas de
+            # proposition sourcée (doctrine). Sans --fragments (registre
+            # vide), comportement inchangé : la validation est sautée.
+            if not fcle:
+                av.append(f"Proposition « {pr['label']} » REJETÉE : fragment_key absent "
+                          "(doctrine : sans fragment, pas de proposition sourcée).")
+                continue
+            if fcle not in registre:
+                av.append(f"Proposition « {pr['label']} » REJETÉE : fragment_key « {fcle} » "
+                          "hors registre (chip pointant un fragment hors registre).")
+                continue
         propositions_ok.append({**pr, "iri": espace.unique(pr["slug"]),
                                 "sujet_iri": sujet, "objet_iri": objet,
+                                "fragment_key": fcle or None,
                                 "source_iri": ref(pr["source_slug"]) or None})
     donnees["propositions"] = propositions_ok
     donnees["narrative"]["lieu_principal_iri"] = ref(donnees["narrative"]["lieu_principal_slug"]) or None
@@ -596,6 +842,87 @@ def resoudre(donnees, espace, av):
             part["iri_role"] = roles_emis[role_frag]
             part["iri_part"] = espace.unique(
                 f"part-{e['iri']}-{part['acteur_iri']}-{role_frag}")
+
+    # -- Raccord Zotero : inscriptions du registre NON appariées à une
+    #    inscription LLM → émises comme individus à part (miroir complet :
+    #    toute inscription et tout fragment du registre vivent dans l'ABox).
+    donnees["inscriptions_registre"] = []
+    for cle_frag in ordre_registre:
+        fait = registre[cle_frag]
+        cle_inscr = fait.get("inscription_key")
+        if cle_inscr in apparies:
+            continue
+        titre = fait.get("inscription_titre") or cle_inscr
+        base = slugify(titre) or slugify(f"inscription-{cle_inscr}")
+        t = fait.get("inscription_type")
+        if t and t not in TYPES_INSCRIPTION:
+            av.append(f"Type Narragora « {t} » (inscription Zotero {cle_inscr}) "
+                      f"inconnu du thésaurus → thsna:Document.")
+            t = "Document"
+        donnees["inscriptions_registre"].append({
+            "iri": espace.unique(base),
+            "label": titre,
+            "type": t or "Document",
+            "note": "inscription citée par les fragments Zotero de la vague",
+            "zotero_key": cle_inscr,
+        })
+        apparies[cle_inscr] = donnees["inscriptions_registre"][-1]["iri"]
+
+    # -- Raccord Zotero : IRI des fragments (frag-<clémin>) et de l'IRI
+    #    d'inscription de chaque fait du registre ; identifiants E42
+    #    (id-<clémin>) par item Zotero peuplé. Tout passe par EspaceSlugs :
+    #    l'IRI résolu (potentiellement suffixé -2, -3 … en cas de collision
+    #    avec le fichier existant) est REPARTI partout (inscription, fragment,
+    #    proposition), jamais recalculé à l'émission.
+    donnees["zotero"] = {
+        "fragments": [],       # émission : un par fait du registre
+        "identifiants": [],    # émission : un nœud E42 par item Zotero peuplé
+        "inscription_iri": {},  # clé inscription -> IRI de l'individu ABox
+        "id_iri": {},           # clé item -> IRI du nœud E42
+        "frag_iri": {},         # clé fragment -> IRI du :TextFragment
+    }
+    deja_ids = set()
+    for cle_frag in ordre_registre:
+        fait = registre[cle_frag]
+        cle_min = (cle_frag or "").lower()
+        cle_inscr = fait.get("inscription_key")
+        inscription_iri = apparies.get(cle_inscr)
+        if inscription_iri:
+            donnees["zotero"]["inscription_iri"][cle_inscr] = inscription_iri
+        frag_iri = espace.unique(f"frag-{cle_min}")
+        donnees["zotero"]["frag_iri"][cle_frag] = frag_iri
+        donnees["zotero"]["fragments"].append({
+            "cle": cle_frag, "cle_min": cle_min, "iri": frag_iri,
+            "titre": fait.get("fragment_titre") or f"Fragment {cle_frag}",
+            "inscription_titre": fait.get("inscription_titre") or "",
+            "citation": fait.get("citation") or "",
+            "localisation": fait.get("localisation") or "",
+            "inscription_iri": inscription_iri,
+        })
+        # nœud identifiant par ITEM Zotero peuplé (inscription appariée ou
+        # émise, chaque fragment) : inscription d'abord, fragment ensuite
+        for cle_item in (cle_inscr, cle_frag):
+            if not cle_item or cle_item.lower() in deja_ids:
+                continue
+            deja_ids.add(cle_item.lower())
+            id_iri = espace.unique(f"id-{cle_item.lower()}")
+            donnees["zotero"]["id_iri"][cle_item] = id_iri
+            donnees["zotero"]["identifiants"].append({
+                "cle": cle_item, "cle_min": cle_item.lower(),
+                "iri": id_iri,
+                "uri": fait.get("inscription_uri") if cle_item == cle_inscr
+                else fait.get("fragment_uri"),
+            })
+    # IRI des nœuds identifiants des inscriptions (pour le P48 à l'émission)
+    for i in donnees["inscriptions"]:
+        if i.get("zotero_key") and i["zotero_key"] in donnees["zotero"]["id_iri"]:
+            i["zotero_id_iri"] = donnees["zotero"]["id_iri"][i["zotero_key"]]
+    for i in donnees.get("inscriptions_registre", []):
+        if i.get("zotero_key") and i["zotero_key"] in donnees["zotero"]["id_iri"]:
+            i["zotero_id_iri"] = donnees["zotero"]["id_iri"][i["zotero_key"]]
+    # IRI des fragments des propositions (pour le :hasFragment à l'émission)
+    for pr in donnees["propositions"]:
+        pr["fragment_iri"] = donnees["zotero"]["frag_iri"].get(pr.get("fragment_key"))
     return donnees, ids
 
 
@@ -708,8 +1035,27 @@ def emettre_bloc(donnees, id_vague, chemin_narration, date_jour, declarer_devagu
         p(f"    crm:P2_has_type thsna:{i['type']} ;")
         for s in i["sujets_iri"]:
             p(f"    crm:P129_is_about nar:{s} ;")
+        if i.get("zotero_id_iri"):
+            # raccord Zotero : identité de l'inscription par sa clé d'item
+            p(f"    crm:P48_has_preferred_identifier nar:{i['zotero_id_iri']} ;")
         p(f"{ann()} .")
         p("")
+
+    # --- Inscriptions du registre Zotero non extraites par le LLM (miroir) ---
+    if donnees.get("inscriptions_registre"):
+        p("# ---------------------------------------------------------------------------")
+        p("# Inscriptions du registre Zotero non extraites par le LLM (miroir complet)")
+        p("# ---------------------------------------------------------------------------")
+        for i in donnees["inscriptions_registre"]:
+            p(f"nar:{i['iri']} a crm:E73_Information_Object ;")
+            p(f'    rdfs:label "{ttl_escape(i["label"])}"@fr ;')
+            p(f'    rdfs:comment "{ttl_escape(i["note"])}"@fr ;')
+            if i.get("type"):
+                p(f"    crm:P2_has_type thsna:{i['type']} ;")
+            if i.get("zotero_id_iri"):
+                p(f"    crm:P48_has_preferred_identifier nar:{i['zotero_id_iri']} ;")
+            p(f"{ann()} .")
+            p("")
 
     # --- Narrative de la vague (nar:Narrative) ---
     p("# ---------------------------------------------------------------------------")
@@ -735,6 +1081,42 @@ def emettre_bloc(donnees, id_vague, chemin_narration, date_jour, declarer_devagu
     p(f'    :hasLocator "file://{ttl_escape(os.path.abspath(chemin_narration))}"^^xsd:anyURI ;')
     p(f"{ann()} .")
     p("")
+
+    # --- Fragments Zotero (raccord, :TextFragment peuplés du registre) ---
+    # Distincts du « Narration source » ci-dessus : ceux-ci portent la
+    # citation exacte (P190), la localisation (P3_has_note) et l'identité
+    # Zotero (P48 vers un nœud E42) — cf. docstring, section RACCORD ZOTERO.
+    zot = donnees.get("zotero") or {}
+    if zot.get("fragments"):
+        p("# ---------------------------------------------------------------------------")
+        p("# Fragments Zotero (raccord :TextFragment — citation exacte, localisation,")
+        p("# identité par clé Zotero en canonique CRM P48/E42)")
+        p("# ---------------------------------------------------------------------------")
+        for frag in zot["fragments"]:
+            p(f"nar:{frag['iri']} a :TextFragment ;")
+            p(f'    rdfs:label "{ttl_escape(frag["titre"])} — {ttl_escape(frag["inscription_titre"])}"@fr ;')
+            p(f'    crm:P190_has_symbolic_content "{ttl_escape(frag["citation"])}"^^xsd:string ;')
+            p(f'    crm:P3_has_note "Localisation : {ttl_escape(frag["localisation"])}"@fr ;')
+            if frag.get("inscription_iri"):
+                p(f"    crm:P106i_forms_part_of nar:{frag['inscription_iri']} ;")
+            id_iri = (zot.get("id_iri") or {}).get(frag["cle"])
+            if id_iri:
+                p(f"    crm:P48_has_preferred_identifier nar:{id_iri} ;")
+            p(f"{ann()} .")
+            p("")
+
+    # --- Identifiants Zotero (raccord, nœuds crm:E42_Identifier) ---
+    if zot.get("identifiants"):
+        p("# ---------------------------------------------------------------------------")
+        p("# Identifiants Zotero (raccord, nœuds crm:E42_Identifier — plomberie")
+        p("# d'identité par clé d'item, hors export Kumu)")
+        p("# ---------------------------------------------------------------------------")
+        for ident in zot["identifiants"]:
+            p(f"nar:{ident['iri']} a crm:E42_Identifier ;")
+            p(f'    rdfs:label "Clé Zotero {ttl_escape(ident["cle"])}"@fr ;')
+            p(f'    crm:P190_has_symbolic_content "uri {ttl_escape(ident["uri"] or "")}"^^xsd:string ;')
+            p(f"{ann()} .")
+            p("")
 
     # --- ActorWithRole + Role ---
     p("# ---------------------------------------------------------------------------")
@@ -772,8 +1154,12 @@ def emettre_bloc(donnees, id_vague, chemin_narration, date_jour, declarer_devagu
         p(f"    :propSubject nar:{pr['sujet_iri']} ;")
         p(f"    :propPredicate <{PREDICATS_PROPOSITION[pr['predicat']]}> ;")
         p(f"    :propObject nar:{pr['objet_iri']} ;")
-        if pr["source_iri"]:
+        if pr.get("source_iri"):
             p(f"    :hasSource nar:{pr['source_iri']} ;")
+        if pr.get("fragment_iri"):
+            # raccord Zotero : le fragment qui source l'affirmation. En sus
+            # de :hasSource (décision du professionnel : plus verbeux assumé).
+            p(f"    :hasFragment nar:{pr['fragment_iri']} ;")
         p(f"{ann()} .")
         p("")
 
@@ -911,6 +1297,9 @@ def main():
     ap.add_argument("--vague", required=True, help="identifiant de la vague, ex. 'vague 1'")
     ap.add_argument("--ttl", default=None, help="individus.ttl cible (défaut : ./individus.ttl)")
     ap.add_argument("--kumu", default=None, help="xlsx Kumu à produire (défaut : <ttl>.kumu.xlsx)")
+    ap.add_argument("--fragments", default=None,
+                    help="sortie --json de creer-fragments.py (registre des fragments "
+                         "Zotero de la vague) — raccord Zotero-ABox")
     ap.add_argument("--dry-run", action="store_true", help="n'écrire ni ttl ni xlsx")
     args = ap.parse_args()
 
@@ -923,6 +1312,25 @@ def main():
         narration = f.read()
     if not narration.strip():
         raise SystemExit("ERREUR : narration vide.")
+
+    # Registre des fragments Zotero (--fragments) : sortie --json de
+    # creer-fragments.py. Sans registre : comportement inchangé, les
+    # propositions sans fragment_key restent acceptées.
+    registre, ordre_registre = {}, []
+    if args.fragments:
+        registre, ordre_registre = charger_registre(args.fragments)
+        print(f"Raccord Zotero : {len(registre)} fragment(s) du registre "
+              f"({args.fragments}).")
+        # décodage des chips EN MÉMOIRE : le LLM voit des marqueurs
+        # [[FRAGMENT:CLE]], le fichier narration n'est jamais modifié
+        avertissements_chips = []
+        narration, cles_vues = decoder_chips(narration, registre, avertissements_chips)
+        for a in avertissements_chips:
+            print(f"AVERTISSEMENT : {a}")
+        print(f"Chips décodées : {len(cles_vues)} clé(s) citée(s) dans la narration.")
+    else:
+        print("AVERTISSEMENT : raccord Zotero absent (pas de --fragments) : "
+              "fragments et identifiants non peuplés.")
 
     with open(chemin_ttl, encoding="utf-8") as f:
         texte_ttl = f.read()
@@ -939,7 +1347,7 @@ def main():
     # 1) Appel LLM
     cle = lire_cle_api()
     print(f"Appel {MODELE} sur {ENDPOINT} …")
-    contenu, duree, usage = appeler_llm(narration, cle)
+    contenu, duree, usage = appeler_llm(narration, cle, registre=registre)
     print(f"LLM : {duree:.1f} s, usage={usage.get('prompt_tokens', '?')}+{usage.get('completion_tokens', '?')} tokens")
 
     # 2) Validation / normalisation (aucune classe git, que du vocabulaire autorisé)
@@ -949,7 +1357,8 @@ def main():
     avertissements = []
     donnees = normaliser(data, avertissements)
     espace = EspaceSlugs(iris_existants(texte_ttl), args.vague)
-    donnees, _ = resoudre(donnees, espace, avertissements)
+    donnees, _ = resoudre(donnees, espace, avertissements,
+                          registre=registre, ordre_registre=ordre_registre)
     for a in avertissements:
         print(f"AVERTISSEMENT : {a}")
     n_sources = (len(donnees["acteurs"]) + len(donnees["lieux"])

@@ -61,7 +61,24 @@ Usage :
 Entrée : JSON liste plate de faits {inscription_key, citation,
 localisation, fait} (l'objet {"faits": [...]} est aussi accepté).
 Sortie prose par défaut : une ligne par fait (créé / déjà ancré / erreur),
-puis bilan. --json : même contenu structuré, clés des fragments comprises.
+puis bilan. --json : même contenu structuré, clés des fragments comprises ;
+chaque resume (statuts « cree » et « deja_ancre ») porte en sus les champs
+du raccord ABox, tous issus des données déjà fetchées (aucun appel API
+supplémentaire) :
+  - inscription_titre : data.title de l'inscription, déjà GETtée pour la
+    validation du corpus ;
+  - inscription_uri : http://zotero.org/groups/<id>/items/<clé-inscription>
+    (fonction uri_item) ;
+  - inscription_type : terme thsna: parsé de la ligne « Type Narragora :
+    LIBELLE (thsna:TERME) » du champ extra de l'inscription — la valeur
+    rendue est TERME, sans le préfixe thsna: (ex. « JournalArticle ») ;
+    null si la ligne est absente ;
+  - fragment_uri : uri_item(group, fragment_key) ;
+  - fragment_titre : le titre du fragment, y compris pour « deja_ancre »
+    (le titre se lit dans l'item fragment existant déjà balayé).
+individus_population.py --fragments consomme cette sortie telle quelle
+(raccord Zotero-ABox : identité fragment ABox / fragment Zotero par clé
+Zotero, canonique CRM P48/E42).
 Codes de sortie : 0 = réussite (créations ou idempotent, zéro erreur),
 1 = échec (fait fautif, inscription introuvable, hors corpus final, écart
 de vérification, erreur API), 2 = erreur d'usage.
@@ -81,6 +98,8 @@ API_BASE = "https://api.zotero.org"
 TYPE_NARRAGORA_DOCUMENT = "Type Narragora : Document (thsna:Document)"
 PREF_CITATION = "Citation Narragora : "
 RE_TITRE_FRAGMENT = re.compile(r"^Fragment\s+(\d+)$")
+RE_TYPE_NARRAGORA = re.compile(
+    r"^\s*Type Narragora\s*:\s*.*?\(thsna:([A-Za-z0-9_]+)\)\s*$")
 DEFAUT_TIMEOUT = 60
 TENTATIVES_MAX = 4
 
@@ -172,6 +191,19 @@ def citation_depuis_extra(item):
     for ligne in item["data"].get("extra", "").split("\n"):
         if ligne.startswith(PREF_CITATION):
             return ligne[len(PREF_CITATION):]
+    return None
+
+
+def type_narragora_depuis_extra(item):
+    """Terme thsna: de la ligne « Type Narragora : LIBELLE (thsna:TERME) ».
+
+    Renvoie TERME (sans le préfixe thsna:), ou None si la ligne est absente.
+    Fonction pure, testable sans réseau.
+    """
+    for ligne in item["data"].get("extra", "").split("\n"):
+        m = RE_TYPE_NARRAGORA.match(ligne)
+        if m:
+            return m.group(1)
     return None
 
 
@@ -376,7 +408,12 @@ def main(argv=None):
             # -- 3. Déduplication exacte (fragments existants + créés dans la passe).
             existant = fragment_duplon(fragments, citation_norm, uri)
             if existant is not None:
-                resume.update(statut="deja_ancre", fragment_key=existant["key"])
+                resume.update(statut="deja_ancre", fragment_key=existant["key"],
+                              inscription_titre=inscription["data"].get("title"),
+                              inscription_uri=uri,
+                              inscription_type=type_narragora_depuis_extra(inscription),
+                              fragment_uri=uri_item(arguments.group, existant["key"]),
+                              fragment_titre=existant["data"].get("title"))
                 bilan["ancres"] += 1
                 continue
 
@@ -391,6 +428,10 @@ def main(argv=None):
                 continue
             resume["fragment_key"] = cle_fragment
             resume["fragment_titre"] = "Fragment %d" % numero
+            resume["inscription_titre"] = inscription["data"].get("title")
+            resume["inscription_uri"] = uri
+            resume["inscription_type"] = type_narragora_depuis_extra(inscription)
+            resume["fragment_uri"] = uri_item(arguments.group, cle_fragment)
 
             # -- 5. Relation symétrique : avertissement si échec, non bloquant.
             ok, message = lier_inscription(arguments.group, cle_api, inscription,
