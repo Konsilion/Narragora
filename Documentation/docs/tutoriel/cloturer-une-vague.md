@@ -11,7 +11,7 @@ Cette page du tutoriel porte la clôture d'une vague d'enquête, le moment où l
 La clôture se fait **à la demande explicite de l'enquêteur**, jamais à l'initiative de l'agent. Trois conditions la précèdent, toutes vérifiées :
 
 1. **Le retour de Kumu est validé.** L'enquêteur a travaillé dans Kumu, l'agent a mis à jour `individus.ttl` du diff entre `import-kumu.xlsx` et `export-kumu.xlsx`, et `verif_individus.py` est au vert.
-2. **La narration est raccordée.** La version consolidée « Narration - v2 » est déposée dans la sous-collection « 2 - Apres Kumu » du dossier de la vague, relue et validée par l'enquêteur ([raccordement de la narration](mener-vague-enquete.md#etape-5-visualiser-le-graphe)).
+2. **La narration est raccordée.** La version consolidée « Narration vague N - v2 » est déposée dans la sous-collection « 2 - Apres Kumu » du dossier de la vague, relue et validée par l'enquêteur ([raccordement de la narration](mener-vague-enquete.md#etape-5-visualiser-le-graphe)).
 3. **Tout est conforme.** L'enquêteur a validé que l'ensemble est conforme, il demande la clôture.
 
 La clôture n'est enclenchable que lorsque la narration et l'ontologie sont raccord — pas avant.
