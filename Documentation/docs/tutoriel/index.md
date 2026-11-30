@@ -6,14 +6,15 @@ title: Vue d'ensemble
 
 Cette page ouvre la section Tutoriel. Elle présente la grammaire de l'enquête avec Narragora, la répartition des rôles entre l'agent et l'humain, puis le parcours en sept étapes, de la mise en place de l'enquête à l'enchaînement des vagues. La doctrine complète vit dans [la logique système](../dispositif/logique-systeme/logique-systeme.md). Cette page n'en porte que les échos utiles au parcours.
 
-La section compte six pages.
+La section compte cinq pages.
 
 - **Cette vue d'ensemble**, la grammaire de l'enquête et le plan du parcours.
 - **[Créer une enquête](creer-enquete.md)**, la mise en place d'une enquête sur le poste : la création par le profil Narragora, l'initialisation par le profil Enquête.
 - **[Mener la vague d'enquête](mener-vague-enquete.md)**, une vague d'enquête complète, du cadrage initial à la clôture de la vague, étape par étape avec les outils.
 - **[Clôturer une vague](cloturer-une-vague.md)**, la séquence de clôture détaillée : les commits de la vague, le merge vers la branche principale et le contrôle d'additivité.
 - **[Scinder une enquête](scinder-enquete.md)**, le moment où le travail en cours cesse d'être une vague et devient une nouvelle enquête.
-- **[Peupler l'ontologie](peupler-ontologie.md)**, la grille de lecture (dépouiller, ancrer, proposer, situer) appliquée à chaque énoncé.
+
+La grille de peuplement (dépouiller, ancrer, proposer, situer) vit dans [Peupler l'ontologie](peupler-ontologie.md), servie dans la section [Ontologies](../ressources/ontologies/pont-ontologies.md) des Ressources.
 
 Lisez d'abord cette page, qui sert de plan. Mettez ensuite l'enquête en place avec [Créer une enquête](creer-enquete.md). Déroulez [Mener la vague d'enquête](mener-vague-enquete.md) de haut en bas, puis enchaînez les vagues. Gardez la grille de peuplement à portée de main pendant l'étape 3.
 

@@ -91,7 +91,6 @@ nav:
       - Mener la vague d'enquête: tutoriel/mener-vague-enquete.md
       - Clôturer une vague: tutoriel/cloturer-une-vague.md
       - Scinder une enquête: tutoriel/scinder-enquete.md
-      - Peupler l'ontologie: tutoriel/peupler-ontologie.md
   - Ressources:
       - Glossaire: ressources/glossaire.md
       - Hermes Agent:
@@ -137,6 +136,7 @@ nav:
               - Médiathèque: ressources/services-en-ligne/zotero.md
               - Forge Git: ressources/services-en-ligne/forge-git.md
       - Ontologies:
+          - Peupler l'ontologie: tutoriel/peupler-ontologie.md
           - Pont & Ontologies: ressources/ontologies/pont-ontologies.md
           - Intégrations locales:
               - NOnt: ressources/ontologies/integration-locale/nont.md
