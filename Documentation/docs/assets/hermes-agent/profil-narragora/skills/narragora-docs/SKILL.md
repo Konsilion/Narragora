@@ -38,7 +38,6 @@ Le binaire `zensical` n'est pas sur le `PATH` par défaut du poste : son emplace
 ## Les pièges d'édition
 
 Chaque piège se vérifie avant le commit, dans la même passe que le changement. La liste entière vit dans [references/pieges-edition.md](references/pieges-edition.md), à charger avec la skill avant toute écriture. Les trois qui reviennent à chaque chantier : le grep d'ancienne doctrine couvre tout le dépôt avant commit, gabarits et blocs fence compris (8) ; on édite sous `docs/assets/`, jamais la page d'embarquement (9) ; le build strict fait foi, sur un `site/` purgé (10).
-
 Le gestuel du balayage complet de cohérence (chemins périmés, doublons, doctrine divergente — les passes grep systématiques et leurs pièges propres) vit dans [references/balayage-coherence.md](references/balayage-coherence.md).
 
 ## Le rôle du professionnel

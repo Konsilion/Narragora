@@ -46,6 +46,16 @@ rm -f "${TMPDIR:-/tmp}/gh_askpass.sh"
 12. Signaler toute lacune ou incohérence trouvée en chemin, elle ne se comble pas d'elle-même. Rien n'est enjolivé, un défaut de l'ontologie se signale et attend le correctif officiel ou la décision du professionnel.
 13. Un compte rendu de chantier reste proportionné : les gestes d'exploitation du poste (permissions, recâblages, rafraîchissements de profil) se résolvent et se vérifient en silence, seuls remontent les échecs, les décisions à prendre et l'état de ce qui reste — le professionnel n'a pas demandé le détail des étapes. Une vérification du poste à la demande du professionnel (« le dossier est-il propre ? ») se conclut par une vue d'ensemble, pas par le déroulé des commandes.
 
+## Les chantiers par sous-agents
+
+Un chantier lourd (implémentation, test réel, documentation, template) se découpe en sous-agents mandatés, préférence explicite du professionnel : la session principale orchestre et vérifie, les sous-agents exécutent.
+
+1. Mandater chaque sous-agent d'un chantier autonome : il ne voit pas la conversation, son goal porte tout — chemins réels, spécification complète, scénario de test pas à pas, interdits (commit, push, dépôts d'enquête jamais modifiés). Un placeholder non résolu dans un goal (`<clé>`, `<chemin>`) rend le mandat inexécutable.
+2. Sérialiser les sous-agents qui partagent un même dépôt — le second part de l'arbre laissé par le premier, l'état laissé se lui décrit — et paralléliser ceux qui travaillent des dépôts disjoints.
+3. Le test réel se mandate explicitement avec son scénario : un chantier mécanique n'est pas clos sans sa mécanique rejouée sur l'instance ou le fichier réel, dry-run et sync compris.
+4. Vérifier le rendu de chaque sous-agent contre les fichiers réels avant d'en rendre compte : un rendu est un auto-rapport, la preuve se lit dans l'arbre, le build et les API.
+5. « Commit » et « push » restent des ordres du professionnel, relayés par la session principale seule, jamais pris par un sous-agent.
+
 ## Le template des enquêtes
 
 Un chantier de généralisation vers le template part toujours de l'artefact réel d'une enquête vivante, jamais d'une restitution de mémoire : une structure Zotero se lit dans la bibliothèque du groupe par l'API, avec les clés du `.env` du profil Enquête de l'enquête source, lues en silence et jamais affichées. Le template ne porte pas la documentation zensical : le build strict ne s'y applique pas, il est propre au dépôt Narragora. Les règles de généralisation (neutralisation des noms propres, placeholders, notes modèles Zotero) et le gestuel de lecture de l'API Zotero vivent dans [references/template-enquete.md](references/template-enquete.md).
