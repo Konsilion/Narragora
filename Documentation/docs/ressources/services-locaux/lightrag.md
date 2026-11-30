@@ -96,6 +96,31 @@ C'est lui que le profil Narragora recopie et adapte à la création de l'enquêt
 
     D'autres compositions (une instance installée et réglée à la main par l'humain) pourraient porter l'instance LightRAG de l'enquête. Elles ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur le bloc profilé de la stack racine, seul déploiement fourni et testé.
 
+## Le paramétrage du RAG
+
+Les paramètres se lisent en deux temps. **L'ingestion** est épinglée dans `env/.env.lightrag` du dépôt, versionnée, commune à tous les postes (voir [Les variables de l'instance](#les-variables-de-linstance)). **Le retrieval** suit les défauts du serveur (image `v1.5.8`), aucun paramètre de requête n'est surchargé — les valeurs ci-dessous sont les valeurs effectives.
+
+### Ingestion
+
+Les valeurs d'ingestion sont épinglées dans `env/.env.lightrag` : chaque paramètre, sa valeur et son rôle se lisent dans [Les variables de l'instance](#les-variables-de-linstance), l'information y vit une seule fois.
+
+### Retrieval
+
+| Paramètre | Valeur (défaut serveur `v1.5.8`) | Rôle |
+|---|---|---|
+| `mode` | `mix` | Requête combinant recherche locale, globale et naïve du corpus |
+| `top_k` | `40` | Entités retenues (mode local) ou relations (mode global) |
+| `chunk_top_k` | `20` | Chunks de texte servis par la requête |
+| `max_entity_tokens` | `6000` | Budget de tokens alloué au contexte des entités |
+| `max_relation_tokens` | `8000` | Budget de tokens alloué au contexte des relations |
+| `max_total_tokens` | `30000` | Budget total de la requête (entités + relations + chunks + prompt système) |
+| Reranker | **aucun** | `enable_rerank` vaut `true` par défaut mais aucun modèle de rerank n'est configuré, le reranking n'a pas lieu |
+| Mots-clés `hl`/`ll` | générés par le LLM | Sauf à passer des listes explicites dans la requête |
+| `conversation_history` | contexte LLM seul | L'historique nourrit la réponse, jamais le retrieval |
+| LLM de réponse | le même que l'extraction (`LLM_MODEL` du poste) | La réponse générée cite le corpus retrouvé |
+
+Les valeurs de retrieval se vérifient à la source : elles sont les défauts du serveur `v1.5.8` (constantes `DEFAULT_TOP_K`, `DEFAULT_MAX_TOTAL_TOKENS`, etc. du code source), et aucun fichier `env` du dépôt ne les surcharge.
+
 ## Installation & vérification
 
 Rien à installer à la main. Les instances LightRAG, à commencer par celle de la documentation, tournent en Docker, sur le poste, dans la [stack racine du poste](docker-compose/narragora.md) déployée à l'installation, les instances d'enquête comme blocs profilés de cette même stack, déployés à la création. Le gestuel complet de vérification vit sur [La stack Narragora](docker-compose/narragora.md#5-verifier-la-stack), la probe propre au service :
