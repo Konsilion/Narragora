@@ -20,10 +20,6 @@ Ce dossier contient l'instance LightRAG du dépôt (celle de la Documentation da
 
 La variable `WORKSPACE` isole cette instance dans le Qdrant du poste. Le conteneur de la stack héberge les vecteurs de toutes les instances du poste, il n'écrit rien dans `data/`, chaque instance y occupe son propre espace de travail. La valeur est propre au dépôt, une par instance, `documentation` pour celui-ci, `enquête-<nom>` dans un dépôt d'enquête. La variable vit dans le `.env` privé et jamais dans `env/.env.lightrag`, parce qu'elle ne régit que les vecteurs, locaux et jamais mutualisés. La régler sur le poste ne touche pas au corpus partagé.
 
-## Gestuel de mutualisation
-
-La discipline est celle du protocole Git du dépôt, application après application, le LLM appelé par les services du poste. La synchronisation avec le dossier Zotero « RAG » reste un acte à la demande.
-
 ## Le miroir Zotero, trois états
 
 Le miroir `miroir.py` de la skill `synchronisation-rag` (distribution Hermes Agent du dépôt) importe les documents du dossier Zotero « RAG » et les indexe selon le tag :
@@ -34,14 +30,19 @@ Le miroir `miroir.py` de la skill `synchronisation-rag` (distribution Hermes Age
 
 Le registre `registre_narragoRAG.json` de ce dossier mémorise les slugs déjà importés : LightRAG ne conserve pas la source des ingesta texte, sans ce registre une sync suivante re-ingérerait les non-tagués en boucle. Il s'écrit à chaque sync (jamais en dry-run), se lit dans tous les cas, se versionne avec le dépôt, et les slugs abandonnés par le dossier y restent marqués désactivés — la trace d'un import ne se perd pas. Le miroir est idempotent : à froid, quand l'état réel des deux côtés correspond à l'état désiré, il ne fait rien. Le gestuel d'appel vit dans la skill `synchronisation-rag`.
 
+## Gestuel de mutualisation
+
+La discipline est celle du protocole Git du dépôt, application après application, le LLM appelé par les services du poste. La synchronisation avec le dossier Zotero « RAG » reste un acte à la demande : c'est la sync du miroir (ci-dessus), le gestuel d'appel vit dans la skill `synchronisation-rag`.
+
 **Pousser un travail sur le corpus**
 
 ```bash
 git pull --rebase          # 1. récupérer l'état du dépôt AVANT tout
 docker compose -f ~/.narragora/docker-compose.yml stop lightrag   # 2. si le pull amène du corpus, arrêter le conteneur LightRAG
                            #    puis reconstruire les vecteurs (ci-dessous) et relancer
-<import des documents>     # 3. importer dans l'instance locale
-git add RAG/           # 4. committer l'état du corpus
+<sync du miroir>         # 3. importer dans l'instance locale : la sync de miroir.py (skill synchronisation-rag)
+                           #    écrit le corpus dans data/ ET le registre registre_narragoRAG.json
+git add RAG/           # 4. committer l'état du corpus et du registre
 git commit -m "lightrag : <description du lot importé>"
 git push                 # 5. pousser authentifié (voir ci-dessous)
 ```
@@ -60,11 +61,11 @@ Dans le dépôt officiel, le service LightRAG de ce gestuel est le service `ligh
 **Rattraper le corpus d'un autre membre**
 
 ```bash
-git pull --rebase          # récupère l'état du corpus (KV, graphe, statut des documents)
+git pull --rebase          # récupère l'état du corpus (KV, graphe, statut des documents) et du registre
 docker compose -f ~/.narragora/docker-compose.yml stop lightrag   # arrêter le conteneur LightRAG, l'outil de reconstruction l'exige
 ```
 
-Les fichiers de `data/` arrivent par le pull, les vecteurs ne voyagent pas, ils se reconstruisent sur le poste. On arrête d'abord le conteneur LightRAG, l'outil officiel `lightrag-rebuild-vdb` exige son arrêt, tout écrivain concurrent corrompt ou perd des mises à jour. L'outil vit dans l'image LightRAG, il se lance en conteneur jetable, un `docker exec` est impossible sur un conteneur arrêté et l'outil n'est pas installé sur le poste :
+Les fichiers de `data/` arrivent par le pull, le registre `registre_narragoRAG.json` avec eux — un membre qui rattrape le corpus rattrape la trace des imports. Les vecteurs ne voyagent pas, ils se reconstruisent sur le poste. On arrête d'abord le conteneur LightRAG, l'outil officiel `lightrag-rebuild-vdb` exige son arrêt, tout écrivain concurrent corrompt ou perd des mises à jour. L'outil vit dans l'image LightRAG, il se lance en conteneur jetable, un `docker exec` est impossible sur un conteneur arrêté et l'outil n'est pas installé sur le poste :
 
 ```bash
 docker run -it --rm \
