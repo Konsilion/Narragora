@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (271), synchronisés depuis git log
+# Commits (273), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -3024,4 +3024,26 @@ nar:commitbea77e852359 a git:Commit ;
 nar:ts-commitbea77e852359 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-11-30T17:24:24+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-11-30T17:24:24+01:00"^^xsd:dateTime .
+
+nar:commit1d1e6226293c a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "1d1e6226293c25866dc112d2e5234e237f164994"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit1d1e6226293c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit1d1e6226293c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-30T17:24:24+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-30T17:24:24+01:00"^^xsd:dateTime .
+
+nar:commitd2162b5e1fe7 a git:Commit ;
+    rdfs:label "vague : citation par fragments — chaîne affirmation, fait, fragment, chip"@fr ;
+    git:hash "d2162b5e1fe7074778c0ba4353f6791df2ab5325"^^xsd:string ;
+    crm:P3_has_note "vague : citation par fragments — chaîne affirmation, fait, fragment, chip"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitd2162b5e1fe7 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitd2162b5e1fe7 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-11-30T18:49:53+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-11-30T18:49:53+01:00"^^xsd:dateTime .
 
