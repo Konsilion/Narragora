@@ -26,6 +26,8 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Chose négociée (*matter of concern*).** Un énoncé contesté. Dès qu'un autre actant pointe vers lui en le contestant, il devient une chose négociée. La distinction avec le fait établi n'est pas un jugement que porte l'enquêteur, c'est une propriété du réseau, observable en suivant les associations[^ant-latour2004] (voir **Fait établi**) ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
+- **Corpus final.** Le corpus réuni de la vague, les inscriptions collectées et le corpus initial ensemble, dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, dans Zotero. Une fois ce corpus réuni, l'agent peut proposer d'[amorcer le RAG](../ressources/services-locaux/lightrag.md) de l'enquête ([conduire la vague](hermes-agent/profils-enquete/skills/enquete-vague.md)).
+
 - **Controverse.** Une controverse territoriale (la gestion de l'eau, un document d'urbanisme, un projet d'aménagement) se lit comme le **déploiement d'un réseau**, une succession de mesures, d'inscriptions et d'alliances qu'il s'agit de retracer sans présupposer lesquelles tiendront. Le graphe conserve la controverse. Une contradiction entre deux assertions n'est pas une erreur de saisie, c'est l'observable même de l'enquête ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
 - **Cartographie des controverses.** La méthode d'enquête qui constitue l'objet conceptuel de Narragora : explorer les arènes publiques pour saisir les tensions, les désaccords, les régimes de justification et les jeux d'alliances qui traversent une thématique dans un territoire. Née de la théorie de l'acteur-réseau, elle procède par un va-et-vient entre description, analyse et collecte. Narragora en est l'assistant IA ([la démarche](../dispositif/cartographie-des-controverses/cartographie-des-controverses.md), [matériel de recherche](../dispositif/cartographie-des-controverses/materiel-de-recherche.md)).
@@ -54,6 +56,8 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Fragment.** La portion exacte citée d'une inscription, localisée précisément dans le média qui la porte (passage de texte, plage d'un enregistrement, zone d'une image). Règle : **toute proposition doit pouvoir être citée. Sans fragment, elle n'est pas sourcée**. Le principe est indépendant du média, avec quatre classes symétriques (`TextFragment`, `ImageFragment`, `AudioFragment`, `VideoFragment`) sous `MediaFragment` (⊑ E73), localisées par `hasLocator` ([peupler l'ontologie](../tutoriel/peupler-ontologie.md), [module narratif](../dispositif/ontologies/nont-narrative.md)).
 
+- **Graine.** Un nœud de départ de la vague, un événement du territoire à identifier ou une inscription du premier corpus, vérifié contre les trois axes de cadrage. Les résultats de l'enquête peuvent sortir des trois axes, les graines jamais ([établir la stratégie d'enquête](hermes-agent/profils-enquete/skills/enquete-strategie.md)).
+
 ## H
 
 - **Humain dans la boucle (*human in the loop*).** Les agents IA proposent. L'enquêteur relit, corrige et valide. Cette validation est elle-même un acte signé, donc, à son tour, critiquable ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md), [logique système](../dispositif/logique-systeme/logique-systeme.md)).
@@ -74,6 +78,8 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 ## O
 
+- **NarragoRAG (tag).** Le tag Zotero qui INDEXE un document dans l'instance LightRAG : posé sur la pièce jointe `.md` de l'item (jamais sur l'item parent), il fait servir le document dans les requêtes ; retiré, le document reste importé mais n'est plus servi. La PRÉSENCE de l'item dans le dossier « RAG » importe le document, le tag l'indexe ([LightRAG](../ressources/services-locaux/lightrag.md), [skill synchronisation-rag](hermes-agent/skills-mutualisees/synchronisation-rag.md)).
+
 - **Ontologie formelle.** Un modèle conceptuel **partagé** d'un domaine de connaissance, qui tient en trois ingrédients, des **classes** nommant les types de choses du domaine, des **propriétés** typant les relations entre ces choses, et des **axiomes**, c'est-à-dire les contraintes que la machine peut vérifier ou dériver. Décrit dans un langage normalisé, le modèle devient requêtable en SPARQL et vérifiable par un raisonneur ([vue d'ensemble](../dispositif/ontologies/bridge-ontologic.md#une-ontologie-cest-quoi)).
 
 ## P
@@ -91,6 +97,8 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 - **Grille de peuplement.** La grille de lecture commune (**dépouiller, ancrer, proposer, situer**) qui transforme un énoncé en connaissances peuplées, détaillée dans [Peupler l'ontologie](../tutoriel/peupler-ontologie.md) et qui s'applique aussi bien à la version IA que manuelle de l'enquête, à savoir **dépouiller** (de quoi parle ton énoncé ?), **ancrer** (remonte à l'événement), **proposer** (décompose en propositions, ancre-les dans les inscriptions), **situer** (rattache au récit, jamais optionnel).
 
 ## R
+
+- **RAG (dossier).** Le dossier « RAG » de la bibliothèque Zotero de groupe, un par instance LightRAG : la télécommande du corpus. La PRÉSENCE d'un item portant une pièce jointe `.md` importe le document dans l'instance, le tag **NarragoRAG** sur la pièce jointe l'indexe, le retrait du dossier le désactive. La synchronisation est un acte à la demande ([LightRAG](../ressources/services-locaux/lightrag.md), [skill synchronisation-rag](hermes-agent/skills-mutualisees/synchronisation-rag.md)).
 
 - **Récit (*Narrative*).** La mise en récit, « ce qui est raconté », qui se compose d'événements. Distinct de la fabula (la suite chronologique des événements) et de la narration (l'acte de raconter). Un même ensemble d'événements admet des récits concurrents. Le compte rendu de la mairie propose un récit parmi d'autres, les opposants en produisent un autre, sur les mêmes événements ([module narratif](../dispositif/ontologies/nont-narrative.md), [cas pratique](../tutoriel/mener-une-vague.md)).
 

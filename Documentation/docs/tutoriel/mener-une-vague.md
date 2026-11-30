@@ -67,6 +67,10 @@ Dès l'ouverture de la vague, l'agent crée sa **branche Git** (`vague-N`) depui
 
     **Résultat : le corpus final de la vague**, inscriptions collectées et corpus initial réunis dans la collection « 2 - Enquete & Corpus final », dans Zotero. La collecte est entièrement portée par l'agent, le gestuel complet vit dans la skill [Conduire la vague d'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-vague.md).
 
+    **Amorcer le RAG (facultatif, proposé par l'agent).** Une fois le corpus final réuni, l'agent propose d'amorcer le corpus de l'instance LightRAG de l'enquête — quelques documents suffisent, tout le corpus n'est pas attendu, les graines du corpus initial sont un bon point de départ.
+
+    **Rôle humain : poser le geste Zotero de l'amorce.** C'est l'enquêteur qui glisse les items choisis dans le dossier « RAG » de la bibliothèque et pose le tag `narragoRAG` sur les attachments `.md`. La synchronisation de l'instance suit sur sa demande, par la skill [Synchroniser le corpus](../ressources/hermes-agent/skills-mutualisees/synchronisation-rag.md).
+
 === "Sans IA"
 
     <div class="step-tools" markdown>
@@ -83,6 +87,8 @@ Dès l'ouverture de la vague, l'agent crée sa **branche Git** (`vague-N`) depui
     **Rôle humain : dépouiller et classer.** La collecte est plus lente mais l'enquêteur lit en même temps qu'il collecte, et repère d'emblée ce qui compte dans chaque source.
 
     **Résultat : le corpus final de la vague**, inscriptions collectées et corpus initial réunis dans la collection « 2 - Enquete & Corpus final », dans Zotero.
+
+    **Amorcer le RAG (facultatif).** Une fois le corpus final réuni, l'enquêteur peut amorcer le corpus de l'instance LightRAG de l'enquête — quelques documents suffisent, les graines du corpus initial sont un bon point de départ. Il glisse les items choisis dans le dossier « RAG » de la bibliothèque et pose le tag `narragoRAG` sur les attachments `.md`, puis demande la synchronisation par la skill [Synchroniser le corpus](../ressources/hermes-agent/skills-mutualisees/synchronisation-rag.md).
 
 !!! tip "Qu'est-ce qu'une inscription ?"
 

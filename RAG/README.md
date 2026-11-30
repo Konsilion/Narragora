@@ -9,6 +9,7 @@ Ce dossier contient l'instance LightRAG du dépôt (celle de la Documentation da
 | `data/` | Le corpus mutualisé. Le KV, le graphe d'entités et le statut des documents, en fichiers JSON versionnés dans le dépôt. Jamais les vecteurs, ils vivent dans le Qdrant du poste |
 | `env/.env.lightrag` | Les variables officielles de l'instance de ce dépôt (backends de stockage, URL de Qdrant, chunking, modèle et dimensions d'embedding). Versionnées, sans aucun secret |
 | `.env.example` | Le gabarit des variables privées du poste, à copier en `.env` (jamais versionné). Porte les hôtes et clés du LLM et de l'embedding, la valeur `WORKSPACE` de l'instance |
+| `registre_narragoRAG.json` | Le registre local du miroir : les slugs déjà importés depuis le dossier Zotero « RAG », avec horodatage et dernier état. Un par instance, versionné dans le dépôt |
 | `.gitignore` local | Exclut le `.env` privé du versionnage |
 
 ## Les deux couches de variables
@@ -22,6 +23,16 @@ La variable `WORKSPACE` isole cette instance dans le Qdrant du poste. Le contene
 ## Gestuel de mutualisation
 
 La discipline est celle du protocole Git du dépôt, application après application, le LLM appelé par les services du poste. La synchronisation avec le dossier Zotero « RAG » reste un acte à la demande.
+
+## Le miroir Zotero, trois états
+
+Le miroir `miroir.py` de la skill `synchronisation-rag` (distribution Hermes Agent du dépôt) importe les documents du dossier Zotero « RAG » et les indexe selon le tag :
+
+- **présent dans le dossier + tag `narragoRAG` sur l'attachment `.md`** → importé ET indexé (servi dans les requêtes). Le tag se pose sur l'ATTACHMENT, jamais sur l'item parent ;
+- **présent dans le dossier, sans tag** → importé mais NON indexé : désindexation `delete_file` et `delete_llm_cache` faux, la source et le cache LLM survivent, réactiver est quasi gratuit (mesuré sur v1.5.8 : réactivation processed en 5 s contre ~40 s pour l'ingestion première) ;
+- **absent du dossier** → désactivé : même désindexation cache préservé, jamais de purge totale.
+
+Le registre `registre_narragoRAG.json` de ce dossier mémorise les slugs déjà importés : LightRAG ne conserve pas la source des ingesta texte, sans ce registre une sync suivante re-ingérerait les non-tagués en boucle. Il s'écrit à chaque sync (jamais en dry-run), se lit dans tous les cas, se versionne avec le dépôt, et les slugs abandonnés par le dossier y restent marqués désactivés — la trace d'un import ne se perd pas. Le miroir est idempotent : à froid, quand l'état réel des deux côtés correspond à l'état désiré, il ne fait rien. Le gestuel d'appel vit dans la skill `synchronisation-rag`.
 
 **Pousser un travail sur le corpus**
 
