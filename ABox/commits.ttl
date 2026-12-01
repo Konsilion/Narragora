@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (293), synchronisés depuis git log
+# Commits (295), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -3266,4 +3266,26 @@ nar:commit3de4b382bb3c a git:Commit ;
 nar:ts-commit3de4b382bb3c a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-01T12:57:27+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-01T12:57:27+01:00"^^xsd:dateTime .
+
+nar:commit558b99350282 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "558b99350282d88f84d21a801b7b5a7b0d49b13f"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit558b99350282 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit558b99350282 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T12:57:33+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T12:57:33+01:00"^^xsd:dateTime .
+
+nar:commit3bea543c3495 a git:Commit ;
+    rdfs:label "profil-enquete : peuplement robuste — fusion intra-vague, réutilisation d'IRI in"@fr ;
+    git:hash "3bea543c3495b9cc67b3cee14323a1cb71480f67"^^xsd:string ;
+    crm:P3_has_note "profil-enquete : peuplement robuste — fusion intra-vague, réutilisation d'IRI inter-vagues, dédup des propositions, suspects de quasi-doublons, cache LLM, sections et gleaning"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit3bea543c3495 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit3bea543c3495 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T13:12:56+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T13:12:56+01:00"^^xsd:dateTime .
 
