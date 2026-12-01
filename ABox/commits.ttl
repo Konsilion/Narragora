@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (308), synchronisés depuis git log
+# Commits (310), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -3431,4 +3431,26 @@ nar:commitb84348a812be a git:Commit ;
 nar:ts-commitb84348a812be a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-01T18:01:46+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-01T18:01:46+01:00"^^xsd:dateTime .
+
+nar:commit7e643d3165f4 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "7e643d3165f46c39e42a9e09e59d8ab2c62d79f6"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit7e643d3165f4 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit7e643d3165f4 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T18:01:46+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T18:01:46+01:00"^^xsd:dateTime .
+
+nar:commitb6dc3fb9d86a a git:Commit ;
+    rdfs:label "audit Z2, renvois et logique logicielle"@fr ;
+    git:hash "b6dc3fb9d86ab002ef979471217b79f9d81ca6f3"^^xsd:string ;
+    crm:P3_has_note "audit Z2, renvois et logique logicielle"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitb6dc3fb9d86a ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitb6dc3fb9d86a a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T20:49:20+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T20:49:20+01:00"^^xsd:dateTime .
 
