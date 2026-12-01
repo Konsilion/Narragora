@@ -17,7 +17,7 @@ Narragora s'organise en **quatre zones**, à savoir le cœur du système (Hermes
 
 ### 1. Le cœur, le harness Hermes Agent
 
-L'agent (modèle zai-glm-5-3, au niveau de raisonnement high) est l'orchestrateur. Il est configuré par les **profils de Narragora** (le profil Enquête et le profil Narragora), qui l'accompagnent autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). Le profil Narragora gère le dispositif pour les enquêteurs qui créent des enquêtes et pour les mainteneurs qui ont un droit d'écriture sur le dépôt officiel. Ce droit se gère côté GitHub avec ses outils de gestion et de modération, le profil pointe sur ce dépôt comme il pointe sur Zotero. Le profil Narragora déploie la stack racine des services locaux à l'installation, il ajoute au compose racine le bloc profilé de chaque enquête ouverte, le profil Enquête ouvre et conduit les enquêtes. C'est lui qui pilote les autres services, formule les stratégies d'enquête et rédige les narrations.
+L'agent (modèle zai-glm-5-3, au niveau de raisonnement high) est l'orchestrateur. Il est configuré par les **profils de Narragora** (le profil Enquête et le profil Narragora), qui l'accompagnent autant sur la conduite de l'enquête (stratégies, requêtes web, analyse de réseau) que sur la compréhension de l'ontologie (peuplement, entités et relations, cohérence). Le profil Narragora gère le dispositif pour les enquêteurs qui créent des enquêtes et pour les mainteneurs qui ont un droit d'écriture sur le dépôt officiel. Ce droit se gère côté GitHub avec ses outils de gestion et de modération, le profil pointe sur ce dépôt comme il pointe sur Zotero. Le profil Narragora déploie la stack racine des services locaux à l'installation, il ajoute au compose racine le bloc profilé de chaque enquête ouverte, le profil Enquête initialise et conduit les enquêtes. L'agent pilote les autres services, formule les stratégies d'enquête et rédige les narrations.
 
 ### 2. Les services locaux
 
@@ -42,7 +42,7 @@ L'agent (modèle zai-glm-5-3, au niveau de raisonnement high) est l'orchestrateu
   </tbody>
 </table>
 
-Les services tournent dans la stack Docker du poste, les trois scripts de la vague sont portés par le dépôt officiel cloné ([Installation](../../installation/logiciels.md)), le fonctionnement détaillé de chaque outil dans les pages de [Ressources](../../ressources/services-locaux/docker-compose/narragora.md).
+Les services tournent dans la stack Docker du poste, les trois scripts de la vague sont portés par le dépôt officiel cloné ([Installation](../../installation/logiciels.md)), le fonctionnement détaillé de chaque service dans les pages de [Ressources](../../ressources/services-locaux/docker-compose/narragora.md).
 
 ### 3. Les services en ligne
 
@@ -71,7 +71,7 @@ Chaque service se branche par sa clé API à l'installation ([Installation](../.
 
 ### La base de connaissance
 
-La base de connaissance vit dans les **dépôts Git**. Le dépôt officiel de Narragora en est le point de convergence, il porte seul la documentation du dispositif. Chaque enquête vit dans son propre dépôt, créé depuis le template officiel des enquêtes et cloné dans `~/.narragora/enquetes/<nom-enquete>/`. Chacun porte le pont et ses imports locaux, l'ABox d'introspection `commits.ttl` et un `README.md`. Le graphe peuplé y vit dans `individus.ttl`, avec les récits `Narrative` qui justifient les assertions, source de vérité de Narragora versée après la vérification de l'agent. Le protocole d'enquête suit la grammaire Git, une saisie est un commit, une vague une branche, un territoire-thématique un fork, formalisée par le module Git du pont (voir le [pont ontologique](../../dispositif/ontologies/bridge-ontologic.md)). Chaque enquête correspond à un profil Enquête, dont le dossier de travail est le dépôt Git de l'enquête, et qui n'agit que dans ce périmètre ([SOUL.md du profil Enquête](../../ressources/hermes-agent/profils-enquete/soul.md), la création dans [Gérer les profils Enquête](../../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md]).
+La base de connaissance vit dans les **dépôts Git**. Le dépôt officiel de Narragora en est le point de convergence, il porte seul la documentation du dispositif. Chaque enquête vit dans son propre dépôt, créé depuis le template officiel des enquêtes et cloné dans `~/.narragora/enquetes/<nom-enquete>/`. Chacun porte le pont et ses imports locaux, l'ABox d'introspection `commits.ttl` et un `README.md`. Le graphe peuplé y vit dans `individus.ttl`, avec les récits `Narrative` qui justifient les assertions, source de vérité de Narragora versée après la vérification de l'agent. Le protocole d'enquête suit la grammaire Git, une saisie est un commit, une vague une branche, un territoire-thématique un fork, formalisée par le module Git du pont (voir le [pont ontologique](../../dispositif/ontologies/bridge-ontologic.md)). Chaque enquête correspond à un profil Enquête, dont le dossier de travail est le dépôt Git de l'enquête, et qui n'agit que dans ce périmètre ([SOUL.md du profil Enquête](../../ressources/hermes-agent/profils-enquete/soul.md), la création dans [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md)).
 
 ## Le flux d'une vague d'enquête
 
