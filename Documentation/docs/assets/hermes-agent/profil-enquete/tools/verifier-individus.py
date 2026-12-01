@@ -64,7 +64,7 @@ Usage :
             qui porte le script.
   --vague : l'ID de vague contrôlé (ex. "vague 1") pour le contrôle iii.
   --ref   : fichier « avant » (défaut : git show HEAD:ABox/individus.ttl).
-  --rapide : saute HermiT (contrôles ii et iii seulement), pour itérer vite.
+  --rapide : saute HermiT (contrôle i), pour itérer vite.
   --individus : individus.ttl à vérifier (défaut : ABox/individus.ttl du dépôt).
 --json  : bilan final en JSON (verdict par contrôle) au lieu de la seule prose ;
            le déroulé des contrôles reste en prose.

@@ -20,12 +20,12 @@ L'application ci-dessous est générée depuis le fichier Turtle. Chaque terme s
 
 !!! note "Régénérer le rendu"
 
-    Après une évolution du thésaurus, relancer le script et reconstruire le site :
+    Après une évolution du thésaurus, relancer le script (interpréteur Python muni de `rdflib`) et reconstruire le site :
 
     ```
     cd docs/assets/apps/thesaurus_html
-    /home/bremonni/venvs/ttl-graph/bin/python thesaurus_to_html.py
-    cd ../../../../..
+    python3 thesaurus_to_html.py
+    cd ../../../..
     zensical build --strict
     ```
 

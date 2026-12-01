@@ -88,6 +88,11 @@ TAG_INDEX = "narragoRAG"
 REGISTRE_NOM = "registre_narragoRAG.json"
 
 
+def usage_erreur(msg, code=2):
+    print(f"ERREUR : {msg}", file=sys.stderr)
+    sys.exit(code)
+
+
 def env(name):
     v = os.environ.get(name)
     if not v:
@@ -102,10 +107,6 @@ ZH = {"Zotero-API-Key": ZKEY, "Zotero-API-Version": "3"}
 
 
 # ---------------- ligne de commande ----------------
-
-def usage_erreur(msg, code=2):
-    print(f"ERREUR : {msg}", file=sys.stderr)
-    sys.exit(code)
 
 
 def lr_key(rag_dir):
