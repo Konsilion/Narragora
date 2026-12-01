@@ -16,14 +16,14 @@ Pour cela, Narragora gère de la connaissance (une ontologie CIDOC CRM étendue 
 
 </div>
 
-![Présentation animée de Narragora](assets/gifs/narragora_presentation.gif){ title="Narragora en un clin d'œil" loading="lazy" }
+<figure class="hero-figure">
+  <img src="assets/gifs/narragora_presentation.gif" alt="Présentation animée de Narragora" title="Narragora en un clin d'œil" loading="lazy" />
+  <figcaption>
+    <strong>Narratives</strong> : les récits par lesquels un territoire et ses controverses se racontent&nbsp;; <strong>Agora</strong> : l'espace où ces récits s'affrontent, se traduisent et se négocient.
+  </figcaption>
+</figure>
 
 </div>
-
-Le nom associe deux idées :
-
-- la **narration** : les récits par lesquels un territoire et ses controverses se racontent ;
-- l'**agora** : l'espace où ces récits s'affrontent, se traduisent et se négocient.
 
 <div class="text-right" markdown>
 

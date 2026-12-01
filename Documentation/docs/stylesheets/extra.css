@@ -42,6 +42,16 @@
     linear-gradient(to top, transparent, #000 6%);
   mask-composite: intersect;
 }
+/* La légende du gif d'accueil (figure.hero-figure) : texte plus petit,
+   teinté, resserré — un hommage au nom du dispositif, pas un paragraphe
+   de corps. La figure vit dans la colonne droite du hero-grid, la
+   légende suit donc le gif dans sa colonne, y compris au repli mobile. */
+.hero-figure figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--md-default-fg-color--light);
+}
 @media screen and (max-width: 59.984375em) {
   .hero-grid {
     grid-template-columns: 1fr;
@@ -233,6 +243,70 @@ body[data-md-color-scheme="slate"] {
   text-decoration: none;
 }
 
+/* ---------- Accueil : gifs des cartes en cadre de parchemin ---------- */
+/* Les cartes gardent leur fonctionnement standard (bordure, ombre, survol,
+   encre du thème) : seuls les gifs qu'elles contiennent reçoivent un cadre
+   de parchemin (docs/assets/images/, PNG 1920x1080 : bord opaque
+   déchiqueté, intérieur transparent) posé en image de fond de l'img —
+   les pixels transparents du gif laissent voir le cadre et la teinte.
+   Pièges CSS :
+   - pas de ::before pour la teinte : un pseudo-élément ne rend pas sur
+     un élément remplacé comme <img> ; la teinte (#f4f2ec, teinte de fond
+     des gifs choisie pour le parchemin) vit en background-color de
+     l'img elle-même, sous le background-image du cadre.
+   - le cadre se cible par li:nth-child(n) puis descendant img :
+     :nth-of-type sur l'img ne convient pas, chaque gif est le premier
+     img de sa carte — les trois recevraient le même cadre.
+   Le gif respire dans le cadre par un padding (l'arrière-plan de l'img
+   s'étend sous le padding), 100% 100% pour ne rogner aucun bord déchiré.
+   Les bords fondent dans la page comme le gif héros ci-dessus : quatre
+   dégradés linéaires par côté (~6 %) composés en intersection (intersect
+   / source-in — le mode « add » par défaut additionne et ne fond pas) ;
+   le masque s'applique à l'élément entier, cadre parchemin et gif fondent
+   ensemble. Scopé à la seule page d'accueil par l'ancre hero-grid (:has) ;
+   piège de sélecteur : sur l'accueil .md-typeset EST .md-content__inner
+   (même élément), aucun combinateur descendant entre les deux.
+   Les cadres B et C ont été retirés du dossier : les trois cartes
+   reprennent trois variantes de la série « cadre_A » (la forme_4 reste
+   en réserve), une par carte dans l'ordre du markdown :
+   Enquêtes, Analyses, Espace de dialogue. */
+.md-content__inner:has(.hero-grid).md-typeset .grid.cards img {
+  border-radius: 0;
+  box-sizing: border-box;
+  padding: 4.5%;
+  background-color: #f4f2ec;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  /* Fondu des bords dans la page, à l'identique du gif héros
+     (.hero-grid img ci-dessus) : quatre dégradés linéaires ~6 %,
+     composés en intersection. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 6%),
+    linear-gradient(to left, transparent, #000 6%),
+    linear-gradient(to bottom, transparent, #000 6%),
+    linear-gradient(to top, transparent, #000 6%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 6%),
+    linear-gradient(to left, transparent, #000 6%),
+    linear-gradient(to bottom, transparent, #000 6%),
+    linear-gradient(to top, transparent, #000 6%);
+  mask-composite: intersect;
+}
+.md-content__inner:has(.hero-grid).md-typeset .grid.cards > ul > li:nth-child(1) img,
+.md-content__inner:has(.hero-grid).md-typeset .grid.cards > ol > li:nth-child(1) img {
+  background-image: url("../assets/images/cadre_A_dechirure_marquee.png");
+}
+.md-content__inner:has(.hero-grid).md-typeset .grid.cards > ul > li:nth-child(2) img,
+.md-content__inner:has(.hero-grid).md-typeset .grid.cards > ol > li:nth-child(2) img {
+  background-image: url("../assets/images/cadre_A_forme_2.png");
+}
+.md-content__inner:has(.hero-grid).md-typeset .grid.cards > ul > li:nth-child(3) img,
+.md-content__inner:has(.hero-grid).md-typeset .grid.cards > ol > li:nth-child(3) img {
+  background-image: url("../assets/images/cadre_A_forme_3.png");
+}
+/* ————— Fin : les cartes elles-mêmes restent celles du thème. ————— */
+
 /* ---------- Pastilles de version (page Ontologies) ----------
    Petite pilule monospace à droite du titre de chaque carte d'ontologie,
    affichant le numéro de la version utilisée par le dispositif. */
@@ -408,3 +482,29 @@ body[data-md-color-scheme="default"] .md-typeset .graph-frame iframe {
 body[data-md-color-scheme="slate"] .md-typeset .graph-frame iframe {
   color-scheme: dark;
 }
+
+/* ---------- Page Résultats : carte Kumu en cadre de parchemin ---------- */
+/* Même geste que les gifs de l'accueil (ci-dessus) : le PNG de la série
+   cadre_A (docs/assets/images/, 1920x1080 : bord opaque déchiqueté,
+   intérieur transparent) posé en image de fond de l'iframe Kumu, le
+   contenu de la carte laissant voir le cadre par transparence. Le
+   padding fait respirer la carte dans le cadre, 100% 100% pour ne
+   rogner aucun bord déchiré (piège 43). La page étant à fond blanc
+   plein cadre (resultats/index.md), pas de masque de fondu : le
+   bord opaque du cadre délimite la carte au ras du cadre, contrairement
+   aux gifs de l'accueil qui fondent dans la page. La bande opaque
+   du cadre forme_4 est projetée par le sondage alpha : ~31 px de
+   large (1.6 %), le padding de 4.5 % la couvre largement et donne
+   à la carte une marge intérieure plus aérée.
+   Scopé par la classe kumu-map, qui ne vit que sur cette page. */
+.kumu-map {
+  box-sizing: border-box;
+  padding: 4.5%;
+  background-color: var(--md-default-bg-color, #fff);
+  background-image: url("../assets/images/cadre_A_forme_4.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+/* L'iframe pleine page remplit la fenêtre transparente du cadre :
+   le padding de .kumu-map réduit l'iframe d'autant par rapport au
+   cadre, plus aéré que la seule bande opaque (piège 43). */

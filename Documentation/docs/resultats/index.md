@@ -1,6 +1,7 @@
 ---
 title: "Cas d'illustration : know-how-4c"
 hide:
+  - navigation
   - toc
 ---
 
@@ -25,4 +26,4 @@ hide:
   }
 </style>
 
-<iframe class="kumu-map" src="https://embed.kumu.io/d1539b1a87fa071f7b8e9dd5eeae2ad1" title="Graphe de l'enquête know-how-4c, visualisé dans Kumu" allow="fullscreen"></iframe>
+<iframe class="kumu-map" src="https://embed.kumu.io/428147b987535dc940a3085f578d1d41" title="Graphe de l'enquête know-how-4c, visualisé dans Kumu" allow="fullscreen"></iframe>

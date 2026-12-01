@@ -18,10 +18,10 @@ Skill du domaine Git du profil Narragora. Elle porte le travail sur le dépôt o
 1. Travailler dans le clone permanent du dépôt officiel, `~/.narragora/officiel/narragora/`, le clone d'installation du poste est le dossier de travail, aucun second clone ne s'ouvre pour le maintien. Le template officiel des enquêtes vit pareillement dans son clone permanent, `~/.narragora/officiel/enquete-template/`, créé par un simple `git clone` à la première passe qui l'exige s'il est absent. À la première session, configurer l'identification Git locale de chaque clone (`git config user.name`, `git config user.email`), un clone frais n'en porte pas et les commits y prendraient une identité auto-générée de la machine.
 2. Avant toute action, actualiser le contexte par un `git pull` dans chaque clone officiel concerné (dépôt Narragora comme template des enquêtes), aucun travail ne part d'un état périmé.
 3. Réserver chaque chantier à son objet. Un commit porte un chantier et un seul, son message nomme le chantier. Un fichier qui porte les hunks de deux chantiers (un chantier antérieur laissé non commité dans l'arbre) ne se découpe pas par rustine écrite à la main — `git apply` la rejette sur la moindre dérive de contexte : sauvegarder l'état final du fichier dans le répertoire temporaire de session, écrire l'état intermédiaire par script depuis `HEAD` (remplacer la seule chaîne du premier chantier, en contrôlant l'unicité du remplacement), ajouter cet état au staging, restaurer l'état final sauvegardé dans l'arbre, puis committer le premier chantier et stage le second — chaque commit reste monothématique.
-4. Après tout commit de session, régénérer l'ABox d'introspection. Le script `git2commits.py` vit dans la documentation Narragora, dossier assets du profil Enquête, section tools, il s'appelle avec le dépôt cible explicite, le clone permanent du poste :
+4. Après tout commit de session, régénérer l'ABox d'introspection. Le script `git2commits.py` vit dans la documentation Narragora, dossier assets du profil Narragora, section tools, il s'appelle avec le dépôt cible explicite, le clone permanent du poste :
 
 ```bash
-python3 Documentation/docs/assets/hermes-agent/profil-enquete/tools/git2commits.py ~/.narragora/officiel/narragora
+python3 Documentation/docs/assets/hermes-agent/profil-narragora/tools/git2commits.py ~/.narragora/officiel/narragora
 git add ABox/commits.ttl
 git commit -m "abox : commits.ttl régénéré"
 ```
