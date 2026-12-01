@@ -8,7 +8,7 @@ Cette page du tutoriel met une enquête sur le poste : le profil Enquête qui la
 
 Une enquête vit sur un triptyque propre territoire, thématique, temps, consigné dans la `README.md` de son dépôt au cadrage ([glossaire](../ressources/glossaire.md)).
 
-Dans Narragora, la création puis l'initialisation se demandent par la conversation : l'utilisateur demande la création au **profil Narragora** (le profil Enquête, le dépôt, l'instance LightRAG, la banque mémoire), puis le **profil Enquête** initialise l'enquête à sa première session (la fiche du dépôt, la bibliothèque Zotero, les clés). Cette page suit ce déroulé, sans en répéter le gestuel : la création vit dans [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md), l'initialisation dans [Initialiser l'enquête](../../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md).
+Dans Narragora, la création puis l'initialisation se demandent par la conversation : l'utilisateur demande la création au **profil Narragora** (le profil Enquête, le dépôt, l'instance LightRAG, la banque mémoire), puis le **profil Enquête** initialise l'enquête à sa première session (la fiche du dépôt, la bibliothèque Zotero, les clés). Cette page suit ce déroulé, sans en répéter le gestuel : la création vit dans [Gérer les profils Enquête](../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md), l'initialisation dans [Initialiser l'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md).
 
 ## Nommer l'enquête
 
@@ -37,7 +37,7 @@ Le profil Enquête initialise l'enquête, guidé par l'utilisateur, à la premi�
 | **Instance LightRAG** | Une instance par enquête, déployée dans la stack racine du poste par le profil Narragora. |
 | **Banque mémoire Hindsight** | Une banque par enquête, `hermes-<nom-enquete>`, créée par le profil Narragora. |
 
-Chaque ligne du tableau renvoie au gestuel complet : la création dans [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md), l'initialisation dans [Initialiser l'enquête](../../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md), les services en ligne dans la section [Services en ligne](../ressources/services-en-ligne/fournisseur-llm.md), les services locaux du poste dans la section [Services locaux](../ressources/services-locaux/lightrag.md).
+Chaque ligne du tableau renvoie au gestuel complet : la création dans [Gérer les profils Enquête](../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md), l'initialisation dans [Initialiser l'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md), les services en ligne dans la section [Services en ligne](../ressources/services-en-ligne/fournisseur-llm.md), les services locaux du poste dans la section [Services locaux](../ressources/services-locaux/lightrag.md).
 
 La bibliothèque Zotero de l'enquête ne se confond pas avec le dépôt : les corpus et narrations vivent dans la bibliothèque, le dépôt reçoit le résultat des vagues au merge, et son dossier `Zotero/` ne porte que la logique du lien, aucune information d'état.
 

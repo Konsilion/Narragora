@@ -85,8 +85,8 @@ Les étapes 4 à 6 sont communes aux deux voies (voir [Qui fait quoi](#qui-fait-
 Avant une première vague, deux pages préparent le terrain.
 
 - **Le poste à installer.** Docker, git et Hermes Desktop, puis les comptes et clés des services en ligne. Le gestuel complet vit dans [Prérequis](../installation/prerequis.md).
-- **L'enquête à mettre en place.** Le profil Enquête au nom de l'enquête, le dépôt Git créé depuis le template officiel des enquêtes, la bibliothèque Zotero de groupe et l'instance LightRAG. Le gestuel complet vit dans les skills : création [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md), initialisation ([Initialiser l'enquête](../../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md)), le parcours pas à pas dans [Créer une enquête](creer-enquete.md).
-- **Une enquête existante à rejoindre.** L'accès à la bibliothèque Zotero de groupe et au dépôt Git de l'enquête se demande à l'équipe. Le profil Narragora clone ensuite le dépôt ([Prérequis](../installation/prerequis.md), [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md)).
+- **L'enquête à mettre en place.** Le profil Enquête au nom de l'enquête, le dépôt Git créé depuis le template officiel des enquêtes, la bibliothèque Zotero de groupe et l'instance LightRAG. Le gestuel complet vit dans les skills : création ([Gérer les profils Enquête](../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md)), initialisation ([Initialiser l'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md)), le parcours pas à pas dans [Créer une enquête](creer-enquete.md).
+- **Une enquête existante à rejoindre.** L'accès à la bibliothèque Zotero de groupe et au dépôt Git de l'enquête se demande à l'équipe. Le profil Narragora clone ensuite le dépôt ([Prérequis](../installation/prerequis.md), [Gérer les profils Enquête](../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md)).
 
 ---
 

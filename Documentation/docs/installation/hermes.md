@@ -70,7 +70,7 @@ Déploie Narragora, assistant IA de cartographie des controverses, en suivant la
 
 !!! tip "Une consigne, toute l'installation"
 
-    Le prompt est auto-porteur, puisque le profil Narragora lit la documentation (section [Ressources](../ressources/services-locaux/docker-compose/narragora.md)), déploie et vérifie chaque service, et explique ce qu'il fait. Il couvre du même coup les étapes 3 à 6 du [parcours d'installation](prerequis.md#le-parcours-dinstallation), l'agent les enchaîne sans autre intervention de votre part que les clés demandées. L'installation manuelle reste possible de bout en bout, les mêmes pages décrivant chaque brique, pour l'humain qui préfère installer lui-même. La stack déployée, la suite appartient au profil Narragora, qui crée le profil Enquête de la nouvelle enquête : [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md).
+    Le prompt est auto-porteur, puisque le profil Narragora lit la documentation (section [Ressources](../ressources/services-locaux/docker-compose/narragora.md)), déploie et vérifie chaque service, et explique ce qu'il fait. Il couvre du même coup les étapes 3 à 6 du [parcours d'installation](prerequis.md#le-parcours-dinstallation), l'agent les enchaîne sans autre intervention de votre part que les clés demandées. L'installation manuelle reste possible de bout en bout, les mêmes pages décrivant chaque brique, pour l'humain qui préfère installer lui-même. La stack déployée, la suite appartient au profil Narragora, qui crée le profil Enquête de la nouvelle enquête : [Gérer les profils Enquête](../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md).
 
 ## 4. Régler le temps d'attente des questions
 
@@ -81,4 +81,4 @@ hermes config set agent.clarify_timeout 0 --profile <nom-du-profil>   # poser le
 hermes config get agent.clarify_timeout --profile <nom-du-profil>    # le vérifier
 ```
 
-Le réglage se pose à la création de chaque profil : au déploiement pour le profil Narragora, à la création du profil Enquête de chaque enquête (voir [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md)). Il prend effet à la session suivante du profil.
+Le réglage se pose à la création de chaque profil : au déploiement pour le profil Narragora, à la création du profil Enquête de chaque enquête (voir [Gérer les profils Enquête](../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md)). Il prend effet à la session suivante du profil.

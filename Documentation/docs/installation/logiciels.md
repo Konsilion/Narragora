@@ -24,6 +24,6 @@ Les trois scripts ne s'installent pas : ils sont portés par le dépôt officiel
 
 !!! success "Installation terminée"
 
-    Votre poste est installé, câblé et vérifié. Tous les prérequis sont réunis, les services locaux déployés, les clés des services en ligne branchées dans le `.env` de Hermes. Il n'y a plus rien à installer. La suite appartient aux enquêtes : leur création vit dans [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md), leur initialisation dans [Initialiser l'enquête](../../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md).
+    Votre poste est installé, câblé et vérifié. Tous les prérequis sont réunis, les services locaux déployés, les clés des services en ligne branchées dans le `.env` de Hermes. Il n'y a plus rien à installer. La suite appartient aux enquêtes : leur création vit dans [Gérer les profils Enquête](../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md), leur initialisation dans [Initialiser l'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md).
 
     Passez au [tutoriel](../tutoriel/mener-vague-enquete.md) pour une première vague d'enquête complète.

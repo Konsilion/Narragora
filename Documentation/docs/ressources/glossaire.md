@@ -56,7 +56,11 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Fragment.** La portion exacte citée d'une inscription, localisée précisément dans le média qui la porte (passage de texte, plage d'un enregistrement, zone d'une image). Règle : **toute proposition doit pouvoir être citée. Sans fragment, elle n'est pas sourcée**. Le principe est indépendant du média, avec quatre classes symétriques (`TextFragment`, `ImageFragment`, `AudioFragment`, `VideoFragment`) sous `MediaFragment` (⊑ E73), localisées par `hasLocator` ([peupler l'ontologie](../tutoriel/peupler-ontologie.md), [module narratif](../dispositif/ontologies/nont-narrative.md)).
 
+## G
+
 - **Graine.** Un nœud de départ de la vague, un événement du territoire à identifier ou une inscription du premier corpus, vérifié contre les trois axes de cadrage. Les résultats de l'enquête peuvent sortir des trois axes, les graines jamais ([établir la stratégie d'enquête](hermes-agent/profils-enquete/skills/enquete-strategie.md)).
+
+- **Grille de peuplement.** La grille de lecture commune (**dépouiller, ancrer, proposer, situer**) qui transforme un énoncé en connaissances peuplées, détaillée dans [Peupler l'ontologie](../tutoriel/peupler-ontologie.md) et qui s'applique aussi bien à la version IA que manuelle de l'enquête, à savoir **dépouiller** (de quoi parle ton énoncé ?), **ancrer** (remonte à l'événement), **proposer** (décompose en propositions, ancre-les dans les inscriptions), **situer** (rattache au récit, jamais optionnel).
 
 ## H
 
@@ -78,9 +82,9 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Network weaving.** Le diagnostic aide à **concevoir des interventions science-société** pour agir sur le réseau identifié (connecter délibérément des acteurs ou des clusters qui gagneraient à collaborer, identifier les intermédiaires à renforcer, faire circuler des inscriptions entre des mondes qui s'ignorent). On tisse avec des non-humains autant qu'avec des humains. L'intervention entre à son tour dans le graphe, et Narragora s'analyse et se critique comme n'importe quel autre actant du réseau ([présentation du dispositif](../dispositif/presentation.md), [théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
-## O
-
 - **NarragoRAG (tag).** Le tag Zotero qui INDEXE un document dans l'instance LightRAG : posé sur la pièce jointe `.md` de l'item (jamais sur l'item parent), il fait servir le document dans les requêtes ; retiré, le document reste importé mais n'est plus servi. La PRÉSENCE de l'item dans le dossier « RAG » importe le document, le tag l'indexe ([LightRAG](../ressources/services-locaux/lightrag.md), [skill synchronisation-rag](hermes-agent/skills-mutualisees/synchronisation-rag.md)).
+
+## O
 
 - **Ontologie formelle.** Un modèle conceptuel **partagé** d'un domaine de connaissance, qui tient en trois ingrédients, des **classes** nommant les types de choses du domaine, des **propriétés** typant les relations entre ces choses, et des **axiomes**, c'est-à-dire les contraintes que la machine peut vérifier ou dériver. Décrit dans un langage normalisé, le modèle devient requêtable en SPARQL et vérifiable par un raisonneur ([vue d'ensemble](../dispositif/ontologies/bridge-ontologic.md#une-ontologie-cest-quoi)).
 
@@ -93,10 +97,6 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 - **Pont (ontologique).** Le fichier `narragora-ontologie.ttl`, qui importe l'ensemble des modèles (CIDOC CRM, ses extensions, le module narratif), épingle chaque version et récapitule les liens d'ancrage déjà déclarés par les spécifications, sans ajouter d'axiome d'intégration maison. Les enquêtes, les analyses et les espaces de dialogue coexistent par son biais ([vue d'ensemble](../dispositif/ontologies/bridge-ontologic.md#une-ontologie-cest-quoi), [pont ontologique](../dispositif/ontologies/bridge-ontologic.md)).
 
 - **Proposition.** Chaque affirmation du récit devient un nœud du graphe, articulé en trois propriétés : `propSubject` (range Event : l'événement dont il est question, un choix délibéré des auteurs de la NOnt), `propPredicate` (la propriété du modèle qui est affirmée) et `propObject` (ce qui est affirmé). « La réunion publique du 12 mars a eu pour participant l'association R » s'enregistre ainsi comme une proposition, non comme un fait. Le graphe note qu'un énoncé est fait à propos d'un événement, et où le vérifier, il ne l'affirme pas comme vrai ([module narratif](../dispositif/ontologies/nont-narrative.md)).
-
-## Q
-
-- **Grille de peuplement.** La grille de lecture commune (**dépouiller, ancrer, proposer, situer**) qui transforme un énoncé en connaissances peuplées, détaillée dans [Peupler l'ontologie](../tutoriel/peupler-ontologie.md) et qui s'applique aussi bien à la version IA que manuelle de l'enquête, à savoir **dépouiller** (de quoi parle ton énoncé ?), **ancrer** (remonte à l'événement), **proposer** (décompose en propositions, ancre-les dans les inscriptions), **situer** (rattache au récit, jamais optionnel).
 
 ## R
 

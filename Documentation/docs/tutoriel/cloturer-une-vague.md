@@ -18,7 +18,7 @@ La clôture n'est enclenchable que lorsque la narration et l'ontologie sont racc
 
 ## La séquence de clôture
 
-La séquence est portée par l'agent, guidée par la skill [Gérer le dépôt Git - Enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-git.md).
+La séquence est portée par l'agent, guidée par la skill [Gérer le dépôt Git de l'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-git.md).
 
 1. **Préparer les commits Git de la vague** sur sa branche.
 2. **Consigner le regroupement** dans `commits.ttl` par le script `consigner-cloture-vague.py`.
