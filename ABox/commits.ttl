@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (299), synchronisés depuis git log
+# Commits (302), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -3332,4 +3332,37 @@ nar:commit9a59cae28e87 a git:Commit ;
 nar:ts-commit9a59cae28e87 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-01T13:41:09+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-01T13:41:09+01:00"^^xsd:dateTime .
+
+nar:commit95ee84f020fb a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "95ee84f020fb109443e5491491a0155bee1e5c35"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit95ee84f020fb ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit95ee84f020fb a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T13:41:47+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T13:41:47+01:00"^^xsd:dateTime .
+
+nar:commit04cd046f49c2 a git:Commit ;
+    rdfs:label "skills : reversement du piège des renvois de fichiers (narragora-git)"@fr ;
+    git:hash "04cd046f49c2d975452b23b7d4f68ce4bdcd4a78"^^xsd:string ;
+    crm:P3_has_note "skills : reversement du piège des renvois de fichiers (narragora-git)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit04cd046f49c2 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit04cd046f49c2 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T13:42:34+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T13:42:34+01:00"^^xsd:dateTime .
+
+nar:commit4eb54d7d1721 a git:Commit ;
+    rdfs:label "Documentation : réintroduction de la section Résultats (cas d'illustration know-"@fr ;
+    git:hash "4eb54d7d17210fe8e320055eeaea76b4a11f7474"^^xsd:string ;
+    crm:P3_has_note "Documentation : réintroduction de la section Résultats (cas d'illustration know-how-4c, embed Kumu)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit4eb54d7d1721 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit4eb54d7d1721 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T14:09:19+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T14:09:19+01:00"^^xsd:dateTime .
 
