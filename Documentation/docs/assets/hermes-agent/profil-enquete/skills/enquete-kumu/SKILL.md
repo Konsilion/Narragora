@@ -25,6 +25,8 @@ Une proposition sans fragment, ou de clé hors registre, est **rejetée** (doctr
 
 Le script de peuplement (modèle zai-glm-5-3-Flash, multimodal) propose des entités et relations (acteurs, événements, participations, inscriptions, positions...). Chaque acteur reçoit un **typage fin** du peuplement : personne physique (`crm:E21_Person`) ou organisation (`crm:E74_Group`, tout collectif : collectivité, société, syndicat, association, instance, agence) — les deux sous-classes de `crm:E39_Actor` du CIDOC-CRM, exportés vers Kumu comme « Personne » et « Organisation ». Les acteurs des vagues antérieures au typage fin restent `crm:E39_Actor` (exportés « Personne »), leur correction suit le canal ordinaire (saisie dans Kumu puis mise à jour depuis l'export). Les résultats sont stockés à **deux endroits** : `ABox/individus.ttl` (écriture **strictement additive**, aucune modification ni suppression de l'existant) et `import-kumu.xlsx`, **dérivé** d'`individus.ttl` (équivalence exacte, format d'import Kumu, feuilles `Elements` et `Connections`). Le script est porté par la documentation, il vit dans le clone d'installation du poste (`~/.narragora/officiel/narragora/Documentation/docs/assets/hermes-agent/profil-enquete/tools/`), comme les autres outils de vague. Les deux pièces jointes sont déposées avec l'item « Narration vague N - v1 », dans la sous-collection « 1 - Avant Kumu » de la collection « 3 - Narration & Graphe » du dossier de la vague. Le fichier n'est validé qu'après la relecture de l'enquêteur.
 
+Le gestuel des options utiles à la conduite de l'enquête (sections, gleaning, cache de l'appel, re-run sans repayer) vit dans [references/gestuel-peuplement.md](references/gestuel-peuplement.md). Les homonymes ne peuplent plus en double : la fusion et le rapprochement inter-vagues y sont décrits en gestuel, le détail mécanique vit dans la docstring du script.
+
 Chaque assertion renvoie à un fragment d'inscription, c'est la grille de peuplement, dépouiller (chaque mention typée correctement), ancrer (chaque proposition rattachée à un événement), proposer (chaque affirmation décomposée, sourcée, reliée à son acte de signature E13), situer (chaque événement rattaché au récit de l'enquête). Le détail de la grille vit dans la documentation Narragora, section Tutoriel, page Peupler l'ontologie.
 
 L'export porte un douzième type « **Narragora** », l'ossature de la vague : la période `nar:vague<N>` et les rôles réifiés `nar:role-*` — la machinerie de l'enquête, pas des entités du terrain. Dans Kumu, décocher « Narragora » dans le filtre Type masque ces nœuds et leurs connexions : le graphe montre alors les liens propres des entités entre elles, hors de l'agrégation artificielle de l'enquête. Un `E4_Period` ou un `:Role` authentique (période historique, rôle saisi à la main) garde son type plein. La taille des entités suit la métrique « degree », en paliers pseudo-logarithmiques (gabarit de vue) : la relancer après chaque import, et après avoir masqué « Narragora » — la métrique ignore les éléments filtrés (guide Metrics de docs.kumu.io), les tailles reflètent alors les seuls liens du terrain.
@@ -40,12 +42,13 @@ La saisie et la correction manuelles s'appuient sur le template d'import (xlsx �
 
 ## La surveillance de la cohérence
 
-Après la mise à jour d'`individus.ttl`, l'agent lance le script `verif_individus.py` (raisonneur HermiT sur le pont ontologique complet), sans choix ni configuration de la part de l'enquêteur. Quatre contrôles :
+Après la mise à jour d'`individus.ttl`, l'agent lance le script `verif_individus.py` (raisonneur HermiT sur le pont ontologique complet), sans choix ni configuration de la part de l'enquêteur. Cinq contrôles :
 
 1. La compatibilité avec le pont (raisonneur).
 2. Le caractère strictement additif (aucun individu ni triplet existant modifié ou retiré).
 3. Les informations minimales du template d'import Kumu (label, type, description, source) et l'ID de vague renseigné sur chaque nouvelle entrée.
 4. Le **raccord Zotero** : toute proposition porte `:hasFragment` vers un `:TextFragment`, tout fragment Zotero (portant `P48`) porte sa citation (`P190`) et son inscription (`P106i`), tout nœud `E42` porte une URI Zotero bien formée.
+5. Les **doublons par label normalisé** : deux individus distincts portant des labels homonymes sont listés en avertissement non bloquant — des homonymes légitimes existent, le contrôle les met à vérifier dans Kumu.
 
 Au vert, rien n'a été cassé dans Kumu. Sinon, l'agent signale les triplets fautifs, en précisant les informations fautives — il ne modifie jamais le fichier de sa propre main. La correction se fait par l'humain, directement dans Kumu, et le cycle se refait : nouvel `export-kumu.xlsx`, nouvelle mise à jour, nouvelle vérification, jusqu'à validation.
 
@@ -59,4 +62,4 @@ La clôture de la vague n'est enclenchable qu'une fois la narration et l'ontolog
 
 ## Le rôle de l'enquêteur
 
-Travailler dans Kumu et valider. L'enquêteur valide les entités et relations proposées par le script, saisit et corrige à la main dans Kumu (en alternative ou en complément du script), fournit l'export à l'agent, corrige les triplets fautifs signalés jusqu'aux quatre contrôles au vert, puis relit et valide la narration consolidée (« Narration vague N - v2 »). La clôture suit à sa demande explicite, par la skill Gérer le dépôt Git de l'enquête.
+Travailler dans Kumu et valider. L'enquêteur valide les entités et relations proposées par le script, saisit et corrige à la main dans Kumu (en alternative ou en complément du script), fournit l'export à l'agent, corrige les triplets fautifs signalés jusqu'aux cinq contrôles au vert, puis relit et valide la narration consolidée (« Narration vague N - v2 »). La clôture suit à sa demande explicite, par la skill Gérer le dépôt Git de l'enquête.

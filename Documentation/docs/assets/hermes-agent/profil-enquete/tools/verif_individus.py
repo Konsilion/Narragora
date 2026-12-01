@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """verif_individus.py : vérifie individus.ttl avant toute clôture de vague (Narragora).
 
-Trois contrôles, tous doivent être au vert avant que commits_population.py
-n'écrive dans commits.ttl :
+Cinq contrôles, tous doivent être au vert (le v en avertissements non
+bloquants) avant que commits_population.py n'écrive dans commits.ttl :
 
   i) COMPATIBILITÉ AVEC LE PONT (raisonneur) : la TBox complète (pont +
      tous ses imports locaux) + le thésaurus + les deux ABox (commits.ttl,
@@ -29,6 +29,14 @@ n'écrive dans commits.ttl :
       regex ancrée). Le TextFragment « Narration source » (sans P48 : texte
       de la narration elle-même, rôle distinct) est exempté de fait des
       contrôles sur les fragments Zotero.
+  v)  DOUBLONS PAR LABEL NORMALISÉ (suspects de quasi-doublons, cf. P3 de
+      individus_population.py) : sur l'ABox entière, deux individus
+      DIFFÉRENTS (IRI distincts) portant des labels de même clé slugify
+      sont listés en AVERTISSEMENT — pas bloquant : l'ABox peut
+      légitimement contenir des homonymes distincts (la garde de
+      compatibilité du rapprochement inter-vagues P7 le permet, ex. un
+      lieu « Jean Dupont » à côté de l'acteur « Jean Dupont ») ; le
+      contrôle liste pour vérification humaine (à vérifier dans Kumu).
 
 Le dépôt n'est JAMAIS écrit : tout le travail intermédiaire vit dans un
 scratch (conversion RDF/XML pour owlready2).
@@ -455,6 +463,56 @@ def controle_raccord_zotero(apres):
     return not erreurs, erreurs
 
 
+# ----------------------------------------------------------------- contrôle v
+def _slugify(s):
+    """Clé slugify, même règle que individus_population.py (NFKD, sans
+    accents, alphanumérique + tirets, minuscules)."""
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s or "")
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"[^A-Za-z0-9]+", "-", s).strip("-").lower()
+
+
+def controle_doublons_labels(apres):
+    """Doublons par label normalisé sur l'ABox entière (contrôle v, volet
+    verif de P3) : deux individus DIFFÉRENTS (IRI distincts) portant des
+    labels de même clé slugify sont listés en AVERTISSEMENT — JAMAIS
+    bloquant : l'ABox peut légitimement contenir des homonymes distincts
+    (la garde de compatibilité du rapprochement inter-vagues P7 le permet,
+    ex. un lieu « Jean Dupont » à côté de l'acteur « Jean Dupont ») ; le
+    contrôle liste pour vérification humaine (à vérifier dans Kumu).
+    Renvoie (True, liste_non_bloquante) : le premier élément est toujours
+    True, ce contrôle ne fait pas échouer la vérification.
+    """
+    from rdflib import Graph, RDF, RDFS, URIRef
+    g = Graph()
+    g.parse(apres, format="turtle")
+    par_cle = {}  # clé slugify -> {iri: label} (IRI distincts uniquement)
+    for s, _, lab in g.triples((None, RDFS.label, None)):
+        if not isinstance(s, URIRef) or not str(s).startswith(NAR):
+            continue
+        cle = _slugify(str(lab))
+        if not cle:
+            continue
+        par_cle.setdefault(cle, {}).setdefault(str(s), str(lab))
+    homonymes = []
+    for cle in sorted(par_cle):
+        if len(par_cle[cle]) < 2:
+            continue
+        detail = ", ".join(
+            f"{iri} « {lab} »"
+            for iri, lab in sorted(par_cle[cle].items()))
+        homonymes.append(f"homonymes à vérifier (même clé slugify « {cle} ») "
+                         f": {detail}")
+    log(f"== v) Doublons par label normalisé : {len(homonymes)} "
+        f"groupe(s) d'homonymes (avertissement non bloquant) ==")
+    for h in homonymes:
+        log(f"  AVERTISSEMENT : {h} — à vérifier dans Kumu.")
+    if not homonymes:
+        log("  aucun individu distinct ne partage une clé slugify de label.")
+    return True, homonymes
+
+
 # ----------------------------------------------------------------- main
 def main():
     try:
@@ -510,6 +568,10 @@ def _main():
     # iv) raccord Zotero (fragments, identifiants E42)
     ok4, _ = controle_raccord_zotero(individus)
     ok_global = ok_global and ok4
+
+    # v) doublons par label normalisé (P3, volet verif) — avertissement
+    #    NON BLOQUANT : la garde P7 permet des homonymes distincts légaux
+    controle_doublons_labels(individus)
 
     # i) raisonner (le plus coûteux, en dernier, sauf --rapide)
     if args.rapide:

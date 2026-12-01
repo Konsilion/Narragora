@@ -130,6 +130,8 @@ Dès l'ouverture de la vague, l'agent crée sa **branche Git** (`vague-N`) depui
 
     Une fois la narration complète — **toutes** les narratives rédigées et relues par l'enquêteur — l'agent lance le script de peuplement (modèle zai-glm-5-3-Flash, multimodal). Le script reçoit la narration en **fichier markdown** : l'agent réunit les notes narratives de l'item « Narration vague N - v1 » en un markdown passé au script, les chips de citation telles quelles. L'appel reçoit en outre `--fragments` : la sortie `--json` de `creer-fragments.py` sauvegardée par la vague à l'étape de création des fragments (le registre des fragments Zotero de la vague). Le script propose des **entités et relations** (acteurs, événements, participations, inscriptions, positions...) et les écrit dans le fichier `individus.ttl`, en équivalence avec la narration — toute inscription et tout fragment du registre vivent dans l'ABox, une proposition sans fragment valide est rejetée (le raccord complet vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md)).
 
+    Un acteur déjà peuplé par une vague antérieure n'est pas redéclaré : il est réutilisé, sa vague d'origine reste la sienne. Une longue narration se peuple par sections, et le JSON de l'appel est conservé — un peuplement à rejouer ne se repaye pas. Le gestuel des options (`--sections`, `--gleaning`, `--force-llm`) vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md).
+
     Les résultats sont stockés à **deux endroits** : `ABox/individus.ttl` (écriture **strictement additive**, aucune modification ni suppression de l'existant) et `import-kumu.xlsx`, **dérivé** d'`individus.ttl` (équivalence exacte, format d'import Kumu, feuilles `Elements` et `Connections`, chaque nouvelle entrée portant l'ID de vague). Les deux pièces jointes sont déposées avec l'item « Narration vague N - v1 », dans la sous-collection « 1 - Avant Kumu ».
 
     **Rôle humain : valider les déclarations justificatives.** Chaque assertion doit renvoyer à un fragment d'inscription, c'est ici que s'applique la [grille de peuplement](peupler-ontologie.md).
@@ -159,12 +161,13 @@ La grille s'applique dans les deux voies.
 
 La vérification de cohérence est **portée par l'agent, et par lui seul**. Narragora doit rester accessible, et cette étape repose sur une logique informatique, pas sur la manipulation manuelle d'un éditeur d'ontologie.
 
-L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérification par le script `verif_individus.py` (raisonneur HermiT sur le pont ontologique complet), sans choix ni configuration de la part de l'enquêteur. Quatre contrôles doivent être au vert avant la clôture.
+L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérification par le script `verif_individus.py` (raisonneur HermiT sur le pont ontologique complet), sans choix ni configuration de la part de l'enquêteur. Cinq contrôles doivent être au vert avant la clôture.
 
 1. La **compatibilité avec le pont**.
 2. Le **caractère strictement additif** du peuplement (aucun individu ni triplet existant modifié ou retiré).
 3. Les **informations minimales du [template d'import Kumu](../assets/hermes-agent/profil-enquete/kumu/import_kumu_template.xlsx)**, à savoir label, type, description, source, et l'ID de vague renseigné sur chaque nouvelle entrée.
 4. Le **raccord Zotero** : toute proposition porte son fragment, tout fragment Zotero porte sa citation et son inscription, tout identifiant porte une URI Zotero bien formée (le détail vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md)).
+5. Les **doublons par label normalisé** : les homonymes distincts sont listés en avertissement non bloquant, à vérifier dans Kumu — des homonymes légitimes existent.
 
 ??? note "Sous le capot"
 

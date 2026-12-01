@@ -47,14 +47,156 @@ CONVENTION DE VAGUE (LA convention, vérifiable par verif_individus.py)
 Chaque exécution porte un ID de vague (--vague, ex. « vague 1 ») :
   1. un individu crm:E4_Period nar:vague<N> (N = alphanumériques de l'ID) est
      créé une seule fois, avec rdfs:label @fr ;
-  2. CHAQUE nouvel individu porte l'annotation maison
+  2. chaque NOUVEL individu porte l'annotation maison
      nar:deVague "<ID de vague>"^^xsd:string  (ex. nar:deVague "vague 1") ;
+     un individu RÉUTILISÉ d'une vague antérieure (rapprochement inter-vagues,
+     cf. section RAPPROCHEMENT INTER-VAGUES ci-dessous) n'est PAS redéclaré :
+     pas de second rdf:type, pas de second rdfs:label, pas de seconde
+     nar:deVague (blocs de vagues propres, la traçabilité de la nouvelle
+     vague vit dans les nœuds nouveaux qui référencent l'individu réutilisé) ;
   3. en sus, sémantiquement légale, chaque événement/période (E5 ⊑ E4) porte
      crm:P10_falls_within nar:vague<N>.
-verif_individus.py peut donc vérifier que tout individu ajouté par la vague
-porte nar:deVague = l'ID exact. La propriété nar:deVague (owl:AnnotationProperty)
+verif_individus.py peut donc vérifier que tout individu NOUVELLEMENT ajouté
+par la vague porte nar:deVague = l'ID exact ; un individu réutilisé garde
+l'ID de sa vague d'origine et c'est LÉGAL (aucune seconde annotation). La
+propriété nar:deVague (owl:AnnotationProperty)
 est déclarée une seule fois (dans le premier bloc qui l'utilise, seulement si
 elle n'existe pas déjà dans le fichier — append pur).
+
+FUSION INTRA-EXTRACTION (P1, avant la résolution des IRI)
+---------------------------------------------------------
+Deux entités de la MÊME extraction partageant la clé slugify(label) sont un
+seul et même individu : acteurs, lieux, inscriptions, événements fusionnent.
+  - Acteurs : la nature personne/organisation est votée à la majorité sur les
+    entrées fusionnées ; à égalité, AVERTISSEMENT et la nature de la première
+    entrée l'emporte. Notes dédupliquées (comparaison exacte après strip)
+    puis concaténées en une seule note. Participants des événements fusionnés
+    dédupliqués par couple (acteur, rôle) ; sujets par union.
+  - Inscriptions : la clé de fusion est la clé Zotero en priorité (quand le
+    raccord --fragments a apparié), sinon le titre normalisé avec l'année
+    finale retirée (normaliser_titre + ANNEE_FINALE_RE).
+  - Chaque fusion est listée au bilan (une ligne par fusion : labels concernés).
+
+RAPPROCHEMENT INTER-VAGUES, RÉUTILISATION D'IRI (P7, après la fusion P1,
+AVANT l'allocation des IRI)
+---------------------------------------------------------
+Le ttl existant est re-parsé (rdflib, publicID = espace nar:) et la
+correspondance slugify(rdfs:label) → IRI est chargée pour chaque individu
+nar: existant (un individu à labels multiples mappe toutes ses clés —
+rapprochement balayé, pas regex de lignes de label). Un extrait dont la clé
+correspond à un individu existant RÉUTILISE son IRI : aucune nouvelle
+allocation pour lui. Portée : acteurs, lieux, inscriptions. Les ÉVÉNEMENTS
+ne réutilisent JAMAIS un IRI inter-vagues (un événement est propre à sa
+vague, convention deVague et falls_within) : un événement homonyme d'une
+vague antérieure est un NOUVEL individu ; en cas de collision d'IRI le
+suffixe -2 s'applique, avec AVERTISSEMENT.
+Garde de compatibilité de nature : la réutilisation ne vaut que si les
+rdf:type existants de l'individu sont compatibles avec la catégorie de
+l'extrait (acteur ↔ E39/E21/E74 ; lieu ↔ E53 ; inscription ↔ E73/D1). Une
+correspondance de label inter-catégories N'EST PAS une réutilisation :
+AVERTISSEMENT et allocation normale.
+Règles tranchées sur un individu réutilisé :
+  - il n'est PAS redéclaré (aucun rdf:type, aucun rdfs:label) et ne reçoit
+    PAS de seconde nar:deVague (blocs de vagues propres, la traçabilité de
+    la nouvelle vague vit dans les nœuds nouveaux qui le référencent) ;
+  - une nature divergente (personne contre organisation) produit un
+    AVERTISSEMENT, jamais un second rdf:type ;
+  - si l'extrait porte une note absente de l'individu (P3_has_note ou
+    rdfs:comment, comparaison exacte), elle est APPENDÉE en rdfs:comment
+    supplémentaire : le bilan consigne une réutilisation enrichie ; une note
+    déjà présente à l'identique est ignorée silencieusement. L'append reste
+    strictement additif : aucun triplet existant retiré ou modifié.
+Le bilan final liste les réutilisations (nombre + labels). EspaceSlugs
+devient le DERNIER recours : l'ordre est fusion P1, rapprochement P7,
+allocation ; le suffixe -2 ne tire plus que sur les collisions résiduelles
+vraies (événements homonymes, gardes de compatibilité), chacune avec
+AVERTISSEMENT.
+
+DÉDUP DES PROPOSITIONS (P2, après la résolution des IRI)
+---------------------------------------------------------
+Deux propositions de l'extraction courante portant le même triplet
+(IRI sujet, prédicat, IRI objet) fusionnent en UNE proposition : tous les
+fragment_key des doublons deviennent autant de :hasFragment sur la
+proposition unique ; notes fusionnées comme en P1. Une proposition sujet =
+objet est ÉCARTÉE (avertissement). Portée P2 : intra-extraction seulement,
+aucun rapprochement des propositions contre l'ABox existante.
+
+SUSPECTS DE QUASI-DOUBLONS (P3, après la fusion P1, AVANT l'allocation)
+---------------------------------------------------------
+Complément informationnel du rapprochement P7, pour les cas que slugify ne
+rattrape pas : les labels de l'extraction (acteurs, lieux, inscriptions —
+JAMAIS les événements) sont balayés contre les labels des individus déjà
+présents dans l'ABox avec difflib.SequenceMatcher. Tout couple
+(label extrait, label existant) au ratio ≥ 0,90 mais de clé slugify
+DIFFÉRENTE (même clé = déjà le rapprochement P7, pas un suspect) ET de
+catégorie compatible (mêmes gardes que P7 : acteur/lieu/inscription)
+produit un AVERTISSEMENT lisible : « Suspect de quasi-doublon :
+« label extrait » ≈ « label existant » (ratio 0,91) — à vérifier dans
+Kumu ». AVERTISSEMENT d'information UNIQUEMENT, jamais de fusion
+automatique : l'extrait reçoit une allocation normale par EspaceSlugs.
+
+CACHE DU JSON BRUT DU LLM (P4)
+---------------------------------------------------------
+Après un appel LLM réussi, le contenu brut (la chaîne renvoyée par
+appeler_llm AVANT extraire_json) est sauvegardé à côté du ttl, même
+répertoire : « <nom-du-ttl>.vague<N>.llm.json » où N = alphanumériques de
+l'ID de vague (le mot « vague » de l'ID ne se double pas : --ttl
+mon-abox.ttl et l'ID « vague 2 » → mon-abox.ttl.vague2.llm.json). Le
+cache s'écrit AVANT toute écriture du
+ttl : une extraction qui échoue à la validation laisse le cache en place,
+le re-run repart du même contenu sans repayer l'appel.
+Au démarrage, si le fichier existe, son contenu est réutilisé TEL QUEL
+(aucun appel réseau, aucune lecture de clé) et un message le dit ;
+l'option --force-llm ignore le cache et rappelle le LLM. Un contenu en
+cache qui ne passe pas extraire_json ou la garde anti-git: (contenu tronqué
+ou corrompu) est supprimé (purge) et le LLM est rappelé — le cache ne
+bloque jamais l'exécution. Branche IDEMPOTENT (vague déjà enregistrée) :
+le cache n'est ni lu ni écrit, comportement inchangé. En mode sections
+(P5), le cache porte la CONCATÉNATION des JSON bruts de toutes les
+sections (cf. ci-dessous).
+
+EXTRACTION PAR SECTIONS (P5, automatique au-delà de SEUIL_SECTIONS, --sections force)
+----------------------------------------------------------------------------
+La narration décodée (chips remplacées) est découpée sur ses titres
+markdown (lignes commençant par #) : chaque section = le texte sous un
+titre, LE TITRE INCLUS comme contexte de la section ; le texte éventuel
+AVANT le premier titre forme une section d'ouverture sans titre. Si la
+narration dépasse SEUIL_SECTIONS (12000 caractères de narration décodée),
+l'extraction se fait section par section — une passe LLM par section, le
+message utilisateur préfixé « Section « <titre> » de la narration : »
+(section d'ouverture sans titre : simple mention d'ouverture) ; sinon,
+comportement inchangé : une seule passe sur la narration entière.
+L'option --sections FORCE le découpage quel que soit le seuil. Sans
+--fragments, l'avertissement « raccord Zotero absent » reste GLOBAL, une
+seule fois (jamais répété par section).
+Les résultats des sections sont ASSEMBLÉS : les listes (acteurs, lieux,
+inscriptions, événements, propositions) sont concaténées, puis le tout
+passe par la MÊME fusion P1 (clé slugify) — c'est elle qui dédoublonne
+les entités citées par plusieurs sections ; la fusion P1 s'exécute donc
+APRÈS l'assemblage (le champ narrative de la première section l'emporte).
+Cache P4 en mode sections : le cache porte la CONCATÉNATION des JSON
+bruts de toutes les sections, dans l'ordre, séparés par un saut de ligne
+(format simple, documenté) ; en lecture, le contenu du cache est
+re-découpé sur le même séparateur (un objet JSON par section) et les
+sections sont assemblées une à une SANS rappeler le LLM ; un cache
+inadapté au découpage courant (nombre d'objets différent du nombre de
+sections) est purgé et le LLM rappelé. Le bilan imprime le nombre de
+sections et le nombre d'appels LLM.
+
+GLEANING (P6, --gleaning)
+-------------------------
+Après l'extraction principale EN PASSE UNIQUE (jamais en mode sections) :
+une SECONDE relance « qu'as-tu manqué » est envoyée — system : « Voici une
+extraction déjà faite. Liste UNIQUEMENT les entités et propositions
+manquantes, au même format JSON » ; user : le JSON déjà extrait + le texte
+de la narration. La réponse passe par extraire_json/normaliser puis est
+CONCATÉNÉE au résultat principal AVANT la fusion P1 (les doublons entre
+passe principale et gleaning sont dédoublonnés par la fusion). Si le mode
+sections est actif (automatique ou forcé), --gleaning est IGNORÉ avec un
+AVERTISSEMENT clair : une relance par section serait trop cher — décision
+tranchée par le professionnel. La réponse gleaning n'est PAS cachée (le
+cache P4 reste le JSON brut de l'extraction principale) : elle se
+repaye à chaque --gleaning.
 
 RACCORD ZOTERO (--fragments, optionnel)
 --------------------------------------
@@ -110,10 +252,17 @@ IDEMPOTENCE (append pur, jamais de réécriture)
 ----------------------------------------------
 Avant tout ajout, le script relit le fichier en TEXTE :
   - si l'en-tête « # =========== VAGUE <id> ( » est déjà présent, la vague est
-    réputée enregistrée : RIEN n'est appendé (l'API n'est même pas appelée),
-    l'export Kumu est simplement régénéré depuis le fichier ;
-  - sinon, tout nouvel IRI entrant en collision avec un IRI existant (relu par
-    balayage regex du fichier, sans le modifier) reçoit un suffixe -2, -3, …
+    réputée enregistrée : RIEN n'est appendé (l'API n'est même pas appelée,
+    le cache LLM de P4 n'y est ni lu ni écrit), l'export Kumu est simplement
+    régénéré depuis le fichier ;
+  - sinon, l'ordre de résolution est : fusion intra-extraction (P1), puis
+    rapprochement inter-vagues avec réutilisation d'IRI (P7), et SEULEMENT
+    en dernier recours allocation par EspaceSlugs — tout nouvel IRI entrant
+    en collision avec un IRI existant (relu par balayage regex du fichier,
+    sans le modifier) reçoit un suffixe -2, -3, … avec AVERTISSEMENT. Le
+    suffixe ne tire plus que sur les collisions résiduelles vraies
+    (événements homonymes inter-vagues, gardes de compatibilité de nature) :
+    un acteur, lieu ou inscription déjà présent est réutilisé, jamais suffixé.
 Une ré-exécution avec la même vague ne duplique donc rien.
 
 EXPORT KUMU (équivalence EXACTE du ttl)
@@ -143,17 +292,34 @@ complet est re-parsé (rdflib), puis :
     portées par Tags) et les propriétés réifiées (propPredicate, qui pointe
     une propriété OWL, pas un individu) sont exclus ; From/To = labels des
     individus, Label = Type = nom court de p (ex. crm:P7_took_place_at),
-    Direction = directed, Source = vague du sujet.
+    Direction = directed, Source = vague du sujet, SAUF pour les connexions
+    issues de propositions (sujet ou objet du triplet = nœud :Proposition
+    réifiée) : la Source est alors la vague du NŒUD PROPOSITION (les
+    propositions sont des individus nar:prop-* qui portent leur nar:deVague)
+    — avec le rapprochement inter-vagues, une proposition de la nouvelle
+    vague peut avoir un sujet réutilisé de vague d'origine, et la Source de
+    la connexion doit rester la vague qui émet la proposition. Les autres
+    connexions (participations, événements) ont toujours un sujet NOUVEAU de
+    la vague : comportement inchangé. Les éléments gardent leur vague
+    d'origine en colonne Source (lue depuis leur deVague) : un individu
+    réutilisé affiche sa vague d'origine, les nouvelles connexions portent
+    la nouvelle vague. Sur des données sans réutilisation, le comportement
+    est identique à l'ancien (sujet et proposition ont la même vague).
 
 USAGE
 -----
     python individus_population.py NARRATION.md --vague "vague 1" \
         [--ttl individus.ttl] [--kumu kumu-individus.xlsx] \
-        [--fragments fragments.json] [--dry-run]
+        [--fragments fragments.json] [--dry-run] [--force-llm] \
+        [--sections] [--gleaning]
 
 --fragments : sortie --json de creer-fragments.py (registre des fragments
 Zotero de la vague) — active le raccord Zotero-ABox (fragments :TextFragment,
 identifiants E42, hasFragment sur les propositions).
+--sections : FORCER l'extraction par sections (P5) quel que soit le seuil
+(défaut : automatique au-delà de SEUIL_SECTIONS = 12000 caractères).
+--gleaning : relance « qu'as-tu manqué » après la passe unique (P6) —
+ignorée en mode sections (avertissement).
 
 Interpréteur cible : ~/miniconda3/envs/sna-docs/bin/python (rdflib + openpyxl).
 Aucune écriture hors du fichier ttl (append) et du fichier xlsx demandés.
@@ -161,6 +327,7 @@ Aucune écriture hors du fichier ttl (append) et du fichier xlsx demandés.
 import argparse
 import calendar
 import datetime
+import difflib
 import json
 import os
 import re
@@ -341,6 +508,73 @@ def slug_vague(id_vague):
     return s
 
 
+# Seuil de quasi-doublon P3 (difflib.SequenceMatcher, cf. docstring) : un
+# couple (label extrait, label existant) au ratio ≥ SEUIL_QUASI mais de clé
+# slugify différente est un SUSPECT — avertissement d'information, jamais
+# une fusion automatique.
+SEUIL_QUASI = 0.90
+
+# Seuil de déclenchement automatique de l'extraction par sections (P5) :
+# au-delà de SEUIL_SECTIONS caractères de narration décodée (après
+# remplacement des chips), l'extraction se fait section par section ;
+# en dessous (ou égale), une seule passe — comportement inchangé.
+# --sections force le découpage quel que soit le seuil.
+SEUIL_SECTIONS = 12000
+
+# Séparateur du cache P4 en mode sections (P5) : les JSON bruts des
+# sections sont concaténés dans l'ordre, séparés par un saut de ligne.
+SEPARATEUR_SECTIONS = "\n"
+
+# Prompt de la relance gleaning (P6) : system ; l'utilisateur porte le
+# JSON déjà extrait + le texte de la narration (cf. appeler_gleaning).
+PROMPT_GLEANING = ("Voici une extraction déjà faite. Liste UNIQUEMENT les "
+                   "entités et propositions manquantes, au même format JSON.")
+
+
+def chemin_cache_llm(chemin_ttl, id_vague):
+    """Chemin du cache LLM (P4) : même répertoire que le ttl, nom
+    « <nom-réel-du-ttl>.vague<N>.llm.json » où N = alphanumériques de l'ID
+    de vague (même extraction que slug_vague, sans son préfixe « vague »
+    quand l'ID commence par lui : « vague 2 » → N=2, « vague 2 » de
+    l'exemple de la spec donne mon-abox.ttl.vague2.llm.json pour
+    --ttl mon-abox.ttl ; un ID sans le mot « vague », ex. « passe 3 »,
+    donne passe3 — les alphanumériques de l'ID, règle stable)."""
+    n = slug_vague(id_vague)
+    if n.startswith("vague"):
+        n = n[len("vague"):]
+    return f"{chemin_ttl}.vague{n}.llm.json"
+
+
+def ecrire_cache_llm(chemin_ttl, id_vague, contenu):
+    """Écrit le cache LLM (P4) : contenu brut renvoyé par appeler_llm AVANT
+    extraire_json. Appelé dès la réponse arrivée (AVANT validation ET avant
+    toute écriture du ttl) : un échec de validation laisse le cache en
+    place, le re-run repart du même contenu sans rappeler le LLM."""
+    chemin = chemin_cache_llm(chemin_ttl, id_vague)
+    with open(chemin, "w", encoding="utf-8") as f:
+        f.write(contenu)
+    return chemin
+
+
+def lire_cache_llm(chemin_ttl, id_vague):
+    """Lit le cache LLM (P4) tel quel ; None s'il est absent. Une erreur de
+    lecture (fichier corrompu, permissions) est UN AVERTISSEMENT, jamais un
+    blocage : renvoie None, l'appel LLM reprend son cours normal."""
+    chemin = chemin_cache_llm(chemin_ttl, id_vague)
+    if not os.path.isfile(chemin):
+        return None
+    try:
+        with open(chemin, encoding="utf-8") as f:
+            contenu = f.read()
+    except OSError as e:
+        print(f"AVERTISSEMENT : cache LLM {chemin} illisible ({e}) — appel LLM.")
+        return None
+    if not (contenu or "").strip():
+        print(f"AVERTISSEMENT : cache LLM {chemin} vide — appel LLM.")
+        return None
+    return contenu
+
+
 def lire_cle_api():
     """Clé API : environnement d'abord, sinon ~/.hermes/.env (lecture seule)."""
     cle = os.environ.get(ENV_CLE, "")
@@ -392,11 +626,16 @@ def parse_span(debut, fin):
 
 
 class EspaceSlugs:
-    """Garantit l'unicité des IRI nar: contre le fichier existant (append pur)."""
+    """Dernier recours d'allocation : garantit l'unicité des IRI nar: contre
+    le fichier existant (append pur). Avec la fusion P1 et le rapprochement
+    P7, le suffixe -2 ne tire plus que sur les collisions résiduelles vraies
+    (événements homonymes inter-vagues, gardes de compatibilité de nature) :
+    chaque suffixe émis produit un AVERTISSEMENT."""
 
-    def __init__(self, existants, id_vague):
+    def __init__(self, existants, id_vague, avertissements=None):
         self.utilises = set(existants)
         self.id_vague = id_vague
+        self.avertissements = avertissements if avertissements is not None else []
 
     def unique(self, base):
         s = slugify(base)
@@ -406,6 +645,11 @@ class EspaceSlugs:
         while cand in self.utilises:
             cand = f"{s}-{i}"
             i += 1
+        if cand != s:
+            self.avertissements.append(
+                f"Collision d'IRI résiduelle : « {s} » déjà pris, suffixe "
+                f"« {cand} » alloué (collision vraie, cf. fusion P1 / "
+                f"rapprochement P7).")
         self.utilises.add(cand)
         return cand
 
@@ -424,6 +668,122 @@ def iris_existants(texte_ttl):
         if base == NAR:
             nars.add(local)
     return nars
+
+
+# Compatibilités de nature pour le rapprochement inter-vagues (P7) : la
+# réutilisation d'IRI ne vaut que si les rdf:type existants de l'individu
+# sont compatibles avec la catégorie de l'extrait.
+TYPES_COMPATIBLES = {
+    "acteur": {CRM + c for c in ("E39_Actor", "E21_Person", "E74_Group")},
+    "lieu": {CRM + "E53_Place"},
+    "inscription": {CRM + "E73_Information_Object", CRMDIG + "D1_Digital_Object"},
+}
+NATURES_FINES = {CRM + "E21_Person": "personne", CRM + "E74_Group": "organisation"}
+
+
+def charger_rapprochement(chemin_ou_texte):
+    """Charge le rapprochement inter-vagues depuis l'ABox existant (P7).
+
+    Parse le ttl existant avec rdflib (publicID = espace nar:) et renvoie
+    (correspondances, notes) :
+      - correspondances : dict slugify(rdfs:label) -> liste d'entrées
+        {"iri": local, "types": set des rdf:type, "label": le label source}
+        pour chaque individu nar: existant (un individu à labels multiples
+        mappe toutes ses clés ; une même clé peut pointer plusieurs
+        individus homonymes de catégories différentes — la garde de
+        compatibilité départage ; le label source alimente le balayage
+        difflib des suspects de quasi-doublons P3) — le rapprochement tient
+        sur un vrai ABox, pas sur un regex de lignes) ;
+      - notes : dict IRI local -> set des textes de notes existants
+        (crm:P3_has_note et rdfs:comment), pour l'append enrichi des
+        réutilisations. Accepte un chemin de fichier OU un texte ttl (le
+        paramètre qui contient un saut de ligne est traité comme du texte).
+    Renvoie ({}, {}) si le ttl est vide ou non parsable (premier run : rien
+    à rapprocher, comportement inchangé).
+    """
+    if chemin_ou_texte is None:
+        return {}, {}
+    texte = chemin_ou_texte
+    if "\n" not in str(chemin_ou_texte) and os.path.isfile(str(chemin_ou_texte)):
+        with open(chemin_ou_texte, encoding="utf-8") as f:
+            texte = f.read()
+    if not (texte or "").strip():
+        return {}, {}
+    g = rdflib.Graph()
+    try:
+        g.parse(data=texte, format="turtle", publicID=NAR)
+    except Exception as e:  # ABox existant non parsable : jamais bloquer
+        print(f"AVERTISSEMENT : rapprochement inter-vagues impossible "
+              f"(ttl existant non parsé : {e}).")
+        return {}, {}
+
+    correspondances, notes = {}, {}
+    nar_sujets = {s for s, _, _ in g.triples((None, rdflib.RDF.type, None))
+                  if isinstance(s, rdflib.URIRef) and str(s).startswith(NAR)}
+    for s in nar_sujets:
+        local = str(s)[len(NAR):]
+        types = {str(o) for o in g.objects(s, rdflib.RDF.type)}
+        for lab in g.objects(s, rdflib.RDFS.label):
+            cle = slugify(str(lab))
+            if cle:
+                correspondances.setdefault(cle, []).append(
+                    {"iri": local, "types": types, "label": str(lab)})
+        texts = {str(o).strip() for o in g.objects(
+            s, rdflib.URIRef(CRM + "P3_has_note"))}
+        texts |= {str(o).strip() for o in g.objects(s, rdflib.RDFS.comment)}
+        notes[local] = texts
+    return correspondances, notes
+
+
+def suspects_quasi_doublons(donnees, correspondances, av):
+    """Suspects de quasi-doublons (P3) : balayage difflib des labels.
+
+    Après la fusion intra-extraction P1 et AVANT l'allocation : chaque
+    label d'acteur/lieu/inscription de l'extraction (JAMAIS les
+    événements, hors rapprochement) est comparé aux labels des individus
+    nar: existants par difflib.SequenceMatcher. Un couple au ratio ≥
+    SEUIL_QUASI mais de clé slugify DIFFÉRENTE (même clé = rapprochement
+    P7, pas un suspect) ET de catégorie compatible (mêmes gardes que P7)
+    produit un AVERTISSEMENT d'information : jamais de fusion automatique,
+    l'extrait reçoit une allocation normale par EspaceSlugs. Renvoie le
+    nombre de suspects émis.
+    """
+    if not correspondances:
+        return 0
+    # étiquettes existantes par catégorie compatible : une même clé peut
+    # porter plusieurs individus homonymes (lieu + acteur), le suspect ne
+    # vaut que si AU MOINS un individu de la clé est de catégorie
+    # compatible avec l'extrait.
+    par_categorie = {"acteur": [], "lieu": [], "inscription": []}
+    for cle, entrees in correspondances.items():
+        for e in entrees:
+            for cat, types_ok in TYPES_COMPATIBLES.items():
+                if e["types"] & types_ok:
+                    par_categorie[cat].append((cle, e["label"]))
+    vus = set()  # (label extrait, label existant) : un avertissement par couple
+    for categorie, items in (("acteur", donnees["acteurs"]),
+                             ("lieu", donnees["lieux"]),
+                             ("inscription", donnees["inscriptions"])):
+        for entree in items:
+            label = entree["label"]
+            cle_ext = slugify(label)
+            if not cle_ext or cle_ext in correspondances:
+                continue  # même clé : rapprochement P7, pas un suspect
+            for cle_exi, label_exi in par_categorie[categorie]:
+                if cle_exi == cle_ext:
+                    continue
+                ratio = difflib.SequenceMatcher(None, label, label_exi).ratio()
+                if ratio < SEUIL_QUASI:
+                    continue
+                couple = (label, label_exi)
+                if couple in vus:
+                    continue
+                vus.add(couple)
+                av.append(
+                    f"Suspect de quasi-doublon : « {label} » ≈ "
+                    f"« {label_exi} » (ratio {ratio:.2f}) — à vérifier "
+                    f"dans Kumu.")
+    return len(vus)
 
 
 # --------------------------------------------------------------------------- #
@@ -624,6 +984,149 @@ def extraire_json(contenu):
 
 
 # --------------------------------------------------------------------------- #
+# Extraction par sections (P5) + gleaning (P6)
+# --------------------------------------------------------------------------- #
+RE_TITRE_MD = re.compile(r"^#{1,6}\s+.*", re.M)
+
+
+def decouper_sections(narration):
+    """Découpe la narration décodée sur ses titres markdown (P5).
+
+    Chaque section = le texte sous un titre, LE TITRE INCLUS comme contexte
+    (le LLM voit « Section « <titre> » de la narration : » + le texte de la
+    section). Le texte éventuel AVANT le premier titre forme une section
+    d'ouverture SANS titre (titre None). Renvoie une liste de
+    (titre_ou_None, texte_de_la_section).
+    """
+    bornes = [(m.start(), m.group(0).strip()) for m in RE_TITRE_MD.finditer(narration)]
+    if not bornes:
+        return [(None, narration)]
+    sections = []
+    debut_texte = 0
+    if bornes[0][0] > 0 and narration[:bornes[0][0]].strip():
+        # texte avant le premier titre : section d'ouverture sans titre
+        sections.append((None, narration[:bornes[0][0]]))
+    for i, (pos, titre) in enumerate(bornes):
+        fin = bornes[i + 1][0] if i + 1 < len(bornes) else len(narration)
+        sections.append((titre, narration[pos:fin]))
+    return sections
+
+
+def message_section(titre, texte):
+    """Message utilisateur d'une section (P5) : titre en contexte en tête."""
+    if titre:
+        return f"Section « {titre} » de la narration :\n\n{texte}"
+    return ("Section d'ouverture (avant le premier titre) de la narration :\n\n"
+            + texte)
+
+
+def decouper_cache_sections(contenu):
+    """Re-découpe le contenu du cache P4 en mode sections (P5) : un objet
+    JSON par section, dans l'ordre (les JSON bruts des sections sont
+    concaténés séparés par un saut de ligne). Renvoie la liste des objets
+    ou None si le découpage échoue (contenu inadapté : mauvais nombre
+    d'objets, JSON cassé, etc. — le LLM sera rappelé)."""
+    objets = []
+    reste = (contenu or "").strip()
+    decoder = json.JSONDecoder()
+    while reste:
+        reste = reste.lstrip()
+        if not reste:
+            break
+        try:
+            obj, fin = decoder.raw_decode(reste)
+        except ValueError:
+            return None
+        if not isinstance(obj, dict):
+            return None
+        objets.append(obj)
+        reste = reste[fin:]
+    return objets or None
+
+
+def assembler_extractions(donnees_liste):
+    """ASSEMBLAGE des résultats des sections (P5) : concatène les listes
+    (acteurs, lieux, inscriptions, événements, propositions) ; le champ
+    narrative de la PREMIÈRE extraction l'emporte. La fusion P1 est
+    exécutée en aval sur l'assemblage (c'est elle qui dédoublonne les
+    entités citées par plusieurs sections)."""
+    if not donnees_liste:
+        return None
+    if len(donnees_liste) == 1:
+        return donnees_liste[0]
+    premiere = donnees_liste[0]
+    assemblage = {**premiere}
+    for cle in ("acteurs", "lieux", "inscriptions", "evenements", "propositions"):
+        assemblage[cle] = list(premiere.get(cle) or [])
+        for d in donnees_liste[1:]:
+            assemblage[cle].extend(d.get(cle) or [])
+    return assemblage
+
+
+def appeler_gleaning(narration, cle, donnees_principales, av, max_tentatives=3):
+    """Relance gleaning (P6) : « qu'as-tu manqué » après l'extraction
+    principale en PASSE UNIQUE.
+
+    system : PROMPT_GLEANING ; user : le JSON déjà extrait + le texte de la
+    narration. La réponse passe par extraire_json/normaliser en amont
+    (l'appelant), puis est CONCATÉNÉE au résultat principal AVANT la fusion
+    P1. La réponse n'est PAS cachée (elle se repaye à chaque --gleaning).
+    Renvoie (contenu_brut, durée, usage) comme appeler_llm.
+    """
+    json_extrait = json.dumps(donnees_principales, ensure_ascii=False, indent=2)
+    payload = {
+        "model": MODELE,
+        "messages": [
+            {"role": "system", "content": PROMPT_GLEANING},
+            {"role": "user", "content":
+                "Extraction déjà faite :\n" + json_extrait
+                + "\n\nNarration :\n" + narration},
+        ],
+        "temperature": 0.2,
+        "max_tokens": 32768,
+        "response_format": {"type": "json_object"},
+    }
+    corps = json.dumps(payload).encode("utf-8")
+    derniere = None
+    for tentative in range(1, max_tentatives + 1):
+        req = urllib.request.Request(
+            ENDPOINT, data=corps, method="POST",
+            headers={
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "Authorization": f"Bearer {cle}",
+            },
+        )
+        t0 = time.time()
+        try:
+            with urllib.request.urlopen(req, timeout=240) as rep:
+                data = json.loads(rep.read().decode("utf-8"))
+            duree = time.time() - t0
+            choix = data["choices"][0]
+            if choix.get("finish_reason") == "length":
+                derniere = "réponse tronquée (finish_reason=length)"
+                raise RuntimeError(derniere)
+            contenu = choix["message"].get("content")
+            if isinstance(contenu, list):  # blocs thinking/text
+                contenu = "".join(
+                    b.get("text", "") for b in contenu
+                    if isinstance(b, dict) and b.get("type") == "text")
+            if not isinstance(contenu, str) or not contenu.strip():
+                raise RuntimeError("message.content vide ou inattendu")
+            return contenu, duree, data.get("usage", {})
+        except urllib.error.HTTPError as e:
+            derniere = f"HTTP {e.code} : {e.read().decode('utf-8', 'replace')[:400]}"
+        except (urllib.error.URLError, KeyError, IndexError, RuntimeError) as e:
+            derniere = str(e) if str(e) else repr(e)
+        if tentative < max_tentatives:
+            time.sleep(3 * tentative)
+    # le gleaning est un COMPLÉMENT : un échec n'arrête pas l'extraction
+    av.append(f"Gleaning (P6) impossible après {max_tentatives} tentatives "
+              f"({derniere}) — extraction principale conservée seule.")
+    return None, None, {}
+
+
+# --------------------------------------------------------------------------- #
 # Normalisation / validation du JSON LLM
 # --------------------------------------------------------------------------- #
 def champ(d, *cles):
@@ -728,10 +1231,150 @@ def normaliser(data, avertissements):
 
 
 # --------------------------------------------------------------------------- #
+# Fusion intra-extraction (P1) : deux entités de la même vague partageant la
+# clé slugify(label) sont un seul et même individu
+# --------------------------------------------------------------------------- #
+def fusionner_notes(notes):
+    """Notes dédupliquées (comparaison exacte après strip) puis concaténées
+    en une seule note (séparateur « — »)."""
+    vues, propres = set(), []
+    for n in notes:
+        if not n:
+            continue
+        cle = n.strip()
+        if cle not in vues:
+            vues.add(cle)
+            propres.append(cle)
+    return " — ".join(propres)
+
+
+def fusionner_intra(donnees, av, fusions):
+    """Fusion intra-extraction (P1) par clé slugify(label), en place.
+
+    Acteurs, lieux, inscriptions et événements de la MÊME extraction
+    partageant la clé fusionnent. Chaque fusion est consignée dans la liste
+    « fusions » (une ligne par fusion : labels concernés).
+    """
+    # -- acteurs : vote majoritaire sur la nature, notes fusionnées --
+    par_cle = {}
+    for a in donnees["acteurs"]:
+        par_cle.setdefault(slugify(a["label"]), []).append(a)
+    acteurs_fusionnes = []
+    for cle, groupe in par_cle.items():
+        if len(groupe) == 1:
+            acteurs_fusionnes.append(groupe[0])
+            continue
+        premier = groupe[0]
+        votes = {}
+        for a in groupe:
+            if a.get("classe") in NATURES_ACTEUR.values():
+                votes[a["classe"]] = votes.get(a["classe"], 0) + 1
+        if len(votes) > 1:
+            classes = sorted(votes.items(), key=lambda kv: (-kv[1], kv[0]))
+            if classes[0][1] == classes[1][1]:
+                av.append(f"Fusion d'acteurs « {premier['label']} » : vote de "
+                          f"nature à égalité, nature de la première entrée "
+                          f"({premier.get('classe') or 'E39_Actor'}) retenue.")
+            premier["classe"] = classes[0][0] if classes[0][1] > classes[1][1] \
+                else premier.get("classe")
+        premier["note"] = fusionner_notes(a.get("note") or "" for a in groupe)
+        labels = [a["label"] for a in groupe]
+        fusions.append(f"acteur « {premier['label']} » : fusion intra-vague de {labels}.")
+        acteurs_fusionnes.append(premier)
+    donnees["acteurs"] = acteurs_fusionnes
+
+    # -- lieux --
+    par_cle = {}
+    for l in donnees["lieux"]:
+        par_cle.setdefault(slugify(l["label"]), []).append(l)
+    lieux_fusionnes = []
+    for cle, groupe in par_cle.items():
+        if len(groupe) == 1:
+            lieux_fusionnes.append(groupe[0])
+            continue
+        premier = groupe[0]
+        premier["note"] = fusionner_notes(l.get("note") or "" for l in groupe)
+        labels = [l["label"] for l in groupe]
+        fusions.append(f"lieu « {premier['label']} » : fusion intra-vague de {labels}.")
+        lieux_fusionnes.append(premier)
+    donnees["lieux"] = lieux_fusionnes
+
+    # -- événements : participants dédupliqués par couple (acteur, rôle),
+    #    sujets (entités) par union --
+    par_cle = {}
+    for e in donnees["evenements"]:
+        par_cle.setdefault(slugify(e["label"]), []).append(e)
+    evenements_fusionnes = []
+    for cle, groupe in par_cle.items():
+        if len(groupe) == 1:
+            evenements_fusionnes.append(groupe[0])
+            continue
+        premier = groupe[0]
+        premier["description"] = fusionner_notes(
+            e.get("description") or "" for e in groupe)
+        vus, parts = set(), []
+        for e in groupe:
+            for part in e["participants"]:
+                k = (part["acteur_slug"], part["role"])
+                if k not in vus:
+                    vus.add(k)
+                    parts.append(part)
+        premier["participants"] = parts
+        entites = list(dict.fromkeys(
+            s for e in groupe for s in e.get("entites") or []))
+        premier["entites"] = entites
+        labels = [e["label"] for e in groupe]
+        fusions.append(f"événement « {premier['label']} » : fusion intra-vague de {labels}.")
+        evenements_fusionnes.append(premier)
+    donnees["evenements"] = evenements_fusionnes
+
+
+def fusionner_inscriptions(donnees, av, fusions, ids=None):
+    """Fusion intra-extraction des inscriptions (P1), appelée depuis resoudre
+    APRÈS le rapprochement Zotero : la clé de fusion est la clé Zotero en
+    priorité (quand le raccord --fragments a apparié), sinon le titre
+    normalisé avec l'année finale retirée. Les entrées éliminées voient leur
+    slug remappé (ids) vers l'IRI de l'entrée gardée : les références ultérieures
+    (source_slug des propositions, sujets) pointent le bon individu."""
+    par_cle = {}
+    for i in donnees["inscriptions"]:
+        if i.get("zotero_inscription_key"):
+            cle = f"zotero:{i['zotero_inscription_key']}"
+        else:
+            cle = "titre:" + normaliser_titre(titre_pour_rapprochement(i["label"]))
+        par_cle.setdefault(cle, []).append(i)
+    fusionnes = []
+    for cle, groupe in par_cle.items():
+        garde = groupe[0]
+        for redondante in groupe[1:]:
+            if ids is not None and redondante.get("slug"):
+                ids[redondante["slug"]] = garde["iri"]
+        if len(groupe) == 1:
+            fusionnes.append(garde)
+            continue
+        garde["note"] = fusionner_notes(i.get("note") or "" for i in groupe)
+        garde["sujets"] = list(dict.fromkeys(
+            s for i in groupe for s in i.get("sujets") or []))
+        labels = [i["label"] for i in groupe]
+        fusions.append(f"inscription « {garde['label']} » : fusion "
+                       f"intra-vague de {labels}.")
+        fusionnes.append(garde)
+    donnees["inscriptions"] = fusionnes
+
+
+# --------------------------------------------------------------------------- #
 # Résolution des slugs → IRI uniques
 # --------------------------------------------------------------------------- #
-def resoudre(donnees, espace, av, registre=None, ordre_registre=None):
+def resoudre(donnees, espace, av, registre=None, ordre_registre=None,
+             rapprochement=None, fusions=None, reutilisations=None):
     """Attribue un IRI unique à chaque entrée et traduit toutes les références.
+
+    Ordre de résolution : fusion intra-extraction P1 (faite en amont par
+    fusionner_intra, inscriptions par fusionner_inscriptions ci-dessous),
+    puis rapprochement inter-vagues P7 (réutilisation d'IRI, portée acteurs,
+    lieux, inscriptions — JAMAIS les événements), puis allocation par
+    EspaceSlugs en dernier recours (suffixe -2 sur collision résiduelle
+    vraie uniquement), puis dédup des propositions P2.
 
     Raccord Zotero (registre de creer-fragments.py --json) :
       - chaque inscription LLM appariée par titre à une inscription_titre du
@@ -745,22 +1388,85 @@ def resoudre(donnees, espace, av, registre=None, ordre_registre=None):
       - les IRI des fragments (frag-<clémin>) et identifiants (id-<clémin>)
       Zotero passent par l'espace de slugs : unicité et idempotence contre
       le fichier existant (append pur).
+
+    rapprochement : (correspondances, notes) de charger_rapprochement
+    (P7). reutilisations : liste remplie ici, bilan du main.
     """
     ids = {}  # slug LLM -> IRI (sans le préfixe nar:)
     registre = registre or {}
     ordre_registre = ordre_registre or list(registre)
+    correspondances, notes_existantes = rapprochement or ({}, {})
+    reutilisations = [] if reutilisations is None else reutilisations
 
     def iri_de(base):
         return espace.unique(base)
 
+    def rapprocher(entree, categorie):
+        """Rapprochement inter-vagues (P7) : IRI réutilisé, sinon None.
+
+        Portée : acteurs, lieux, inscriptions (les événements ne sont JAMAIS
+        rapprochés). Garde de compatibilité de nature : seuls les rdf:type
+        existants compatibles avec la catégorie ouvrent la réutilisation ;
+        une correspondance de label inter-catégories produit un
+        AVERTISSEMENT et retombe sur l'allocation normale. Un individu
+        réutilisé n'est pas redéclaré (aucun rdf:type, aucun rdfs:label,
+        aucune seconde nar:deVague) ; une note nouvelle est appendée
+        (réutilisation enrichie), une note déjà présente est ignorée.
+        """
+        cibles = correspondances.get(slugify(entree["label"])) or []
+        compatible = next(
+            (c for c in cibles if c["types"] & TYPES_COMPATIBLES[categorie]),
+            None)
+        if cibles and not compatible:
+            av.append(f"{categorie} « {entree['label']} » : individu(s) "
+                      f"existant(s) de même nom mais de catégorie "
+                      f"incompatible — allocation normale, pas de "
+                      f"réutilisation d'IRI.")
+            return None
+        if not compatible:
+            return None
+        iri = compatible["iri"]
+        entree["reutilise"] = True
+        entree["note_append"] = None
+        # nature divergente (personne contre organisation) : AVERTISSEMENT,
+        # jamais un second rdf:type
+        if (categorie == "acteur"
+                and entree.get("classe") in NATURES_ACTEUR.values()):
+            extraite = {v: k for k, v in NATURES_ACTEUR.items()}[entree["classe"]]
+            existantes = {NATURES_FINES[t] for t in compatible["types"]
+                          if t in NATURES_FINES}
+            if len(existantes) == 1 and extraite not in existantes:
+                av.append(f"Acteur « {entree['label']} » réutilisé "
+                          f"(nar:{iri}) : nature divergente ({extraite} "
+                          f"contre {'/'.join(sorted(existantes))}) — aucun "
+                          f"second rdf:type émis.")
+        # note nouvelle : append en rdfs:comment (réutilisation enrichie) ;
+        # note déjà présente à l'identique : ignorée silencieusement
+        note = (entree.get("note") or "").strip()
+        if note and note not in notes_existantes.get(iri, set()):
+            entree["note_append"] = note
+        reutilisations.append(
+            {"categorie": categorie, "label": entree["label"], "iri": iri,
+             "enrichie": bool(entree["note_append"])})
+        return iri
+
+    def enregistrer(entree, iri):
+        """ids : le slug de l'entrée ET les alias de fusion P1 -> même IRI."""
+        entree["iri"] = ids[entree["slug"]] = iri
+        for alias in entree.get("slug_aliases") or []:
+            ids.setdefault(alias, iri)
+
     for a in donnees["acteurs"]:
-        a["iri"] = ids[a["slug"]] = iri_de(a["slug"])
+        enregistrer(a, rapprocher(a, "acteur") or iri_de(a["slug"]))
     for l in donnees["lieux"]:
-        l["iri"] = ids[l["slug"]] = iri_de(l["slug"])
+        enregistrer(l, rapprocher(l, "lieu") or iri_de(l["slug"]))
     for i in donnees["inscriptions"]:
-        i["iri"] = ids[i["slug"]] = iri_de(i["slug"])
+        enregistrer(i, rapprocher(i, "inscription") or iri_de(i["slug"]))
+    # les événements ne réutilisent JAMAIS un IRI inter-vagues : propre à sa
+    # vague (convention deVague, falls_within) ; collision d'IRI résiduelle
+    # → suffixe -2 par EspaceSlugs, avec AVERTISSEMENT.
     for e in donnees["evenements"]:
-        e["iri"] = ids[e["slug"]] = iri_de(e["slug"])
+        enregistrer(e, iri_de(e["slug"]))
 
     # -- Raccord Zotero : appariement par titre inscriptions LLM <-> registre.
     par_titre = {}
@@ -787,6 +1493,13 @@ def resoudre(donnees, espace, av, registre=None, ordre_registre=None):
         elif registre:
             av.append(f"Inscription « {i['label']} » : aucune inscription du "
                       f"registre Zotero ne porte ce titre.")
+
+    # Fusion P1 des inscriptions MAINTENANT : la clé Zotero est connue
+    # (priorité), les références (sujets, source_slug) ne sont pas encore
+    # traduites — les entrées éliminées voient leur slug remappé vers l'IRI
+    # de l'entrée gardée.
+    fusionner_inscriptions(donnees, av, fusions if fusions is not None else [],
+                           ids=ids)
 
     def ref(slug):
         return ids.get((slug or "").strip(), "")
@@ -847,10 +1560,10 @@ def resoudre(donnees, espace, av, registre=None, ordre_registre=None):
         propositions_ok.append({**pr, "iri": espace.unique(pr["slug"]),
                                 "sujet_iri": sujet, "objet_iri": objet,
                                 "fragment_key": fcle or None,
+                                "fragment_keys": [fcle] if fcle else [],
                                 "source_iri": ref(pr["source_slug"]) or None})
     donnees["propositions"] = propositions_ok
     donnees["narrative"]["lieu_principal_iri"] = ref(donnees["narrative"]["lieu_principal_slug"]) or None
-
     # IRI dérivés : ils passent par l'espace de slugs comme les autres,
     # l'unicité est donc garantie contre le fichier existant (append pur).
     sv = slug_vague(espace.id_vague)
@@ -950,6 +1663,42 @@ def resoudre(donnees, espace, av, registre=None, ordre_registre=None):
     # IRI des fragments des propositions (pour le :hasFragment à l'émission)
     for pr in donnees["propositions"]:
         pr["fragment_iri"] = donnees["zotero"]["frag_iri"].get(pr.get("fragment_key"))
+
+    # -- Dédup des propositions (P2) : clé (IRI sujet, prédicat, IRI objet)
+    #    sur les propositions de l'extraction courante, intra-extraction
+    #    uniquement (aucun rapprochement contre l'ABox existante). Rejet
+    #    explicite sujet = objet. Les doublons fusionnent : tous les
+    #    fragment_key deviennent autant de :hasFragment sur la proposition
+    #    unique ; notes fusionnées comme en P1.
+    dedup = {}
+    for pr in donnees["propositions"]:
+        if pr["sujet_iri"] == pr["objet_iri"]:
+            av.append(f"Proposition « {pr['label']} » ÉCARTÉE : sujet = objet "
+                      f"(nar:{pr['sujet_iri']}).")
+            continue
+        cle = (pr["sujet_iri"], pr["predicat"], pr["objet_iri"])
+        if cle in dedup:
+            garde = dedup[cle]
+            garde["fragment_keys"] = list(dict.fromkeys(
+                (garde.get("fragment_keys") or [])
+                + (pr.get("fragment_keys") or [])))
+            garde["texte"] = fusionner_notes(
+                [garde.get("texte") or "", pr.get("texte") or ""])
+            garde["fragments_iri"] = list(dict.fromkeys(
+                (garde.get("fragments_iri") or [])
+                + (pr.get("fragments_iri") or [])))
+            av.append(f"Proposition « {pr['label']} » : doublon (sujet, "
+                      f"prédicat, objet) fusionné dans « {garde['label']} » "
+                      f"(fragments cumulés sur la proposition unique).")
+        else:
+            dedup[cle] = pr
+    donnees["propositions"] = list(dedup.values())
+    # :hasFragment par fragment_key cumulé (dédup P2) : un fragment IRI par
+    # clé, ordre stable, jamais recalculé à l'émission.
+    for pr in donnees["propositions"]:
+        pr["fragments_iri"] = list(dict.fromkeys(
+            donnees["zotero"]["frag_iri"].get(k)
+            for k in (pr.get("fragment_keys") or []) if k))
     return donnees, ids
 
 
@@ -966,7 +1715,9 @@ def emettre_bloc(donnees, id_vague, chemin_narration, date_jour, declarer_devagu
     p(f"# =========== VAGUE {id_vague} (ajouts du {date_jour}) ===========")
     p(f"# Généré par individus_population.py depuis {os.path.basename(chemin_narration)}")
     p(f"# (extraction LLM {MODELE}). Mode strictement additif : rien n'est réécrit ni retiré.")
-    p("# Convention de vague : chaque individu ci-dessous porte nar:deVague ; les")
+    p("# Convention de vague : chaque NOUVEL individu ci-dessous porte nar:deVague ;")
+    p("# les individus RÉUTILISÉS d'une vague antérieure (rapprochement P7) ne sont pas")
+    p("# redéclarés — seule une note nouvelle peut leur être appendée. Les")
     p(f"# événements et périodes tombent en plus dans nar:{donnees['iri_vague']} (crm:E4_Period).")
     p("# Préfixes de thésaurus locaux à la vague (aucune classe git, cf. module git-crm) :")
     p("@prefix thnar: <http://example.org/sna-ant/thesaurus/narratif#> .")
@@ -978,7 +1729,7 @@ def emettre_bloc(donnees, id_vague, chemin_narration, date_jour, declarer_devagu
         p("# --- Annotation de vague (propriété maison, cf. docstring du script) ---")
         p("nar:deVague a owl:AnnotationProperty ;")
         p('    rdfs:label "vague d\'ajout"@fr ;')
-        p('    rdfs:comment "Portée par chaque individu ajouté par une vague ; valeur = l\'identifiant de vague (ex. \\"vague 1\\"). Convention de individus_population.py, vérifiable par verif_individus.py."@fr .')
+        p('    rdfs:comment "Portée par chaque NOUVEL individu ajouté par une vague ; valeur = l\'identifiant de vague (ex. \\"vague 1\\"). Convention de individus_population.py, vérifiable par verif_individus.py ; un individu réutilisé d\'une vague antérieure garde l\'annotation de sa vague d\'origine."@fr .')
 
     def ann():
         return f'    nar:deVague "{ttl_escape(id_vague)}"^^xsd:string'
@@ -993,12 +1744,20 @@ def emettre_bloc(donnees, id_vague, chemin_narration, date_jour, declarer_devagu
     p(f"{ann()} .")
 
     # --- Acteurs (E21/E74, typage fin par « nature » ; E39 pour les hérités) ---
+    # Un acteur RÉUTILISÉ (rapprochement P7) n'est pas redéclaré : aucune
+    # ligne ici. Seule une note nouvelle (réutilisation enrichie) est
+    # appendée en rdfs:comment — additif pur, jamais de triplet retiré.
     acteurs = donnees["acteurs"]
     p("")
     p("# ---------------------------------------------------------------------------")
     p("# Acteurs (E21_Person / E74_Group ; E39_Actor pour les vagues antérieures)")
     p("# ---------------------------------------------------------------------------")
     for a in acteurs:
+        if a.get("reutilise"):
+            if a.get("note_append"):
+                p(f"nar:{a['iri']} rdfs:comment \"{ttl_escape(a['note_append'])}\"@fr .")
+                p("")
+            continue
         p(f"nar:{a['iri']} a crm:{a.get('classe') or 'E39_Actor'} ;")
         p(f'    rdfs:label "{ttl_escape(a["label"])}"@fr ;')
         if a["note"]:
@@ -1040,6 +1799,11 @@ def emettre_bloc(donnees, id_vague, chemin_narration, date_jour, declarer_devagu
     p("# Lieux (E53)")
     p("# ---------------------------------------------------------------------------")
     for l in donnees["lieux"]:
+        if l.get("reutilise"):
+            if l.get("note_append"):
+                p(f"nar:{l['iri']} rdfs:comment \"{ttl_escape(l['note_append'])}\"@fr .")
+                p("")
+            continue
         p(f"nar:{l['iri']} a crm:E53_Place ;")
         p(f'    rdfs:label "{ttl_escape(l["label"])}"@fr ;')
         if l["note"]:
@@ -1052,6 +1816,11 @@ def emettre_bloc(donnees, id_vague, chemin_narration, date_jour, declarer_devagu
     p("# Inscriptions (E73, crmdig:D1 pour les objets numériques — aucune classe git)")
     p("# ---------------------------------------------------------------------------")
     for i in donnees["inscriptions"]:
+        if i.get("reutilise"):
+            if i.get("note_append"):
+                p(f"nar:{i['iri']} rdfs:comment \"{ttl_escape(i['note_append'])}\"@fr .")
+                p("")
+            continue
         classes = "crm:E73_Information_Object"
         if i["numerique"]:
             classes += ", crmdig:D1_Digital_Object"
@@ -1183,10 +1952,13 @@ def emettre_bloc(donnees, id_vague, chemin_narration, date_jour, declarer_devagu
         p(f"    :propObject nar:{pr['objet_iri']} ;")
         if pr.get("source_iri"):
             p(f"    :hasSource nar:{pr['source_iri']} ;")
-        if pr.get("fragment_iri"):
-            # raccord Zotero : le fragment qui source l'affirmation. En sus
-            # de :hasSource (décision du professionnel : plus verbeux assumé).
-            p(f"    :hasFragment nar:{pr['fragment_iri']} ;")
+        # raccord Zotero : le(s) fragment(s) qui source(nt) l'affirmation. En
+        # sus de :hasSource (décision du professionnel : plus verbeux assumé).
+        # Après la dédup P2, une proposition unique peut porter plusieurs
+        # fragments (un :hasFragment par fragment_key cumulé).
+        for frag_iri in pr.get("fragments_iri") or ([pr["fragment_iri"]]
+                                                    if pr.get("fragment_iri") else []):
+            p(f"    :hasFragment nar:{frag_iri} ;")
         p(f"{ann()} .")
         p("")
 
@@ -1265,14 +2037,32 @@ def export_kumu(chemin_ttl, chemin_xlsx):
         key=lambda r: (r["Source"], r["Type"], r["Label"]))
 
     connexions = []
+    NONT_PROPOSITION = rdflib.URIRef(NONT + "Proposition")
+    propositions_iri = {s for s in individus
+                        if NONT_PROPOSITION in individus[s]["types"]}
     for s, pr, o in g:
         if pr == rdflib.RDF.type or not isinstance(o, rdflib.URIRef):
             continue
         if s in individus and o in individus:
             nom = nom_court(pr)
+            # Source de la connexion : vague du sujet, SAUF pour les
+            # connexions issues de propositions (sujet ou objet du triplet =
+            # nœud :Proposition réifiée) : la Source est alors la vague du
+            # NŒUD PROPOSITION. Avec le rapprochement P7, une proposition de
+            # la nouvelle vague peut avoir un sujet réutilisé (vague
+            # d'origine) : la Source doit rester la vague qui émet la
+            # proposition. Sur des données sans réutilisation, sujet et
+            # proposition portent la même vague : comportement inchangé.
+            source = individus[s]["vague"]
+            if s not in propositions_iri and o in propositions_iri:
+                # triplet dont seul l'OBJET est une proposition réifiée :
+                # la vague porteuse est celle du nœud proposition
+                source = individus[o]["vague"]
+            elif s in propositions_iri:
+                source = individus[s]["vague"]
             connexions.append({"From": individus[s]["label"], "To": individus[o]["label"],
                                "Direction": "directed", "Label": nom, "Type": nom,
-                               "Description": "", "Source": individus[s]["vague"]})
+                               "Description": "", "Source": source})
     connexions.sort(key=lambda r: (r["Source"], r["From"], r["To"], r["Label"]))
 
     wb = openpyxl.Workbook()
@@ -1308,7 +2098,12 @@ def verifier_kumu(chemin_xlsx):
 
 
 def verif_convention_vague(chemin_ttl, id_vague):
-    """Auto-vérification (pré-verif_individus.py) : chaque individu porte deVague."""
+    """Auto-vérification (pré-verif_individus.py) : chaque individu (nouveau
+    ou réutilisé) porte au moins une nar:deVague — un individu RÉUTILISÉ
+    d'une vague antérieure garde celle de sa vague d'origine et c'est LÉGAL
+    (aucune seconde annotation, cf. docstring CONVENTION DE VAGUE). Le
+    contrôle porte sur le fichier complet : il ne peut pas se déclencher sur
+    une réutilisation, qui ne redéclare pas l'individu."""
     g = rdflib.Graph()
     g.parse(chemin_ttl, format="turtle")
     nar_ns = rdflib.Namespace(NAR)
@@ -1336,6 +2131,15 @@ def main():
                     help="sortie --json de creer-fragments.py (registre des fragments "
                          "Zotero de la vague) — raccord Zotero-ABox")
     ap.add_argument("--dry-run", action="store_true", help="n'écrire ni ttl ni xlsx")
+    ap.add_argument("--force-llm", action="store_true",
+                    help="ignorer le cache LLM (P4) de la vague et rappeler le LLM")
+    ap.add_argument("--sections", action="store_true",
+                    help="FORCER l'extraction par sections (P5) quel que soit "
+                         f"le seuil (défaut : automatique au-delà de "
+                         f"{SEUIL_SECTIONS} caractères)")
+    ap.add_argument("--gleaning", action="store_true",
+                    help="relance « qu'as-tu manqué » après la passe unique "
+                         "(P6) — ignorée en mode sections (avertissement)")
     args = ap.parse_args()
 
     chemin_ttl = args.ttl or os.path.join(os.path.dirname(os.path.abspath(args.narration)),
@@ -1379,29 +2183,246 @@ def main():
         print(f"Export Kumu régénéré : {chemin_kumu} ({n_ind} éléments, {n_con} connexions).")
         return
 
-    # 1) Appel LLM
-    cle = lire_cle_api()
-    print(f"Appel {MODELE} sur {ENDPOINT} …")
-    contenu, duree, usage = appeler_llm(narration, cle, registre=registre)
-    print(f"LLM : {duree:.1f} s, usage={usage.get('prompt_tokens', '?')}+{usage.get('completion_tokens', '?')} tokens")
+    # 1) Extraction P5 : découpage en sections si la narration décodée
+    #    dépasse SEUIL_SECTIONS (ou --sections) ; sinon une seule passe,
+    #    comportement inchangé. Gleaning P6 : relance « qu'as-tu manqué »
+    #    après la passe unique — IGNORÉ en mode sections (une relance par
+    #    section serait trop cher, décision du professionnel).
+    sections = None
+    if args.sections or len(narration) > SEUIL_SECTIONS:
+        sections = decouper_sections(narration)
+        print(f"Mode sections (P5) : {len(sections)} section(s) "
+              f"(narration décodée de {len(narration)} caractères"
+              + (f", seuil {SEUIL_SECTIONS} dépassé" if len(narration) > SEUIL_SECTIONS
+                 else "")
+              + (", --sections" if args.sections and len(narration) <= SEUIL_SECTIONS
+                 else "") + ").")
+    else:
+        print(f"Passe unique (P5) : narration décodée de {len(narration)} "
+              f"caractères, sous le seuil de {SEUIL_SECTIONS} — une seule "
+              f"passe LLM.")
+    gleaning_actif = bool(args.gleaning)
+    if args.gleaning and sections is not None:
+        gleaning_actif = False
+        print("AVERTISSEMENT : --gleaning IGNORÉ en mode sections (P5) — une "
+              "relance de complément par section serait trop cher "
+              "(décision tranchée par le professionnel).")
+
+    n_appels_llm = 0
+    avertissements = []  # collectés dès l'extraction (normaliser/P5/P6)
+
+    def appel_principal(texte):
+        """Une passe LLM principale (comptée au bilan)."""
+        nonlocal n_appels_llm, duree, usage
+        print(f"Appel {MODELE} sur {ENDPOINT} …")
+        contenu_i, duree_i, usage_i = appeler_llm(texte, cle, registre=registre)
+        n_appels_llm += 1
+        duree, usage = duree_i, usage_i
+        print(f"LLM : {duree_i:.1f} s, usage="
+              f"{usage_i.get('prompt_tokens', '?')}+"
+              f"{usage_i.get('completion_tokens', '?')} tokens")
+        return contenu_i
+
+    contenu, duree, usage = None, None, {}
+    chemin_cache = chemin_cache_llm(chemin_ttl, args.vague)
+    bruts_sections = None  # mode sections (P5) : JSON bruts, par section
+    if sections is None:
+        # ---- passe unique : cache P4 d'un seul JSON brut (inchangé) ----
+        if args.force_llm:
+            print(f"Cache LLM {chemin_cache} IGNORÉ (--force-llm) — rappel du LLM.")
+        else:
+            contenu = lire_cache_llm(chemin_ttl, args.vague)
+            if contenu is not None:
+                print(f"Cache LLM réutilisé : {chemin_cache} "
+                      f"({len(contenu)} caractères, aucun appel réseau, "
+                      f"aucune lecture de clé).")
+        if contenu is None:
+            cle = lire_cle_api()
+            contenu = appel_principal(narration)
+            chemin_cache = ecrire_cache_llm(chemin_ttl, args.vague, contenu)
+            print(f"Cache LLM écrit : {chemin_cache}")
+    else:
+        # ---- mode sections : cache P4 = CONCATÉNATION des JSON bruts ----
+        if args.force_llm:
+            print(f"Cache LLM {chemin_cache} IGNORÉ (--force-llm) — rappel du LLM par section.")
+        else:
+            cache_sections = lire_cache_llm(chemin_ttl, args.vague)
+            if cache_sections is not None:
+                bruts_sections = decouper_cache_sections(cache_sections)
+                if bruts_sections is not None and len(bruts_sections) == len(sections):
+                    print(f"Cache LLM réutilisé (mode sections) : {chemin_cache} "
+                          f"({len(bruts_sections)} sections, aucun appel réseau, "
+                          f"aucune lecture de clé).")
+                else:
+                    bruts_sections = None
+                    print(f"AVERTISSEMENT : cache LLM {chemin_cache} inadapté au "
+                          f"découpage courant ({len(sections)} sections "
+                          f"attendues) — purge et rappel du LLM par section.")
+                    os.remove(chemin_cache)
+        if bruts_sections is None:
+            cle = lire_cle_api()
+            bruts_sections = []
+            for i, (titre, texte_section) in enumerate(sections, 1):
+                print(f"Section {i}/{len(sections)}"
+                      + (f" « {titre} »" if titre else " (ouverture)")
+                      + " :")
+                brut_i = appel_principal(message_section(titre, texte_section))
+                bruts_sections.append(brut_i)
+            contenu = SEPARATEUR_SECTIONS.join(bruts_sections)
+            chemin_cache = ecrire_cache_llm(chemin_ttl, args.vague, contenu)
+            print(f"Cache LLM écrit (concaténation de {len(bruts_sections)} "
+                  f"sections) : {chemin_cache}")
 
     # 2) Validation / normalisation (aucune classe git, que du vocabulaire autorisé)
-    data, brut = extraire_json(contenu)
-    if re.search(r"\bgit:", brut):
-        raise SystemExit("ERREUR : le JSON LLM mentionne des classes git: (interdit).")
-    avertissements = []
-    donnees = normaliser(data, avertissements)
-    espace = EspaceSlugs(iris_existants(texte_ttl), args.vague)
+    def valider_json(brut, etiquette, git_fatal=False):
+        """extraire_json + garde anti-git: ; ValueError (git_fatal=False,
+        purge/rappel possibles en amont) ou SystemExit si invalide."""
+        data_i, brut_i = extraire_json(brut)
+        if re.search(r"\bgit:", brut_i):
+            if git_fatal:
+                raise SystemExit(f"ERREUR : le JSON LLM ({etiquette}) mentionne "
+                                 f"des classes git: (interdit).")
+            raise ValueError(f"le JSON LLM ({etiquette}) mentionne des "
+                             f"classes git: (interdit).")
+        return data_i
+
+    def brut_de_section(s):
+        """Une section du cache peut être un objet déjà parsé (cache relu)
+        ou une chaîne brute (réponse LLM fraîche) : extraire_json attend
+        une chaîne."""
+        return s if isinstance(s, str) else json.dumps(s, ensure_ascii=False)
+
+    if sections is None:
+        try:
+            data = valider_json(contenu, "passe unique")
+        except (ValueError, json.JSONDecodeError) as e:
+            # cache corrompu/tronqué (P4) : purge et UN SEUL rappel du LLM —
+            # le cache ne doit jamais bloquer l'exécution. Le contenu frais
+            # écrase le cache ; un contenu frais lui-même invalide arrête.
+            if os.path.isfile(chemin_cache) and not args.force_llm \
+                    and duree is None:
+                os.remove(chemin_cache)
+                print(f"AVERTISSEMENT : cache LLM {chemin_cache} invalide "
+                      f"({e}) — purge et rappel du LLM.")
+                cle = lire_cle_api()
+                contenu = appel_principal(narration)
+                chemin_cache = ecrire_cache_llm(chemin_ttl, args.vague, contenu)
+                print(f"Cache LLM écrit : {chemin_cache}")
+                data = valider_json(contenu, "passe unique", git_fatal=True)
+            else:
+                if os.path.isfile(chemin_cache) and args.force_llm:
+                    os.remove(chemin_cache)
+                    print(f"AVERTISSEMENT : réponse LLM fraîche invalide ({e}) — "
+                          f"cache {chemin_cache} purgé, exécution arrêtée.")
+                raise SystemExit(f"ERREUR : JSON LLM non parsable ({e}).")
+        donnees_liste = [normaliser(data, avertissements)]
+    else:
+        # cache lu (objets déjà parsés) ou JSON bruts fraîchement reçus :
+        # validation section par section, assemblage P5, PUIS la fusion P1
+        # (en aval) dédoublonne les entités multi-sections.
+        if bruts_sections is None:  # cache relu : re-découper SANS rappeler
+            bruts_sections = decouper_cache_sections(contenu) or []
+        try:
+            donnees_liste = [normaliser(
+                valider_json(brut_de_section(s), f"section {i + 1}"),
+                avertissements) for i, s in enumerate(bruts_sections)]
+        except (ValueError, json.JSONDecodeError) as e:
+            if os.path.isfile(chemin_cache) and not args.force_llm \
+                    and n_appels_llm == 0:
+                os.remove(chemin_cache)
+                print(f"AVERTISSEMENT : cache LLM {chemin_cache} invalide "
+                      f"en mode sections ({e}) — purge et rappel du LLM "
+                      f"par section.")
+                cle = lire_cle_api()
+                bruts_sections = []
+                for i, (titre, texte_section) in enumerate(sections, 1):
+                    print(f"Section {i}/{len(sections)}"
+                          + (f" « {titre} »" if titre else " (ouverture)")
+                          + " :")
+                    brut_i = appel_principal(message_section(titre, texte_section))
+                    bruts_sections.append(brut_i)
+                contenu = SEPARATEUR_SECTIONS.join(bruts_sections)
+                chemin_cache = ecrire_cache_llm(chemin_ttl, args.vague, contenu)
+                print(f"Cache LLM écrit (concaténation de {len(bruts_sections)} "
+                      f"sections) : {chemin_cache}")
+                donnees_liste = [normaliser(
+                    valider_json(brut_de_section(s), f"section {i + 1}",
+                                  git_fatal=True), avertissements)
+                    for i, s in enumerate(bruts_sections)]
+            else:
+                raise SystemExit(f"ERREUR : JSON LLM non parsable ({e}).")
+    donnees = assembler_extractions(donnees_liste)
+
+    # -- Gleaning (P6) : relance unique « qu'as-tu manqué », passe unique
+    #    uniquement ; réponse CONCATÉNÉE au principal AVANT la fusion P1 ;
+    #    jamais cachée (elle se repaye à chaque --gleaning).
+    if gleaning_actif:
+        print("Gleaning (P6) : relance « qu'as-tu manqué » …")
+        contenu_g, duree_g, usage_g = appeler_gleaning(
+            narration, lire_cle_api(), donnees, avertissements)
+        if contenu_g is not None:
+            n_appels_llm += 1
+            print(f"Gleaning : {duree_g:.1f} s, usage="
+                  f"{usage_g.get('prompt_tokens', '?')}+"
+                  f"{usage_g.get('completion_tokens', '?')} tokens")
+            data_g = valider_json(contenu_g, "gleaning")
+            donnees_g = normaliser(data_g, avertissements)
+            donnees = assembler_extractions([donnees, donnees_g])
+            print(f"Gleaning : complément assemblé "
+                  f"({len(donnees_g['acteurs'])} acteurs, "
+                  f"{len(donnees_g['lieux'])} lieux, "
+                  f"{len(donnees_g['inscriptions'])} inscriptions, "
+                  f"{len(donnees_g['evenements'])} événements, "
+                  f"{len(donnees_g['propositions'])} propositions) — "
+                  f"la fusion P1 dédoublonne avec la passe principale.")
+    # Fusion intra-extraction (P1) AVANT la résolution des IRI : deux entités
+    # de la même vague partageant slugify(label) sont un seul individu.
+    fusions = []
+    fusionner_intra(donnees, avertissements, fusions)
+    # Rapprochement inter-vagues (P7) : slugify(rdfs:label) -> IRI chargé
+    # depuis l'ABox existant (parse rdflib, pas un regex de lignes).
+    rapprochement = charger_rapprochement(texte_ttl)
+    # Suspects de quasi-doublons (P3) : balayage difflib des labels contre
+    # l'ABox existant, APRÈS la fusion P1 et AVANT l'allocation —
+    # avertissements d'information uniquement, jamais de fusion.
+    n_suspects = suspects_quasi_doublons(donnees, rapprochement[0], avertissements)
+    reutilisations = []
+    espace = EspaceSlugs(iris_existants(texte_ttl), args.vague, avertissements)
     donnees, _ = resoudre(donnees, espace, avertissements,
-                          registre=registre, ordre_registre=ordre_registre)
+                          registre=registre, ordre_registre=ordre_registre,
+                          rapprochement=rapprochement, fusions=fusions,
+                          reutilisations=reutilisations)
     for a in avertissements:
         print(f"AVERTISSEMENT : {a}")
+    for f in fusions:
+        print(f"FUSION (intra-extraction) : {f}")
+    if reutilisations:
+        n_enrichies = sum(1 for r in reutilisations if r["enrichie"])
+        print(f"Rapprochement inter-vagues : {len(reutilisations)} "
+              f"réutilisation(s) d'IRI ({n_enrichies} enrichie(s) d'une note) :")
+        for r in reutilisations:
+            print(f"  - {r['categorie']} « {r['label']} » -> nar:{r['iri']}"
+                  + (" (note appendée)" if r["enrichie"] else ""))
+    else:
+        print("Rapprochement inter-vagues : aucune réutilisation d'IRI.")
+    print(f"Suspects de quasi-doublons (P3) : {n_suspects} "
+          f"avertissement(s) émis(s) — à vérifier dans Kumu."
+          if n_suspects else
+          "Suspects de quasi-doublons (P3) : aucun.")
     n_sources = (len(donnees["acteurs"]) + len(donnees["lieux"])
                  + len(donnees["inscriptions"]) + len(donnees["evenements"])
                  + len(donnees["propositions"]))
     print(f"Extraction : {len(donnees['acteurs'])} acteurs, {len(donnees['lieux'])} lieux, "
           f"{len(donnees['inscriptions'])} inscriptions, {len(donnees['evenements'])} événements, "
           f"{len(donnees['propositions'])} propositions.")
+    # Coût affiché (P5/P6) : nombre de sections et nombre d'appels LLM.
+    print(f"Bilan extraction : "
+          + (f"{len(sections)} sections (P5), " if sections is not None
+             else "passe unique, ")
+          + f"{n_appels_llm} appel(s) LLM"
+          + (", gleaning (P6) ignoré en mode sections"
+             if args.gleaning and sections is not None else
+             (", gleaning (P6) actif" if gleaning_actif else "")) + ".")
     if n_sources == 0:
         raise SystemExit("ERREUR : rien d'exploitable extrait de la narration.")
 
