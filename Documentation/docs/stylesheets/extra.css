@@ -18,28 +18,28 @@
   width: 100%;
   height: auto;
   margin: 0;
-  /* Coins légèrement arrondis — le fondu des bords reste porté par
-     le masque, l'arrondi ne fait que rompre les angles. */
-  border-radius: 8% / 7%;
+  /* Image rectangulaire, aucun arrondi — le fondu des bords reste
+     porté par le masque. */
+  border-radius: 0;
   /* Fondu des bords dans la page : un dégradé LINÉAIRE par côté
      (radial ne convient pas — il part du centre et laisse les milieux
      de bords sous son palier opaque). Quatre masques se composent en
-     intersection : chaque bord fond sur ~14 % (côtés) et ~10 %
-     (dessus/dessous), le centre reste plein. Piège : le mode de
+     intersection : chaque bord fond sur ~6 % dans les quatre
+     directions, le centre reste plein. Piège : le mode de
      composition par défaut est « add » (union) — il faut intersect
      (standard) et source-in (préfixe -webkit-, Chromium), sinon les
      quatre dégradés s'additionnent et le masque ne fond nulle part. */
   -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 14%),
-    linear-gradient(to left, transparent, #000 14%),
-    linear-gradient(to bottom, transparent, #000 10%),
-    linear-gradient(to top, transparent, #000 10%);
+    linear-gradient(to right, transparent, #000 6%),
+    linear-gradient(to left, transparent, #000 6%),
+    linear-gradient(to bottom, transparent, #000 6%),
+    linear-gradient(to top, transparent, #000 6%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent, #000 14%),
-    linear-gradient(to left, transparent, #000 14%),
-    linear-gradient(to bottom, transparent, #000 10%),
-    linear-gradient(to top, transparent, #000 10%);
+    linear-gradient(to right, transparent, #000 6%),
+    linear-gradient(to left, transparent, #000 6%),
+    linear-gradient(to bottom, transparent, #000 6%),
+    linear-gradient(to top, transparent, #000 6%);
   mask-composite: intersect;
 }
 @media screen and (max-width: 59.984375em) {
