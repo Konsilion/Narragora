@@ -13,7 +13,7 @@ Un chip est un `<span>` portant le payload de citation URL-encodé dans `data-ci
 Le payload est `encodeURIComponent(JSON.stringify(citation))` avec :
 
 ```json
-{"citationItems": [{"uris": ["http://zotero.org/groups/<GID>/items/<KEY>"], "locator": "12", "label": "page"}], "properties": {}}
+{"citationItems": [{"uris": ["http://zotero.org/groups/<ZOTERO_GROUP_ID>/items/<clé du fragment>"], "locator": "12", "label": "page"}], "properties": {}}
 ```
 
 - `uris` : l'URI du **fragment** cité, forme `http://zotero.org/groups/<ZOTERO_GROUP_ID>/items/<clé du fragment>` — jamais l'URI de l'inscription directement : le chip cite le fragment, la chaîne vers l'inscription passe par la relation `dc:relation` du fragment. Toujours la clé API, jamais un identifiant local ; le champ `id` du format `csljson` porte un préfixe de bibliothèque interne (`<libId>/<clé>`) distinct de l'ID numérique du groupe — les chips se construisent sur `ZOTERO_GROUP_ID` seul.

@@ -20,7 +20,7 @@ Skill du domaine collecte du profil Enquête. Elle porte l'usage du serveur Craw
 2. Il cible la collecte, une page donnée par requête, en crawl simple ou en deep-crawl borné quand la stratégie demande d'explorer les liens autour d'une page de départ.
 3. Il dépose le contenu ramassé dans la vague, chaque inscription rejoint la collection « 2 - Enquete & Corpus final » selon la procédure de la skill Conduire la vague d'enquête.
 
-Le crawl n'est jamais automatique : il ne démarre qu'à l'ordre explicite de l'enquêteur (« crawle/scrpe le web »), après sa relecture des pistes remontées par les requêtes Brave. Les requêtes seules ne déclenchent jamais le crawl, ni le scrap, ni aucun dépôt dans le corpus final.
+Le crawl n'est jamais automatique : il ne démarre qu'à l'ordre explicite de l'enquêteur (« crawle/scrape le web »), après sa relecture des pistes remontées par les requêtes Brave. Les requêtes seules ne déclenchent jamais le crawl, ni le scrap, ni aucun dépôt dans le corpus final.
 
 ## Le serveur du poste
 

@@ -12,7 +12,7 @@ Skill du domaine maintenance du profil Enquête. Elle porte le rafraîchissement
 Il relance l'installation de la distribution depuis sa source enregistrée (le dossier `profil-enquete` du dépôt officiel de Narragora, cloné sur le poste), par la commande officielle :
 
 ```bash
-hermes profile update <nom-enquete>
+yes | hermes profile update <nom-enquete>
 ```
 
 La commande recharge les fichiers détenus par la distribution (`SOUL.md`, `README.md`, les skills), préserve le `config.yaml` du poste (sauf `--force-config`) et ne touche jamais aux données de l'enquêteur (mémoires, sessions, auth, `.env`, clés). Un profil déjà installé ne charge pas les évolutions du standard tout seul : les fichiers installés restent figés jusqu'à cette mise à jour.
@@ -34,7 +34,7 @@ git -C ~/.narragora/officiel/narragora pull
 3. Lancer la mise à jour et la laisser finir :
 
 ```bash
-hermes profile update <nom-enquete>
+yes | hermes profile update <nom-enquete>
 ```
 
 4. Rendre compte à l'enquêteur de la version servie et inviter à ouvrir une nouvelle session, les fichiers d'identité et les skills chargent au démarrage de chaque session : un profil mis à jour en cours de session ne le voit qu'à la suivante.

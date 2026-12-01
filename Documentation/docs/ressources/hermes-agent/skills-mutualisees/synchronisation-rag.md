@@ -12,7 +12,7 @@ Skill du domaine LightRAG, mutualisée entre les profils Narragora et Enquête. 
 
 ## Le skill réel
 
-La skill vit en deux exemplaires identiques dans le dépôt, un par dossier de profil. La page importe l'exemplaire du profil Enquête, le fichier réel est la source unique :
+La skill vit en deux exemplaires dans le dépôt, un par dossier de profil. L'exemplaire du profil Enquête porte des ajouts propres à l'instance d'enquête, l'arbre du profil Narragora en est le cœur commun. La page importe l'exemplaire du profil Enquête, le fichier réel est la source unique :
 
 `````text
 --8<-- "docs/assets/hermes-agent/profil-enquete/skills/synchronisation-rag/SKILL.md"

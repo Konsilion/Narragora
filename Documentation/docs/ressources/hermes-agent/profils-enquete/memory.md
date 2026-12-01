@@ -28,7 +28,7 @@ La répartition :
 
 ## La version de référence
 
-`MEMORY.md` n'est pas livré par la distribution, l'allowlist `distribution_owned` du manifest ne le revendique pas. Chaque profil Enquête installé garde le sien sur son poste, l'agent l'écrit à sa main et aucune mise à jour (`hermes profile update`) ne l'écrase. Le dépôt tient une version de référence. Le profil Narragora la copie dans le dossier du nouveau profil à la création de l'enquête (voir [Initialiser l'enquête](../profils-enquete/skills/enquete-initialisation.md)), sa mémoire part ainsi avec le contexte de l'enquête, jamais nue. Elle illustre les faits d'environnement attendus dans ce fichier :
+`MEMORY.md` n'est pas livré par la distribution, l'allowlist `distribution_owned` du manifest ne le revendique pas. Chaque profil Enquête installé garde le sien sur son poste, l'agent l'écrit à sa main et aucune mise à jour (`hermes profile update`) ne l'écrase. Le dépôt tient une version de référence. Le profil Narragora la copie dans le dossier du nouveau profil à la création de l'enquête (geste de la référence de création, voir [Gérer les profils Enquête](../../profil-narragora/skills/narragora-profils.md)), sa mémoire part ainsi avec le contexte de l'enquête, jamais nue. Elle illustre les faits d'environnement attendus dans ce fichier :
 
 `````text
 --8<-- "docs/assets/hermes-agent/profil-enquete/MEMORY.md"

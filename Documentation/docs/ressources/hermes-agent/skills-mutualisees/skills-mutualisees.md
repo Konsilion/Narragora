@@ -4,7 +4,7 @@ title: Vue d'ensemble
 
 # Skills mutualisées
 
-Trois skills, un exemplaire par profil dans le dépôt, tenus à l'identique. Narragora compte deux profils, le profil Narragora et le profil Enquête, et l'installation officielle ne sait pas partager un dossier entre deux distributions. Une mécanique commune aux deux profils vit donc en deux exemplaires, un par dossier de profil, au contenu générique. Cette section présente chaque mécanique une seule fois, l'exemplaire importé vient du dossier du profil Enquête dans le dépôt, les deux arbres sont tenus identiques.
+Trois skills, un exemplaire par profil dans le dépôt. Narragora compte deux profils, le profil Narragora et le profil Enquête, et l'installation officielle ne sait pas partager un dossier entre deux distributions. Une mécanique commune aux deux profils vit donc en deux exemplaires, un par dossier de profil, au contenu générique. Cette section présente chaque mécanique une seule fois, l'exemplaire importé vient du dossier du profil Enquête dans le dépôt, les deux arbres se tiennent au plus proche, l'exemplaire du profil Enquête de Synchronisation RAG porte des ajouts propres à l'instance d'enquête.
 
 Les listes complètes des skills vivent dans la navigation du site, sections **Skills** de [Profils Enquête](../profils-enquete/soul.md) et [Profil Narragora](../profil-narragora/soul.md).
 
