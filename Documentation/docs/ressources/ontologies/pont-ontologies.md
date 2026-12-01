@@ -98,6 +98,8 @@ Le [pont ontologique](#pont-ontologique) se lit aussi en graphe. L'application c
 <iframe src="../../assets/apps/ttl_to_graph_html/graphe.html" title="Graphe interactif du pont Narragora, ontologies alignées sur CIDOC CRM" loading="lazy"></iframe>
 </div>
 
+L'application embarque les données du pont au moment de sa génération, elle ne relit pas le fichier `.ttl` : si le pont évolue (version d'un import, ancrage ajouté, alignement retiré), le graphe se régénère par le profil Narragora, depuis la racine du dépôt, par la commande `python3 Documentation/docs/assets/hermes-agent/profil-narragora/tools/ttl_to_graph_multi.py TBox/narragora-ontologie.ttl -o Documentation/docs/assets/apps/ttl_to_graph_html/graphe.html` (le catalog `TBox/catalog-v001.xml`, à côté du pont, résout les imports).
+
 !!! note "Pour aller plus loin"
 
     [Ontologies informatiques](../../dispositif/ontologies/bridge-ontologic.md#une-ontologie-cest-quoi) : rôle de chaque ontologie dans Narragora et les requêtes qui les traversent.

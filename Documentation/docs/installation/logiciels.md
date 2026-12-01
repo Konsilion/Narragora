@@ -18,7 +18,7 @@ Chaque service se branche par sa clé API, créée à l'étape des [comptes et c
 
 ## Les scripts d'une vague d'enquête
 
-Les trois scripts ne s'installent pas : ils sont portés par le dépôt officiel cloné à l'étape 3 du parcours. Leur rôle respectif vit dans [la logique logicielle](../dispositif/logique-systeme/logique-systeme.md#2-les-services-locaux), leur fonctionnement détaillé dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md).
+Les quatre scripts ne s'installent pas : ils sont portés par le dépôt officiel cloné à l'étape 3 du parcours. Leur rôle respectif vit dans [la logique logicielle](../dispositif/logique-systeme/logique-systeme.md#2-les-services-locaux), leur fonctionnement détaillé dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md).
 
 ---
 
