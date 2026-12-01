@@ -1,6 +1,60 @@
 /* Narragora — raffinement visuel (variant modern)
    Mécanisme officiel : https://zensical.org/docs/customization/#additional-css */
 
+/* ---------- Accueil : héros en deux colonnes ---------- */
+/* Le texte d'intro (45 %) et le gif de présentation (55 %) se partagent
+   une même ligne sur l'accueil, gif à droite. Ses coins sont arrondis et
+   ses bords fonduent dans la page (masque radial). En dessous de
+   60 em (~960 px, même seuil que la grille du thème) la ligne se replie
+   en colonne unique, texte au-dessus du gif. La page masque navigation
+   et toc par son front matter (hide). */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  gap: 1.5rem;
+  align-items: center;
+}
+.hero-grid img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  /* Coins légèrement arrondis — le fondu des bords reste porté par
+     le masque, l'arrondi ne fait que rompre les angles. */
+  border-radius: 8% / 7%;
+  /* Fondu des bords dans la page : un dégradé LINÉAIRE par côté
+     (radial ne convient pas — il part du centre et laisse les milieux
+     de bords sous son palier opaque). Quatre masques se composent en
+     intersection : chaque bord fond sur ~14 % (côtés) et ~10 %
+     (dessus/dessous), le centre reste plein. Piège : le mode de
+     composition par défaut est « add » (union) — il faut intersect
+     (standard) et source-in (préfixe -webkit-, Chromium), sinon les
+     quatre dégradés s'additionnent et le masque ne fond nulle part. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 14%),
+    linear-gradient(to left, transparent, #000 14%),
+    linear-gradient(to bottom, transparent, #000 10%),
+    linear-gradient(to top, transparent, #000 10%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 14%),
+    linear-gradient(to left, transparent, #000 14%),
+    linear-gradient(to bottom, transparent, #000 10%),
+    linear-gradient(to top, transparent, #000 10%);
+  mask-composite: intersect;
+}
+@media screen and (max-width: 59.984375em) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Les boutons d'action « Editer cette page » / « Consulter la source »
+   (md-content__button) se masquent sur l'accueil : le front matter hide
+   ne connaît pas ces actions (doc Zensical, authoring/frontmatter), le
+   sélecteur :has() de l'ancre hero-grid cible la seule page d'accueil. */
+.md-content__inner:has(.hero-grid) .md-content__button {
+  display: none;
+}
+
 /* ---------- Lisibilité ---------- */
 /* Corps de texte un peu plus grand pour une lecture confortable,
    interligne généreux, paragraphes aérés */
@@ -123,6 +177,30 @@ body[data-md-color-scheme="slate"] {
   border: 1px solid var(--md-default-fg-color--lightest, rgba(120, 120, 130, 0.18));
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   transition: transform 0.18s ease;
+}
+/* Fond teinté UNIQUEMENT derrière les gifs des cartes (pas le texte
+   ni les titres) : la teinte #F9F6EC vit sur l'image elle-même, et
+   les bords fondent dans la page par le même mécanisme que le gif
+   héros — quatre dégradés linéaires par côté, composés en
+   intersection (radial ne convient pas : il part du centre et laisse
+   les milieux de bords opaques ; mode par défaut « add » à éviter,
+   les dégradés s'additionneraient). */
+.md-typeset .grid.cards img {
+  background-color: #F9F6EC;
+  /* Coins à peine arrondis, moins que le gif héros. */
+  border-radius: 4% / 4%;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 12%),
+    linear-gradient(to left, transparent, #000 12%),
+    linear-gradient(to bottom, transparent, #000 8%),
+    linear-gradient(to top, transparent, #000 8%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 12%),
+    linear-gradient(to left, transparent, #000 12%),
+    linear-gradient(to bottom, transparent, #000 8%),
+    linear-gradient(to top, transparent, #000 8%);
+  mask-composite: intersect;
 }
 .md-typeset .grid.cards > :is(ul, ol) > li:hover,
 .md-typeset .grid.cards > :is(dl) > *:hover {

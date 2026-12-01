@@ -4,11 +4,21 @@ hide:
   - toc
 ---
 
-# Narragora, cartographie des controverses
+<div class="hero-grid" markdown>
+
+<div markdown>
+
+# Narragora
 
 > **Un assistant IA qui cartographie les récits et les réseaux d'actants d'un territoire traversé par une thématique, pour diagnostiquer, comprendre et agir sur ces réseaux, et accompagner les processus de traduction.**
 
 Pour cela, Narragora gère de la connaissance (une ontologie CIDOC CRM étendue d'un module narratif, un graphe peuplé, un corpus RAG) et applique l'analyse de réseaux sociaux (SNA) à la théorie de l'acteur-réseau (ANT). Il met ainsi en système les processus de traduction, au travers du concept d'inscription.
+
+</div>
+
+![Présentation animée de Narragora](assets/gifs/narragora_presentation.gif){ title="Narragora en un clin d'œil" loading="lazy" }
+
+</div>
 
 Le nom associe deux idées :
 
