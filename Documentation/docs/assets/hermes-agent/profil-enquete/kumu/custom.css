@@ -1,113 +1,46 @@
-/* custom.css — gabarit de vue Kumu du profil Enquête Narragora
-   Adapté le 01/12/2026 du css de l'enquête pilote « Acteurs de l'eau »
-   (kNOW-HOW+4°C, PEPR TRACCS) au modèle de données générique du profil :
-   onze types d'entités et vingt-quatre types de relations du pont
-   CRM/NOnt (template d'import kumu/import_kumu_template.xlsx, vocabulaire
-   exporté par individus_population.py). Colonne Source = vague d'enquête
-   (annotation nar:deVague), colonne Tags = thésaurus (types d'inscription
-   thsna:, rôles narratifs thnar:, valeurs de confiance). Le modèle générique
-   ne porte pas de colonnes d'années : les filtres temporels par seuils de
-   l'ancienne carte n'ont pas d'équivalent ici — une enquête qui ajoute des
-   colonnes datées les recopie dans son css propre depuis l'historique de la
-   carte pilote (dépôt de l'enquête know-how-4c).
-   Réglages de vue, décorations et contrôles d'analyse, d'après la référence
-   de l'éditeur avancé (docs.kumu.io — Advanced Editor hub : @settings,
-   sélecteurs, décorations, @controls).
-   Leçons reprises de la carte pilote (15/10/2026) :
-   i) aucun commentaire à l'intérieur d'une région @controls — le parseur de
-      kumu.io y appelle .each() sans vérifier le type du nœud et crashe sur un
-      commentaire (t.each is not a function, toast « Error: undefined ») ;
-      les commentaires se placent au niveau de @controls, jamais entre deux
-      contrôles d'une même région ;
-   ii) la hiérarchie des tailles repose sur la métrique « degree » : après
-      chaque import, la relancer dans l'interface (icône Metrics en bas à
-      droite → Social Network Analysis → degree → « Discover the
-      connectors/hubs »), le champ « degree » mis à jour déclenche le scale ;
-   iii) l'échelle 18–34 vient de la leçon de la vague 1 : la distribution des
-      degrés est très étirée (le seed à 46, tous les autres acteurs à 8 ou
-      moins), une échelle large ne grossissait que le seed et écrasait les
-      étiquettes en projection (police 13 constante, rapport max/min ~1,9) ;
-   iv) les popovers s'affichent en mode lecture : pendant la mise au point,
-      « Switch to preview mode » (menu … en bas à droite) ;
-   v) palette Okabe-Ito (référence daltonienne, Okabe et Ito 2008), étendue
-      aux onze types — chaque type a sa teinte propre, les paires sémantiques
-      (Événement/Période, Document/Fragment, Récit/Proposition) se
-      distinguent par la clarté et la bordure assombrie ;
-   vi) leçon du 01/12/2026 (carte de test) : pas de filtre sur le champ
-      Tags — un filtre par valeurs de champ masque les éléments sans valeur
-      dans le champ (guide Filter de docs.kumu.io : « ignores elements
-      that lack any tags »), or les tags du thésaurus (types d'inscription
-      thsna:, rôles thnar:) ne couvrent que les documents et les
-      participations : le filtre masquait toutes les autres entités et,
-      avec elles, toutes les relations — il ne restait que les entités
-      taguées, orphelines de leurs voisins. Le champ Tags reste dans
-      l'export (lecture au popover et sélection manuelle dans Kumu),
-      il ne se filtre pas.
-   Sommaire :
-   1. Réglages de vue (@settings)
-   2. Couleurs par type d'entité (onze types)
-   3. Orphelins
-   4. Relations : couleur et style par famille (vingt-quatre types)
-   5. Étiquettes et popovers (lecture analytique)
-   6. Contrôles d'analyse (@controls)
-*/
-
-/* ==========================================================================
-   1. Réglages de vue — @settings
-   ========================================================================== */
+/* custom.css — gabarit de vue Kumu du profil Enquête Narragora.
+   Une enquête le colle dans l'éditeur avancé de sa carte Kumu, renomme
+   le titre et relance la métrique degree (icône Metrics). Douze types
+   d'entités et vingt-quatre types de relations du pont CRM/NOnt
+   (vocabulaire exporté par individus_population.py). Colonne Source =
+   vague d'enquête (nar:deVague), colonne Tags = thésaurus (thsna:,
+   thnar:), le modèle générique ne porte pas de colonnes d'années.
+   GESTUELLE (le détail vit dans la documentation Narragora, page du
+   service Kumu — le corps du fichier reste MUET : chaque commentaire
+   d'un css Kumu devient une entrée de décoration dans l'éditeur) :
+   i) aucun commentaire dans une région @controls (crash du parseur,
+   toast « Error: undefined ») ;
+   ii) tailles par la métrique degree, à relancer après chaque import ;
+   la métrique ignore les éléments filtrés — masquer « Narragora »
+   puis relancer donne des tailles fondées sur les seuls liens du
+   terrain ; l'échelle est en paliers pseudo-logarithmiques (scale()
+   est linéaire, les bandes par tranches sont le contournement
+   documenté, blog Kumu carte Ice Bucket) ;
+   iii) « Narragora » (ossature de vague : période nar:vague<N>, rôles
+   réifiés nar:role-*) se décoche dans le filtre Type pour masquer la
+   machinerie de l'enquête ; pas de filtre Tags (un filtre par valeurs
+   masque les éléments sans valeur dans le champ, guide Filter de
+   docs.kumu.io — les tags du thésaurus ne couvrent que documents et
+   participations) ;
+   iv) fond blanc + opacity 0.8 + padding sur les contrôles du bas ;
+   background-color documenté pour legend, text, title, sna-dashboard
+   et filter (référence @controls), PAS pour color-legend : la légende
+   passe par le contrôle legend intégré ; ses entrées se déclarent par
+   UN SEUL commentaire « elements: … » immédiatement au-dessus de chaque
+   règle de couleur — deux commentaires empilés cassent le marqueur ;
+   v) palette Okabe-Ito (Okabe et Ito 2008) ; popovers en mode lecture :
+   « Switch to preview mode » pendant la mise au point. */
 
 @settings {
-  /* Template « stakeholder » : conçu pour les cartes d'acteurs (labels
-     visibles, décorations complètes, retour à la ligne des étiquettes).
-     Le « big-data » reste pertinent au-delà de quelques milliers
-     d'éléments : rendu WebGL, étiquettes et décorations limitées — un
-     corpus riche en fragments (chaque citation en produit un) peut le
-     justifier. */
   theme: light;
   template: stakeholder;
-
-  /* Étiquettes toujours lisibles, même en vue d'ensemble. */
   font-cutoff: 0;
-
-  /* Retour à la ligne automatique des étiquettes longues (titres de
-     documents, intitulés d'événements) ; les espaces doubles forcent un
-     saut de ligne. */
   text-overflow: auto 18;
-
-  /* Le zoom ne masque rien : tout le graphe reste affiché. */
   culling: false;
-
-  /* Les entités sans relation restent visibles (inscriptions et fragments
-     en attente du rattachement à la vague suivante). */
   ignore-orphans: false;
-
-  /* Hiérarchie visuelle par degré (voir leçon ii en tête de fichier) :
-     la taille reflète le nombre de relations. Échelle resserrée (leçon
-     iii) : min et max réduits d'un même geste, les petites entités
-     descendent à 18, les hubs plafonnent à 34, la hiérarchie se lit sans
-     écraser les étiquettes, y compris en projection. */
-  element-size: scale("degree", 18, 34);
-
-  /* Accentuation de l'élément sélectionné. */
   selection-color: #e63312;
 }
 
-
-/* ==========================================================================
-   2. Couleurs par type d'entité — palette Okabe-Ito étendue, stable d'une
-      vague à l'autre. Onze types du mapping d'export (individus_population.py,
-      KUMU_TYPES) : Personne, Organisation, Événement, Période, Participation,
-      Rôle, Proposition, Récit, Document, Fragment, Lieu. Chaque type a sa
-      teinte propre ; la bordure de chaque disque est la teinte assombrie.
-      Sélecteurs : slug pour les types simples sans accent, longhand
-      (« element type ») pour les types accentués — le slug d'un type
-      accentué n'est pas garanti (piège documenté, docs.kumu.io,
-      Selectors).
-   ========================================================================== */
-
-/* Base : tout élément, y compris un type non prévu ci-dessous.
-   Pas d'ombre (shadow) : le cercle de couleur de l'entité suffit,
-   l'auréole n'apporte aucune information (consigne de la carte pilote). */
 element {
   color: #c9c2bb;
   border-color: #8f887f;
@@ -117,114 +50,84 @@ element {
   font-color: #2d2a26;
 }
 
-/* Personnes : bleu profond (Okabe-Ito). crm:E21_Person ; les acteurs des
-   vagues antérieures au typage fin restent crm:E39_Actor, exportés
-   « Personne ». */
+/* elements: Personne */
 personne {
   color: #0072B2;
   border-color: #00588A;
 }
 
-/* Organisations : vert (Okabe-Ito). crm:E74_Group — tout collectif :
-   collectivité, société, syndicat, association, instance, agence. */
+/* elements: Organisation */
 organisation {
   color: #009E73;
   border-color: #007B59;
 }
 
-/* Événements : vermillon (Okabe-Ito) — ce qui arrive. :Event (≡ E5).
-   Sélecteur longhand : slug du type accentué non garanti. */
+/* elements: Événement */
 element ["element type"="Événement"] {
   color: #D55E00;
   border-color: #A64900;
 }
 
-/* Périodes : orange (Okabe-Ito) — famille chaude de l'événement (E4 ⊑ E5),
-   distincte par la teinte et la clarté. crm:E4_Period, E52_Time-Span.
-   Sélecteur longhand : slug non garanti. */
+/* elements: Période */
 element ["element type"="Période"] {
   color: #E69F00;
   border-color: #B37C00;
 }
 
-/* Participations : bleu ciel (Okabe-Ito) — l'acteur dans l'événement,
-   teinte claire à mi-chemin du bleu personne et du vermillon événement.
-   :ActorWithRole. */
+/* elements: Participation */
 participation {
   color: #56B4E9;
   border-color: #3F88B5;
 }
 
-/* Rôles : jaune (Okabe-Ito) — porté par la participation, teinte saturée
-   à bordure assombrie pour rester lisible sur fond clair. :Role.
-   Sélecteur longhand : slug du type accentué non garanti. */
+/* elements: Rôle */
 element ["element type"="Rôle"] {
   color: #F0E442;
   border-color: #B8A616;
 }
 
-/* Propositions : mauve rosé (Okabe-Ito) — l'affirmation sourcée, cœur du
-   travail épistémique de l'enquête. :Proposition. */
+/* elements: Proposition */
 proposition {
   color: #CC79A7;
   border-color: #9F5E82;
 }
 
-/* Récits : violet profond — le fil narratif qui relie les événements,
-   sombre pour se distinguer du mauve clair des propositions. :Narrative.
-   Sélecteur longhand : slug non garanti. */
+/* elements: Récit */
 element ["element type"="Récit"] {
   color: #6A4C93;
   border-color: #523A72;
 }
 
-/* Documents : gris neutre (Okabe-Ito) — l'inscription, quelle que soit sa
-   forme (le type fin vit en tag thsna:, il ne se colore pas ici).
-   crm:E73_Information_Object, crmdig:D1_Digital_Object. */
+/* elements: Document */
 document {
   color: #999999;
   border-color: #777777;
 }
 
-/* Fragments : sable — morceau d'inscription, plus clair et plus chaud que
-   le gris des documents, distinct du brun des lieux. :TextFragment. */
+/* elements: Fragment */
 fragment {
   color: #B7A97A;
   border-color: #8F855F;
 }
 
-/* Lieux : brun terre — l'ancrage physique (la teinte se double des
-   relations « porte sur la collectivité / le pays », section 4).
-   crm:E53_Place. */
+/* elements: Lieu */
 lieu {
   color: #8B5A3B;
   border-color: #6C462E;
 }
 
+/* elements: Narragora */
+narragora {
+  color: #5D6D7E;
+  border-color: #465361;
+}
 
-/* ==========================================================================
-   3. Orphelins — entités sans relation (en attente d'une vague)
-   ========================================================================== */
-
-/* Les orphelins restent visibles mais discrets. */
 element:orphan {
-  size: 16;
+  size: 10;
   color: #ded9d3;
   border-color: #a8a29a;
 }
 
-
-/* ==========================================================================
-   4. Relations — couleur et style par famille sémantique. Vingt-quatre
-      types du vocabulaire d'export (feuille « Listes » du template
-      d'import), regroupés en six familles ; le prédicat ABox et le sens
-      (sujet → objet) se rappellent dans le commentaire de chaque famille.
-      Sélecteurs : slug pour les libellés d'un seul mot sans accent
-      (« porte », « implique »), longhand (« connection type ») pour tous
-      les autres — slugs des libellés multi-mots ou accentués non garantis.
-   ========================================================================== */
-
-/* Base commune. */
 connection {
   color: #b0a89e;
   width: 1.5;
@@ -232,11 +135,6 @@ connection {
   path-opacity: 0.55;
 }
 
-/* Réalisation et participation : bleu — la machinerie acteur-événement.
-   a été réalisé par = crm:P14_carried_out_by (Événement → Personne) ;
-   a pour participant = :hadParticipant (Événement → Participation) ;
-   a pour acteur = :hasSubject (Participation → Personne) ;
-   a pour rôle = :hasRole (Participation → Rôle). */
 connection ["connection type"="a été réalisé par"],
 connection ["connection type"="a pour participant"],
 connection ["connection type"="a pour acteur"],
@@ -246,9 +144,6 @@ connection ["connection type"="a pour rôle"] {
   path-opacity: 0.7;
 }
 
-/* Présence : bleu pointillé long — l'élément est là sans agir.
-   s'est déroulé en présence de = crm:P12_occurred_in_the_presence_of
-   (Événement → élément présent). */
 connection ["connection type"="s'est déroulé en présence de"] {
   color: #7d9cc0;
   dash: 8 4;
@@ -256,14 +151,6 @@ connection ["connection type"="s'est déroulé en présence de"] {
   path-opacity: 0.7;
 }
 
-/* Charpente du récit : vert — la structure narrative et temporelle.
-   fait partie du récit = :partOfNarrative (Événement → Récit) ;
-   s'inscrit dans = crm:P10_falls_within (Événement/Période → Période,
-   la vague) ;
-   est présenté avant = :isPresentedBefore (Événement → Événement
-   présenté après celui-ci) ;
-   se compose de = crm:P9_consists_of (Événement/Période → Événement) ;
-   dépend causalement de = :causallyDependsOn (Événement → Événement). */
 connection ["connection type"="fait partie du récit"],
 connection ["connection type"="s'inscrit dans"],
 connection ["connection type"="est présenté avant"],
@@ -274,9 +161,6 @@ connection ["connection type"="dépend causalement de"] {
   path-opacity: 0.65;
 }
 
-/* Bornes temporelles : vert pointillé fin — l'encadrement chronologique,
-   discret. se déroule pendant = crm:P4_has_time-span
-   (Événement/Période → Période, bornes). */
 connection ["connection type"="se déroule pendant"] {
   color: #6da28f;
   dash: 4 3;
@@ -284,10 +168,6 @@ connection ["connection type"="se déroule pendant"] {
   path-opacity: 0.55;
 }
 
-/* Ancrage spatial : teal — les lieux.
-   s'est déroulé à = crm:P7_took_place_at (Événement → Lieu) ;
-   porte sur la collectivité = :isAboutLAU (Document → Lieu, collectivité) ;
-   porte sur le pays = :isAboutCountry (Document → Lieu, pays). */
 connection ["connection type"="s'est déroulé à"],
 connection ["connection type"="porte sur la collectivité"],
 connection ["connection type"="porte sur le pays"] {
@@ -296,12 +176,6 @@ connection ["connection type"="porte sur le pays"] {
   path-opacity: 0.7;
 }
 
-/* Matérialité documentaire : beige pointillé fin — la composition physique
-   de l'inscription, discrète.
-   est formé de = crm:P106_is_composed_of (Document → Document) ;
-   a pour fragment = :hasFragment (Document → Fragment) ;
-   porte = crm:P128_carries (objet porteur → Document) — libellé d'un seul
-   mot sans accent, slug garanti. */
 connection ["connection type"="est formé de"],
 connection ["connection type"="a pour fragment"],
 porte-connection {
@@ -311,14 +185,6 @@ porte-connection {
   path-opacity: 0.5;
 }
 
-/* Renvoi vers le cité : orange profond — tout ce qui pointe vers un
-   élément cité.
-   fait référence à = crm:P67_refers_to (élément → élément cité) ;
-   traite de = crm:P129_is_about (Document → élément cité) ;
-   a pour source = :hasSource (Document → élément cité) ;
-   implique = :hasEntity (Événement → élément cité) — slug garanti ;
-   est impliqué dans = :isEntityOf (élément cité → Événement), sens
-   inverse du précédent. */
 connection ["connection type"="fait référence à"],
 connection ["connection type"="traite de"],
 connection ["connection type"="a pour source"],
@@ -329,11 +195,6 @@ connection ["connection type"="est impliqué dans"] {
   path-opacity: 0.65;
 }
 
-/* Affirmation décomposée : violet pointillé serré — la proposition
-   sourcée, cœur du travail épistémique (doctrine : sans fragment, pas de
-   proposition sourcée).
-   a pour sujet = :propSubject (Proposition → élément cité) ;
-   a pour objet = :propObject (Proposition → élément cité). */
 connection ["connection type"="a pour sujet"],
 connection ["connection type"="a pour objet"] {
   color: #8e5a95;
@@ -342,27 +203,38 @@ connection ["connection type"="a pour objet"] {
   path-opacity: 0.7;
 }
 
+element ["degree" >= 32] {
+  size: 44;
+}
 
-/* ==========================================================================
-   5. Étiquettes et popovers — lecture analytique
-   ========================================================================== */
+element ["degree" >= 16]["degree" < 32] {
+  size: 34;
+}
 
-/* Étiquette des hubs (degré élevé) en gras — le seuil s'ajuste à la
-   distribution de l'enquête après le premier lancement de la métrique
-   degree (leçon ii). */
+element ["degree" >= 8]["degree" < 16] {
+  size: 24;
+}
+
+element ["degree" >= 4]["degree" < 8] {
+  size: 14;
+}
+
+element ["degree" >= 2]["degree" < 4] {
+  size: 12;
+}
+
+element ["degree" < 2] {
+  size: 10;
+}
+
 element ["degree" >= 20] {
   font-weight: bold;
 }
 
-/* Pas d'étiquette sur les relations au repos : les familles sont encodées
-   par la couleur (section 4), le détail vient au survol. */
 connection {
   label-visibility: hidden;
 }
 
-/* Popover d'entité : libellé, type, vague de création (champ Source), puis
-   la description — mise en récit des relations et sources URL (cliquables
-   dans le popover). */
 element {
   popover: "### {{label}}  {{element type}}  — vague : {{source}}  ---  {{description}}";
   popover-height: 340;
@@ -370,8 +242,6 @@ element {
   popover-padding: 4;
 }
 
-/* Popover de relation : type de relation, vague de création, description,
-   sources. */
 connection {
   popover: "**{{connection type}}**  — vague : {{source}}  {{description}}";
   popover-height: 260;
@@ -379,41 +249,7 @@ connection {
   popover-padding: 4;
 }
 
-
-/* ==========================================================================
-   6. Contrôles d'analyse — @controls
-      NOTE : aucun commentaire à l'intérieur d'une région @controls —
-      le parseur de kumu.io y appelle .each() sans vérifier le type du
-      nœud et crashe sur un commentaire (t.each is not a function,
-      toast « Error: undefined »). Les commentaires se placent au
-      niveau de @controls, jamais entre deux contrôles d'une même
-      région.
-      Filtres (bas droite) : par type d'entité, par type de relation, par
-      vague de création, puis tableau de bord SNA recalculé à chaque
-      filtrage. Pas de filtre Tags (leçon vi en tête de fichier) : un tel
-      filtre masquerait les entités sans tag — personnes, événements,
-      lieux, récits, propositions.
-      Les trois filtres sont des dropdowns (as: dropdown), chacun avec
-      son libellé affiché au-dessus : Type et Relation à choix multiple,
-      Vague à choix simple.
-      Garantie d'affichage total de chaque filtre : les dropdowns à choix
-      multiple portent « default: select-all » — toutes les valeurs sont
-      sélectionnées par défaut, la carte affiche tout (pattern documenté,
-      guide Filter control de docs.kumu.io) ; le dropdown Vague (choix
-      simple) porte « default: show-all » — un choix simple ne peut pas
-      tout sélectionner, show-all affiche tout sans rien présélectionner,
-      et le placeholder « Toutes les vagues » marque l'état par défaut.
-      Aucun filtre ne peut masquer le graphe par défaut.
-      Légende (bas gauche) : un titre « Types d'entités » (contrôle text —
-      color-legend n'a pas de propriété titre, hub docs.kumu.io), puis
-      les onze types dans l'ordre de la section 2. L'ordre des contrôles
-      d'une région suit l'ordre du code : le contrôle text se place avant
-      le color-legend.
-      Le titre de la carte (région top) se renomme pour l'enquête.
-   ========================================================================== */
-
 @controls {
-  /* Recherche (haut gauche) et barres d'outils (haut droite). */
   top-left {
     search {}
   }
@@ -424,7 +260,6 @@ connection {
     focus-toolbar {}
   }
 
-  /* Titre de la carte — à renommer pour l'enquête. */
   top {
     title {
       value: "Carte SNA — enquête Narragora";
@@ -439,6 +274,9 @@ connection {
       multiple: true;
       default: select-all;
       label: "Type";
+      background-color: #ffffff;
+      opacity: 0.8;
+      padding: 8;
     }
 
     filter {
@@ -448,6 +286,9 @@ connection {
       multiple: true;
       default: select-all;
       label: "Relation";
+      background-color: #ffffff;
+      opacity: 0.8;
+      padding: 8;
     }
 
     filter {
@@ -458,73 +299,25 @@ connection {
       default: show-all;
       placeholder: "Toutes les vagues";
       label: "Vague";
+      background-color: #ffffff;
+      opacity: 0.8;
+      padding: 8;
     }
 
     sna-dashboard {
       metrics: element-count, connection-count, density, average-degree;
+      background-color: #ffffff;
+      opacity: 0.8;
+      padding: 8;
     }
   }
 
   bottom-left {
-    text {
-      value: "Types d'entités";
-    }
-
-    color-legend {
-      color {
-        value: #0072B2;
-        label: "Personne";
-      }
-
-      color {
-        value: #009E73;
-        label: "Organisation";
-      }
-
-      color {
-        value: #D55E00;
-        label: "Événement";
-      }
-
-      color {
-        value: #E69F00;
-        label: "Période";
-      }
-
-      color {
-        value: #56B4E9;
-        label: "Participation";
-      }
-
-      color {
-        value: #F0E442;
-        label: "Rôle";
-      }
-
-      color {
-        value: #CC79A7;
-        label: "Proposition";
-      }
-
-      color {
-        value: #6A4C93;
-        label: "Récit";
-      }
-
-      color {
-        value: #999999;
-        label: "Document";
-      }
-
-      color {
-        value: #B7A97A;
-        label: "Fragment";
-      }
-
-      color {
-        value: #8B5A3B;
-        label: "Lieu";
-      }
+    legend {
+      title: "Types d'entités";
+      background-color: #ffffff;
+      opacity: 0.8;
+      padding: 8;
     }
   }
 }

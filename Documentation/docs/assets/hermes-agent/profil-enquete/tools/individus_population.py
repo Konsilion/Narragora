@@ -24,7 +24,10 @@ ne peut donc apparaître par construction, et une garde balaye le JSON brut
 (motif « git: ») avant normalisation. Les types d'inscription sont validés
 contre la liste exacte du thésaurus (thsna:), les rôles contre thnar:.
 
-VOCABULAIRE ÉMIS (classes : crm:E39_Actor, crm:E53_Place, crm:E52_Time-Span,
+VOCABULAIRE ÉMIS (classes : crm:E21_Person / crm:E74_Group (typage fin des
+acteurs par le champ LLM « nature », cf. NATURES_ACTEUR ; E39_Actor pour les
+vagues antérieures au typage fin et les natures inconnues), crm:E39_Actor,
+crm:E53_Place, crm:E52_Time-Span,
 crm:E4_Period, crm:E73_Information_Object, crm:E42_Identifier,
 crmdig:D1_Digital_Object, NOnt : Event≡E5, Narrative, ActorWithRole, Role,
 Proposition, TextFragment ; propriétés : crm:P3_has_note, P4_has_time-span,
@@ -119,10 +122,16 @@ L'export n'est PAS dérivé des données en mémoire : le fichier individus.ttl
 complet est re-parsé (rdflib), puis :
   - feuille « Elements » (colonnes Label, Type, Tags, Description, Source) :
     une ligne par individu nar: typé dans le fichier ; Label = rdfs:label @fr
-    (obligatoire), Type = classe mappée (E39→Personne, E4_Period→Période,
+    (obligatoire), Type = classe mappée (E21→Personne, E74→Organisation,
+    E39→Personne (vagues antérieures), E4_Period→Période,
     E53→Lieu, E73/D1→Document, Narrative→Récit, Event→Événement,
     Proposition→Proposition, ActorWithRole→Participation, Role→Rôle,
-    TextFragment→Fragment ; extension documentée : E52_Time-Span→Période),
+    TextFragment→Fragment ; extension documentée : E52_Time-Span→Période ;
+    exception d'ossature : la période de vague nar:vague<N> et les rôles
+    réifiés nar:role-* s'exportent « Narragora », machinerie de l'enquête
+    regroupée en un type unique à décocher dans le filtre Kumu — tout autre
+    E4_Period ou :Role (période historique, rôle saisi à la main) garde
+    son type plein),
     Tags = fragments locaux des crm:P2_has_type (ex. JournalArticle, séparés
     par des virgules), Description = rdfs:comment @fr, Source = valeur
     nar:deVague (l'ID de vague, ex. « vague 1 ») ;
@@ -203,6 +212,11 @@ TYPES_INSCRIPTION = [
 ROLES_NARRATIFS = ["Organisateur", "Scribe", "Expert"]
 ROLE_DEFAUT = "Expert"
 
+# Nature d'acteur (champ LLM « nature ») → classe CRM fine. E21 et E74 sont
+# toutes deux sous-classes de E39_Actor (CIDOC-CRM v7.1.3, l. 737/1651) :
+# les restrictions du pont vers E39 restent satisfaites par inférence.
+NATURES_ACTEUR = {"personne": "E21_Person", "organisation": "E74_Group"}
+
 # Prédicats autorisés pour les propositions réifiées (nar:propPredicate)
 PREDICATS_PROPOSITION = {
     "crm:P129_is_about": CRM + "P129_is_about",
@@ -226,7 +240,9 @@ KUMU_TYPES = [
     ("Proposition", "Proposition"),
     ("Narrative", "Récit"),
     ("Event", "Événement"),
-    ("E39_Actor", "Personne"),
+    ("E21_Person", "Personne"),
+    ("E74_Group", "Organisation"),
+    ("E39_Actor", "Personne"),  # hérité des vagues antérieures au typage fin
     ("E53_Place", "Lieu"),
     ("E4_Period", "Période"),
     ("E52_Time-Span", "Période"),  # extension documentée du mapping imposé
@@ -238,7 +254,8 @@ KUMU_TYPES = [
 # comme nar:deVague a owl:AnnotationProperty n'en font pas partie)
 CLASSES_INDIVIDUS = {
     CRM + c for c in (
-        "E39_Actor", "E53_Place", "E52_Time-Span", "E4_Period", "E5_Event",
+        "E21_Person", "E74_Group", "E39_Actor", "E53_Place",
+        "E52_Time-Span", "E4_Period", "E5_Event",
         "E73_Information_Object", "E89_Propositional_Object",
         "E13_Attribute_Assignment", "E55_Type")
 } | {CRMDIG + "D1_Digital_Object"} | {
@@ -257,7 +274,9 @@ Schéma JSON STRICT à produire :
     "lieu_principal_slug": "slug du lieu principal, ou null"
   },
   "acteurs": [
-    {"slug": "slug-lisible", "label": "Nom de l'acteur (personne ou organisation)", "note": "1 phrase descriptive"}
+    {"slug": "slug-lisible", "label": "Nom de l'acteur (personne ou organisation)",
+     "nature": "personne OU organisation (personne physique OU collectif : collectivité, société, syndicat, association, instance, agence)",
+     "note": "1 phrase descriptive"}
   ],
   "lieux": [
     {"slug": "slug-lisible", "label": "Nom du lieu", "note": "1 phrase descriptive"}
@@ -289,6 +308,7 @@ Schéma JSON STRICT à produire :
 Contraintes ABSOLUES :
 - "type" d'inscription : une valeur EXACTE de cette liste : JournalArticle, MagazineArticle, Report, Book, BookSection, NewspaperArticle, Webpage, Interview, Thesis, Presentation, Map, Document, Email, Note, Preprint, ConferencePaper, Dataset, Software, BlogPost, Podcast, RadioBroadcast, TVBroadcast, Film, AudioRecording, VideoRecording, Manuscript, Letter, Patent, Hearing, Case, Bill, Standard, Statute, Artwork, Attachment, DictionaryEntry, EncyclopediaArticle, ForumPost, InstantMessage.
 - "role" de participant : une valeur EXACTE de : Organisateur, Scribe, Expert.
+- "nature" d'acteur : une valeur EXACTE de : personne, organisation. Toute personne physique (nom propre individuel) est « personne » ; tout collectif (collectivité, société, syndicat, association, instance, agence, bureau d'études, régie) est « organisation ».
 - "predicat" de proposition : une valeur EXACTE de : crm:P129_is_about, crm:P67_refers_to, crm:P12_occurred_in_the_presence_of, crm:P14_carried_out_by, crm:P7_took_place_at, crm:P10_falls_within, :hasEntity, :causallyDependsOn, :isPresentedBefore, :partOfNarrative.
 - "fragment_key" de proposition : la CLÉ (8 caractères alphanumériques) d'un marqueur [[FRAGMENT:CLÉ]] présent dans la narration. OBLIGATOIRE : toute affirmation sourcée par un marqueur [[FRAGMENT:CLE]] doit porter la clé de ce marqueur ; sans fragment, pas de proposition sourcée.
 - Quand le message utilisateur commence par une « Table des fragments cités », les labels des inscriptions citées par ces fragments REPRENSENT LES TITRES EXACTS de la table, l'année de la narration pouvant suivre le titre entre parenthèses.
@@ -622,12 +642,19 @@ def normaliser(data, avertissements):
         raise SystemExit("ERREUR : JSON LLM inattendu (objet attendu).")
 
     acteurs, lieux, inscriptions, evenements, propositions = [], [], [], [], []
-    # Acteurs (E39)
+    # Acteurs (E39, typage fin E21/E74 par le champ « nature »)
     for a in data.get("acteurs") or []:
         if not isinstance(a, dict) or not champ(a, "label"):
             continue
+        nature = champ(a, "nature")
+        nature = nature.lower() if isinstance(nature, str) else ""
+        if nature and nature not in NATURES_ACTEUR:
+            avertissements.append(f"Nature d'acteur inconnue « {nature} » "
+                                  f"({champ(a, 'label')}) → E39_Actor.")
+        classe = NATURES_ACTEUR.get(nature)
         acteurs.append({"slug": champ(a, "slug") or champ(a, "label"),
-                        "label": champ(a, "label"), "note": champ(a, "note", "description")})
+                        "label": champ(a, "label"), "note": champ(a, "note", "description"),
+                        "classe": classe})
     # Lieux (E53)
     for l in data.get("lieux") or []:
         if not isinstance(l, dict) or not champ(l, "label"):
@@ -965,14 +992,14 @@ def emettre_bloc(donnees, id_vague, chemin_narration, date_jour, declarer_devagu
     p(f'    crm:P3_has_note "{ttl_escape(note_narration)}"@fr ;')
     p(f"{ann()} .")
 
-    # --- Acteurs (E39) ---
+    # --- Acteurs (E21/E74, typage fin par « nature » ; E39 pour les hérités) ---
     acteurs = donnees["acteurs"]
     p("")
     p("# ---------------------------------------------------------------------------")
-    p("# Acteurs (E39)")
+    p("# Acteurs (E21_Person / E74_Group ; E39_Actor pour les vagues antérieures)")
     p("# ---------------------------------------------------------------------------")
     for a in acteurs:
-        p(f"nar:{a['iri']} a crm:E39_Actor ;")
+        p(f"nar:{a['iri']} a crm:{a.get('classe') or 'E39_Actor'} ;")
         p(f'    rdfs:label "{ttl_escape(a["label"])}"@fr ;')
         if a["note"]:
             p(f'    rdfs:comment "{ttl_escape(a["note"])}"@fr ;')
@@ -1216,17 +1243,25 @@ def export_kumu(chemin_ttl, chemin_xlsx):
         for v in g.objects(s, nar_ns.deVague):
             individus[s]["vague"] = str(v)
 
-    def type_kumu(types):
+    def type_kumu(types, iri=None):
+        # Ossature de vague avant le mapping général : la période de vague
+        # (E4_Period d'IRI nar:vague<N>) et les rôles réifiés (:Role d'IRI
+        # nar:role-…) s'exportent « Narragora », indépendamment de leur
+        # classe — c'est l'IRI qui fait l'ossature, pas le typage.
         frags = [str(t).rsplit("#", 1)[-1].rsplit("/", 1)[-1] for t in types]
+        local = str(iri or "").rsplit("#", 1)[-1].rsplit("/", 1)[-1] if iri else ""
+        if local.startswith("role-") or (local.startswith("vague")
+                                          and "E4_Period" in frags):
+            return "Narragora"
         for frag, kumu in KUMU_TYPES:
             if frag in frags:
                 return kumu
         return "Individu"
 
     elements = sorted(
-        ({"Label": d["label"], "Type": type_kumu(d["types"]),
+        ({"Label": d["label"], "Type": type_kumu(d["types"], iri=s),
           "Tags": ", ".join(sorted(set(d["tags"]))), "Description": d["comment"],
-          "Source": d["vague"]} for d in individus.values()),
+          "Source": d["vague"]} for s, d in individus.items()),
         key=lambda r: (r["Source"], r["Type"], r["Label"]))
 
     connexions = []
