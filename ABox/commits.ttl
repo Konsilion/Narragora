@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (289), synchronisés depuis git log
+# Commits (291), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -3222,4 +3222,26 @@ nar:commite1e4fcc36cb3 a git:Commit ;
 nar:ts-commite1e4fcc36cb3 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-01T02:01:06+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-01T02:01:06+01:00"^^xsd:dateTime .
+
+nar:commite0411a9d9a3a a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "e0411a9d9a3a8f0a335c63e581aa8729df74f5e4"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commite0411a9d9a3a ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commite0411a9d9a3a a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T02:01:09+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T02:01:09+01:00"^^xsd:dateTime .
+
+nar:commit78533ccd599c a git:Commit ;
+    rdfs:label "accueil : héros gif en deux colonnes, boutons masqués, gifs des cartes teintés e"@fr ;
+    git:hash "78533ccd599cd084959c12cf32eb670c684dd2d1"^^xsd:string ;
+    crm:P3_has_note "accueil : héros gif en deux colonnes, boutons masqués, gifs des cartes teintés et fondus"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit78533ccd599c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit78533ccd599c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T12:49:31+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T12:49:31+01:00"^^xsd:dateTime .
 
