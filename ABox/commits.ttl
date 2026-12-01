@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (316), synchronisés depuis git log
+# Commits (318), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -3519,4 +3519,26 @@ nar:commit816de154c6ce a git:Commit ;
 nar:ts-commit816de154c6ce a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-01T21:30:09+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-01T21:30:09+01:00"^^xsd:dateTime .
+
+nar:commite2d725a180dc a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "e2d725a180dceaa480437e24f18639a62e02516a"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commite2d725a180dc ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commite2d725a180dc a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T21:30:10+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T21:30:10+01:00"^^xsd:dateTime .
+
+nar:commita4a53aff2458 a git:Commit ;
+    rdfs:label "audit Z3, profil Narragora"@fr ;
+    git:hash "a4a53aff245837f377f7ea59dcfbf25e5a637f6b"^^xsd:string ;
+    crm:P3_has_note "audit Z3, profil Narragora"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commita4a53aff2458 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commita4a53aff2458 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T21:42:36+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T21:42:36+01:00"^^xsd:dateTime .
 
