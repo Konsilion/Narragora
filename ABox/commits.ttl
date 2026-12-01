@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (297), synchronisés depuis git log
+# Commits (299), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -3310,4 +3310,26 @@ nar:commit1f92564bc755 a git:Commit ;
 nar:ts-commit1f92564bc755 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-01T13:15:20+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-01T13:15:20+01:00"^^xsd:dateTime .
+
+nar:commitec04ee919397 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "ec04ee919397c4fa1722361201c1d3b479a5303f"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitec04ee919397 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitec04ee919397 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T13:15:21+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T13:15:21+01:00"^^xsd:dateTime .
+
+nar:commit9a59cae28e87 a git:Commit ;
+    rdfs:label "peuplement : zai-glm-5-3 en effort de raisonnement low"@fr ;
+    git:hash "9a59cae28e879ccdb1efe5902bf003b0e78235d2"^^xsd:string ;
+    crm:P3_has_note "peuplement : zai-glm-5-3 en effort de raisonnement low"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit9a59cae28e87 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit9a59cae28e87 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T13:41:09+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T13:41:09+01:00"^^xsd:dateTime .
 
