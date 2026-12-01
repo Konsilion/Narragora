@@ -16,8 +16,8 @@ EXTRACTION
 ----------
 Le LLM (API Mistral, endpoint https://api.mistral.ai/v1/chat/completions,
 modèle « zai-glm-5-3 », effort de raisonnement « low », clé
-HERMES_CUSTOM_API_MISTRAL_AI_API_KEY chargée
-depuis l'environnement ou ~/.hermes/.env) extrait entités et relations de la
+MISTRAL_API_KEY ou HERMES_CUSTOM_API_MISTRAL_AI_API_KEY, chargée
+depuis l'environnement, le .env du profil ou ~/.hermes/.env) extrait entités et relations de la
 narration en STRUCTURED JSON (response_format json_object). Le LLM ne produit
 JAMAIS de classes d'ontologie : il remplit des champs sémantiques slugs/labels
 que le script mappe lui-même vers le vocabulaire autorisé — aucune classe git:
@@ -334,6 +334,7 @@ import argparse
 import calendar
 import datetime
 import difflib
+import glob
 import json
 import os
 import re
@@ -353,8 +354,8 @@ import rdflib
 ENDPOINT = "https://api.mistral.ai/v1/chat/completions"
 MODELE = "zai-glm-5-3"
 EFFORT_RAISONNEMENT = "low"  # valeurs du modèle : low / high / max (docs.mistral.ai)
-ENV_CLE = "HERMES_CUSTOM_API_MISTRAL_AI_API_KEY"
-FICHIER_ENV = os.path.expanduser("~/.hermes/.env")
+ENV_CLES = ("MISTRAL_API_KEY", "HERMES_CUSTOM_API_MISTRAL_AI_API_KEY")  # nom documenté d'abord, nom historique en repli
+FICHIERS_ENV = sorted(glob.glob(os.path.expanduser("~/.hermes/profiles/*/.env"))) + [os.path.expanduser("~/.hermes/.env")]
 
 NAR = "https://konsilion.github.io/narragora-ontologie/abox#"  # individus
 NONT = "https://dlnarratives.eu/ontology#"                     # module NOnt
@@ -583,17 +584,20 @@ def lire_cache_llm(chemin_ttl, id_vague):
 
 
 def lire_cle_api():
-    """Clé API : environnement d'abord, sinon ~/.hermes/.env (lecture seule)."""
-    cle = os.environ.get(ENV_CLE, "")
-    if cle:
-        return cle.strip()
-    if os.path.isfile(FICHIER_ENV):
-        with open(FICHIER_ENV, encoding="utf-8") as f:
-            for ligne in f:
-                m = re.match(rf"^\s*{ENV_CLE}\s*=\s*(.+?)\s*$", ligne)
-                if m:
-                    return m.group(1).strip().strip("'\"")
-    raise SystemExit(f"ERREUR : clé API absente ({ENV_CLE} ni environnement ni {FICHIER_ENV}).")
+    """Clé API : environnement d'abord, sinon les .env du poste (lecture seule)."""
+    for env_cle in ENV_CLES:
+        cle = os.environ.get(env_cle, "")
+        if cle:
+            return cle.strip()
+    for env_cle in ENV_CLES:
+        for fichier in FICHIERS_ENV:
+            if os.path.isfile(fichier):
+                with open(fichier, encoding="utf-8") as f:
+                    for ligne in f:
+                        m = re.match(rf"^\s*{env_cle}\s*=\s*(.+?)\s*$", ligne)
+                        if m:
+                            return m.group(1).strip().strip("'\"")
+    raise SystemExit("ERREUR : clé API absente (MISTRAL_API_KEY ou HERMES_CUSTOM_API_MISTRAL_AI_API_KEY, ni environnement ni .env du poste).")
 
 
 def parse_span(debut, fin):
