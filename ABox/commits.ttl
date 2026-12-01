@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (324), synchronisés depuis git log
+# Commits (327), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -3607,4 +3607,37 @@ nar:commitd502e1be0368 a git:Commit ;
 nar:ts-commitd502e1be0368 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-01T22:26:31+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-01T22:26:31+01:00"^^xsd:dateTime .
+
+nar:commitfb26ef103bf6 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "fb26ef103bf6a42e05de87a70ebfe12e1d489b0b"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitfb26ef103bf6 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitfb26ef103bf6 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T22:26:34+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T22:26:34+01:00"^^xsd:dateTime .
+
+nar:commit89eff4ac35e0 a git:Commit ;
+    rdfs:label "audit, page logique-systeme : titre Logique logicielle, quatrième script creer-f"@fr ;
+    git:hash "89eff4ac35e0bf077cf9a033d8b21f8ccdea079e"^^xsd:string ;
+    crm:P3_has_note "audit, page logique-systeme : titre Logique logicielle, quatrième script creer-fragments, renvoi Zotero"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit89eff4ac35e0 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit89eff4ac35e0 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T23:45:44+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T23:45:44+01:00"^^xsd:dateTime .
+
+nar:commitb7990c4954e0 a git:Commit ;
+    rdfs:label "docs : arbitrages d'audit A10/A11/A9/A7/A7bis/A4"@fr ;
+    git:hash "b7990c4954e00e24eca3342b6dbdaee28d609c9b"^^xsd:string ;
+    crm:P3_has_note "docs : arbitrages d'audit A10/A11/A9/A7/A7bis/A4"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitb7990c4954e0 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitb7990c4954e0 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T23:45:57+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T23:45:57+01:00"^^xsd:dateTime .
 
