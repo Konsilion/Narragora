@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (327), synchronisés depuis git log
+# Commits (329), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -3640,4 +3640,26 @@ nar:commitb7990c4954e0 a git:Commit ;
 nar:ts-commitb7990c4954e0 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-01T23:45:57+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-01T23:45:57+01:00"^^xsd:dateTime .
+
+nar:commit91baeef20bb6 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "91baeef20bb69324e26a8b4d43f35a4836c829ef"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit91baeef20bb6 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit91baeef20bb6 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T23:46:05+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T23:46:05+01:00"^^xsd:dateTime .
+
+nar:commit203be361e4e8 a git:Commit ;
+    rdfs:label "enquete-mise-a-jour : contrôle de dérive avant et après l'update (A3)"@fr ;
+    git:hash "203be361e4e805dadf750b7affb1de37497014ed"^^xsd:string ;
+    crm:P3_has_note "enquete-mise-a-jour : contrôle de dérive avant et après l'update (A3)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit203be361e4e8 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit203be361e4e8 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T23:46:20+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T23:46:20+01:00"^^xsd:dateTime .
 
