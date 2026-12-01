@@ -147,3 +147,5 @@ nav:
           - Thésaurus: ressources/ontologies/thesaurus.md
           - Maintenance: ressources/ontologies/maintenance.md
       - Bibliographie: ressources/bibliographie.md
+  - Résultats:
+      - "Cas d'illustration : know-how-4c": resultats/index.md
