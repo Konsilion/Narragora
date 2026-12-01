@@ -31,13 +31,23 @@ hermes profile info <nom-enquete>
 git -C ~/.narragora/officiel/narragora pull
 ```
 
-3. Lancer la mise à jour et la laisser finir :
+3. Contrôler la dérive du profil avant tout rafraîchissement, la commande compare la copie installée à sa source :
+
+```bash
+python3 ~/.narragora/officiel/narragora/Documentation/docs/assets/hermes-agent/profil-narragora/tools/controler-derive-profil.py <nom-enquete>
+```
+
+Une dérive détectée arrête la procédure et se signale à l'enquêteur, le profil Narragora la trie (reversement vers la source ou suppression de la copie). Une copie strictement en retard sur la source n'est pas une dérive à trancher, l'update l'absorbe.
+
+4. Lancer la mise à jour et la laisser finir :
 
 ```bash
 yes | hermes profile update <nom-enquete>
 ```
 
-4. Rendre compte à l'enquêteur de la version servie et inviter à ouvrir une nouvelle session, les fichiers d'identité et les skills chargent au démarrage de chaque session : un profil mis à jour en cours de session ne le voit qu'à la suivante.
+5. Contrôler la fidélité du profil après l'update, même commande, le verdict attendu est « PROFIL FIDÈLE ». Un verdict de dérive se signale à l'enquêteur, aucune divergence ne s'écrase sans tri.
+
+6. Rendre compte à l'enquêteur de la version servie et inviter à ouvrir une nouvelle session, les fichiers d'identité et les skills chargent au démarrage de chaque session : un profil mis à jour en cours de session ne le voit qu'à la suivante.
 
 ## Les limites
 
