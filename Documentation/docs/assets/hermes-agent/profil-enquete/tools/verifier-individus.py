@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""verif_individus.py : vérifie individus.ttl avant toute clôture de vague (Narragora).
+"""verifier-individus.py : vérifie individus.ttl avant toute clôture de vague (Narragora).
 
 Cinq contrôles, tous doivent être au vert (le v en avertissements non
-bloquants) avant que commits_population.py n'écrive dans commits.ttl :
+bloquants) avant que consigner-cloture-vague.py n'écrive dans commits.ttl :
 
   i) COMPATIBILITÉ AVEC LE PONT (raisonneur) : la TBox complète (pont +
      tous ses imports locaux) + le thésaurus + les deux ABox (commits.ttl,
@@ -18,7 +18,7 @@ bloquants) avant que commits_population.py n'écrive dans commits.ttl :
        et chaque entrée NOUVELLE porte l'ID de sa vague (par convention
        P9i_forms_part_of vers l'individu nar:vague<N> de la vague, ou
        l'appartenance au bloc de la vague).
-  iv) RACCORD ZOTERO (fragments de citation, cf. individus_population.py
+  iv) RACCORD ZOTERO (fragments de citation, cf. peupler-individus.py
       --fragments) : toute proposition :Proposition porte :hasFragment vers
       un individu typé :TextFragment ; tout :TextFragment portant
       crm:P48_has_preferred_identifier (fragment Zotero) porte
@@ -30,7 +30,7 @@ bloquants) avant que commits_population.py n'écrive dans commits.ttl :
       de la narration elle-même, rôle distinct) est exempté de fait des
       contrôles sur les fragments Zotero.
   v)  DOUBLONS PAR LABEL NORMALISÉ (suspects de quasi-doublons, cf. P3 de
-      individus_population.py) : sur l'ABox entière, deux individus
+      peupler-individus.py) : sur l'ABox entière, deux individus
       DIFFÉRENTS (IRI distincts) portant des labels de même clé slugify
       sont listés en AVERTISSEMENT — pas bloquant : l'ABox peut
       légitimement contenir des homonymes distincts (la garde de
@@ -58,7 +58,7 @@ Pièges owlready2 traités (tous rencontrés et vérifiés sur ce poste) :
     drapeau ignore_unsupported_datatypes obligatoire.
 
 Usage :
-  verif_individus.py [--depot <chemin>] [--vague <id>] [--ref <individus_avant.ttl>] [--rapide] [--individus <fichier.ttl>]
+  verifier-individus.py [--depot <chemin>] [--vague <id>] [--ref <individus_avant.ttl>] [--rapide] [--individus <fichier.ttl>] [--json]
   --depot : le dépôt Git de l'enquête vérifiée (TBox, thésaurus, ABox), requis quand le script
             vit hors du dépôt (ex. le clone d'installation du poste). Défaut : le dépôt
             qui porte le script.
@@ -66,9 +66,14 @@ Usage :
   --ref   : fichier « avant » (défaut : git show HEAD:ABox/individus.ttl).
   --rapide : saute HermiT (contrôles ii et iii seulement), pour itérer vite.
   --individus : individus.ttl à vérifier (défaut : ABox/individus.ttl du dépôt).
-Exit code 0 = tout au vert, 1 = échec de vérification, 2 = erreur technique.
+--json  : bilan final en JSON (verdict par contrôle) au lieu de la seule prose ;
+           le déroulé des contrôles reste en prose.
+Exit code 0 = tout au vert, 1 = échec de vérification (contrôles au rouge,
+sémantique légitime d'un vérificateur, conservée), 2 = erreur technique
+(et usage fautif argparse, code standard).
 """
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -78,7 +83,7 @@ import tempfile
 # ----------------------------------------------------------------- constantes
 REPO_DEFAUT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../../.."))
 SCRATCH = os.path.join(os.path.expanduser("~"), ".hermes", "cache",
-                       "scratch", "verif_individus")
+                       "scratch", "verifier-individus")
 
 # (libellé, IRI interne = clé owlready2, chemin source relatif au dépôt, lecture seule)
 FICHIERS = [
@@ -234,7 +239,7 @@ def controle_infos_minimales(apres, vague_id):
     Traduction ABox : rdfs:label @fr (Label), un rdf:type (Type),
     rdfs:comment @fr (Description), traçabilité vague (Source =
     annotation nar:deVague "<id de vague>" sur chaque individu,
-    convention de individus_population.py, cf. son docstring).
+    convention de peupler-individus.py, cf. son docstring).
     Le contrôle ne s'applique qu'aux individus, pas aux propriétés ni aux classes.
     """
     from rdflib import Graph, RDF, RDFS, URIRef, BNode
@@ -244,7 +249,7 @@ def controle_infos_minimales(apres, vague_id):
 
     # 0. whitelist de vocabulaire : tout rdf:type d'un individu doit appartenir
     #    au vocabulaire fermé du dispositif (pont + imports effectifs +
-    #    thésaurus). Les classes git: sont réservées à commits_population.py
+    #    thésaurus). Les classes git: sont réservées à consigner-cloture-vague.py
     #    (doctrine git-crm l.47-49) : HermiT resterait CONSISTANT sur du
     #    vocabulaire inconnu, ce contrôle les attrape avant.
     PREFIXES_AUTORISES = (
@@ -304,9 +309,9 @@ def controle_infos_minimales(apres, vague_id):
 
     # 2. individus tracés à une vague : convention d'individus.ttl UNIQUEMENT,
     #    l'annotation nar:deVague "<id de vague>" sur chaque individu
-    #    (convention de individus_population.py, cf. son docstring).
+    #    (convention de peupler-individus.py, cf. son docstring).
     #    P9i_forms_part_of et P10_falls_within ne sont PAS acceptés ici :
-    #    P9i est la convention de commits_population.py (commits.ttl), et sur
+    #    P9i est la convention de consigner-cloture-vague.py (commits.ttl), et sur
     #    un Acteur (E39) il contredirait le typage sous HermiT.
     indiv_vague = set()
     DE_VAGUE = URIRef(NAR + "deVague")
@@ -334,7 +339,7 @@ def controle_infos_minimales(apres, vague_id):
                            f"(ID inconnu ou vague non peuplée)")
 
         # 4. P10_falls_within attendu EN SUS sur chaque événement et période de
-        #    la vague (convention de individus_population.py : les E5/E4 sont
+        #    la vague (convention de peupler-individus.py : les E5/E4 sont
         #    les seuls à porter la flèche vers la période nar:vague<N> ;
         #    la période nar:vague<N> elle-même en est exclue, elle ne pointe
         #    pas vers elle-même)
@@ -465,7 +470,7 @@ def controle_raccord_zotero(apres):
 
 # ----------------------------------------------------------------- contrôle v
 def _slugify(s):
-    """Clé slugify, même règle que individus_population.py (NFKD, sans
+    """Clé slugify, même règle que peupler-individus.py (NFKD, sans
     accents, alphanumérique + tirets, minuscules)."""
     import unicodedata
     s = unicodedata.normalize("NFKD", s or "")
@@ -525,7 +530,9 @@ def main():
 
 
 def _main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(
+        prog="verifier-individus.py",
+        description="Vérifie individus.ttl avant toute clôture de vague (Narragora).")
     ap.add_argument("--depot", default=None,
                     help="dépôt Git de l'enquête vérifiée (défaut : le dépôt qui porte le script)")
     ap.add_argument("--vague", default=None)
@@ -533,6 +540,8 @@ def _main():
     ap.add_argument("--rapide", action="store_true")
     ap.add_argument("--individus", default=None,
                     help="individus.ttl à vérifier (défaut : ABox/individus.ttl du dépôt)")
+    ap.add_argument("--json", action="store_true",
+                    help="bilan final en JSON au lieu de la seule prose")
     args = ap.parse_args()
 
     repo = args.depot if args.depot else REPO_DEFAUT
@@ -555,31 +564,44 @@ def _main():
             ref = None
 
     ok_global = True
+    verdicts = {}
 
     # ii) additivité (avant tout, le moins coûteux)
     if ref:
-        ok2, _ = controle_additif(ref, individus)
+        ok2, e2 = controle_additif(ref, individus)
         ok_global = ok_global and ok2
+        verdicts["additivite"] = {"ok": ok2, "erreurs": len(e2)}
+    else:
+        verdicts["additivite"] = {"ok": True, "erreurs": 0, "note": "sans référence avant, contrôle sauté"}
 
     # iii) infos minimales + vague
-    ok3, _ = controle_infos_minimales(individus, args.vague)
+    ok3, e3 = controle_infos_minimales(individus, args.vague)
     ok_global = ok_global and ok3
+    verdicts["infos_minimales"] = {"ok": ok3, "erreurs": len(e3)}
 
     # iv) raccord Zotero (fragments, identifiants E42)
-    ok4, _ = controle_raccord_zotero(individus)
+    ok4, e4 = controle_raccord_zotero(individus)
     ok_global = ok_global and ok4
+    verdicts["raccord_zotero"] = {"ok": ok4, "erreurs": len(e4)}
 
     # v) doublons par label normalisé (P3, volet verif) — avertissement
     #    NON BLOQUANT : la garde P7 permet des homonymes distincts légaux
-    controle_doublons_labels(individus)
+    _, homonymes = controle_doublons_labels(individus)
+    verdicts["doublons_labels"] = {"ok": True, "avertissements": len(homonymes)}
 
     # i) raisonner (le plus coûteux, en dernier, sauf --rapide)
     if args.rapide:
         log("== i) sauté (--rapide) ==")
+        verdicts["raisonneur"] = {"ok": True, "note": "sauté (--rapide)"}
     else:
-        ok1, _ = controle_raisonneur(individus, depot=repo)
+        ok1, e1 = controle_raisonneur(individus, depot=repo)
         ok_global = ok_global and ok1
+        verdicts["raisonneur"] = {"ok": ok1, "erreurs": len(e1)}
 
+    if args.json:
+        print(json.dumps({"individus": individus, "vague": args.vague,
+                          "verdict_global": ok_global, "controles": verdicts},
+                         ensure_ascii=False))
     if ok_global:
         log("VERDICT : TOUT AU VERT")
         sys.exit(0)

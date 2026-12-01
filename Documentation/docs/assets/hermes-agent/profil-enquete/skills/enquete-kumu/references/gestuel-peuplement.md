@@ -1,6 +1,6 @@
 # Le gestuel du peuplement
 
-Gestuel d'appel du script de peuplement `individus_population.py` du dossier `tools/` de la distribution. La docstring du script est sa documentation officielle : elle porte le détail mécanique (clés de fusion, gardes, formats de cache), cette référence n'en paraphrase rien, elle donne le geste et renvoie.
+Gestuel d'appel du script de peuplement `peupler-individus.py` du dossier `tools/` de la distribution. La docstring du script est sa documentation officielle : elle porte le détail mécanique (clés de fusion, gardes, formats de cache), cette référence n'en paraphrase rien, elle donne le geste et renvoie.
 
 ## L'appel de base
 
@@ -13,7 +13,7 @@ Deux règles de bon sens, l'une par vague, l'autre entre les vagues :
 - **Intra-vague** : deux entités de même label dans la même extraction ne peuplent qu'un individu. Le suffixe « -2 » ne s'applique plus par défaut, il ne tire que sur les collisions résiduelles vraies, chacune avec avertissement.
 - **Inter-vagues** : un acteur, lieu ou inscription déjà peuplé par une vague antérieure est **réutilisé** — son IRI existant sert, il n'est pas redéclaré et sa vague d'origine reste la sienne (décision du professionnel : blocs de vagues propres, pas de seconde `nar:deVague`). Son typage stocké gagne : une nature divergente produit un avertissement, jamais un second type. Une note nouvelle est appendée en commentaire, l'addition pure. Les événements ne se réutilisent jamais : un événement est propre à sa vague.
 
-Le bilan du script liste fusions et réutilisations. Un suspect de quasi-doublon (label presque identique) ne fusionne jamais automatiquement : il produit un avertissement « à vérifier dans Kumu », et le contrôle v de `verif_individus.py` liste les homonymes au vérificateur.
+Le bilan du script liste fusions et réutilisations. Un suspect de quasi-doublon (label presque identique) ne fusionne jamais automatiquement : il produit un avertissement « à vérifier dans Kumu », et le contrôle v de `verifier-individus.py` liste les homonymes au vérificateur.
 
 ## Les options utiles à l'enquête
 

@@ -21,7 +21,7 @@ Le paquet vit à la racine du dépôt, en deux dossiers.
 - `TBox/narragora-ontologie.ttl` : le pont, c'est-à-dire la TBox de Narragora. Il importe le CIDOC CRM 7.1.3, ses extensions (CRMsci, CRMinf, CRMgeo, CRMdig), le module narratif NOnt, le module Git et OWL-Time, avec des versions épinglées. Le catalog Protégé (`catalog-v001.xml`) vit à côté, Protégé le résout depuis le dossier du fichier chargé.
 - `TBox/Imports/` : les copies locales des ontologies importées, gelées. Une seule copie physique du CIDOC CRM sert tout le paquet.
 - `TBox/Imports/Imports_Locaux/` : les modules maison de Narragora, les imports vivants, le module narratif NOnt et le module Git.
-- `ABox/commits.ttl` : l'ABox d'introspection du dépôt. Le script `git2commits.py` (outils du profil Enquête) la régénère depuis `git log`.
+- `ABox/commits.ttl` : l'ABox d'introspection du dépôt. Le script `recenser-commits.py` (outils du profil Narragora) la régénère depuis `git log`.
 - `ABox/individus.ttl` : le vocabulaire et les individus des vagues d'enquête.
 - `ABox/Thesaurus/thesaurus-narragora.ttl` : le thésaurus de Narragora, fichier de données. Il se charge à côté du pont dans Protégé, jamais importé par lui.
 

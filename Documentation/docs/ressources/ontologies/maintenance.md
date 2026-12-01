@@ -87,10 +87,10 @@ Arithmétique de référence. 948 triples au total. 90 `subClassOf` et 91 `subPr
 
 ## Le rendez-vous d'inspection, l'ABox commits.ttl
 
-L'en-tête du module Git promet l'introspection : « Son ABox est commits.ttl, synchronisé par script avec git log ». Les deux existent. Le dossier **`ABox/`** du repo unique contient `commits.ttl`, régénéré par le script `git2commits.py`, outil du profil Narragora (`Documentation/docs/assets/hermes-agent/profil-narragora/tools/git2commits.py`). Le script lit `git log` du dépôt officiel et fabrique un individu `git:Commit` par commit, avec son message en `P3_has_note`, son auteur (`git:auteur`, sous-propriété de `P14_carried_out_by`) vers un individu `E39_Actor`, sa date de prise (`git:le`, sous-propriété de `P4_has_time-span`) vers un `E52_Time-Span` en `xsd:dateTime`, et son dépôt (`git:dansDepot`, sous-propriété de `P12_occurred_in_the_presence_of`) vers un `crmdig:D1_Digital_Object` (le dépôt n'a pas de classe git, cf. note de conception du module). Les IRIs des individus sont dérivés du hash Git, un re-run ne duplique rien. Les sous-propriétés maison vivent dans l'ABox, pas dans le module ni dans le pont, et ne contraignent aucun terme officiel.
+L'en-tête du module Git promet l'introspection : « Son ABox est commits.ttl, synchronisé par script avec git log ». Les deux existent. Le dossier **`ABox/`** du repo unique contient `commits.ttl`, régénéré par le script `recenser-commits.py`, outil du profil Narragora (`Documentation/docs/assets/hermes-agent/profil-narragora/tools/recenser-commits.py`). Le script lit `git log` du dépôt officiel et fabrique un individu `git:Commit` par commit, avec son message en `P3_has_note`, son auteur (`git:auteur`, sous-propriété de `P14_carried_out_by`) vers un individu `E39_Actor`, sa date de prise (`git:le`, sous-propriété de `P4_has_time-span`) vers un `E52_Time-Span` en `xsd:dateTime`, et son dépôt (`git:dansDepot`, sous-propriété de `P12_occurred_in_the_presence_of`) vers un `crmdig:D1_Digital_Object` (le dépôt n'a pas de classe git, cf. note de conception du module). Les IRIs des individus sont dérivés du hash Git, un re-run ne duplique rien. Les sous-propriétés maison vivent dans l'ABox, pas dans le module ni dans le pont, et ne contraignent aucun terme officiel.
 
 ```bash
-python3 Documentation/docs/assets/hermes-agent/profil-narragora/tools/git2commits.py
+python3 Documentation/docs/assets/hermes-agent/profil-narragora/tools/recenser-commits.py --depot ~/.narragora/officiel/narragora
 ```
 
 Le 25/11/2026 : 32 commits, 1 acteur, banc Pellet sur pile + ABox **`Consistent: Yes`** (9 245 triples), le realize place chaque commit dans la co-branche `git#Commit` sous `E7_Activity`.
@@ -155,6 +155,6 @@ Restent l'intégrité du périmètre (checksums et dates de modification, rien h
 | 15/11/2026 | Audit complet (trois sous-agents et contrôles parent), zéro invention, zéro IRI fantôme, Pellet Consistent |
 | 15/11/2026 | Couverture symétrique complète des propriétés O et J (option b), 129 stubs, 34 ancres, 6 liens, 18 inverses réifiés |
 | 15/11/2026 | Entailment final 181/181, Pellet sur la pile (8 876 triples), Consistent: Yes |
-| 25/11/2026 | Module Git v2 importé dans le pont, audit 181/181 + Pellet Consistent sur pile + ABox commits.ttl (32 commits), git2commits.py livré |
+| 25/11/2026 | Module Git v2 importé dans le pont, audit 181/181 + Pellet Consistent sur pile + ABox commits.ttl (32 commits), script de recensement livré (aujourd'hui renommé recenser-commits.py) |
 
 *Toute future décision structurante doit être ajoutée au journal avec sa justification.*

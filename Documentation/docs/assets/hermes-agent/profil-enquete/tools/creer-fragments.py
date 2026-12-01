@@ -76,7 +76,7 @@ supplémentaire) :
   - fragment_uri : uri_item(group, fragment_key) ;
   - fragment_titre : le titre du fragment, y compris pour « deja_ancre »
     (le titre se lit dans l'item fragment existant déjà balayé).
-individus_population.py --fragments consomme cette sortie telle quelle
+peupler-individus.py --fragments consomme cette sortie telle quelle
 (raccord Zotero-ABox : identité fragment ABox / fragment Zotero par clé
 Zotero, canonique CRM P48/E42).
 Codes de sortie : 0 = réussite (créations ou idempotent, zéro erreur),

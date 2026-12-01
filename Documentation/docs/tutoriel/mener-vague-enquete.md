@@ -20,7 +20,7 @@ On travaille toujours **à partir d'énoncés** (textes libres, comptes rendus, 
 
 La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée dans [Peupler l'ontologie](peupler-ontologie.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** de Narragora. Chaque étape pilotée par l'agent mobilise une **skill** du profil Enquête, présentée dans la section [Ressources : Hermes Agent, Profils Enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md).
 
-Les trois scripts de la vague (`individus_population.py`, `verif_individus.py`, `commits_population.py`) sont portés par la documentation, ils vivent dans le clone d'installation du poste (`~/.narragora/officiel/narragora/Documentation/docs/assets/hermes-agent/profil-enquete/tools/`).
+Les trois scripts de la vague (`peupler-individus.py`, `verifier-individus.py`, `consigner-cloture-vague.py`) sont portés par la documentation, ils vivent dans le clone d'installation du poste (`~/.narragora/officiel/narragora/Documentation/docs/assets/hermes-agent/profil-enquete/tools/`).
 
 ## Étape 0 : Établir la stratégie d'enquête
 
@@ -125,7 +125,7 @@ Dès l'ouverture de la vague, l'agent crée sa **branche Git** (`vague-N`) depui
 === "Avec IA"
 
     <div class="step-tools" markdown>
-    <span class="tool-tag tool-tag--code">individus_population.py</span>
+    <span class="tool-tag tool-tag--code">peupler-individus.py</span>
     </div>
 
     Une fois la narration complète — **toutes** les narratives rédigées et relues par l'enquêteur — l'agent lance le script de peuplement (modèle zai-glm-5-3, effort de raisonnement low — une extraction de texte ne demande pas le raisonnement max du modèle, la doc Mistral liste low/high/max). Le script reçoit la narration en **fichier markdown** : l'agent réunit les notes narratives de l'item « Narration vague N - v1 » en un markdown passé au script, les chips de citation telles quelles. L'appel reçoit en outre `--fragments` : la sortie `--json` de `creer-fragments.py` sauvegardée par la vague à l'étape de création des fragments (le registre des fragments Zotero de la vague). Le script propose des **entités et relations** (acteurs, événements, participations, inscriptions, positions...) et les écrit dans le fichier `individus.ttl`, en équivalence avec la narration — toute inscription et tout fragment du registre vivent dans l'ABox, une proposition sans fragment valide est rejetée (le raccord complet vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md)).
@@ -161,7 +161,7 @@ La grille s'applique dans les deux voies.
 
 La vérification de cohérence est **portée par l'agent, et par lui seul**. Narragora doit rester accessible, et cette étape repose sur une logique informatique, pas sur la manipulation manuelle d'un éditeur d'ontologie.
 
-L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérification par le script `verif_individus.py` (raisonneur HermiT sur le pont ontologique complet), sans choix ni configuration de la part de l'enquêteur. Cinq contrôles doivent être au vert avant la clôture.
+L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérification par le script `verifier-individus.py` (raisonneur HermiT sur le pont ontologique complet), sans choix ni configuration de la part de l'enquêteur. Cinq contrôles doivent être au vert avant la clôture.
 
 1. La **compatibilité avec le pont**.
 2. Le **caractère strictement additif** du peuplement (aucun individu ni triplet existant modifié ou retiré).
@@ -191,7 +191,7 @@ Le détail des contrôles et du cycle de correction vit dans la skill [Piloter K
 
 L'agent accompagne l'**upload d'`import-kumu.xlsx`** dans Kumu, jusqu'à la carte affichée. La carte du réseau (les acteurs, leurs liens, les clusters) est le moment de l'analyse SNA proprement dite. L'enquêteur travaille ensuite dans Kumu : saisies et corrections manuelles, interprétation du graphe.
 
-**Le retour de Kumu.** À son retour, l'enquêteur fournit `export-kumu.xlsx`. L'agent met à jour `individus.ttl` en fonction des différences entre `import-kumu.xlsx` et `export-kumu.xlsx`, puis lance `verif_individus.py`. Au vert, rien n'a été cassé dans Kumu ; sinon il signale les triplets fautifs, l'enquêteur corrige dans Kumu, et le cycle se refait.
+**Le retour de Kumu.** À son retour, l'enquêteur fournit `export-kumu.xlsx`. L'agent met à jour `individus.ttl` en fonction des différences entre `import-kumu.xlsx` et `export-kumu.xlsx`, puis lance `verifier-individus.py`. Au vert, rien n'a été cassé dans Kumu ; sinon il signale les triplets fautifs, l'enquêteur corrige dans Kumu, et le cycle se refait.
 
 **Le raccordement de la narration.** Après le retour de Kumu validé, l'agent examine ce qui a changé dans le peuplement et l'impact sur les narratives. Il propose la mise à jour de la narration pour la mettre en accord avec le nouveau `individus.ttl` : version consolidée **« Narration vague N - v2 »**, déposée dans la sous-collection « 2 - Apres Kumu ». L'enquêteur relit et valide. La clôture n'est enclenchable qu'une fois la narration et l'ontologie raccord — pas avant.
 
@@ -208,7 +208,7 @@ Le détail du cycle Kumu vit dans la skill [Piloter Kumu](../ressources/hermes-a
 <div class="step-tools" markdown>
 <span class="tool-tag">Git</span>
 <span class="tool-sep" aria-hidden="true">→</span>
-<span class="tool-tag tool-tag--code">commits_population.py</span>
+<span class="tool-tag tool-tag--code">consigner-cloture-vague.py</span>
 </div>
 
 Une fois les contrôles au vert et la narration raccordée à l'ontologie, la vague peut être clôturée — à la demande explicite de l'enquêteur. La séquence complète (commits de la vague, consignation dans `commits.ttl`, commit des ABox, merge vers la branche principale, contrôle d'additivité, dossier Zotero en « terminées ») vit dans la page dédiée [Clôturer une vague](cloturer-une-vague.md).
@@ -228,8 +228,8 @@ Une fois les contrôles au vert et la narration raccordée à l'ontologie, la va
 | Crawl / scrape | Crawl4ai (IA) ou collecte manuelle | Agent ou Humain |
 | Conversion PDF | MinerU (IA) ou extraction manuelle | Agent ou Humain |
 | Narration | Hermes (IA) ou carnet de l'enquêteur | Agent, **narratives relu par l'humain**, ou Humain |
-| Peuplement | individus_population.py (IA, lancé après toutes les narratives validées, narration passée en markdown avec ses chips, `--fragments` recevant le registre sauvegardé par la vague, mode strictement additif, double stockage `individus.ttl` + `import-kumu.xlsx` dérivé du ttl) ou Kumu (saisie manuelle) | Agent, **validé par l'humain**, ou Humain |
-| Surveillance de la cohérence | verif_individus.py (raisonneur HermiT, compatibilité avec le pont, additivité, template Kumu et ID de vague, raccord Zotero) | L'agent **vérifie seul** et signale les triplets fautifs. L'**humain corrige dans Kumu**, puis l'agent revalide l'export |
+| Peuplement | peupler-individus.py (IA, lancé après toutes les narratives validées, narration passée en markdown avec ses chips, `--fragments` recevant le registre sauvegardé par la vague, mode strictement additif, double stockage `individus.ttl` + `import-kumu.xlsx` dérivé du ttl) ou Kumu (saisie manuelle) | Agent, **validé par l'humain**, ou Humain |
+| Surveillance de la cohérence | verifier-individus.py (raisonneur HermiT, compatibilité avec le pont, additivité, template Kumu et ID de vague, raccord Zotero) | L'agent **vérifie seul** et signale les triplets fautifs. L'**humain corrige dans Kumu**, puis l'agent revalide l'export |
 | Visualisation | Kumu (upload d'`import-kumu.xlsx`, retour `export-kumu.xlsx`, mise à jour de `individus.ttl` par diff, puis raccordement de la narration en « Narration vague N - v2 ») | Humain **dans Kumu**, l'agent met à jour, vérifie et propose la narration consolidée, **relue et validée par l'humain** |
 | Clôture de la vague | [Page dédiée](cloturer-une-vague.md) : commits de la vague, consignation dans `commits.ttl`, commit des ABox, merge vers la branche principale, contrôle d'additivité, dossier Zotero en « terminées » | Agent, **à la demande explicite de l'enquêteur**, après sa vérification. Merge **validé par l'humain** |
 | Mémoire entre sessions | Hindsight | Agent |

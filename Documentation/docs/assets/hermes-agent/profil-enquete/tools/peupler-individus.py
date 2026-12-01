@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""individus_population.py — peuplement additif de individus.ttl depuis une narration (Narragora).
+"""peupler-individus.py — peuplement additif de individus.ttl depuis une narration (Narragora).
 
 RÔLE
 ----
@@ -43,7 +43,7 @@ préfixe VIDE « : » — le bloc appendé déclare donc, si elle manque,
 « @prefix : <https://dlnarratives.eu/ontology#> . » et écrit :Event, :Narrative…
 Le préfixe nar: reste réservé aux individus (abox#). AUCUNE classe git:.
 
-CONVENTION DE VAGUE (LA convention, vérifiable par verif_individus.py)
+CONVENTION DE VAGUE (LA convention, vérifiable par verifier-individus.py)
 -----------------------------------------------------------------------
 Chaque exécution porte un ID de vague (--vague, ex. « vague 1 ») :
   1. un individu crm:E4_Period nar:vague<N> (N = alphanumériques de l'ID) est
@@ -57,7 +57,7 @@ Chaque exécution porte un ID de vague (--vague, ex. « vague 1 ») :
      vague vit dans les nœuds nouveaux qui référencent l'individu réutilisé) ;
   3. en sus, sémantiquement légale, chaque événement/période (E5 ⊑ E4) porte
      crm:P10_falls_within nar:vague<N>.
-verif_individus.py peut donc vérifier que tout individu NOUVELLEMENT ajouté
+verifier-individus.py peut donc vérifier que tout individu NOUVELLEMENT ajouté
 par la vague porte nar:deVague = l'ID exact ; un individu réutilisé garde
 l'ID de sa vague d'origine et c'est LÉGAL (aucune seconde annotation). La
 propriété nar:deVague (owl:AnnotationProperty)
@@ -309,7 +309,7 @@ complet est re-parsé (rdflib), puis :
 
 USAGE
 -----
-    python individus_population.py NARRATION.md --vague "vague 1" \
+    python peupler-individus.py NARRATION.md --vague "vague 1" \
         [--ttl individus.ttl] [--kumu kumu-individus.xlsx] \
         [--fragments fragments.json] [--dry-run] [--force-llm] \
         [--sections] [--gleaning]
@@ -324,6 +324,11 @@ ignorée en mode sections (avertissement).
 
 Interpréteur cible : ~/miniconda3/envs/sna-docs/bin/python (rdflib + openpyxl).
 Aucune écriture hors du fichier ttl (append) et du fichier xlsx demandés.
+--json : bilan (extraction, fusions, réutilisations, append) en JSON au lieu
+de la prose ; le déroulé (avertissements, appels LLM) reste en prose.
+Exit codes : 0 succès ; 1 anomalie de données (narration vide, clé absente,
+appel LLM impossible, JSON LLM invalide, rien d'exploitable, export Kumu non
+équivalent) ; 2 usage fautif (argparse).
 """
 import argparse
 import calendar
@@ -490,7 +495,7 @@ Contraintes ABSOLUES :
 # Utilitaires
 # --------------------------------------------------------------------------- #
 def ttl_escape(s):
-    """Échappement TTL selon le style maison (git2commits.py) + aplatissement."""
+    """Échappement TTL selon le style maison (commun/abox_git.py) + aplatissement."""
     s = (s or "").replace("\\", "\\\\").replace('"', '\\"')
     return re.sub(r"\s+", " ", s).strip()
 
@@ -1717,7 +1722,7 @@ def emettre_bloc(donnees, id_vague, chemin_narration, date_jour, declarer_devagu
 
     p("")
     p(f"# =========== VAGUE {id_vague} (ajouts du {date_jour}) ===========")
-    p(f"# Généré par individus_population.py depuis {os.path.basename(chemin_narration)}")
+    p(f"# Généré par peupler-individus.py depuis {os.path.basename(chemin_narration)}")
     p(f"# (extraction LLM {MODELE}). Mode strictement additif : rien n'est réécrit ni retiré.")
     p("# Convention de vague : chaque NOUVEL individu ci-dessous porte nar:deVague ;")
     p("# les individus RÉUTILISÉS d'une vague antérieure (rapprochement P7) ne sont pas")
@@ -1733,7 +1738,7 @@ def emettre_bloc(donnees, id_vague, chemin_narration, date_jour, declarer_devagu
         p("# --- Annotation de vague (propriété maison, cf. docstring du script) ---")
         p("nar:deVague a owl:AnnotationProperty ;")
         p('    rdfs:label "vague d\'ajout"@fr ;')
-        p('    rdfs:comment "Portée par chaque NOUVEL individu ajouté par une vague ; valeur = l\'identifiant de vague (ex. \\"vague 1\\"). Convention de individus_population.py, vérifiable par verif_individus.py ; un individu réutilisé d\'une vague antérieure garde l\'annotation de sa vague d\'origine."@fr .')
+        p('    rdfs:comment "Portée par chaque NOUVEL individu ajouté par une vague ; valeur = l\'identifiant de vague (ex. \\"vague 1\\"). Convention de peupler-individus.py, vérifiable par verifier-individus.py ; un individu réutilisé d\'une vague antérieure garde l\'annotation de sa vague d\'origine."@fr .')
 
     def ann():
         return f'    nar:deVague "{ttl_escape(id_vague)}"^^xsd:string'
@@ -1743,7 +1748,7 @@ def emettre_bloc(donnees, id_vague, chemin_narration, date_jour, declarer_devagu
     p("# --- Période de la vague (E4) ---")
     p(f"nar:{donnees['iri_vague']} a crm:E4_Period ;")
     p(f'    rdfs:label "{ttl_escape(id_vague)}"@fr ;')
-    p(f'    rdfs:comment "Période de saisie additive correspondant à la {ttl_escape(id_vague)} (script individus_population.py, {date_jour})."@fr ;')
+    p(f'    rdfs:comment "Période de saisie additive correspondant à la {ttl_escape(id_vague)} (script peupler-individus.py, {date_jour})."@fr ;')
     p(f'    crm:P3_has_note "{ttl_escape(note_narration)}"@fr ;')
     p(f"{ann()} .")
 
@@ -2102,7 +2107,7 @@ def verifier_kumu(chemin_xlsx):
 
 
 def verif_convention_vague(chemin_ttl, id_vague):
-    """Auto-vérification (pré-verif_individus.py) : chaque individu (nouveau
+    """Auto-vérification (pré-verifier-individus.py) : chaque individu (nouveau
     ou réutilisé) porte au moins une nar:deVague — un individu RÉUTILISÉ
     d'une vague antérieure garde celle de sa vague d'origine et c'est LÉGAL
     (aucune seconde annotation, cf. docstring CONVENTION DE VAGUE). Le
@@ -2126,6 +2131,7 @@ def verif_convention_vague(chemin_ttl, id_vague):
 # --------------------------------------------------------------------------- #
 def main():
     ap = argparse.ArgumentParser(
+        prog="peupler-individus.py",
         description="Peuplement additif de individus.ttl depuis une narration (Narragora).")
     ap.add_argument("narration", help="fichier markdown de la narration")
     ap.add_argument("--vague", required=True, help="identifiant de la vague, ex. 'vague 1'")
@@ -2144,6 +2150,11 @@ def main():
     ap.add_argument("--gleaning", action="store_true",
                     help="relance « qu'as-tu manqué » après la passe unique "
                          "(P6) — ignorée en mode sections (avertissement)")
+    ap.add_argument("--json", action="store_true",
+                    help="Sortir le bilan final en JSON au lieu de la prose "
+                         "(l'extraction reste identique, seules les "
+                         "avertissements techniques restent en prose sur "
+                         "stderr/stdout au fil de l'eau)")
     args = ap.parse_args()
 
     chemin_ttl = args.ttl or os.path.join(os.path.dirname(os.path.abspath(args.narration)),
@@ -2151,8 +2162,11 @@ def main():
     chemin_kumu = args.kumu or re.sub(r"\.ttl$", "", chemin_ttl) + ".kumu.xlsx"
     date_jour = datetime.date.today().isoformat()
 
-    with open(args.narration, encoding="utf-8") as f:
-        narration = f.read()
+    try:
+        with open(args.narration, encoding="utf-8") as f:
+            narration = f.read()
+    except OSError as e:
+        raise SystemExit(f"ERREUR : narration illisible ({e}).")
     if not narration.strip():
         raise SystemExit("ERREUR : narration vide.")
 
@@ -2175,8 +2189,13 @@ def main():
         print("AVERTISSEMENT : raccord Zotero absent (pas de --fragments) : "
               "fragments et identifiants non peuplés.")
 
-    with open(chemin_ttl, encoding="utf-8") as f:
-        texte_ttl = f.read()
+    try:
+        with open(chemin_ttl, encoding="utf-8") as f:
+            texte_ttl = f.read()
+    except FileNotFoundError:
+        texte_ttl = ""
+    except OSError as e:
+        raise SystemExit(f"ERREUR : ttl cible illisible ({e}).")
 
     marqueur = f"# =========== VAGUE {args.vague} ("
     if marqueur in texte_ttl:
@@ -2420,13 +2439,28 @@ def main():
           f"{len(donnees['inscriptions'])} inscriptions, {len(donnees['evenements'])} événements, "
           f"{len(donnees['propositions'])} propositions.")
     # Coût affiché (P5/P6) : nombre de sections et nombre d'appels LLM.
-    print(f"Bilan extraction : "
-          + (f"{len(sections)} sections (P5), " if sections is not None
-             else "passe unique, ")
-          + f"{n_appels_llm} appel(s) LLM"
-          + (", gleaning (P6) ignoré en mode sections"
-             if args.gleaning and sections is not None else
-             (", gleaning (P6) actif" if gleaning_actif else "")) + ".")
+    bilan = {
+        "sections": (len(sections) if sections is not None else None),
+        "appels_llm": n_appels_llm,
+        "gleaning": ("ignore_mode_sections" if args.gleaning and sections is not None
+                     else ("actif" if gleaning_actif else None)),
+        "acteurs": len(donnees["acteurs"]),
+        "lieux": len(donnees["lieux"]),
+        "inscriptions": len(donnees["inscriptions"]),
+        "evenements": len(donnees["evenements"]),
+        "propositions": len(donnees["propositions"]),
+        "fusions": len(fusions),
+        "reutilisations": len(reutilisations),
+        "suspects_quasi_doublons": n_suspects,
+    }
+    if not args.json:
+        print(f"Bilan extraction : "
+              + (f"{len(sections)} sections (P5), " if sections is not None
+                 else "passe unique, ")
+              + f"{n_appels_llm} appel(s) LLM"
+              + (", gleaning (P6) ignoré en mode sections"
+                 if args.gleaning and sections is not None else
+                 (", gleaning (P6) actif" if gleaning_actif else "")) + ".")
     if n_sources == 0:
         raise SystemExit("ERREUR : rien d'exploitable extrait de la narration.")
 
@@ -2442,7 +2476,14 @@ def main():
     g_test.parse(data=essai, format="turtle", publicID=NAR)  # validation syntaxique AVANT écriture
     n_tripl = len(g_test)
     if args.dry_run:
-        print(f"DRY-RUN : bloc de {len(bloc.splitlines())} lignes validé (syntaxe TTL OK, {n_tripl} triplets cumulés), rien n'a été écrit.")
+        if args.json:
+            print(json.dumps({**bilan, "dry_run": True,
+                              "lignes_blocl": len(bloc.splitlines()),
+                              "triplets_cumules": n_tripl,
+                              "note": "bloc validé (syntaxe TTL OK), rien n'a été écrit."},
+                             ensure_ascii=False))
+        else:
+            print(f"DRY-RUN : bloc de {len(bloc.splitlines())} lignes validé (syntaxe TTL OK, {n_tripl} triplets cumulés), rien n'a été écrit.")
         return
 
     # 4) Append strictement additif
@@ -2450,7 +2491,12 @@ def main():
         bloc = "\n" + bloc
     with open(chemin_ttl, "a", encoding="utf-8") as f:
         f.write(entete + bloc)
-    print(f"APPEND : {chemin_ttl} (+{len((entete + bloc).splitlines())} lignes, mode additif pur).")
+    if args.json:
+        print(json.dumps({**bilan, "appended": True, "ttl": chemin_ttl,
+                          "lignes_ajoutees": len((entete + bloc).splitlines())},
+                         ensure_ascii=False))
+    else:
+        print(f"APPEND : {chemin_ttl} (+{len((entete + bloc).splitlines())} lignes, mode additif pur).")
 
     # 5) Auto-vérifications : convention de vague + export Kumu équivalent
     ok_vague, manquants, n_annots = verif_convention_vague(chemin_ttl, args.vague)

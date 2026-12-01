@@ -21,7 +21,7 @@ Avec un registre, le raccord Zotero-ABox est un miroir complet : toute inscripti
 - Le TextFragment « Narration source » (le texte de la narration, `hasLocator` `file://`) reste distinct : texte de la vague, pas fragment de citation.
 - Les tags Zotero du corpus final restent hors ABox : ils servent l'affichage dans Zotero, le peuplement ne les lit pas.
 
-Une proposition sans fragment, ou de clé hors registre, est **rejetée** (doctrine : sans fragment, pas de proposition sourcée). Pour que le rapprochement par titre tienne, le message au modèle reçoit en tête la table `[[FRAGMENT:CLÉ]]` → titre exact de l'inscription. Le raccord est vérifié par le contrôle iv de `verif_individus.py` (section [Surveillance](#la-surveillance-de-la-coherence) ci-dessous).
+Une proposition sans fragment, ou de clé hors registre, est **rejetée** (doctrine : sans fragment, pas de proposition sourcée). Pour que le rapprochement par titre tienne, le message au modèle reçoit en tête la table `[[FRAGMENT:CLÉ]]` → titre exact de l'inscription. Le raccord est vérifié par le contrôle iv de `verifier-individus.py` (section [Surveillance](#la-surveillance-de-la-coherence) ci-dessous).
 
 Le script de peuplement (modèle zai-glm-5-3, effort de raisonnement low) propose des entités et relations (acteurs, événements, participations, inscriptions, positions...). Chaque acteur reçoit un **typage fin** du peuplement : personne physique (`crm:E21_Person`) ou organisation (`crm:E74_Group`, tout collectif : collectivité, société, syndicat, association, instance, agence) — les deux sous-classes de `crm:E39_Actor` du CIDOC-CRM, exportés vers Kumu comme « Personne » et « Organisation ». Les acteurs des vagues antérieures au typage fin restent `crm:E39_Actor` (exportés « Personne »), leur correction suit le canal ordinaire (saisie dans Kumu puis mise à jour depuis l'export). Les résultats sont stockés à **deux endroits** : `ABox/individus.ttl` (écriture **strictement additive**, aucune modification ni suppression de l'existant) et `import-kumu.xlsx`, **dérivé** d'`individus.ttl` (équivalence exacte, format d'import Kumu, feuilles `Elements` et `Connections`). Le script est porté par la documentation, il vit dans le clone d'installation du poste (`~/.narragora/officiel/narragora/Documentation/docs/assets/hermes-agent/profil-enquete/tools/`), comme les autres outils de vague. Les deux pièces jointes sont déposées avec l'item « Narration vague N - v1 », dans la sous-collection « 1 - Avant Kumu » de la collection « 3 - Narration & Graphe » du dossier de la vague. Le fichier n'est validé qu'après la relecture de l'enquêteur.
 
@@ -42,7 +42,7 @@ La saisie et la correction manuelles s'appuient sur le template d'import (xlsx �
 
 ## La surveillance de la cohérence
 
-Après la mise à jour d'`individus.ttl`, l'agent lance le script `verif_individus.py` (raisonneur HermiT sur le pont ontologique complet), sans choix ni configuration de la part de l'enquêteur. Cinq contrôles :
+Après la mise à jour d'`individus.ttl`, l'agent lance le script `verifier-individus.py` (raisonneur HermiT sur le pont ontologique complet), sans choix ni configuration de la part de l'enquêteur. Cinq contrôles :
 
 1. La compatibilité avec le pont (raisonneur).
 2. Le caractère strictement additif (aucun individu ni triplet existant modifié ou retiré).
