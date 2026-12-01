@@ -2,7 +2,7 @@
 
 Référence de la skill narragora-docs. Chaque piège se vérifie avant le commit, dans la même passe que le changement.
 
-1. Le grep d'ancienne doctrine exclut `site/`, `.git/`, l'ABox `ABox/commits.ttl` (faits historiques auto-générés, pas de la prose à corriger) et le cache de build `Documentation/.cache/` (voir piège 23).
+1. Le grep d'ancienne doctrine exclut `site/`, `.git/`, l'ABox `ABox/commits.ttl` (faits historiques auto-générés, pas de la prose à corriger) et le cache de build `Documentation/.cache/` (voir piège 24).
 2. L'arbre de travail du mainteneur peut porter des éditions en cours sans lien avec la passe (diagramme drawio retouché, GIF régénéré), et une autre session peut travailler en parallèle sur un autre chantier du même dépôt : jamais de `git add -A` sans tri, et jamais de `git add <fichier>` entier si le fichier porte aussi les hunks d'un autre chantier. Un `git status` révèle les fichiers en cours, le `_warning` d'un patch signale un fichier touché par ailleurs ; dans ce cas, isoler ses hunks dans le staging (git diff > patch, ne garder que les hunks du chantier, git apply --cached) et le dire au professionnel, il tranche du reste.
 3. Insérer une étape au milieu d'une liste numérotée décale toutes les suivantes. Renuméroter la suite dans la même passe.
 4. Une phrase de plus d'une soixantaine de mots contredit le style du site. Scinder plutôt que rallonger.

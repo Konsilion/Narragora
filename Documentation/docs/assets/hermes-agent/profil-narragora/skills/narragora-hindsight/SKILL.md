@@ -36,7 +36,7 @@ curl -s http://localhost:8888/health
 {
   "mode": "local_external",
   "api_url": "http://localhost:8889",
-  "banks": { "hermes": { "bankId": "hermes-<nom-enquete>", "budget": "mid", "enabled": true } }
+  "banks": { "hermes": { "bankId": "hermes-<nom-du-profil>", "budget": "mid", "enabled": true } }
 }
 ```
 
@@ -46,7 +46,7 @@ curl -s http://localhost:8888/health
 
 1. Sonder la probe de santé avant toute intervention sur le service. Un curl à `000` juste après une mise en route n'est pas un échec, le service répond 30 à 60 secondes après sa mise en route, re-sonder avant de conclure.
 2. Vérifier la cohérence de la doctrine en listant les banques, une banque mémoire par profil du poste.
-3. Créer une banque mémoire uniquement par l'upsert `PUT /v1/default/banks/<banque>` — `POST /v1/default/banks` n'existe pas (Method Not Allowed), et `POST /v1/default/knowledge-banks` crée une autre entité (banque de connaissances, documents pour reflect, invisible dans `GET /v1/default/banks`). En cas de doute sur un verbe, le lire dans l'`openapi.json` du serveur plutôt que de deviner, puis supprimer toute entité créée par erreur (`DELETE /v1/default/knowledge-banks/<id>`) avant de reprendre. Le `openapi.json` distingue aussi les verbes par famille d'entités : le listage des unités mémoire est un `GET` sur `/v1/default/banks/<banque>/memories/list` (params `limit`/`offset`), le rappel un `POST` sur `…/memories/recall` — un `POST` sur le chemin de listage répond 405 ; croiser le chemin et le verbe exact avant d'appeler.
+3. Créer une banque mémoire uniquement par l'upsert `PUT /v1/default/banks/<banque>` — `POST /v1/default/banks` n'existe pas Method Not Allowed, En cas de doute sur un verbe, le lire dans l'`openapi.json` du serveur plutôt que de deviner, avant de reprendre. Le `openapi.json` distingue aussi les verbes par famille d'entités : le listage des unités mémoire est un `GET` sur `/v1/default/banks/<banque>/memories/list` (params `limit`/`offset`), le rappel un `POST` sur `…/memories/recall` — un `POST` sur le chemin de listage répond 405 ; croiser le chemin et le verbe exact avant d'appeler.
 4. Un profil dont la mémoire n'écrit rien (tour réel sans document dans sa banque, aucune requête dans les logs du serveur) se diagnostique dans l'ordre : plugin installé dans le profil (`hermes plugins list --profile <nom>`, il doit y apparaître — les plugins globaux du profil par défaut ne se partagent pas, chaque profil porte son dossier `plugins/`), puis `plugins.enabled` dans son config, puis `hindsight/config.json`. Le plugin s'installe par `hermes -p <nom> plugins install hindsight --yes-deps --enable` (grep `-i hindsight` le confirme dans la sortie), l'écriture du tour se vérifie dans les stats de la banque après un délai court (le retain est asynchrone, attendre une minute avant de conclure à l'échec).
 5. Le gestuel complet vit dans la documentation Narragora, section Services locaux, pages Hindsight et La stack Narragora.
 

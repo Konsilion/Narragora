@@ -19,7 +19,7 @@ Chaque écart ou souvenir se classe en une de trois natures, le compte rendu au 
 | **Pratique d'enquête** | Décision propre à une enquête vivante (choix de tags, organisation d'un corpus) | Se signale au professionnel pour arbitrage : doctrine générale, ou consigne locale à l'enquête |
 | **Fait local** | Chemin du poste, nom propre, réglage d'une machine, secret | Ne se reverse jamais ; se neutralise dans toute addition reversée |
 
-Un souvenir peut être **faux dans une direction** : la banque peut dire qu'une règle est « inscrite dans la skill » alors que la source porte toujours la doctrine ancienne. Vérifier chaque règle citée par grep contre la source réelle — les fichiers font foi, la mémoire décrit un état qui peut être périmé. Le casgrave signalé au professionnel : la source enseigne une doctrine contredite par l'expérience réelle d'une enquête (une erreur commise puis corrigée en session) — c'est une correction à porter à la source en priorité, pas seulement une addition.
+Un souvenir peut être **faux dans une direction** : la banque peut dire qu'une règle est « inscrite dans la skill » alors que la source porte toujours la doctrine ancienne. Vérifier chaque règle citée par grep contre la source réelle — les fichiers font foi, la mémoire décrit un état qui peut être périmé. Le cas grave signalé au professionnel : la source enseigne une doctrine contredite par l'expérience réelle d'une enquête (une erreur commise puis corrigée en session) — c'est une correction à porter à la source en priorité, pas seulement une addition.
 
 ## Les pièges de l'audit
 
