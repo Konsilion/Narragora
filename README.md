@@ -10,7 +10,7 @@ Ce dépôt est le **dépôt officiel** de Narragora, son point de convergence. I
 |---|---|
 | `TBox/`, `ABox/` | Le paquet ontologique, à la racine du dépôt (voir ci-dessous) |
 | `Documentation/` | La documentation complète de Narragora (site Zensical) |
-| `Documentation/docs/assets/hermes-agent/` | Les profils Hermes (distributions installables du profil Narragora et du profil Enquête, leurs stacks et leurs outils) |
+| `Documentation/docs/assets/hermes-agent/` | Les profils Hermes (distributions installables du profil Narragora et du profil Enquête, la stack du profil Narragora et leurs outils) |
 | `Documentation/mkdocs.yml`, `Documentation/includes/` | La configuration du site de documentation |
 | `RAG/` | L'instance LightRAG du dépôt, corpus de la Documentation (les dépôts d'enquête y logent leur corpus), mutualisée entre les membres (voir son [README](RAG/README.md)) |
 
@@ -33,7 +33,7 @@ Ce README ne reprend pas le contenu de la documentation. Il renvoie vers ses pag
 - [Logique système](Documentation/docs/dispositif/logique-systeme/logique-systeme.md)
 - [Ontologies mobilisées](Documentation/docs/ressources/ontologies/pont-ontologies.md)
 - [Installer Narragora](Documentation/docs/installation/prerequis.md)
-- [Tutoriel, une vague d'enquête de bout en bout](Documentation/docs/tutoriel/mener-une-vague.md)
+- [Tutoriel, une vague d'enquête de bout en bout](Documentation/docs/tutoriel/mener-vague-enquete.md)
 - [Glossaire](Documentation/docs/ressources/glossaire.md)
 
 Le site se construit avec `zensical build --strict` et se consulte avec `zensical serve` (127.0.0.1:8111).

@@ -18,7 +18,7 @@ Ce dossier contient l'instance LightRAG du dépôt (celle de la Documentation da
 
 **Les variables privées** (le `.env` local, copié depuis `.env.example`, droits restrictifs) restent sur le poste de chaque membre, clés API LLM et embedding, clé `LIGHTRAG_API_KEY` de l'instance (facultative, une instance sans clé ni comptes tourne en accès invité), comptes de la webui, secret de jeton, et la variable `WORKSPACE`. Rien de sensible ne quitte le poste. La clé API `LIGHTRAG_API_KEY` est propre à chaque poste, elle n'authentifie que la requête locale. Le Qdrant local n'exige pas de clé, une éventuelle `QDRANT_API_KEY` vivrait dans cette couche, elle aussi.
 
-La variable `WORKSPACE` isole cette instance dans le Qdrant du poste. Le conteneur de la stack héberge les vecteurs de toutes les instances du poste, il n'écrit rien dans `data/`, chaque instance y occupe son propre espace de travail. La valeur est propre au dépôt, une par instance, `documentation` pour celui-ci, `enquête-<nom>` dans un dépôt d'enquête. La variable vit dans le `.env` privé et jamais dans `env/.env.lightrag`, parce qu'elle ne régit que les vecteurs, locaux et jamais mutualisés. La régler sur le poste ne touche pas au corpus partagé.
+La variable `WORKSPACE` isole cette instance dans le Qdrant du poste. Le conteneur de la stack héberge les vecteurs de toutes les instances du poste, il n'écrit rien dans `data/`, chaque instance y occupe son propre espace de travail. La valeur est propre au dépôt, une par instance, `documentation` pour celui-ci, `enquete-<nom>` dans un dépôt d'enquête. La variable vit dans le `.env` privé et jamais dans `env/.env.lightrag`, parce qu'elle ne régit que les vecteurs, locaux et jamais mutualisés. La régler sur le poste ne touche pas au corpus partagé.
 
 ## Le miroir Zotero, trois états
 
@@ -96,4 +96,4 @@ L'extraction qui construit le graphe appelle le LLM en réponse texte simple. Un
 curl -s http://127.0.0.1:9621/health
 ```
 
-Le port de l'instance de ce dépôt est `9621`. Dans un dépôt d'enquête, le bloc service profilé ajouté au compose racine porte son port propre (voir la documentation du dépôt officiel sur la [page Docker compose – Enquêteur](https://narragora.local/ressources/services-locaux/docker-compose/enqueteur.md)).
+Le port de l'instance de ce dépôt est `9621`. Dans un dépôt d'enquête, le bloc service profilé ajouté au compose racine porte son port propre.
