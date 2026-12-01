@@ -33,7 +33,7 @@ L'agent (modèle zai-glm-5-3, au niveau de raisonnement high) est l'orchestrateu
   <tbody>
     <tr><td><strong>LightRAG</strong></td><td>Consultation de la connaissance</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--orange"></span></td></tr>
     <tr><td><strong>Hindsight</strong></td><td>Mémoire long terme</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--jaune"></span></td></tr>
-    <tr><td><strong>Crawl4ai</strong></td><td>Crawl / scrape</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--jaune"></span></td></tr>
+    <tr><td><strong>Crawl4AI</strong></td><td>Crawl / scrape</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--jaune"></span></td></tr>
     <tr><td><strong>peupler-individus.py</strong></td><td>Peuplement</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--rouge"></span></td></tr>
     <tr><td><strong>verifier-individus.py</strong></td><td>Vérification (raisonneur, additivité, infos minimales)</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--rouge"></span></td></tr>
     <tr><td><strong>consigner-cloture-vague.py</strong></td><td>Clôture de la vague dans <code>commits.ttl</code></td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--rouge"></span></td></tr>
@@ -82,7 +82,7 @@ Le flux se déroule en deux boucles.
 ### Boucle pilotée par l'agent IA
 
 1. **Requêtes web corrigées**, le prompt d'enquête amène l'agent à définir une stratégie d'enquête pour identifier les événements sur le territoire (ex. le SCoT grenoblois) qui ont traité les sujets de l'enquête. La stratégie est corrigée par l'enquêteur.
-2. **URLs automatiques**, sur la base de la stratégie, l'agent crawl et scrape le web via Crawl4ai à la recherche d'inscriptions (PDF, pages web, comptes rendus, articles, rapports, contenus média).
+2. **URLs automatiques**, sur la base de la stratégie, l'agent crawl et scrape le web via Crawl4AI à la recherche d'inscriptions (PDF, pages web, comptes rendus, articles, rapports, contenus média).
 3. **Fichiers Markdown automatiques**, les PDF sont convertis par MinerU, qu'ils viennent du crawl ou du corpus initial déposé dans Zotero, et les URLs sont converties en Markdown.
 4. **Entités & relations automatiques**, à partir des inscriptions identifiées, l'agent constitue une narration. Le peuplement (ce mapping vers la base de connaissance `individus.ttl`) est porté par le script `peupler-individus.py` (voir [Piloter Kumu](../../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md) et la [grille de peuplement](../../tutoriel/peupler-ontologie.md)).
 
@@ -106,7 +106,7 @@ Le flux se déroule en deux boucles.
 | Étape | Agent IA | Humain |
 |---|---|---|
 | Stratégie d'enquête | Propose | **Corrige et valide** |
-| Crawl / scrape | Fait (Crawl4ai) | — |
+| Crawl / scrape | Fait (Crawl4AI) | — |
 | Conversion (MinerU) | Fait | — |
 | Narration | Rédige | **Relit et corrige** |
 | Entités & relations | Propose | **Valide**, ou saisit directement dans **Kumu** |

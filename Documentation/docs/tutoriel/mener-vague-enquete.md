@@ -55,13 +55,13 @@ Dès l'ouverture de la vague, l'agent crée sa **branche Git** (`vague-N`) depui
     <div class="step-tools" markdown>
     <span class="tool-tag">Brave Search</span>
     <span class="tool-sep" aria-hidden="true">→</span>
-    <span class="tool-tag">Crawl4ai</span>
+    <span class="tool-tag">Crawl4AI</span>
     <span class="tool-sep" aria-hidden="true">→</span>
     <span class="tool-tag">MinerU</span>
     </div>
 
     1. L'agent repart des graines vérifiées du fichier de cadrage, puis exécute les requêtes web (Brave Search) et collecte les URLs.
-    2. Il crawl et scrape le web (Crawl4ai), en collectant des pages, PDF, comptes rendus, articles, rapports, contenus média.
+    2. Il crawl et scrape le web (Crawl4AI), en collectant des pages, PDF, comptes rendus, articles, rapports, contenus média.
     3. Les PDF sont convertis en Markdown (MinerU), qu'ils viennent du crawl ou du corpus initial.
     4. Il dépose les inscriptions dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, et y réunit le corpus initial : les items de « 1 - Strategie & Corpus initial » y sont ajoutés sans être retirés de « 1 » (les collections Zotero se cumulent sur un même item).
 
@@ -225,7 +225,7 @@ Une fois les contrôles au vert et la narration raccordée à l'ontologie, la va
 |---|---|---|
 | Stratégie d'enquête (fichier de cadrage) | Hermes (IA) ou rédaction manuelle | Agent, **cadrage corrigé et validé par l'humain**, ou Humain |
 | Recherche web | Brave Search (IA) ou moteur de recherche | Agent ou Humain |
-| Crawl / scrape | Crawl4ai (IA) ou collecte manuelle | Agent ou Humain |
+| Crawl / scrape | Crawl4AI (IA) ou collecte manuelle | Agent ou Humain |
 | Conversion PDF | MinerU (IA) ou extraction manuelle | Agent ou Humain |
 | Narration | Hermes (IA) ou carnet de l'enquêteur | Agent, **narratives relu par l'humain**, ou Humain |
 | Peuplement | peupler-individus.py (IA, lancé après toutes les narratives validées, narration passée en markdown avec ses chips, `--fragments` recevant le registre sauvegardé par la vague, mode strictement additif, double stockage `individus.ttl` + `import-kumu.xlsx` dérivé du ttl) ou Kumu (saisie manuelle) | Agent, **validé par l'humain**, ou Humain |

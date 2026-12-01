@@ -45,7 +45,7 @@ Le dépôt de l'enquête vit dans le sous-dossier caché `~/.narragora/enquetes/
 ~/.narragora/enquetes/<nom-enquete>/    # la racine du dépôt Git de l'enquête
 ```
 
-Le dossier `enquetes/` regroupe, sous la même racine cachée que la stack racine du poste et le dossier `narragora/` des dépôts officiels, les dépôts des enquêtes du poste, un par profil Enquête ouvert. Le dossier porte le dépôt Git et le corpus, il ne porte plus aucune stack. Les secrets de l'enquête restent hors du dépôt GitHub, le `.env` privé vit dans le dossier `RAG/` du dépôt, couvert par le `.gitignore` du template.
+Le dossier `enquetes/` regroupe, sous la même racine cachée que la stack racine du poste et le dossier `officiel/` des dépôts officiels, les dépôts des enquêtes du poste, un par profil Enquête ouvert. Le dossier porte le dépôt Git et le corpus, il ne porte plus aucune stack. Les secrets de l'enquête restent hors du dépôt GitHub, le `.env` privé vit dans le dossier `RAG/` du dépôt, couvert par le `.gitignore` du template.
 
 ### Le bloc service profilé
 

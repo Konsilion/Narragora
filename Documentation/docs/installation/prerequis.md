@@ -28,7 +28,7 @@ L'installation complète compte sept étapes, dans l'ordre, à cocher au fil de 
 
 ### Logiciels à préparer
 
-- [ ] **Docker** (20.10 ou plus récent) et **docker compose** (v2.24 ou plus récent, généralement inclus avec Docker), via [docs.docker.com](https://docs.docker.com/desktop/){: target="_blank"}. Les services auto-hébergés (Hindsight, LightRAG, Crawl4ai) tournent dans Docker sur le poste.
+- [ ] **Docker** (20.10 ou plus récent) et **docker compose** (v2.24 ou plus récent, généralement inclus avec Docker), via [docs.docker.com](https://docs.docker.com/desktop/){: target="_blank"}. Les services auto-hébergés (Hindsight, LightRAG, Crawl4AI) tournent dans Docker sur le poste.
 - [ ] **git**, pour cloner des dépôts et pousser les résultats des vagues vers le dépôt Git de l'enquête (voir [la logique système](../dispositif/logique-systeme/logique-systeme.md)).
 - [ ] **Hermes Desktop**, l'application de Narragora, à installer page [Hermes Desktop](hermes.md).
 

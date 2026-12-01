@@ -4,7 +4,7 @@ title: La stack Narragora
 
 # La stack Narragora
 
-La **stack Narragora** est le socle Docker du poste. Elle porte **les services mutualisés du poste** (Hindsight et sa base, Qdrant, Crawl4AI), **l'instance LightRAG de la Documentation** et les **blocs profilés des enquêtes**. Chaque service compte sa page propre dans la sous-section **Services de la stack** ([Hindsight](../hindsight.md), [LightRAG](../lightrag.md) (Qdrant y vit en section), [Crawl4AI](../crawl4ai.md)), cette page ne porte que la stack elle-même et son paramétrage. Elle est déployée une fois à l'installation, par le profil Narragora (voir [Hermes Desktop, §3](../../../installation/hermes.md#3-lancer-linstallation-de-narragora)).
+La **stack Narragora** est le socle Docker du poste. Elle porte **les services mutualisés du poste** (Hindsight et sa base, Qdrant, Crawl4AI), **l'instance LightRAG de la Documentation** et les **blocs profilés des enquêtes**. Chaque service compte sa page propre dans la sous-section **Services locaux** ([Hindsight](../hindsight.md), [LightRAG](../lightrag.md) (Qdrant y vit en section), [Crawl4AI](../crawl4ai.md)), cette page ne porte que la stack elle-même et son paramétrage. Elle est déployée une fois à l'installation, par le profil Narragora (voir [Hermes Desktop, §3](../../../installation/hermes.md#3-lancer-linstallation-de-narragora)).
 
 ## 1. Le dossier de la stack
 
@@ -25,7 +25,7 @@ Le dossier est caché (le point initial du nom), la stack y est à l'abri des ma
 
 ## 2. Les quatre conteneurs mutualisés, plus l'instance Documentation
 
-Le `docker-compose.yml` est rédigé par l'agent à partir des modèles officiels de chaque service (compose `external-pg` de [Hindsight](https://github.com/vectorize-io/hindsight){: target="_blank"}, [image officielle LightRAG](https://ghcr.io/hkuds/lightrag){: target="_blank"}, images officielles `qdrant/qdrant` et `uncode/crawl4ai`), aux versions épinglées. Il démarre cinq conteneurs, aucun ne porte de nom figé, le compose les nomme depuis son projet (`narragora-hindsight-db-1`, `narragora-hindsight-1`, et ainsi de suite) :
+Le `docker-compose.yml` est rédigé par l'agent à partir des modèles officiels de chaque service (compose `external-pg` de [Hindsight](https://github.com/vectorize-io/hindsight){: target="_blank"}, [image officielle LightRAG](https://ghcr.io/hkuds/lightrag){: target="_blank"}, images officielles `qdrant/qdrant` et `unclecode/crawl4ai`), aux versions épinglées. Il démarre cinq conteneurs, aucun ne porte de nom figé, le compose les nomme depuis son projet (`narragora-hindsight-db-1`, `narragora-hindsight-1`, et ainsi de suite) :
 
 | Service | Image | Rôle | Page |
 |---|---|---|---|

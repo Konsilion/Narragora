@@ -69,7 +69,7 @@ Le parcours compte sept étapes, numérotées de 0 à 6. Chaque ligne du tableau
 | Étape | Outil principal |
 |---|---|
 | **0.** [Établir la stratégie d'enquête](mener-vague-enquete.md#etape-0-etablir-la-strategie-denquete) | Hermes Agent, ou moteur de recherche |
-| **1.** [Enquêter sur le web](mener-vague-enquete.md#etape-1-enqueter-sur-le-web) | Brave Search, Crawl4ai et MinerU, ou collecte manuelle |
+| **1.** [Enquêter sur le web](mener-vague-enquete.md#etape-1-enqueter-sur-le-web) | Brave Search, Crawl4AI et MinerU, ou collecte manuelle |
 | **2.** [Mettre en récit](mener-vague-enquete.md#etape-2-mettre-en-recit) | Hermes Agent, ou carnet de l'enquêteur |
 | **3.** [Peupler l'ontologie](mener-vague-enquete.md#etape-3-peupler-lontologie) | `peupler-individus.py`, ou saisie dans Kumu |
 | **4.** [Surveiller l'ontologie](mener-vague-enquete.md#etape-4-surveiller-lontologie) | `verifier-individus.py`, l'agent vérifie seul |
