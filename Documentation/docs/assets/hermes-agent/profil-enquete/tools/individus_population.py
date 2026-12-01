@@ -15,7 +15,8 @@ individus.ttl au format d'import Kumu (xlsx, feuilles Elements + Connections).
 EXTRACTION
 ----------
 Le LLM (API Mistral, endpoint https://api.mistral.ai/v1/chat/completions,
-modèle « zai-glm-5-3-flash », clé HERMES_CUSTOM_API_MISTRAL_AI_API_KEY chargée
+modèle « zai-glm-5-3 », effort de raisonnement « low », clé
+HERMES_CUSTOM_API_MISTRAL_AI_API_KEY chargée
 depuis l'environnement ou ~/.hermes/.env) extrait entités et relations de la
 narration en STRUCTURED JSON (response_format json_object). Le LLM ne produit
 JAMAIS de classes d'ontologie : il remplit des champs sémantiques slugs/labels
@@ -345,7 +346,8 @@ import rdflib
 # Constantes : endpoint, vocabulaire, thésaurus
 # --------------------------------------------------------------------------- #
 ENDPOINT = "https://api.mistral.ai/v1/chat/completions"
-MODELE = "zai-glm-5-3-flash"
+MODELE = "zai-glm-5-3"
+EFFORT_RAISONNEMENT = "low"  # valeurs du modèle : low / high / max (docs.mistral.ai)
 ENV_CLE = "HERMES_CUSTOM_API_MISTRAL_AI_API_KEY"
 FICHIER_ENV = os.path.expanduser("~/.hermes/.env")
 
@@ -926,6 +928,7 @@ def appeler_llm(narration, cle, registre=None, max_tentatives=3):
             + lignes_registre + "\n\n---\n\n" + narration)
     payload = {
         "model": MODELE,
+        "reasoning_effort": EFFORT_RAISONNEMENT,
         "messages": [
             {"role": "system", "content": PROMPT_SYSTEME},
             {"role": "user", "content": narration},
@@ -1076,6 +1079,7 @@ def appeler_gleaning(narration, cle, donnees_principales, av, max_tentatives=3):
     json_extrait = json.dumps(donnees_principales, ensure_ascii=False, indent=2)
     payload = {
         "model": MODELE,
+        "reasoning_effort": EFFORT_RAISONNEMENT,
         "messages": [
             {"role": "system", "content": PROMPT_GLEANING},
             {"role": "user", "content":
