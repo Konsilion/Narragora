@@ -1,5 +1,5 @@
 ---
-title: Logique système
+title: Logique logicielle
 ---
 
 # Comment s'organise Narragora
@@ -36,13 +36,14 @@ L'agent (modèle zai-glm-5-3, au niveau de raisonnement high) est l'orchestrateu
     <tr><td><strong>Crawl4AI</strong></td><td>Crawl / scrape</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--jaune"></span></td></tr>
     <tr><td><strong>peupler-individus.py</strong></td><td>Peuplement</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--rouge"></span></td></tr>
     <tr><td><strong>verifier-individus.py</strong></td><td>Vérification (raisonneur, additivité, infos minimales)</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--rouge"></span></td></tr>
-    <tr><td><strong>consigner-cloture-vague.py</strong></td><td>Clôture de la vague dans <code>commits.ttl</code></td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--rouge"></span></td></tr>
+    <tr><td><strong>consigner-cloture-vague.py</strong></td><td>Clôture de la vague dans <code>commits.ttl</code></td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--carree pastille--rouge"></span></td></tr>
+    <tr><td><strong>creer-fragments.py</strong></td><td>Fragments de citation de la narration</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--carree pastille--rouge"></span></td></tr>
     <tr class="legende"><td colspan="4">Open source : <span class="pastille pastille--carree pastille--vert"></span> open source · <span class="pastille pastille--carree pastille--orange"></span> partiellement · <span class="pastille pastille--carree pastille--rouge"></span> fermé · <span class="pastille pastille--carree pastille--gris"></span> conçu par Narragora</td></tr>
     <tr class="legende"><td colspan="4">Alternatives : <span class="pastille pastille--vert"></span> simple câblage · <span class="pastille pastille--jaune"></span> une skill à adapter · <span class="pastille pastille--orange"></span> des mécaniques à reprendre · <span class="pastille pastille--rouge"></span> pas d'alternative simple</td></tr>
   </tbody>
 </table>
 
-Les services tournent dans la stack Docker du poste, les trois scripts de la vague sont portés par le dépôt officiel cloné ([Installation](../../installation/logiciels.md)), le fonctionnement détaillé de chaque service dans les pages de [Ressources](../../ressources/services-locaux/docker-compose/narragora.md).
+Les services tournent dans la stack Docker du poste, les quatre scripts de la vague sont portés par le dépôt officiel cloné ([Installation](../../installation/logiciels.md)), le fonctionnement détaillé de chaque service dans les pages de [Ressources](../../ressources/services-locaux/docker-compose/narragora.md).
 
 ### 3. Les services en ligne
 
@@ -97,7 +98,7 @@ Le flux se déroule en deux boucles.
 
     Toute la vague se déroule dans la bibliothèque Zotero de l'enquête, étape par étape, avec l'humain dedans. Les étapes de la boucle y déposent leurs résultats dans le dossier de la vague (collections de phase « 1 - Strategie & Corpus initial », « 2 - Enquete & Corpus final », « 3 - Narration & Graphe »). Une distinction majeure, les dossiers racines « en cours » et « terminées », les vagues en construction et de négociation d'un côté, les vagues mergées de l'autre, qui ne peuvent plus être négociées. Seules les inscriptions intermédiaires portent de l'information sur le processus de traduction en cours, il n'est pas suivi dans l'ontologie pendant la vague. Le merge de la branche ramène enfin la vague sur le dépôt.
 
-    Ces informations d'état vivent dans la bibliothèque Zotero de l'enquête, jamais dans le dépôt Git : le dossier `Zotero/` du template officiel des enquêtes porte la logique du lien et le gabarit `vague-template/` seul, aucune racine, aucune note, aucun corpus.
+    Ces informations d'état vivent dans la bibliothèque Zotero de l'enquête, jamais dans le dépôt Git : le détail du lien et du gabarit `vague-template/` vit dans la page [Zotero](../../ressources/services-en-ligne/zotero.md).
 
 ---
 
