@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (312), synchronisés depuis git log
+# Commits (314), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -3475,4 +3475,26 @@ nar:commitc243ed7d856a a git:Commit ;
 nar:ts-commitc243ed7d856a a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-01T21:02:30+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-01T21:02:30+01:00"^^xsd:dateTime .
+
+nar:commit798335235deb a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "798335235deb2944985daf2a5bf4c2183ac8ba22"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit798335235deb ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit798335235deb a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T21:02:33+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T21:02:33+01:00"^^xsd:dateTime .
+
+nar:commit69f545b84878 a git:Commit ;
+    rdfs:label "audit Z6, tutoriel, glossaire et abréviations"@fr ;
+    git:hash "69f545b84878d1fc97fd43c94d9c67f5f78c05ad"^^xsd:string ;
+    crm:P3_has_note "audit Z6, tutoriel, glossaire et abréviations"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit69f545b84878 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit69f545b84878 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T21:09:55+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T21:09:55+01:00"^^xsd:dateTime .
 
