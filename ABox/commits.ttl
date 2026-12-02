@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (339), synchronisés depuis git log
+# Commits (342), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -3772,4 +3772,37 @@ nar:commitb07f7aae1768 a git:Commit ;
 nar:ts-commitb07f7aae1768 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-02T12:40:26+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-02T12:40:26+01:00"^^xsd:dateTime .
+
+nar:commitb20007f437a9 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "b20007f437a9e68f80d7cf1d2f1b7a76416eb978"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitb20007f437a9 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitb20007f437a9 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-02T12:40:30+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-02T12:40:30+01:00"^^xsd:dateTime .
+
+nar:commit1f99c56811f5 a git:Commit ;
+    rdfs:label "structure : Documentation passe sous « Bases de connaissance/ », base Enquête cr"@fr ;
+    git:hash "1f99c56811f58b91a2ea68bf91f4f309b9c2de03"^^xsd:string ;
+    crm:P3_has_note "structure : Documentation passe sous « Bases de connaissance/ », base Enquête créée"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit1f99c56811f5 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit1f99c56811f5 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-02T13:20:15+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-02T13:20:15+01:00"^^xsd:dateTime .
+
+nar:commitf856cc51e3da a git:Commit ;
+    rdfs:label "recâblage : chemins et prose suivent « Bases de connaissance/ »"@fr ;
+    git:hash "f856cc51e3da1cdd965e17ce49ae94fa5e890240"^^xsd:string ;
+    crm:P3_has_note "recâblage : chemins et prose suivent « Bases de connaissance/ »"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitf856cc51e3da ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitf856cc51e3da a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-02T13:24:21+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-02T13:24:21+01:00"^^xsd:dateTime .
 
