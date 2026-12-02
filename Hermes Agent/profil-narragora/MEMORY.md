@@ -1,9 +1,8 @@
-La documentation de Narragora se construit avec Zensical : le build se
-lance depuis le dossier `Bases de connaissance/Documentation/`, l'état servi se lit sur le site
-construit.
+Zotero est le lieu de travail de la vague : chaque vague d'enquête s'y
+déroule de bout en bout, le merge de sa branche Git la ramène sur le dépôt.
 §
-Chaque fait documenté a sa page propre dans le site, tout autre
-mention est un lien vers elle.
+Les skills du profil couvrent les domaines de la vague : elles sont
+verrouillées, l'agent ne les modifie ni ne les remplace.
 §
-La mémoire long terme vit dans Hindsight, service auto-hébergé de
-Narragora : l'agent y écrit librement.
+La mémoire long terme vit dans Hindsight, service auto-hébergé de Narragora :
+l'agent y écrit librement.

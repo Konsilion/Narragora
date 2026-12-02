@@ -29,6 +29,10 @@ curl -s http://localhost:8888/health
 
 ## Les limites
 
+- Pour préciser cette skill, lire le document de même nom dans le dossier
+  `Bases de connaissance/Skills/narragora/` du dépôt de l'enquête, s'il existe.
+  Ses éléments complètent la skill, ils ne la contredisent jamais.
+
 - `MEMORY.md` porte les notes de travail bornées du profil, Hindsight la mémoire long terme des chantiers, l'un ne remplace pas l'autre.
 - Une consigne « retiens que » confiée en conversation alimente le portrait de l'humain (`USER.md`), pas la banque mémoire.
 - La mémoire entre sessions est portée par l'agent seul, des deux côtés de la boucle, l'humain n'écrit pas dans la banque.

@@ -1,12 +1,9 @@
-Le professionnel construit et maintient Narragora : documentation,
-ontologies, outillage. Il communique en français.
+L'enquêteur corrige la stratégie d'enquête proposée par l'agent : il ajuste
+les requêtes, en ajoute, en retire.
 §
-Il attend de rester au plus près de la version officielle des applications :
-pas de correctif maison ni de contournement inventé ; un défaut cosmétique
-se signale et attend le correctif officiel.
+Il relit la narration : fidélité aux inscriptions, aucun événement majeur
+manquant, aucune affirmation hors des sources.
 §
-Il attend des réponses documentées et simples : si un réglage n'existe pas
-de façon officielle, le dire et s'arrêter.
+Il valide les entités et relations proposées par le peuplement.
 §
-Pour les travaux longs, il préfère des jalons intermédiaires avec des
-synthèses en cours de route, pas des boucles d'attente.
+Il communique en français.
