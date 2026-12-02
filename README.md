@@ -2,7 +2,7 @@
 
 Narragora est un **assistant IA de cartographie des controverses**. Il conduit des enquêtes par vagues, met en graphe les récits de l'enquête sur le socle du CIDOC CRM, et rend les controverses lisibles par l'analyse de réseaux (Social Network Analysis, SNA).
 
-Ce dépôt est le **dépôt officiel** de Narragora, son point de convergence. Il porte seul la documentation du dispositif, chaque enquête vit dans un dépôt créé depuis le template officiel des enquêtes (<https://github.com/Konsilion/narragora-enquete>), selon la grammaire Git du protocole d'enquête (voir la [logique système](Documentation/docs/dispositif/logique-systeme/logique-systeme.md)).
+Ce dépôt est le **dépôt officiel** de Narragora, son point de convergence. Il porte seul la documentation du dispositif, chaque enquête vit dans un dépôt créé depuis le template officiel des enquêtes (<https://github.com/Konsilion/narragora-enquete>), selon la grammaire Git du protocole d'enquête (voir la [logique système](Documentation/docs/pages/dispositif/logique-systeme/logique-systeme.md)).
 
 ## Contenu du dépôt
 
@@ -11,7 +11,7 @@ Ce dépôt est le **dépôt officiel** de Narragora, son point de convergence. I
 | `TBox/`, `ABox/` | Le paquet ontologique, à la racine du dépôt (voir ci-dessous) |
 | `Documentation/` | La documentation complète de Narragora (site Zensical) |
 | `Documentation/docs/assets/hermes-agent/` | Les profils Hermes (distributions installables du profil Narragora et du profil Enquête, la stack du profil Narragora et leurs outils) |
-| `Documentation/mkdocs.yml`, `Documentation/includes/` | La configuration du site de documentation |
+| `Documentation/mkdocs.yml`, `Documentation/docs/includes/` | La configuration du site de documentation |
 | `RAG/` | L'instance LightRAG du dépôt, corpus de la Documentation (les dépôts d'enquête y logent leur corpus), mutualisée entre les membres (voir son [README](RAG/README.md)) |
 
 ## Le paquet ontologique
@@ -29,11 +29,11 @@ Le paquet vit à la racine du dépôt, en deux dossiers.
 
 Ce README ne reprend pas le contenu de la documentation. Il renvoie vers ses pages d'entrée.
 
-- [Présentation de Narragora](Documentation/docs/dispositif/presentation.md)
-- [Logique système](Documentation/docs/dispositif/logique-systeme/logique-systeme.md)
-- [Ontologies mobilisées](Documentation/docs/ressources/ontologies/pont-ontologies.md)
-- [Installer Narragora](Documentation/docs/installation/prerequis.md)
-- [Tutoriel, une vague d'enquête de bout en bout](Documentation/docs/tutoriel/mener-vague-enquete.md)
-- [Glossaire](Documentation/docs/ressources/glossaire.md)
+- [Présentation de Narragora](Documentation/docs/pages/dispositif/presentation.md)
+- [Logique système](Documentation/docs/pages/dispositif/logique-systeme/logique-systeme.md)
+- [Ontologies mobilisées](Documentation/docs/pages/ressources/ontologies/pont-ontologies.md)
+- [Installer Narragora](Documentation/docs/pages/installation/prerequis.md)
+- [Tutoriel, une vague d'enquête de bout en bout](Documentation/docs/pages/tutoriel/mener-vague-enquete.md)
+- [Glossaire](Documentation/docs/pages/ressources/glossaire.md)
 
 Le site se construit avec `zensical build --strict` et se consulte avec `zensical serve`.

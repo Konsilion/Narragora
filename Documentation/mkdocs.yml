@@ -3,7 +3,7 @@ site_url: ""
 site_description: Documentation opérationnelle de Narragora, assistant IA de cartographie des controverses, qui gère de la connaissance pour cela (ontologie CIDOC CRM, module narratif, RAG, Hermes Agent, théorie de l'acteur-réseau) et rend les négociations lisibles par l'analyse de réseaux sociaux.
 
 extra_css:
-  - stylesheets/extra.css
+  - docs/includes/stylesheets/extra.css
 
 repo_url: https://github.com/Konsilion/Narragora
 edit_uri: edit/main/Documentation/docs/
@@ -46,7 +46,7 @@ markdown_extensions:
   - abbr
   - pymdownx.snippets:
       auto_append:
-        - includes/abbreviations.md
+        - docs/includes/abbreviations.md
   - admonition
   - attr_list
   - md_in_html
@@ -68,84 +68,84 @@ markdown_extensions:
 nav:
   - Accueil: index.md
   - Le dispositif:
-      - Narragora: dispositif/presentation.md
+      - Narragora: pages/dispositif/presentation.md
       - Cartographie des controverses:
-          - Introduction: dispositif/cartographie-des-controverses/cartographie-des-controverses.md
-          - Matériel de recherche: dispositif/cartographie-des-controverses/materiel-de-recherche.md
-          - Moyen d'analyse: dispositif/cartographie-des-controverses/moyen-danalyse.md
+          - Introduction: pages/dispositif/cartographie-des-controverses/cartographie-des-controverses.md
+          - Matériel de recherche: pages/dispositif/cartographie-des-controverses/materiel-de-recherche.md
+          - Moyen d'analyse: pages/dispositif/cartographie-des-controverses/moyen-danalyse.md
       - Socle épistémologique:
-          - Introduction: dispositif/socle-epistemologique/socle-epistemologique.md
-          - Théorie de l'acteur-réseau: dispositif/socle-epistemologique/theorie-acteur-reseau.md
+          - Introduction: pages/dispositif/socle-epistemologique/socle-epistemologique.md
+          - Théorie de l'acteur-réseau: pages/dispositif/socle-epistemologique/theorie-acteur-reseau.md
           - Ontologies informatiques:
-              - Pont ontologique: dispositif/ontologies/bridge-ontologic.md
-              - CIDOC CRM & Extensions: dispositif/ontologies/cidoc-crm.md
-              - NOnt - Narrative: dispositif/ontologies/nont-narrative.md
-      - Logique logicielle: dispositif/logique-systeme/logique-systeme.md
+              - Pont ontologique: pages/dispositif/ontologies/bridge-ontologic.md
+              - CIDOC CRM & Extensions: pages/dispositif/ontologies/cidoc-crm.md
+              - NOnt - Narrative: pages/dispositif/ontologies/nont-narrative.md
+      - Logique logicielle: pages/dispositif/logique-systeme/logique-systeme.md
   - Installation:
-      - Prérequis: installation/prerequis.md
-      - Hermes Desktop: installation/hermes.md
-      - Logiciels: installation/logiciels.md
+      - Prérequis: pages/installation/prerequis.md
+      - Hermes Desktop: pages/installation/hermes.md
+      - Logiciels: pages/installation/logiciels.md
   - Tutoriel:
-      - Vue d'ensemble: tutoriel/index.md
-      - Créer une enquête: tutoriel/creer-enquete.md
-      - Mener la vague d'enquête: tutoriel/mener-vague-enquete.md
-      - Clôturer une vague: tutoriel/cloturer-une-vague.md
-      - Scinder une enquête: tutoriel/scinder-enquete.md
+      - Vue d'ensemble: pages/tutoriel/index.md
+      - Créer une enquête: pages/tutoriel/creer-enquete.md
+      - Mener la vague d'enquête: pages/tutoriel/mener-vague-enquete.md
+      - Clôturer une vague: pages/tutoriel/cloturer-une-vague.md
+      - Scinder une enquête: pages/tutoriel/scinder-enquete.md
   - Ressources:
-      - Glossaire: ressources/glossaire.md
+      - Glossaire: pages/ressources/glossaire.md
       - Hermes Agent:
           - Profils Enquête:
-              - SOUL.md: ressources/hermes-agent/profils-enquete/soul.md
-              - MEMORY.md: ressources/hermes-agent/profils-enquete/memory.md
-              - USER.md: ressources/hermes-agent/profils-enquete/user.md
+              - SOUL.md: pages/ressources/hermes-agent/profils-enquete/soul.md
+              - MEMORY.md: pages/ressources/hermes-agent/profils-enquete/memory.md
+              - USER.md: pages/ressources/hermes-agent/profils-enquete/user.md
               - Skills:
                   - Enquete:
-                      - Initialiser l'enquête: ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md
-                      - Vague - Stratégie: ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md
-                      - Vague - Réalisation: ressources/hermes-agent/profils-enquete/skills/enquete-vague.md
-                      - Vague - Correction: ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md
-                      - Explorer le web: ressources/hermes-agent/profils-enquete/skills/enquete-crawl4ai.md
-                  - Mettre à jour: ressources/hermes-agent/profils-enquete/skills/enquete-mise-a-jour.md
-                  - Git: ressources/hermes-agent/profils-enquete/skills/enquete-git.md
+                      - Initialiser l'enquête: pages/ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md
+                      - Vague - Stratégie: pages/ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md
+                      - Vague - Réalisation: pages/ressources/hermes-agent/profils-enquete/skills/enquete-vague.md
+                      - Vague - Correction: pages/ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md
+                      - Explorer le web: pages/ressources/hermes-agent/profils-enquete/skills/enquete-crawl4ai.md
+                  - Mettre à jour: pages/ressources/hermes-agent/profils-enquete/skills/enquete-mise-a-jour.md
+                  - Git: pages/ressources/hermes-agent/profils-enquete/skills/enquete-git.md
           - Profil Narragora:
-              - SOUL.md: ressources/hermes-agent/profil-narragora/soul.md
-              - MEMORY.md: ressources/hermes-agent/profil-narragora/memory.md
-              - USER.md: ressources/hermes-agent/profil-narragora/user.md
+              - SOUL.md: pages/ressources/hermes-agent/profil-narragora/soul.md
+              - MEMORY.md: pages/ressources/hermes-agent/profil-narragora/memory.md
+              - USER.md: pages/ressources/hermes-agent/profil-narragora/user.md
               - Skills:
                   - Gestion:
-                      - LightRAG: ressources/hermes-agent/profil-narragora/skills/narragora-lightrag.md
-                      - Hindsight: ressources/hermes-agent/profil-narragora/skills/narragora-hindsight.md
-                      - Profils Enquête: ressources/hermes-agent/profil-narragora/skills/narragora-profils.md
+                      - LightRAG: pages/ressources/hermes-agent/profil-narragora/skills/narragora-lightrag.md
+                      - Hindsight: pages/ressources/hermes-agent/profil-narragora/skills/narragora-hindsight.md
+                      - Profils Enquête: pages/ressources/hermes-agent/profil-narragora/skills/narragora-profils.md
                   - Documentation:
-                      - Maintenir la documentation: ressources/hermes-agent/profil-narragora/skills/narragora-docs.md
-                      - Auditer la documentation: ressources/hermes-agent/profil-narragora/skills/audit-documentation.md
-                  - Git: ressources/hermes-agent/profil-narragora/skills/narragora-git.md
+                      - Maintenir la documentation: pages/ressources/hermes-agent/profil-narragora/skills/narragora-docs.md
+                      - Auditer la documentation: pages/ressources/hermes-agent/profil-narragora/skills/audit-documentation.md
+                  - Git: pages/ressources/hermes-agent/profil-narragora/skills/narragora-git.md
       - Skills mutualisées:
-              - Vue d'ensemble: ressources/hermes-agent/skills-mutualisees/skills-mutualisees.md
-              - Interroger RAG: ressources/hermes-agent/skills-mutualisees/interroger-rag.md
-              - Synchronisation RAG: ressources/hermes-agent/skills-mutualisees/synchronisation-rag.md
-              - Utiliser Hindsight: ressources/hermes-agent/skills-mutualisees/utiliser-hindsight.md
+              - Vue d'ensemble: pages/ressources/hermes-agent/skills-mutualisees/skills-mutualisees.md
+              - Interroger RAG: pages/ressources/hermes-agent/skills-mutualisees/interroger-rag.md
+              - Synchronisation RAG: pages/ressources/hermes-agent/skills-mutualisees/synchronisation-rag.md
+              - Utiliser Hindsight: pages/ressources/hermes-agent/skills-mutualisees/utiliser-hindsight.md
       - Logiciels:
-          - Docker compose: ressources/services-locaux/docker-compose/narragora.md
+          - Docker compose: pages/ressources/services-locaux/docker-compose/narragora.md
           - Services locaux:
-              - LightRAG: ressources/services-locaux/lightrag.md
-              - Hindsight: ressources/services-locaux/hindsight.md
-              - Crawl4AI: ressources/services-locaux/crawl4ai.md
+              - LightRAG: pages/ressources/services-locaux/lightrag.md
+              - Hindsight: pages/ressources/services-locaux/hindsight.md
+              - Crawl4AI: pages/ressources/services-locaux/crawl4ai.md
           - Services en ligne:
-              - Fournisseur LLM: ressources/services-en-ligne/fournisseur-llm.md
-              - Recherche Web: ressources/services-en-ligne/brave-search.md
-              - Parsing PDF: ressources/services-en-ligne/mineru.md
-              - Graphe SNA: ressources/services-en-ligne/graphe-sna.md
-              - Médiathèque: ressources/services-en-ligne/zotero.md
-              - Forge Git: ressources/services-en-ligne/forge-git.md
+              - Fournisseur LLM: pages/ressources/services-en-ligne/fournisseur-llm.md
+              - Recherche Web: pages/ressources/services-en-ligne/brave-search.md
+              - Parsing PDF: pages/ressources/services-en-ligne/mineru.md
+              - Graphe SNA: pages/ressources/services-en-ligne/graphe-sna.md
+              - Médiathèque: pages/ressources/services-en-ligne/zotero.md
+              - Forge Git: pages/ressources/services-en-ligne/forge-git.md
       - Ontologies:
-          - Peupler l'ontologie: tutoriel/peupler-ontologie.md
-          - Pont & Ontologies: ressources/ontologies/pont-ontologies.md
+          - Peupler l'ontologie: pages/tutoriel/peupler-ontologie.md
+          - Pont & Ontologies: pages/ressources/ontologies/pont-ontologies.md
           - Intégrations locales:
-              - NOnt: ressources/ontologies/integration-locale/nont.md
-              - CRMgit: ressources/ontologies/integration-locale/crmgit.md
-          - Thésaurus: ressources/ontologies/thesaurus.md
-          - Maintenance: ressources/ontologies/maintenance.md
-      - Bibliographie: ressources/bibliographie.md
+              - NOnt: pages/ressources/ontologies/integration-locale/nont.md
+              - CRMgit: pages/ressources/ontologies/integration-locale/crmgit.md
+          - Thésaurus: pages/ressources/ontologies/thesaurus.md
+          - Maintenance: pages/ressources/ontologies/maintenance.md
+      - Bibliographie: pages/ressources/bibliographie.md
   - Résultats:
-      - "Cas d'illustration : know-how-4c": resultats/index.md
+      - "Cas d'illustration : know-how-4c": pages/resultats/index.md

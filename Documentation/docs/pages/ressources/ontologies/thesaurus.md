@@ -15,7 +15,7 @@ Un seul fichier, `thesaurus-narragora.ttl` (ABox), trois arbres de termes. Chaqu
 L'application ci-dessous est générée depuis le fichier Turtle. Chaque terme se déplie pour révéler ses termes étroits, un terme avec un descriptif l'affiche sous son intitulé.
 
 <div class="graph-frame">
-<iframe src="../../assets/apps/thesaurus_html/thesaurus.html" title="Thésaurus de Narragora, arbres de termes E55" loading="lazy"></iframe>
+<iframe src="../../../assets/apps/thesaurus_html/thesaurus.html" title="Thésaurus de Narragora, arbres de termes E55" loading="lazy"></iframe>
 </div>
 
 !!! note "Régénérer le rendu"

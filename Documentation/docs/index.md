@@ -27,7 +27,7 @@ Pour cela, Narragora gère de la connaissance (une ontologie CIDOC CRM étendue 
 
 <div class="text-right" markdown>
 
-[:material-arrow-right: Présentation](dispositif/presentation.md){ .md-button .md-button--primary }
+[:material-arrow-right: Présentation](pages/dispositif/presentation.md){ .md-button .md-button--primary }
 
 </div>
 
@@ -47,7 +47,7 @@ Pour cela, Narragora réalise les tâches suivantes :
 
     ---
 
-    ![Construction du réseau d'enquêtes](assets/gifs/1_construction_reseau_16x9_transparent.gif){ loading=lazy }
+    ![Construction du réseau d'enquêtes](../assets/gifs/1_construction_reseau_16x9_transparent.gif){ loading=lazy }
 
     Participants académiques et/ou non-académiques mènent des vagues d'enquête autour de leurs concernements par le biais de récits.
 
@@ -55,7 +55,7 @@ Pour cela, Narragora réalise les tâches suivantes :
 
     ---
 
-    ![Analyse du réseau à la loupe](assets/gifs/2_analyse_loupe_16x9_transparent.gif){ loading=lazy }
+    ![Analyse du réseau à la loupe](../assets/gifs/2_analyse_loupe_16x9_transparent.gif){ loading=lazy }
 
     Au fur et à mesure des enquêtes, il doit être possible d'analyser la structure du réseau et d'expertiser l'enquête.
 
@@ -63,7 +63,7 @@ Pour cela, Narragora réalise les tâches suivantes :
 
     ---
 
-    ![Négociation des savoirs](assets/gifs/3_clusters_chemin_16x9_transparent.gif){ loading=lazy }
+    ![Négociation des savoirs](../assets/gifs/3_clusters_chemin_16x9_transparent.gif){ loading=lazy }
 
     Le but final de ce dispositif est d'**aider au dimensionnement d'événements participatifs** en vue de la **négociation des savoirs (co-production)**, par l'identification d'acteurs intermédiaires et la mise en récit.
 

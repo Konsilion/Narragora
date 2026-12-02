@@ -501,7 +501,7 @@ body[data-md-color-scheme="slate"] .md-typeset .graph-frame iframe {
   box-sizing: border-box;
   padding: 4.5%;
   background-color: var(--md-default-bg-color, #fff);
-  background-image: url("../assets/images/cadre_A_forme_4.png");
+  background-image: url("../assets/images/cadre_A_dechirure_marquee.png");
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }

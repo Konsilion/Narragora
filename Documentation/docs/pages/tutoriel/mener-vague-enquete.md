@@ -165,7 +165,7 @@ L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérifica
 
 1. La **compatibilité avec le pont**.
 2. Le **caractère strictement additif** du peuplement (aucun individu ni triplet existant modifié ou retiré).
-3. Les **informations minimales du [template d'import Kumu](../assets/hermes-agent/profil-enquete/kumu/import_kumu_template.xlsx)**, à savoir label, type, description, source, et l'ID de vague renseigné sur chaque nouvelle entrée.
+3. Les **informations minimales du [template d'import Kumu](../../assets/hermes-agent/profil-enquete/kumu/import_kumu_template.xlsx)**, à savoir label, type, description, source, et l'ID de vague renseigné sur chaque nouvelle entrée.
 4. Le **raccord Zotero** : toute proposition porte son fragment, tout fragment Zotero porte sa citation et son inscription, tout identifiant porte une URI Zotero bien formée (le détail vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md)).
 5. Les **doublons par label normalisé** : les homonymes distincts sont listés en avertissement non bloquant, à vérifier dans Kumu — des homonymes légitimes existent.
 

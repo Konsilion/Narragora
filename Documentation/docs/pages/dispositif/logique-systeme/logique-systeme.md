@@ -9,7 +9,7 @@ Narragora s'organise en **quatre zones**, à savoir le cœur du système (Hermes
 ## Vue d'ensemble
 
 <figure markdown>
-  ![Configuration logicielle de Narragora](../../assets/gifs/Configuration_logicielle.gif){ loading=lazy }
+  ![Configuration logicielle de Narragora](../../../assets/gifs/Configuration_logicielle.gif){ loading=lazy }
   <figcaption>Configuration logicielle de Narragora.</figcaption>
 </figure>
 

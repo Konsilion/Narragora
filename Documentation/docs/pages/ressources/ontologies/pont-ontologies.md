@@ -10,13 +10,13 @@ Cette page regroupe les **ontologies et standards** mobilisés par Narragora : l
 
 <div class="grid cards" markdown>
 
--   [:material-graph-outline: **Pont ontologique** <span class="onto-version">v1</span>](../../../../TBox/narragora-ontologie.ttl){ .card-link download="" }
+-   [:material-graph-outline: **Pont ontologique** <span class="onto-version">v1</span>](../../../../../TBox/narragora-ontologie.ttl){ .card-link download="" }
 
     ---
 
     Le fichier d'assemblage de Narragora (namespace `sna-onto-bridge`) importe le CIDOC CRM 7.1.3 et ses quatre extensions, le module NOnt, le module Git et OWL-Time avec des **versions épinglées**, et ancre explicitement chaque classe et propriété d'extension sur le CRM de base (zéro axiome d'intégration maison).
 
-    :material-download: [Télécharger `narragora-ontologie.ttl`](../../../../TBox/narragora-ontologie.ttl){ target=_blank }
+    :material-download: [Télécharger `narragora-ontologie.ttl`](../../../../../TBox/narragora-ontologie.ttl){ target=_blank }
 
     *Dernière version publiée : **v1** · compatible CIDOC CRM 7.1.3.*
 
@@ -95,7 +95,7 @@ Cette page regroupe les **ontologies et standards** mobilisés par Narragora : l
 Le [pont ontologique](#pont-ontologique) se lit aussi en graphe. L'application ci-dessous, générée depuis le fichier d'assemblage, aligne des ontologies au choix de part et d'autre du CIDOC CRM central, le sélecteur « trois ontologies » ajoute ou retire la colonne de droite, la légende masque ou affiche chaque type de liens, et un clic sur une classe ou sur un trait isole un alignement avec son intitulé officiel.
 
 <div class="graph-frame">
-<iframe src="../../assets/apps/ttl_to_graph_html/graphe.html" title="Graphe interactif du pont Narragora, ontologies alignées sur CIDOC CRM" loading="lazy"></iframe>
+<iframe src="../../../assets/apps/ttl_to_graph_html/graphe.html" title="Graphe interactif du pont Narragora, ontologies alignées sur CIDOC CRM" loading="lazy"></iframe>
 </div>
 
 L'application embarque les données du pont au moment de sa génération, elle ne relit pas le fichier `.ttl` : si le pont évolue (version d'un import, ancrage ajouté, alignement retiré), le graphe se régénère par le profil Narragora, depuis la racine du dépôt, par la commande `python3 Documentation/docs/assets/hermes-agent/profil-narragora/tools/ttl_to_graph_multi.py TBox/narragora-ontologie.ttl -o Documentation/docs/assets/apps/ttl_to_graph_html/graphe.html` (le catalog `TBox/catalog-v001.xml`, à côté du pont, résout les imports).
