@@ -50,27 +50,53 @@ PROFILS_INSTALL = ACCUEIL / ".hermes" / "profiles"
 
 
 def lire_source(distribution_yaml: Path) -> Path | None:
-    """Extrait la clé `source` du distribution.yaml (valeur directe ou premier item de liste)."""
+    """Extrait la clé `source` du distribution.yaml (valeur directe ou
+    premier item de liste), en rejoignant les lignes repliées.
+
+    `hermes profile update` régénère le fichier et replie les valeurs
+    longues (~80 colonnes) : une valeur se poursuit sur les lignes indentées
+    qui suivent la clé ou l'item de liste, chemin à espaces compris. Les
+    morceaux se joignent par une espace, les guillemets d'encadrement se
+    retirent.
+    """
     try:
         texte = distribution_yaml.read_text(encoding="utf-8")
     except OSError:
         return None
+    morceaux: list[str] = []
     dans_source = False
+    en_liste = False
+    retrait_tiret = -1
     for ligne in texte.splitlines():
         if not ligne.strip() or ligne.lstrip().startswith("#"):
             continue
         if not ligne.startswith((" ", "\t")):
+            if dans_source and morceaux:
+                break  # la valeur est close, la clé suivante commence
             dans_source = ligne.startswith("source:")
-            if dans_source and ":" in ligne[len("source:"):]:
+            if dans_source:
                 valeur = ligne.split(":", 1)[1].strip()
                 if valeur:
-                    return Path(valeur)
+                    morceaux.append(valeur)
             continue
-        if dans_source:
-            valeur = ligne.strip().lstrip("-").strip()
-            if valeur:
-                return Path(valeur)
-    return None
+        if not dans_source:
+            continue
+        corps = ligne.strip()
+        if corps.startswith("- ") and not en_liste:
+            en_liste = True
+            retrait_tiret = len(ligne) - len(ligne.lstrip())
+            morceaux.append(corps[2:].strip())
+        elif corps.startswith("- ") and en_liste \
+                and len(ligne) - len(ligne.lstrip()) <= retrait_tiret:
+            break  # second item de liste : le premier est complet
+        else:
+            morceaux.append(corps)  # repli de la valeur ou de l'item
+    if not morceaux:
+        return None
+    valeur = " ".join(morceaux)
+    if len(valeur) >= 2 and valeur[0] in "\"'" and valeur[-1] == valeur[0]:
+        valeur = valeur[1:-1]
+    return Path(valeur) if valeur else None
 
 
 def lire_distribution_owned(distribution_yaml: Path) -> list[str] | None:
