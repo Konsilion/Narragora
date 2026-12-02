@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (348), synchronisés depuis git log
+# Commits (350), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -3871,4 +3871,26 @@ nar:commit6bcb88e42150 a git:Commit ;
 nar:ts-commit6bcb88e42150 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-02T16:50:25+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-02T16:50:25+01:00"^^xsd:dateTime .
+
+nar:commit3c8e4a8f19d3 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "3c8e4a8f19d37fe6078ee8cc211120927603c2dd"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit3c8e4a8f19d3 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit3c8e4a8f19d3 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-02T16:50:55+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-02T16:50:55+01:00"^^xsd:dateTime .
+
+nar:commitf9a3f905143b a git:Commit ;
+    rdfs:label "Skill enquete-documentation et doctrine du scaffold (mission 3)"@fr ;
+    git:hash "f9a3f905143b8a8c61c089dfabd236ba173f26ce"^^xsd:string ;
+    crm:P3_has_note "Skill enquete-documentation et doctrine du scaffold (mission 3)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitf9a3f905143b ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitf9a3f905143b a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-02T17:34:49+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-02T17:34:49+01:00"^^xsd:dateTime .
 
