@@ -28,7 +28,7 @@ E55 = CRM.E55_Type
 BROADER = CRM.P127_has_broader_term
 
 ICI = Path(__file__).resolve().parent
-# Source de vérité : ABox du dépôt Narragora (ICI = Documentation/docs/assets/apps/thesaurus_html)
+# Source de vérité : ABox du dépôt Narragora (ICI = Bases de connaissance/Documentation/docs/assets/apps/thesaurus_html)
 DEFAUT_ENTREE = ICI.parents[4] / "ABox" / "Thesaurus" / "thesaurus-narragora.ttl"
 DEFAUT_SORTIE = ICI / "thesaurus.html"
 

@@ -1,5 +1,5 @@
 La documentation de Narragora se construit avec Zensical : le build se
-lance depuis le dossier `Documentation/`, l'état servi se lit sur le site
+lance depuis le dossier `Bases de connaissance/Documentation/`, l'état servi se lit sur le site
 construit.
 §
 Chaque fait documenté a sa page propre dans le site, tout autre

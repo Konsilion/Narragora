@@ -87,7 +87,7 @@ docker compose -f ~/.narragora/docker-compose.yml --profile <nom-enquete> logs -
 Le bloc service profilé vit en exemple commenté dans le fichier de la stack racine, versionné dans le dépôt :
 
 ```text
-Documentation/docs/assets/hermes-agent/profil-narragora/narragora-stack/docker-compose.yml
+Bases de connaissance/Documentation/docs/assets/hermes-agent/profil-narragora/narragora-stack/docker-compose.yml
 ```
 
 C'est lui que le profil Narragora recopie et adapte à la création de l'enquête, le compose déployé divergeant du gabarit à chaque création (état assumé, l'audit du poste vérifie les blocs attendus par enquête ouverte, pas la comparaison au gabarit). Le lien de téléchargement du fichier vit sur [La stack Narragora](docker-compose/narragora.md).

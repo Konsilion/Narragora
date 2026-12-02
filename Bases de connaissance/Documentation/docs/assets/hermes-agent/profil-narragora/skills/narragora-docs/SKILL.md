@@ -15,13 +15,13 @@ Skill du domaine documentation du profil Narragora. Elle porte l'écriture, la r
 
 ## La procédure de chantier documentaire
 
-1. Lire la page visée et ses voisines avant d'écrire, les conventions du site se lisent dans les fichiers réels du site (les pages dans `Documentation/docs/`, la navigation dans le `mkdocs.yml` du dossier `Documentation/`).
+1. Lire la page visée et ses voisines avant d'écrire, les conventions du site se lisent dans les fichiers réels du site (les pages dans `Bases de connaissance/Documentation/docs/`, la navigation dans le `mkdocs.yml` du dossier `Bases de connaissance/Documentation/`).
 2. Appliquer le changement dans les fichiers, une information vit à un seul endroit, chaque autre mention est un lien vers elle. Le vocabulaire consacré du dispositif se respecte, la documentation Narragora, section Ressources, page Glossaire le définit.
 3. Mettre la navigation à jour en même temps que les fichiers. Une page déplacée ou supprimée voit ses liens recâblés dans toutes les directions, `grep` sur l'ancien chemin pour les retrouver. Le grep vaut pour toute ancienne doctrine ou phrase renommée, sur tout le dossier avant commit, liens et ancres cassés compris.
-4. Valider le chantier par un build propre du site, depuis le dossier `Documentation/` :
+4. Valider le chantier par un build propre du site, depuis le dossier `Bases de connaissance/Documentation/` :
 
 ```bash
-cd Documentation && zensical build --strict
+cd "Bases de connaissance/Documentation" && zensical build --strict
 ```
 
 Le binaire `zensical` n'est pas sur le `PATH` par défaut du poste : son emplacement est un fait local, à lire dans la config du profil ou la mémoire de session au premier besoin (`find / -name zensical -type f` hors `/proc` le localise).

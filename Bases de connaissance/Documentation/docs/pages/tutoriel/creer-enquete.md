@@ -39,7 +39,7 @@ Le profil Enquête initialise l'enquête, guidé par l'utilisateur, à la premi�
 
 Chaque ligne du tableau renvoie au gestuel complet : la création dans [Gérer les profils Enquête](../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md), l'initialisation dans [Initialiser l'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md), les services en ligne dans la section [Services en ligne](../ressources/services-en-ligne/fournisseur-llm.md), les services locaux du poste dans la section [Services locaux](../ressources/services-locaux/lightrag.md).
 
-La bibliothèque Zotero de l'enquête ne se confond pas avec le dépôt : les corpus et narrations vivent dans la bibliothèque, le dépôt reçoit le résultat des vagues au merge, et son dossier `Zotero/` ne porte que la logique du lien, aucune information d'état.
+La bibliothèque Zotero de l'enquête ne se confond pas avec le dépôt : les corpus et narrations vivent dans la bibliothèque, le dépôt reçoit le résultat des vagues au merge, et son dossier `Bases de connaissance/Enquête/` ne porte que la logique du lien, aucune information d'état.
 
 ## Première session
 

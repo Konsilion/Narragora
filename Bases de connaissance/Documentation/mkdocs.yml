@@ -6,7 +6,7 @@ extra_css:
   - includes/stylesheets/extra.css
 
 repo_url: https://github.com/Konsilion/Narragora
-edit_uri: edit/main/Documentation/docs/
+edit_uri: edit/main/Bases%20de%20connaissance/Documentation/docs/
 
 theme:
   name: material

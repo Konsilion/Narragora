@@ -21,7 +21,7 @@ Skill du domaine Git du profil Narragora. Elle porte le travail sur le dépôt o
 4. Après tout commit de session, régénérer l'ABox d'introspection. Le script `recenser-commits.py` vit dans la documentation Narragora, dossier assets du profil Narragora, section tools, il s'appelle avec le dépôt cible explicite, le clone permanent du poste :
 
 ```bash
-python3 Documentation/docs/assets/hermes-agent/profil-narragora/tools/recenser-commits.py --depot ~/.narragora/officiel/narragora
+python3 ~/.narragora/officiel/narragora/"Bases de connaissance/Documentation/docs/assets/hermes-agent/profil-narragora/tools/recenser-commits.py" --depot ~/.narragora/officiel/narragora
 git add ABox/commits.ttl
 git commit -m "abox : commits.ttl régénéré"
 ```

@@ -42,7 +42,7 @@ Un seul fait sans citation ou sans localisation **rejette le lot entier** : aucu
 python3 tools/creer-fragments.py faits.json --group <valeur du .env> --collection <clé Fragments de la vague> --corpus <clé du corpus final>
 ```
 
-- le script s'appelle par son chemin dans le clone d'installation du poste (dossier `tools/` de la distribution, `~/.narragora/officiel/narragora/Documentation/docs/assets/hermes-agent/profil-enquete/tools/`), comme les autres outils de vague — il ne s'installe pas dans le dépôt de l'enquête ;
+- le script s'appelle par son chemin dans le clone d'installation du poste (dossier `tools/` de la distribution, `~/.narragora/officiel/narragora/"Bases de connaissance/Documentation/docs/assets/hermes-agent/profil-enquete/tools/"`), comme les autres outils de vague — il ne s'installe pas dans le dépôt de l'enquête ;
 - `--group` : l'identifiant du groupe Zotero, la valeur du `.env` du profil ;
 - `--collection` : la clé de la sous-collection « Fragments » de la vague ;
 - `--corpus` : la clé de la collection « 2 - Enquete & Corpus final » — chaque inscription y est vérifiée avant toute création ;
