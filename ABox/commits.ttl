@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (356), synchronisés depuis git log
+# Commits (360), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -3959,4 +3959,48 @@ nar:commit6c35ef4c4d6e a git:Commit ;
 nar:ts-commit6c35ef4c4d6e a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-02T18:29:43+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-02T18:29:43+01:00"^^xsd:dateTime .
+
+nar:commiteacfb2aa4365 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "eacfb2aa43659c300ab135af7d181a7008c20c32"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commiteacfb2aa4365 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commiteacfb2aa4365 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-02T18:29:44+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-02T18:29:44+01:00"^^xsd:dateTime .
+
+nar:commitc849fcc71376 a git:Commit ;
+    rdfs:label "Renomme Skills/enquete/ en Skills/local/"@fr ;
+    git:hash "c849fcc7137637a8c7714df750334ab71f2950a4"^^xsd:string ;
+    crm:P3_has_note "Renomme Skills/enquete/ en Skills/local/"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitc849fcc71376 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitc849fcc71376 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-02T18:51:51+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-02T18:51:51+01:00"^^xsd:dateTime .
+
+nar:commit27294b0351a9 a git:Commit ;
+    rdfs:label "Paquets des profils déplacés à la racine dans Hermes Agent/"@fr ;
+    git:hash "27294b0351a9923277efcdd8188e025c01059d9d"^^xsd:string ;
+    crm:P3_has_note "Paquets des profils déplacés à la racine dans Hermes Agent/"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit27294b0351a9 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit27294b0351a9 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-02T20:21:27+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-02T20:21:27+01:00"^^xsd:dateTime .
+
+nar:commit650beff2b566 a git:Commit ;
+    rdfs:label "Recâblage des chemins après déplacement des paquets dans Hermes Agent/"@fr ;
+    git:hash "650beff2b566d3b43b9ada623fbf161165aa3afd"^^xsd:string ;
+    crm:P3_has_note "Recâblage des chemins après déplacement des paquets dans Hermes Agent/"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit650beff2b566 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit650beff2b566 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-02T20:55:46+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-02T20:55:46+01:00"^^xsd:dateTime .
 
