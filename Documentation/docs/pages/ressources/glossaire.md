@@ -18,7 +18,7 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 ## B
 
-- **Base de connaissance commune.** Un graphe de connaissances interrogeable, peuplé collectivement, où chaque affirmation est sourcée et située dans un récit, ce que gère Narragora pour cartographier les controverses ([présentation du dispositif](../dispositif/presentation.md)).
+- **Base de connaissance (catégorie).** La doctrine de Narragora et de ses enquêtes, en trois couches. La catégorie « Bases de connaissance/ », que tout dépôt Narragora ou enquête porte, rassemble les éléments qui constituent la connaissance, les inscriptions et les processus de traduction associés au processus de co-production autour du dépôt. La base commune « Enquête/ », présente dans tout dépôt, embarque la logique du lien, le gabarit `vague-template/` et le gestuel API, son outillage actuel est Zotero, seul outil testé dans le PoC. La base git-native « Documentation/ », propre au dépôt Narragora, traite la connaissance en documentation directe, elle n'est pas intégrée aux enquêtes aujourd'hui. Les deux bases ne sont pas équivalentes, « Documentation/ » est la base du dépôt Narragora, « Enquête/ » est l'articulation repo de la base côté enquêtes, une asymétrie fonctionnelle sans hiérarchie. Un futur outil s'ajoute au pluriel sans toucher à la doctrine ([logique logicielle](../dispositif/logique-systeme/logique-systeme.md#la-base-de-connaissance), [Zotero](../ressources/services-en-ligne/zotero.md), [Forge Git](../ressources/services-en-ligne/forge-git.md)).
 
 ## C
 
@@ -74,7 +74,7 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 ## N
 
-- **Narragora.** Le nom du dispositif documenté ici, composé de **Narratives** (les récits par lesquels un territoire se raconte et se dispute) et de l'**Agora** (l'espace où ces récits s'affrontent, se traduisent et se négocient). Narragora est un **assistant IA de cartographie des controverses** : il cartographie les controverses d'un territoire traversé par une thématique, et gère pour cela de la connaissance (voir **Base de connaissance commune**, RAG). Dans toute la documentation, « le dispositif » désigne Narragora ([accueil](../../index.md), [présentation](../dispositif/presentation.md)).
+- **Narragora.** Le nom du dispositif documenté ici, composé de **Narratives** (les récits par lesquels un territoire se raconte et se dispute) et de l'**Agora** (l'espace où ces récits s'affrontent, se traduisent et se négocient). Narragora est un **assistant IA de cartographie des controverses** : il cartographie les controverses d'un territoire traversé par une thématique, et gère pour cela de la connaissance (voir **Base de connaissance**, RAG). Dans toute la documentation, « le dispositif » désigne Narragora ([accueil](../../index.md), [présentation](../dispositif/presentation.md)).
 
 - **Narration.** Le fait de raconter en mobilisant des récits (*Narrative*), une activité de création qui repose sur des objets informationnels. Portée par un support physique, la narration s'inscrit à son tour dans l'ontologie et devient ainsi un récit pour les narrations ultérieures. Une vague d'enquête est un acte de création d'une narration. L'agent cherche à raconter l'enquête dans une histoire, en mobilisant des récits autour d'événements. La narration fonde le peuplement du graphe ([logique système](../dispositif/logique-systeme/logique-systeme.md)).
 

@@ -4,7 +4,7 @@ title: Forge Git
 
 # Forge Git : GitHub
 
-**GitHub** est la forge des dépôts Git de Narragora (le rôle du service dans Narragora, voir [la logique logicielle](../../dispositif/logique-systeme/logique-systeme.md#3-les-services-en-ligne)). La base de connaissance vit dans les dépôts qu'il héberge, le dépôt officiel du dispositif et les dépôts des enquêtes.
+**GitHub** est la forge des dépôts Git de Narragora (le rôle du service dans Narragora, voir [la logique logicielle](../../dispositif/logique-systeme/logique-systeme.md#3-les-services-en-ligne)). La base de connaissance vit dans les dépôts qu'il héberge, sous la catégorie « Bases de connaissance/ » du dépôt officiel du dispositif et des dépôts des enquêtes.
 
 ## 1. Créer le compte GitHub
 
@@ -17,7 +17,7 @@ title: Forge Git
 | Dépôt | Rôle |
 |---|---|
 | [Le dépôt officiel](https://github.com/Konsilion/Narragora) | Le dépôt officiel de Narragora, public en lecture, qui porte seul sa documentation (les droits d'écriture sont réservés à l'équipe de recherche) |
-| [Le template des enquêtes](https://github.com/Konsilion/narragora-enquete) | Le template officiel des enquêtes, d'où chaque dépôt d'enquête est créé. Son dossier `Zotero/` porte la logique du lien Zotero et le gabarit des vagues, aucune information d'état (le détail vit dans la page [Zotero](zotero.md)) |
+| [Le template des enquêtes](https://github.com/Konsilion/narragora-enquete) | Le template officiel des enquêtes, d'où chaque dépôt d'enquête est créé. Son dossier `Zotero/` est la base « Enquête/ » de la doctrine, il porte la logique du lien Zotero et le gabarit des vagues, aucune information d'état (le détail vit dans la page [Zotero](zotero.md)) |
 | Le dépôt de l'enquête | Créé depuis le template officiel des enquêtes, cloné dans `~/.narragora/enquetes/<nom-enquete>/`, il reçoit le résultat des vagues |
 
 La gestion et la modération des droits se font entièrement côté GitHub, avec ses outils de gestion et de modération. Le protocole d'enquête y suit la grammaire Git, une saisie est un commit, une vague une branche (voir [la logique système](../../dispositif/logique-systeme/logique-systeme.md)).
