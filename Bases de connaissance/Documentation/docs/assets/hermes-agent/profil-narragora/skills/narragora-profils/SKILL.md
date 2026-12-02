@@ -43,7 +43,7 @@ La référence complète vit dans la référence de création de la skill `narra
 2. Recâbler le dossier de travail : `hermes -p <nouveau-nom> config set terminal.cwd /home/<utilisateur>/.narragora/enquetes/<nouveau-nom>/` — le dépôt local se déplace (`mv ~/.narragora/enquetes/<ancien>/ ~/.narragora/enquetes/<nouveau>/`), et le dépôt distant porte le nom de l'enquête, son renommage se décide avec le professionnel.
 3. Recâbler l'instance LightRAG : nom du service, `profiles:`, montage bind et `env_file` dans le compose racine, port inchangé ou réattribué.
 4. Recâbler la banque mémoire : la banque `hermes-<ancien-nom>` se renomme par l'upsert `PUT /v1/default/banks/hermes-<nouveau-nom>` (les verbes se lisent dans le `openapi.json` du serveur), puis rebranchement du `hindsight/config.json` du profil, et seulement alors suppression `DELETE /v1/default/banks/hermes-<ancien-nom>` — l'ordre inverse perd la mémoire du profil.
-5. Recâbler le `.env` du `RAG/` du dépôt : `WORKSPACE=enquete-<nouveau-nom>`.
+5. Recâbler le `.env` du `Bibliotheque/RAG/` du dépôt : `WORKSPACE=enquete-<nouveau-nom>`.
 6. Vérifier : tour réel du profil depuis un dossier neutre, health de l'instance, stats de la banque.
 
 ## La procédure de fermeture

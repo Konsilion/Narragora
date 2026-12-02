@@ -107,7 +107,7 @@ services:
   # Le nom du service et le profil portent le nom de l'enquête, le port
   # attribué est distinct de 9621 (instance Documentation) et des ports
   # des autres enquêtes du poste. Le corpus vit dans le dépôt de
-  # l'enquête (montage bind sur son dossier RAG/), les vecteurs dans le
+  # l'enquête (montage bind sur son dossier Bibliotheque/RAG/), les vecteurs dans le
   # Qdrant mutualisé (réseau commun). Valeurs littérales du poste, le
   # bloc ne porte aucune variable requise (une ${VAR:?} d'un bloc
   # profilé casse l'interpolation du fichier entier, même profil éteint).
@@ -119,10 +119,10 @@ services:
   #   ports:
   #     - "127.0.0.1:<port attribué>:9621"
   #   volumes:
-  #     - /home/<utilisateur>/.narragora/enquetes/<nom-enquete>/RAG/data:/app/data
-  #     - /home/<utilisateur>/.narragora/enquetes/<nom-enquete>/RAG/.env:/app/.env:ro
+  #     - "/home/<utilisateur>/.narragora/enquetes/<nom-enquete>/Bases de connaissance/Bibliotheque/RAG/data:/app/data"
+  #     - "/home/<utilisateur>/.narragora/enquetes/<nom-enquete>/Bases de connaissance/Bibliotheque/RAG/.env:/app/.env:ro"
   #   env_file:
-  #     - /home/<utilisateur>/.narragora/enquetes/<nom-enquete>/RAG/env/.env.lightrag
+  #     - "/home/<utilisateur>/.narragora/enquetes/<nom-enquete>/Bases de connaissance/Bibliotheque/RAG/env/.env.lightrag"
   #   networks:
   #     - commun
 

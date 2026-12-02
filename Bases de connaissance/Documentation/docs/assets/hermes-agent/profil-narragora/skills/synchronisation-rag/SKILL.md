@@ -18,13 +18,13 @@ Skill du domaine LightRAG, appelée par la skill `interroger-rag`. Elle porte la
 
 3. Le miroir relit l'état réel des deux côtés puis rejoue les écarts, il est idempotent. À froid, quand l'état réel des deux côtés correspond à l'état désiré, il ne fait rien (sortie « 0 écart »). Le dossier « RAG » est résolu par nom à chaque exécution, sa clé change d'une bibliothèque à l'autre (`RAG_COLLECTION_NAME`, défaut « RAG »).
 
-4. LE REGISTRE LOCAL, réponse au piège d'idempotence : après une ingestion texte, rien ne persiste dans `data/inputs/` — LightRAG ne conserve pas la source des ingesta texte, « importé non indexé » est indétectable depuis LightRAG seul et une sync suivante re-ingérerait les non-tagués en boucle. Le registre `RAG/registre_narragoRAG.json` (un par instance, dans le dépôt à côté du corpus mutualisé, VERSIONNÉ en Git) mémorise les slugs déjà importés, avec horodatage. Le miroir n'ingère jamais un slug enregistré comme importé sauf s'il est tagué et réellement absent de l'inventaire LightRAG (indexation demandée) ; un présent-sans-tag déjà importé reste importé (registre) et désindexé, rien à faire. Le registre s'écrit en sync, jamais en dry-run, et se lit dans tous les cas. Geste conservateur : les slugs abandonnés par le dossier y restent, marqués désactivés — la trace d'un import ne se perd pas.
+4. LE REGISTRE LOCAL, réponse au piège d'idempotence : après une ingestion texte, rien ne persiste dans `data/inputs/` — LightRAG ne conserve pas la source des ingesta texte, « importé non indexé » est indétectable depuis LightRAG seul et une sync suivante re-ingérerait les non-tagués en boucle. Le registre `Bibliotheque/RAG/registre_narragoRAG.json` (un par instance, dans le dépôt à côté du corpus mutualisé, VERSIONNÉ en Git) mémorise les slugs déjà importés, avec horodatage. Le miroir n'ingère jamais un slug enregistré comme importé sauf s'il est tagué et réellement absent de l'inventaire LightRAG (indexation demandée) ; un présent-sans-tag déjà importé reste importé (registre) et désindexé, rien à faire. Le registre s'écrit en sync, jamais en dry-run, et se lit dans tous les cas. Geste conservateur : les slugs abandonnés par le dossier y restent, marqués désactivés — la trace d'un import ne se perd pas.
 
 5. La désindexation préserve la source et le cache d'extraction LLM (`delete_file` et `delete_llm_cache` faux), réactiver est quasi gratuit. Le DELETE et la réactivation sont asynchrones, le script interroge le service jusqu'à purge ou réapparition réelle, ne pas couper ce polling. Mesuré sur l'instance locale v1.5.8 : ingestion première ~40 s jusqu'à processed, réactivation après désindexation cache-préservé processed en 5 s.
 
 ## La procédure de synchronisation
 
-1. Relire l'état du dépôt avant tout, `git pull --rebase` depuis sa racine (le gestuel de mutualisation complet vit dans le `README.md` du dossier `RAG/` du dépôt).
+1. Relire l'état du dépôt avant tout, `git pull --rebase` depuis sa racine (le gestuel de mutualisation complet vit dans le `README.md` du dossier `Bibliotheque/RAG/` du dépôt).
 
 2. Lancer le miroir de cette skill, à sec puis en sync, sur le port de l'instance (le défaut est 9621, l'instance de la Documentation) :
 
@@ -33,11 +33,11 @@ python3 skills/synchronisation-rag/scripts/miroir.py --port <port>   # dry-run, 
 python3 skills/synchronisation-rag/scripts/miroir.py sync --port <port>
 ```
 
-3. Le script lit la bibliothèque dans l'environnement du profil (`ZOTERO_GROUP_ID`, `ZOTERO_API_KEY`), et la clé de l'instance dans `RAG/.env` du dépôt (`LIGHTRAG_API_KEY`) quand elle existe — une instance locale sans authentification tourne sans clé, le script n'envoie alors aucun en-tête `X-API-Key`. Sortie prose par défaut, `--json` pour l'agent, codes de sortie 0 = accord, 1 = écarts restants, 2 = erreur d'usage ou d'API.
+3. Le script lit la bibliothèque dans l'environnement du profil (`ZOTERO_GROUP_ID`, `ZOTERO_API_KEY`), et la clé de l'instance dans `Bibliotheque/RAG/.env` du dépôt (`LIGHTRAG_API_KEY`) quand elle existe — une instance locale sans authentification tourne sans clé, le script n'envoie alors aucun en-tête `X-API-Key`. Sortie prose par défaut, `--json` pour l'agent, codes de sortie 0 = accord, 1 = écarts restants, 2 = erreur d'usage ou d'API.
 
-4. Committer l'état du corpus et du registre (`git add RAG/`), puis pousser par le gestuel authentifié de la skill Git du profil (le dépôt est privé, le push nu échoue). Le corpus versionné est la base partagée, la communauté hérite de l'index sans repayer l'extraction LLM. Le professionnel décide des moments de commit et de push, l'agent rend compte.
+4. Committer l'état du corpus et du registre (`git add "Bases de connaissance/Bibliotheque/RAG/"`), puis pousser par le gestuel authentifié de la skill Git du profil (le dépôt est privé, le push nu échoue). Le corpus versionné est la base partagée, la communauté hérite de l'index sans repayer l'extraction LLM. Le professionnel décide des moments de commit et de push, l'agent rend compte.
 
-5. Si le pull a amené du corpus, les vecteurs du poste sont à reconstruire par l'outil officiel `lightrag-rebuild-vdb` (service LightRAG arrêté, le gestuel vit dans le `README.md` du dossier `RAG/`). Le profil Enquête ne pilote jamais Docker, l'arrêt et la relance du service passent par le profil Narragora.
+5. Si le pull a amené du corpus, les vecteurs du poste sont à reconstruire par l'outil officiel `lightrag-rebuild-vdb` (service LightRAG arrêté, le gestuel vit dans le `README.md` du dossier `Bibliotheque/RAG/`). Le profil Enquête ne pilote jamais Docker, l'arrêt et la relance du service passent par le profil Narragora.
 
 6. En cas de conflit d'ingestion (deux membres ont importé en parallèle), le merge de l'index ne se fait pas proprement, c'est permis. L'état qui n'a pas été retenu au merge se réimporte depuis ses sources, la reconstruction des vecteurs suit le merge.
 

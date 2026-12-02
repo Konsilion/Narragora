@@ -34,7 +34,7 @@ LE REGISTRE LOCAL, RÉPONSE AU PIÈGE D'IDEMPOTENCE : après une ingestion
 texte, RIEN ne persiste dans data/inputs/ — LightRAG ne conserve pas la
 source des ingesta texte. « Importé non indexé » est donc INDÉTECTABLE
 depuis LightRAG seul : une sync suivante re-ingérerait les non-tagués en
-boucle. Le registre RAG/registre_narragoRAG.json (un par instance, dans
+boucle. Le registre Bibliotheque/RAG/registre_narragoRAG.json (un par instance, dans
 le dépôt à côté du corpus mutualisé, versionné en Git) mémorise les slugs
 déjà importés (ingestion faite au moins une fois, avec horodatage).
 - Le miroir n'ingère JAMAIS un slug déjà enregistré comme importé SAUF
@@ -59,13 +59,13 @@ MODÈLE (hérité du VPS, à conserver) :
   sinon les écarts fantômes s'accumulent.
 
 Usage :
-  python3 miroir.py [--port N] [--rag-dir RAG/] [--json]     # dry-run, rien n'est écrit
-  python3 miroir.py sync [--port N] [--rag-dir RAG/] [--json] # applique les écarts
+  python3 miroir.py [--port N] [--rag-dir "Bases de connaissance/Bibliotheque/RAG/"] [--json]     # dry-run, rien n'est écrit
+  python3 miroir.py sync [--port N] [--rag-dir "Bases de connaissance/Bibliotheque/RAG/"] [--json] # applique les écarts
 
 Environnement :
   ZOTERO_API_KEY        clé API Zotero (lecture/écriture sur le groupe)
   ZOTERO_GROUP_ID       ID de la bibliothèque de groupe du profil
-  LIGHTRAG_API_KEY      clé de l'instance (sinon lue dans RAG/.env du
+  LIGHTRAG_API_KEY      clé de l'instance (sinon lue dans Bibliotheque/RAG/.env du
                         dépôt, trouvé via --rag-dir ou le dossier courant ;
                         une instance sans auth = aucun en-tête X-API-Key)
   LIGHTRAG_PORT         port de l'instance (défaut 9621)
@@ -113,7 +113,7 @@ def lr_key(rag_dir):
     """Clé de l'instance : LIGHTRAG_API_KEY, sinon le .env privé du dépôt.
 
     Candidats : --rag-dir, le dossier courant, puis le clone officiel
-    doctrine (~/.narragora/officiel/narragora/RAG), présent sur tout poste
+    doctrine (~/.narragora/officiel/narragora/Bases de connaissance/Bibliotheque/RAG), présent sur tout poste
     installé. Une instance locale sans authentification (ni
     LIGHTRAG_API_KEY ni AUTH_ACCOUNTS dans son .env) tourne sans clé :
     None est alors légitime, aucune requête n'enverra d'en-tête X-API-Key.
@@ -125,7 +125,7 @@ def lr_key(rag_dir):
     if rag_dir:
         candidats.append(rag_dir)
     candidats.append(os.getcwd())
-    candidats.append(os.path.expanduser("~/.narragora/officiel/narragora/RAG"))
+    candidats.append(os.path.expanduser("~/.narragora/officiel/narragora/Bases de connaissance/Bibliotheque/RAG"))
     for base in candidats:
         p = os.path.join(base, ".env") if os.path.basename(base) != ".env" else base
         if not os.path.isfile(p):
@@ -175,9 +175,9 @@ LRKEY = lr_key(RAG_DIR)
 
 
 def chemin_registre():
-    """RAG/registre_narragoRAG.json, à côté du .env du dépôt.
+    """Bibliotheque/RAG/registre_narragoRAG.json, à côté du .env du dépôt.
 
-    --rag-dir (ou le dossier courant) désigne le dossier RAG/ du dépôt
+    --rag-dir (ou le dossier courant) désigne le dossier Bibliotheque/RAG/ du dépôt
     où vivent .env et le registre. Sans candidat existant, le registre
     se crée au premier sync dans le dossier courant.
     """

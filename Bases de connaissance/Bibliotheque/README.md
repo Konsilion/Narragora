@@ -22,6 +22,6 @@ La bibliothèque porte deux racines :
 
 Quand une vague démarre — nouvelle branche Git, nouveau dossier dans Zotero —, le dossier de la vague naît du gabarit `vague-template/` recopié sous la racine « en cours ». À la clôture, le merge ramène la vague sur la branche principale et le dossier Zotero quitte la racine « en cours » pour la racine « terminées ».
 
-Le dossier de la vague n'est pas la seule structure de la bibliothèque : elle porte aussi le dossier **« RAG »**, la télécommande du corpus LightRAG du dépôt. Le gestuel complet vit dans le `README.md` du dossier `RAG/` du dépôt.
+Le dossier de la vague n'est pas la seule structure de la bibliothèque : elle porte aussi le dossier **« RAG »**, la télécommande du corpus LightRAG du dépôt. Le gestuel complet vit dans le `README.md` du dossier `Bibliotheque/RAG/` du dépôt.
 
 Le détail du rôle de Zotero dans le flux d'enquête vit dans la documentation Narragora, section Ressources, page Zotero.

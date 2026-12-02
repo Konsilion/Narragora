@@ -10,12 +10,14 @@ Narragora compte une **instance LightRAG par profil**, et le corpus de chaque in
 
 | Instance | Profil | Corpus | Dépôt |
 |---|---|---|---|
-| Documentation | le profil Narragora | la documentation de Narragora | le dépôt officiel, dossier `RAG/` |
-| Enquête | un profil Enquête | le dossier « RAG » de l'enquête | le dépôt de l'enquête, dossier `RAG/` |
+| Documentation | le profil Narragora | la documentation de Narragora | le dépôt officiel, dossier `Bibliotheque/RAG/` |
+| Enquête | un profil Enquête | le dossier « RAG » de l'enquête | le dépôt de l'enquête, dossier `Bibliotheque/RAG/` |
 
 L'instance de la Documentation gère la connaissance de Narragora lui-même, le corpus documentaire de Narragora, ses pages et sa littérature. L'instance d'une enquête est déployée à la création de cette enquête (voir [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md)). Elle gère le corpus qui lui est propre.
 
-C'est la doctrine de la **mutualisation**. Le dossier `RAG/` du dépôt porte le corpus mutualisé (dans `data/`, le KV, le graphe et le statut des documents en fichiers JSON versionnés), les variables officielles épinglées (`env/.env.lightrag`) et le gabarit des variables privées (`.env.example`, les clés API du poste ne quittent jamais le poste). Les **vecteurs** ne sont pas mutualisés. Ils vivent dans le [Qdrant](#qdrant-lindex-vectoriel) du poste, un conteneur de la [stack Narragora](docker-compose/narragora.md), chaque corpus isolé par son `WORKSPACE`. Qdrant apporte l'index vectoriel de production, un HNSW persistant. Le stockage natif de LightRAG, NanoVectorDB, tiendrait tout en RAM. Un document importé par un membre, une fois committé et poussé, arrive chez tous déjà indexé, sans que personne repaye l'extraction LLM. Seuls les vecteurs se reconstruisent localement après un pull. Le gestuel complet (pull, reconstruction des vecteurs, import, commit, push, résolution d'un conflit d'ingestion) vit dans le `README.md` du dossier `RAG/` du dépôt.
+C'est la doctrine de la **mutualisation**. Le dossier `Bibliotheque/RAG/` du dépôt porte le corpus mutualisé (dans `data/`, le KV, le graphe et le statut des documents en fichiers JSON versionnés), les variables officielles épinglées (`env/.env.lightrag`) et le gabarit des variables privées (`.env.example`, les clés API du poste ne quittent jamais le poste). Les **vecteurs** ne sont pas mutualisés. Ils vivent dans le [Qdrant](#qdrant-lindex-vectoriel) du poste, un conteneur de la [stack Narragora](docker-compose/narragora.md), chaque corpus isolé par son `WORKSPACE`. Qdrant apporte l'index vectoriel de production, un HNSW persistant. Le stockage natif de LightRAG, NanoVectorDB, tiendrait tout en RAM. Un document importé par un membre, une fois committé et poussé, arrive chez tous déjà indexé, sans que personne repaye l'extraction LLM. Seuls les vecteurs se reconstruisent localement après un pull. Le gestuel complet (pull, reconstruction des vecteurs, import, commit, push, résolution d'un conflit d'ingestion) vit dans le `README.md` du dossier `Bibliotheque/RAG/` du dépôt.
+
+Le dossier vit sous la base « Bibliotheque/ » de la catégorie « Bases de connaissance/ », le moteur n'indexe que les éléments traités par la base, il vit donc dans la base.
 
 Les fichiers du corpus ne se déposent pas dans LightRAG. Ils se déposent dans [Zotero](../services-en-ligne/zotero.md), dans un dossier **« RAG »** de la bibliothèque de groupe, un par instance (celui de la Documentation, ceux de chaque enquête). Chaque fiche porte son texte en pièce jointe. La pièce jointe fait foi. C'est le **fichier réellement ingéré** (`.md`), jamais le PDF binaire (un PDF passe d'abord par la conversion [MinerU](../services-en-ligne/mineru.md)). La nomenclature des fichiers suit le gabarit `Auteur(s) Année - Titre.md`.
 
@@ -27,7 +29,7 @@ Le dossier « RAG » est la **télécommande** du corpus : chaque document y com
 | **Importé, non indexé** | Item présent dans le dossier, sans le tag | Désindexation cache-préservé, réactivation quasi gratuite |
 | **Désactivé** | Item absent du dossier | Même désindexation cache-préservé, jamais de purge totale |
 
-Le miroir de la synchronisation tient le registre `registre_narragoRAG.json` (un par instance, versionné dans le dépôt), qui mémorise les slugs déjà importés — LightRAG ne conserve pas la source des ingesta texte. Le gestuel complet des trois états vit dans le `README.md` du dossier `RAG/` du dépôt.
+Le miroir de la synchronisation tient le registre `registre_narragoRAG.json` (un par instance, versionné dans le dépôt), qui mémorise les slugs déjà importés — LightRAG ne conserve pas la source des ingesta texte. Le gestuel complet des trois états vit dans le `README.md` du dossier `Bibliotheque/RAG/` du dépôt.
 
 La synchronisation entre Zotero et une instance est un acte **à la demande**. On demande au profil de synchroniser son corpus avec son instance. Le miroir relit l'état réel du dossier Zotero et de l'instance, importe les nouveaux fichiers, indexe ou désindexe selon le tag `narragoRAG`, désactive ceux qui ont quitté le dossier — toujours en préservant la source et le cache d'extraction LLM — et rend compte. Aucune synchronisation automatique. Le corpus servi ne change que sur commande. La place de LightRAG dans l'architecture complète de Narragora se lit dans la [logique système](../../dispositif/logique-systeme/logique-systeme.md).
 
@@ -45,7 +47,9 @@ Le dépôt de l'enquête vit dans le sous-dossier caché `~/.narragora/enquetes/
 ~/.narragora/enquetes/<nom-enquete>/    # la racine du dépôt Git de l'enquête
 ```
 
-Le dossier `enquetes/` regroupe, sous la même racine cachée que la stack racine du poste et le dossier `officiel/` des dépôts officiels, les dépôts des enquêtes du poste, un par profil Enquête ouvert. Le dossier porte le dépôt Git et le corpus, il ne porte plus aucune stack. Les secrets de l'enquête restent hors du dépôt GitHub, le `.env` privé vit dans le dossier `RAG/` du dépôt, couvert par le `.gitignore` du template.
+Le dossier `enquetes/` regroupe, sous la même racine cachée que la stack racine du poste et le dossier `officiel/` des dépôts officiels, les dépôts des enquêtes du poste, un par profil Enquête ouvert. Le dossier porte le dépôt Git et le corpus, il ne porte plus aucune stack. Les secrets de l'enquête restent hors du dépôt GitHub, le `.env` privé vit dans le dossier `Bibliotheque/RAG/` du dépôt, couvert par le `.gitignore` du template.
+
+La doctrine n'est pas rétroactive, les enquêtes ouvertes avant la passe gardent leur dossier `RAG/` à la racine du dépôt. La migration de l'enquête know-how-4c n'est pas arbitrée, elle se décidera plus tard.
 
 ### Le bloc service profilé
 
@@ -55,13 +59,13 @@ Le dossier `enquetes/` regroupe, sous la même racine cachée que la stack racin
 
 Le bloc vit dans le compose racine, étiqueté `profiles: [<nom-enquete>]`. Un `docker compose down` nu ne touche pas les services profilés, les services mutualisés du poste ne s'arrêtent jamais avec une enquête. Le service ne porte pas de nom de conteneur figé, le compose le nomme depuis son projet.
 
-Le service monte le dossier `RAG/` du dépôt de l'enquête par bind mount, le corpus mutualisé ne vit jamais dans la stack. Le KV, le graphe et le statut des documents voyagent dans `data/`, versionnés dans le dépôt. Les vecteurs, eux, vivent dans le [Qdrant](#qdrant-lindex-vectoriel) mutualisé du poste (`qdrant/qdrant`, épinglé `v1.20.2`, voir [La stack Narragora](docker-compose/narragora.md)). Le service joint le Qdrant par le réseau `narragora_commun` de la stack racine, l'URL `http://qdrant:6333` vue du conteneur étant épinglée dans `env/.env.lightrag` du dépôt.
+Le service monte le dossier `Bibliotheque/RAG/` du dépôt de l'enquête par bind mount, le corpus mutualisé ne vit jamais dans la stack. Le KV, le graphe et le statut des documents voyagent dans `data/`, versionnés dans le dépôt. Les vecteurs, eux, vivent dans le [Qdrant](#qdrant-lindex-vectoriel) mutualisé du poste (`qdrant/qdrant`, épinglé `v1.20.2`, voir [La stack Narragora](docker-compose/narragora.md)). Le service joint le Qdrant par le réseau `narragora_commun` de la stack racine, l'URL `http://qdrant:6333` vue du conteneur étant épinglée dans `env/.env.lightrag` du dépôt.
 
 ### Les variables de l'instance
 
-**Les variables officielles** de l'instance (backends de stockage, URL de Qdrant, embedding épinglé) vivent dans `RAG/env/.env.lightrag` du dépôt de l'enquête, versionnées, sans secret. Le service les charge par `env_file`.
+**Les variables officielles** de l'instance (backends de stockage, URL de Qdrant, embedding épinglé) vivent dans `Bibliotheque/RAG/env/.env.lightrag` du dépôt de l'enquête, versionnées, sans secret. Le service les charge par `env_file`.
 
-**Les variables privées du poste** vivent dans le `.env` du dossier `RAG/` du dépôt (le `WORKSPACE` propre à l'enquête, la clé `LIGHTRAG_API_KEY` — facultative, une instance sans clé ni comptes tourne en accès invité, sa webui s'ouvre sans login —, les clés du LLM et de l'embedding), couvert par le `.gitignore` du template du dépôt. Aucune n'est versionnée. Le port attribué est distinct de `9621`, celui de l'instance de la Documentation, et des ports des autres enquêtes du poste, il vit littéralement dans le bloc service du compose racine.
+**Les variables privées du poste** vivent dans le `.env` du dossier `Bibliotheque/RAG/` du dépôt (le `WORKSPACE` propre à l'enquête, la clé `LIGHTRAG_API_KEY` — facultative, une instance sans clé ni comptes tourne en accès invité, sa webui s'ouvre sans login —, les clés du LLM et de l'embedding), couvert par le `.gitignore` du template du dépôt. Aucune n'est versionnée. Le port attribué est distinct de `9621`, celui de l'instance de la Documentation, et des ports des autres enquêtes du poste, il vit littéralement dans le bloc service du compose racine.
 
 ### Qui déploie
 

@@ -21,7 +21,7 @@ La stack vit dans le dossier caché `~/.narragora/`, l'unique emplacement de tou
 └── enquetes/<nom-enquete>/    # les dépôts Git des enquêtes du poste (voir LightRAG)
 ```
 
-Le dossier est caché (le point initial du nom), la stack y est à l'abri des manipulations accidentelles, le gestuel de déploiement appartenant au profil Narragora. Le dossier `officiel/` regroupe les deux dépôts officiels gérés par le profil Narragora. Le clone du dépôt officiel vit dans `officiel/narragora/`, il porte la documentation, les profils installables et le dossier `RAG/` du corpus de la Documentation, monté par la stack. Le template officiel des enquêtes vit dans son clone permanent `officiel/enquete-template/`, champ d'écriture du profil Narragora au même titre que le dépôt officiel. Les dépôts Git des enquêtes vivent dans le sous-dossier `enquetes/` de la même racine, décrits avec leur instance LightRAG (voir [LightRAG](../lightrag.md)).
+Le dossier est caché (le point initial du nom), la stack y est à l'abri des manipulations accidentelles, le gestuel de déploiement appartenant au profil Narragora. Le dossier `officiel/` regroupe les deux dépôts officiels gérés par le profil Narragora. Le clone du dépôt officiel vit dans `officiel/narragora/`, il porte la documentation, les profils installables et le dossier `Bibliotheque/RAG/` du corpus de la Documentation, monté par la stack. Le template officiel des enquêtes vit dans son clone permanent `officiel/enquete-template/`, champ d'écriture du profil Narragora au même titre que le dépôt officiel. Les dépôts Git des enquêtes vivent dans le sous-dossier `enquetes/` de la même racine, décrits avec leur instance LightRAG (voir [LightRAG](../lightrag.md)).
 
 ## 2. Les quatre conteneurs mutualisés, plus l'instance Documentation
 
@@ -43,13 +43,13 @@ Les règles d'accès sont uniformes, toutes les API n'écoutent que sur `127.0.0
 
 Le réseau Docker `narragora_commun` est créé par cette stack. Les blocs profilés des enquêtes y joignent le Qdrant mutualisé par le nom de service `qdrant`, sans le dupliquer (voir [LightRAG](../lightrag.md)).
 
-L'instance Documentation monte le dossier `RAG/` du dépôt officiel par bind mount, le corpus mutualisé ne vit jamais dans la stack, c'est la doctrine du dossier `RAG/` du dépôt (voir [LightRAG](../lightrag.md)).
+L'instance Documentation monte le dossier `Bibliotheque/RAG/` du dépôt officiel par bind mount, le corpus mutualisé ne vit jamais dans la stack, c'est la doctrine du dossier `Bibliotheque/RAG/` du dépôt (voir [LightRAG](../lightrag.md)).
 
 ## 3. Les deux couches de variables
 
 **Les variables officielles** (celles du service, ports, stockage, réglages propres à l'outil, sans secret) des services light vivent dans le dossier `env/` du dépôt pour LightRAG, ou directement dans le compose pour les services mutualisés. L'instance Documentation charge `env/.env.lightrag` par la clause `env_file`, versionné dans le dépôt, sans secret.
 
-**Les variables privées du poste** (mots de passe, clés API, `WORKSPACE`, `LIGHTRAG_API_KEY`) vivent dans le `.env` à la racine de la stack et dans le `.env` du dossier `RAG/` du dépôt, jamais versionnés. Docker Compose lit le `.env` pour l'interpolation `${...}`. Le `.env.example` en est le gabarit, complété au déploiement puis copié en `.env` (droits d'accès restreints).
+**Les variables privées du poste** (mots de passe, clés API, `WORKSPACE`, `LIGHTRAG_API_KEY`) vivent dans le `.env` à la racine de la stack et dans le `.env` du dossier `Bibliotheque/RAG/` du dépôt, jamais versionnés. Docker Compose lit le `.env` pour l'interpolation `${...}`. Le `.env.example` en est le gabarit, complété au déploiement puis copié en `.env` (droits d'accès restreints).
 
 ## 4. Qui déploie, dans quel ordre
 
