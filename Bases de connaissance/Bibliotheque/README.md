@@ -1,6 +1,6 @@
-# Enquête
+# Bibliotheque
 
-> **Disclaimer.** Ce dossier est la base « Enquête/ » de la catégorie « Bases de connaissance/ », le nom de la base décrit sa nature, pas son contenant. L'outillage actuel est Zotero, seul outil testé dans le PoC.
+> **Disclaimer.** Ce dossier est la base « Bibliotheque/ » de la catégorie « Bases de connaissance/ », le nom de la base décrit sa nature, pas son contenant. L'outillage actuel est Zotero, seul outil testé dans le PoC.
 
 Narragora se traite lui-même comme une enquête, son groupe Zotero « narragora » en est le support actuel. Ce dossier porte le lien entre le dépôt Git officiel et cette bibliothèque de groupe.
 
