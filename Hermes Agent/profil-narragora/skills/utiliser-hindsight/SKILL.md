@@ -30,7 +30,7 @@ curl -s http://localhost:8888/health
 ## Les limites
 
 - Pour préciser cette skill, lire le document de même nom dans le dossier
-  `Bases de connaissance/Skills/narragora/` du dépôt de l'enquête, s'il existe.
+  `Hermes Agent/profil-narragora/` du dépôt de l'enquête, s'il existe.
   Ses éléments complètent la skill, ils ne la contredisent jamais.
 
 - `MEMORY.md` porte les notes de travail bornées du profil, Hindsight la mémoire long terme des chantiers, l'un ne remplace pas l'autre.

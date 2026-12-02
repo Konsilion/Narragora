@@ -26,15 +26,15 @@ Skill du domaine initialisation du profil Enquête. Elle porte la première sess
 ## Les limites
 
 - Pour préciser cette skill, lire le document de même nom dans le dossier
-  `Bases de connaissance/Skills/narragora/` du dépôt de l'enquête, s'il existe.
+  `Hermes Agent/profil-narragora/` du dépôt de l'enquête, s'il existe.
   Ses éléments complètent la skill, ils ne la contredisent jamais.
 
-- Le dossier `Bases de connaissance/Skills/local/` du dépôt porte les documents libres de l'équipe de l'enquête, hors standard Narragora. Les lire au début de la session s'il s'en trouve.
+- Le dossier `Hermes Agent/enquete/` du dépôt porte les documents libres de l'équipe de l'enquête, hors standard Narragora. Les lire au début de la session s'il s'en trouve.
 
 - L'initialisation précède la première vague : la stratégie d'enquête (étape 0) démarre une fois la fiche validée et les services branchés.
 - La création de l'enquête — le profil Enquête, le dépôt, l'instance LightRAG, la banque mémoire — appartient au profil Narragora : le profil Enquête n'installe rien et ne déploie rien.
 - Une clé absente ou refusée ne se contourne pas : le service correspondant reste non branché et le point remonte à l'enquêteur.
-- Seuls les dossiers `TBox/`, `ABox/` et `Bases de connaissance/Bibliotheque/` du dépôt sont propres au dispositif, le sous-dossier `Bibliotheque/RAG/` de l'enquête compris, le dossier `Bases de connaissance/Documentation/`, scaffold Zensical embarqué par le template, appartient à l'enquête, la base `Bases de connaissance/Skills/` aussi, le reste du dépôt aussi. Le dossier `Bases de connaissance/Bibliotheque/` porte la logique du lien et le gabarit `vague-template/`, aucune information d'état de la bibliothèque.
+- Seuls les dossiers `TBox/`, `ABox/` et `Bases de connaissance/Bibliotheque/` du dépôt sont propres au dispositif, le sous-dossier `Bibliotheque/RAG/` de l'enquête compris, le dossier `Bases de connaissance/Documentation/`, scaffold Zensical embarqué par le template, appartient à l'enquête, les dossiers `Hermes Agent/` aussi, le reste du dépôt aussi. Le dossier `Bases de connaissance/Bibliotheque/` porte la logique du lien et le gabarit `vague-template/`, aucune information d'état de la bibliothèque.
 - Les vagues ne se consignent pas dans la fiche, elles se lisent dans leurs traces : commits, corpus, narrations, `individus.ttl`, `commits.ttl`.
 
 ## Le rôle de l'enquêteur

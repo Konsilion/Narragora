@@ -15,7 +15,7 @@ Ce dépôt est le **dépôt officiel** de Narragora, son point de convergence. I
 | `Bases de connaissance/Documentation/mkdocs.yml`, `Bases de connaissance/Documentation/docs/includes/` | La configuration du site de documentation |
 | `Bases de connaissance/Bibliotheque/` | La base « Bibliotheque/ » de la doctrine, le lien Zotero du dépôt officiel (groupe « narragora ») et le gabarit `vague-template/` |
 | `Bases de connaissance/Bibliotheque/RAG/` | L'instance LightRAG du dépôt, corpus de la Documentation (les dépôts d'enquête y logent leur corpus), mutualisée entre les membres (voir son [README](Bases%20de%20connaissance/Bibliotheque/RAG/README.md)) |
-| `Bases de connaissance/Skills/` | La base « Skills/ » de la doctrine, précisions propres au dépôt sur les skills du profil (`Skills/narragora/`, un add-on par skill) et documents libres de l'équipe (`Skills/local/`) |
+| `Hermes Agent/profil-narragora/`, `Hermes Agent/enquete/` | Les dossiers Hermes Agent du dépôt, précisions propres au dépôt sur les skills du profil (add-ons dans `Hermes Agent/profil-narragora/`, miroirs de nom des skills officielles) et documents libres de l'équipe (`Hermes Agent/enquete/`) |
 
 ## Le paquet ontologique
 

@@ -14,7 +14,7 @@ Un profil Enquête, un dépôt Git créé depuis le template officiel, une insta
 
 ```bash
 CRAWL4AI_API_TOKEN="$(grep -E '^CRAWL4AI_API_TOKEN=' ~/.narragora/.env | cut -d= -f2-)" \
-  hermes profile install "Hermes Agent/profil-enquete" --name <nom-enquete> -y
+  hermes profile install "Hermes Agent/profil-narragora" --name <nom-enquete> -y
 ```
 
    L'installateur exige les variables d'environnement à l'installation : exporter `CRAWL4AI_API_TOKEN` lu depuis le `.env` de la stack, et passer `-y` pour sauter la confirmation interactive (sans TTY, l'install s'annule). Les autres clés peuvent déjà être marquées ✓ par l'installateur : le ✓ ne certifie qu'une ligne, jamais une valeur.
@@ -25,7 +25,7 @@ CRAWL4AI_API_TOKEN="$(grep -E '^CRAWL4AI_API_TOKEN=' ~/.narragora/.env | cut -d=
    - `CRAWL4AI_API_TOKEN`, copié du `.env` de la stack (`~/.narragora/.env`) ;
    - une clé absente ou vide partout sur le poste (vérifier longueurs dans les `.env` connus et l'environnement, jamais afficher les valeurs) devient un placeholder vide dans le `.env` et un point signalé au professionnel.
    Droits 600 : `umask 077` avant l'écriture, `chmod 600` après.
-6. **Semer la mémoire.** Copier la version de référence `MEMORY.md` du dépôt (`Hermes Agent/profil-enquete/MEMORY.md`) dans le dossier du nouveau profil avant sa première session.
+6. **Semer la mémoire.** Copier la version de référence `MEMORY.md` du dépôt (`Hermes Agent/profil-narragora/MEMORY.md`) dans le dossier du nouveau profil avant sa première session.
 7. **Créer ou rejoindre le dépôt.** Le dépôt d'enquête est privé : cloner et tester le push passent par l'askpass du point 8, le gestuel authentifié complet vit dans la skill `enquete-git` du profil Enquête (poussée dans le dépôt officiel).
    - **Enquête nouvelle.** Générer le dépôt depuis le template officiel `Konsilion/narragora-enquete` par l'API GitHub (POST `repos/Konsilion/narragora-enquete/generate`, champ `name`, visibilité demandée au professionnel si non tranchée), puis le cloner. Vérifier l'identité du compte par `GET /user` au besoin.
    - **Enquête existante.** Cloner le dépôt (askpass, point 8), puis vérifier les droits d'écriture par un test de push réel, poussé par le même askpass (gabarit du point 8, `git clone` remplacé par `git push`) ; sans droit, s'arrêter et le dire. Un push nu échoue sur « could not read Username » même avec les droits : l'échec d'authentification n'est pas un manque de droits, distinguer les deux avant de conclure.

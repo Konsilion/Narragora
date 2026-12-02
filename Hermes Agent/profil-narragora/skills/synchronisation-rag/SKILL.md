@@ -46,7 +46,7 @@ python3 skills/synchronisation-rag/scripts/miroir.py sync --port <port>
 ## Les limites
 
 - Pour préciser cette skill, lire le document de même nom dans le dossier
-  `Bases de connaissance/Skills/narragora/` du dépôt de l'enquête, s'il existe.
+  `Hermes Agent/profil-narragora/` du dépôt de l'enquête, s'il existe.
   Ses éléments complètent la skill, ils ne la contredisent jamais.
 
 ## Le rôle du professionnel ou de l'enquêteur

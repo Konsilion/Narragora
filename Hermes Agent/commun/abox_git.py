@@ -17,7 +17,7 @@ désormais.
 
 IMPORT DEPUIS LES SCRIPTS APPELANTS. Ce module vit dans le paquet « commun »
 sous la racine hermes-agent/ ; les scripts appelants vivent deux niveaux de
-profondeur en dessous (profil-narragora/tools/ et profil-enquete/tools/).
+profondeur en dessous (profil-narragora/tools/ et enquete/tools/).
 Le geste d'import, depuis le script appelant : insérer le parent commun
 hermes-agent/ dans sys.path depuis __file__ du script appelant, puis
 importer depuis le paquet —

@@ -15,7 +15,7 @@ Skill du domaine stratégie du profil Enquête. Elle porte le cadrage du cahier 
 Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
 `````text
---8<-- "../../Hermes Agent/profil-enquete/skills/enquete-strategie/SKILL.md"
+--8<-- "../../Hermes Agent/profil-narragora/skills/enquete-strategie/SKILL.md"
 `````
 
 La stratégie est le point de départ de la vague, les inscriptions remontées ensuite dépendent directement de sa qualité. Le cadrage produit pilote la skill [Conduire la vague d'enquête](enquete-vague.md).

@@ -38,7 +38,7 @@ Le serveur écoute sur localhost, l'adresse exacte se lit dans sa sortie. Il s'a
 ## Les limites
 
 - Pour préciser cette skill, lire le document de même nom dans le dossier
-  `Bases de connaissance/Skills/narragora/` du dépôt de l'enquête, s'il existe.
+  `Hermes Agent/profil-narragora/` du dépôt de l'enquête, s'il existe.
   Ses éléments complètent la skill, ils ne la contredisent jamais.
 
 - La constitution de la documentation reste propre à l'enquête. Le scaffold embarqué par le template ne préécrit rien au-delà de l'index, l'agent propose des pages et l'enquêteur décide.

@@ -15,7 +15,7 @@ Skill du domaine LightRAG du profil Narragora, propre au profil Narragora. Elle 
 Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
 `````text
---8<-- "../../Hermes Agent/profil-narragora/skills/narragora-lightrag/SKILL.md"
+--8<-- "../../Hermes Agent/enquete/skills/narragora-lightrag/SKILL.md"
 `````
 
 Le rôle du professionnel dans la skill : fournir les clés API. L'agent demande chaque clé au moment où le déploiement l'appelle, le professionnel la fournit et valide chaque étape dont l'agent rend compte. Le dossier de travail du profil Narragora reste le dossier standard d'un profil Hermes, la stack racine vit dans `~/.narragora/`. Le gestuel de déploiement et de vérification vit dans [La stack Narragora](../../../services-locaux/docker-compose/narragora.md), la création d'une enquête dans [Gérer les profils Enquête](narragora-profils.md).

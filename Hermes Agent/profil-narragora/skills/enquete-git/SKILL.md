@@ -44,7 +44,7 @@ rm -f "${TMPDIR:-/tmp}/gh_askpass.sh"
 ## Les limites
 
 - Pour préciser cette skill, lire le document de même nom dans le dossier
-  `Bases de connaissance/Skills/narragora/` du dépôt de l'enquête, s'il existe.
+  `Hermes Agent/profil-narragora/` du dépôt de l'enquête, s'il existe.
   Ses éléments complètent la skill, ils ne la contredisent jamais.
 
 ## Le rôle de l'enquêteur

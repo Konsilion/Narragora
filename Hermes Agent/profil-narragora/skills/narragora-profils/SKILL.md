@@ -22,7 +22,7 @@ Tout geste de cette skill se fonde sur les commandes réelles lues de leur `--he
 La référence complète vit dans la référence de création de la skill `narragora-lightrag` ([references/creer-enquete.md](../narragora-lightrag/references/creer-enquete.md)) — la suivre pas à pas. Vue d'ensemble :
 
 1. Vérifier la stack racine (Qdrant, réseau `narragora_commun`).
-2. Installer le profil depuis la distribution `profil-enquete` du dépôt (`hermes profile install … --name <nom-enquete> -y`, avec `CRAWL4AI_API_TOKEN` exporté).
+2. Installer le profil depuis la distribution `profil-narragora` du dépôt (`hermes profile install … --name <nom-enquete> -y`, avec `CRAWL4AI_API_TOKEN` exporté).
 3. Appliquer le bloc modèle du poste, le `clarify_timeout` illimité, assembler le `.env` du profil, semer la mémoire.
 4. Créer ou rejoindre le dépôt (askpass pour le privé), fixer le `terminal.cwd` sur le clone dans `~/.narragora/enquetes/<nom-enquete>/`.
 5. Déployer l'instance LightRAG profilée (bloc compose, port attribué, health check).
@@ -64,7 +64,7 @@ La référence complète vit dans la référence de création de la skill `narra
 - Le contrôle de dérive se joue avant la mise à jour, pas seulement après : une dérive non triée avant un `hermes profile update` est détruite par lui, sans retour.
 - Un écart de doctrine signalé sur un profil Enquête (un geste raté dans une session) se diagnostique dans la dernière session du profil (session_search, paramètre `profile`) : le compte rendu du profil dit ce qu'il croit, les messages d'appels d'outils (`role_filter` tool) disent ce qu'il a fait — un blocage se diagnostique sur ces appels, reproduit en direct sur le poste, jamais sur le seul compte rendu. Distinguer l'appel direct d'un service (curl/urllib dans execute_code) de l'outil du poste qui le porte : l'outil embarque les secours du poste (repli sans clé, retry), l'appel direct échoue là où l'outil passe — un blocage sur appel direct ne condamne pas le service. Le correctif de doctrine se porte à la source de la distribution, puis se répercute par mise à jour — jamais sur la copie installée seule. Un profil qui se corrige lui-même en session sème la dérive au contrôle suivant, sa correction locale est perdue au prochain update.
 - Les dépôts d'enquête ne se suppriment jamais depuis le profil Narragora : le dépôt appartient à l'enquête, même fermée.
-- Une correction de doctrine éditée dans les sources de distribution (`Hermes Agent/profil-enquete/`) laisse les profils installés en « dérive » au contrôle suivant : vérifier le diff avant de conclure au tranchage — la copie strictement identique moins les nouvelles lignes de la source n'est pas une dérive d'installation parallèle mais le rattrapage attendu, l'`hermes profile update` l'absorbe sans reversement.
+- Une correction de doctrine éditée dans les sources de distribution (`Hermes Agent/profil-narragora/`) laisse les profils installés en « dérive » au contrôle suivant : vérifier le diff avant de conclure au tranchage — la copie strictement identique moins les nouvelles lignes de la source n'est pas une dérive d'installation parallèle mais le rattrapage attendu, l'`hermes profile update` l'absorbe sans reversement.
 
 ## Les apprentissages d'un profil Enquête
 

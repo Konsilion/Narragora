@@ -35,7 +35,7 @@ Chaque graine est vérifiée contre les trois axes avant d'entrer dans la vague.
 ## Les limites
 
 - Pour préciser cette skill, lire le document de même nom dans le dossier
-  `Bases de connaissance/Skills/narragora/` du dépôt de l'enquête, s'il existe.
+  `Hermes Agent/profil-narragora/` du dépôt de l'enquête, s'il existe.
   Ses éléments complètent la skill, ils ne la contredisent jamais.
 
 - Le cadrage est l'étape 0 de la vague, il n'est pas une fin en soi. Une fois validé, la collecte appartient à la skill Conduire la vague d'enquête (étapes 1 et 2).

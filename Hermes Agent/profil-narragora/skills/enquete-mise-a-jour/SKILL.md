@@ -9,7 +9,7 @@ Skill du domaine maintenance du profil Enquête. Elle porte le rafraîchissement
 
 ## Ce que fait l'agent
 
-Il relance l'installation de la distribution depuis sa source enregistrée (le dossier `profil-enquete` du dépôt officiel de Narragora, cloné sur le poste), par la commande officielle :
+Il relance l'installation de la distribution depuis sa source enregistrée (le dossier `profil-narragora` du dépôt officiel de Narragora, cloné sur le poste), par la commande officielle :
 
 ```bash
 yes | hermes profile update <nom-enquete>
@@ -25,7 +25,7 @@ La commande recharge les fichiers détenus par la distribution (`SOUL.md`, `READ
 hermes profile info <nom-enquete>
 ```
 
-2. S'assurer que le clone du dépôt officiel est à jour, la source du profil est son dossier `profil-enquete` :
+2. S'assurer que le clone du dépôt officiel est à jour, la source du profil est son dossier `profil-narragora` :
 
 ```bash
 git -C ~/.narragora/officiel/narragora pull
@@ -52,7 +52,7 @@ yes | hermes profile update <nom-enquete>
 ## Les limites
 
 - Pour préciser cette skill, lire le document de même nom dans le dossier
-  `Bases de connaissance/Skills/narragora/` du dépôt de l'enquête, s'il existe.
+  `Hermes Agent/profil-narragora/` du dépôt de l'enquête, s'il existe.
   Ses éléments complètent la skill, ils ne la contredisent jamais.
 
 - La commande préserve tout ce qui n'est pas détenu par la distribution, les réglages du poste (modèle, niveau de raisonnement, `terminal.cwd`) et les données de l'enquêteur ne se perdent pas à la mise à jour.

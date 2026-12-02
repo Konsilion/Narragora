@@ -38,7 +38,7 @@ est écrit d'abord.
 Import du module commun : les invariants partagés avec recenser-commits.py
 (format du journal Git, IRI de commit/acteur/dépôt, préfixes) vivent dans
 commun/abox_git.py, importé ici par sys.path (hermes-agent/ est deux niveaux
-au-dessus de tools/ : tools/ puis profil-enquete/).
+au-dessus de tools/ : tools/ puis profil-narragora/).
 
 Usage :
   python consigner-cloture-vague.py --depot <depot> --branche-principale <branche> --vague <branche_vague> [--sortie commits.ttl] [--json]

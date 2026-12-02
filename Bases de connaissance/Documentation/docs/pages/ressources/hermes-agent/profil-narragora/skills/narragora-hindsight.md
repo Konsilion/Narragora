@@ -15,7 +15,7 @@ Skill du domaine mémoire du profil Narragora, propre au profil Narragora. Elle 
 Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
 `````text
---8<-- "../../Hermes Agent/profil-narragora/skills/narragora-hindsight/SKILL.md"
+--8<-- "../../Hermes Agent/enquete/skills/narragora-hindsight/SKILL.md"
 `````
 
 Le rôle du professionnel dans la skill : la section embarquée ci-dessus le porte. Le fonctionnement du service vit dans [Hindsight](../../../services-locaux/hindsight.md), le gestuel de la stack dans [La stack Narragora](../../../services-locaux/docker-compose/narragora.md).
