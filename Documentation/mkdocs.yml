@@ -46,7 +46,7 @@ markdown_extensions:
   - abbr
   - pymdownx.snippets:
       auto_append:
-        - docs/includes/abbreviations.md
+        - docs/pages/ressources/abreviations.md
   - admonition
   - attr_list
   - md_in_html
@@ -93,6 +93,7 @@ nav:
       - Scinder une enquête: pages/tutoriel/scinder-enquete.md
   - Ressources:
       - Glossaire: pages/ressources/glossaire.md
+      - Abréviations: pages/ressources/abreviations.md
       - Hermes Agent:
           - Profils Enquête:
               - SOUL.md: pages/ressources/hermes-agent/profils-enquete/soul.md
