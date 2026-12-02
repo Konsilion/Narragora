@@ -29,7 +29,7 @@ Skill du domaine initialisation du profil Enquête. Elle porte la première sess
   `Bases de connaissance/Skills/narragora/` du dépôt de l'enquête, s'il existe.
   Ses éléments complètent la skill, ils ne la contredisent jamais.
 
-- Le dossier `Bases de connaissance/Skills/enquete/` du dépôt porte les documents libres de l'équipe de l'enquête, hors standard Narragora. Les lire au début de la session s'il s'en trouve.
+- Le dossier `Bases de connaissance/Skills/local/` du dépôt porte les documents libres de l'équipe de l'enquête, hors standard Narragora. Les lire au début de la session s'il s'en trouve.
 
 - L'initialisation précède la première vague : la stratégie d'enquête (étape 0) démarre une fois la fiche validée et les services branchés.
 - La création de l'enquête — le profil Enquête, le dépôt, l'instance LightRAG, la banque mémoire — appartient au profil Narragora : le profil Enquête n'installe rien et ne déploie rien.

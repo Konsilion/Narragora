@@ -37,7 +37,7 @@ Le profil Enquête initialise l'enquête, guidé par l'utilisateur, à la premi�
 | **Instance LightRAG** | Une instance par enquête, déployée dans la stack racine du poste par le profil Narragora. |
 | **Banque mémoire Hindsight** | Une banque par enquête, `hermes-<nom-enquete>`, créée par le profil Narragora. |
 | **Documentation de l'enquête** | Une base « Documentation/ » sous « Bases de connaissance/ », scaffold Zensical vierge embarqué par le template, sa constitution propre à l'enquête. |
-| **Base Skills/ de l'enquête** | Une base « Skills/ » sous « Bases de connaissance/ », embarquée par le template. Son dossier `Skills/narragora/` porte un add-on par skill officielle, même nom de fichier, son dossier `Skills/enquete/` les documents libres de l'équipe. |
+| **Base Skills/ de l'enquête** | Une base « Skills/ » sous « Bases de connaissance/ », embarquée par le template. Son dossier `Skills/narragora/` porte un add-on par skill officielle, même nom de fichier, son dossier `Skills/local/` les documents libres de l'équipe. |
 
 Chaque ligne du tableau renvoie au gestuel complet : la création dans [Gérer les profils Enquête](../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md), l'initialisation dans [Initialiser l'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md), la documentation dans [Accompagner la documentation](../ressources/hermes-agent/profils-enquete/skills/enquete-documentation.md), les services en ligne dans la section [Services en ligne](../ressources/services-en-ligne/fournisseur-llm.md), les services locaux du poste dans la section [Services locaux](../ressources/services-locaux/lightrag.md).
 
