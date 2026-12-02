@@ -3,7 +3,7 @@ site_url: ""
 site_description: Documentation opérationnelle de Narragora, assistant IA de cartographie des controverses, qui gère de la connaissance pour cela (ontologie CIDOC CRM, module narratif, RAG, Hermes Agent, théorie de l'acteur-réseau) et rend les négociations lisibles par l'analyse de réseaux sociaux.
 
 extra_css:
-  - docs/includes/stylesheets/extra.css
+  - includes/stylesheets/extra.css
 
 repo_url: https://github.com/Konsilion/Narragora
 edit_uri: edit/main/Documentation/docs/
