@@ -36,8 +36,9 @@ Le profil Enquête initialise l'enquête, guidé par l'utilisateur, à la premi�
 | **Clés des services en ligne** | Brave Search, MinerU, Zotero..., placées dans le `.env` du profil. |
 | **Instance LightRAG** | Une instance par enquête, déployée dans la stack racine du poste par le profil Narragora. |
 | **Banque mémoire Hindsight** | Une banque par enquête, `hermes-<nom-enquete>`, créée par le profil Narragora. |
+| **Documentation de l'enquête** | Une base « Documentation/ » sous « Bases de connaissance/ », scaffold Zensical vierge embarqué par le template, sa constitution propre à l'enquête. |
 
-Chaque ligne du tableau renvoie au gestuel complet : la création dans [Gérer les profils Enquête](../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md), l'initialisation dans [Initialiser l'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md), les services en ligne dans la section [Services en ligne](../ressources/services-en-ligne/fournisseur-llm.md), les services locaux du poste dans la section [Services locaux](../ressources/services-locaux/lightrag.md).
+Chaque ligne du tableau renvoie au gestuel complet : la création dans [Gérer les profils Enquête](../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md), l'initialisation dans [Initialiser l'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md), la documentation dans [Accompagner la documentation](../ressources/hermes-agent/profils-enquete/skills/enquete-documentation.md), les services en ligne dans la section [Services en ligne](../ressources/services-en-ligne/fournisseur-llm.md), les services locaux du poste dans la section [Services locaux](../ressources/services-locaux/lightrag.md).
 
 La bibliothèque Zotero de l'enquête ne se confond pas avec le dépôt : les corpus et narrations vivent dans la bibliothèque, le dépôt reçoit le résultat des vagues au merge, et son dossier `Bases de connaissance/Bibliotheque/` ne porte que la logique du lien, aucune information d'état.
 

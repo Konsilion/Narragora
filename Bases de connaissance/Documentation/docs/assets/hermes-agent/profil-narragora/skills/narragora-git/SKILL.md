@@ -60,7 +60,7 @@ Un chantier lourd (implémentation, test réel, documentation, template) se déc
 
 ## Le template des enquêtes
 
-Un chantier de généralisation vers le template part toujours de l'artefact réel d'une enquête vivante, jamais d'une restitution de mémoire : une structure Zotero se lit dans la bibliothèque du groupe par l'API, avec les clés du `.env` du profil Enquête de l'enquête source, lues en silence et jamais affichées. Le template ne porte pas la documentation zensical : le build strict ne s'y applique pas, il est propre au dépôt Narragora. Les règles de généralisation (neutralisation des noms propres, placeholders, notes modèles Zotero) et le gestuel de lecture de l'API Zotero vivent dans [references/template-enquete.md](references/template-enquete.md).
+Un chantier de généralisation vers le template part toujours de l'artefact réel d'une enquête vivante, jamais d'une restitution de mémoire : une structure Zotero se lit dans la bibliothèque du groupe par l'API, avec les clés du `.env` du profil Enquête de l'enquête source, lues en silence et jamais affichées. Le template embarque un scaffold « Documentation/ » minimal, le build strict s'y applique avant tout commit de la base. Le reste du template ne se construit pas, le build du dispositif reste propre au dépôt Narragora. Les règles de généralisation (neutralisation des noms propres, placeholders, notes modèles Zotero) et le gestuel de lecture de l'API Zotero vivent dans [references/template-enquete.md](references/template-enquete.md).
 
 ## L'outillage du dépôt
 
