@@ -43,6 +43,12 @@ python3 skills/synchronisation-rag/scripts/miroir.py sync --port <port>
 
 6. En cas de conflit d'ingestion (deux membres ont importé en parallèle), le merge de l'index ne se fait pas proprement, c'est permis. L'état qui n'a pas été retenu au merge se réimporte depuis ses sources, la reconstruction des vecteurs suit le merge.
 
+## Les limites
+
+- Pour préciser cette skill, lire le document de même nom dans le dossier
+  `Bases de connaissance/Skills/narragora/` du dépôt de l'enquête, s'il existe.
+  Ses éléments complètent la skill, ils ne la contredisent jamais.
+
 ## Le rôle du professionnel ou de l'enquêteur
 
 Demander les synchronisations, poser ou retirer le tag `narragoRAG` sur les attachments pour indexer ou désindexer, et décider des moments de commit et de push. L'agent rejoue les écarts et rend compte de chaque action jouée.

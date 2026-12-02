@@ -60,6 +60,12 @@ Après le retour de Kumu validé (vérification au vert), l'agent examine ce qui
 
 La clôture de la vague n'est enclenchable qu'une fois la narration et l'ontologie raccord — pas avant. La clôture elle-même appartient à la skill Gérer le dépôt Git de l'enquête.
 
+## Les limites
+
+- Pour préciser cette skill, lire le document de même nom dans le dossier
+  `Bases de connaissance/Skills/narragora/` du dépôt de l'enquête, s'il existe.
+  Ses éléments complètent la skill, ils ne la contredisent jamais.
+
 ## Le rôle de l'enquêteur
 
 Travailler dans Kumu et valider. L'enquêteur valide les entités et relations proposées par le script, saisit et corrige à la main dans Kumu (en alternative ou en complément du script), fournit l'export à l'agent, corrige les triplets fautifs signalés jusqu'aux cinq contrôles au vert, puis relit et valide la narration consolidée (« Narration vague N - v2 »). La clôture suit à sa demande explicite, par la skill Gérer le dépôt Git de l'enquête.

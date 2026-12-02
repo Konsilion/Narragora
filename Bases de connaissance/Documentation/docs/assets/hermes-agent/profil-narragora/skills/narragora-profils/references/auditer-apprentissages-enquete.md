@@ -16,7 +16,7 @@ Chaque écart ou souvenir se classe en une de trois natures, le compte rendu au 
 | Nature | Signature | Traitement |
 |---|---|---|
 | **Doctrine portable** | Piège appris, geste de réparation, précision de périmètre — vrai sur tout poste | À reverser vers la source sous `docs/assets/hermes-agent/profil-enquete/`, puis build strict et mise à jour du profil |
-| **Pratique d'enquête** | Décision propre à une enquête vivante (choix de tags, organisation d'un corpus) | Se signale au professionnel pour arbitrage : doctrine générale, ou consigne locale à l'enquête |
+| **Pratique d'enquête** | Décision propre à une enquête vivante (choix de tags, organisation d'un corpus) | Se signale au professionnel pour arbitrage : doctrine générale, ou add-on local dans « Bases de connaissance/Skills/narragora/ » du dépôt de l'enquête (même nom de fichier que la skill) |
 | **Fait local** | Chemin du poste, nom propre, réglage d'une machine, secret | Ne se reverse jamais ; se neutralise dans toute addition reversée |
 
 Un souvenir peut être **faux dans une direction** : la banque peut dire qu'une règle est « inscrite dans la skill » alors que la source porte toujours la doctrine ancienne. Vérifier chaque règle citée par grep contre la source réelle — les fichiers font foi, la mémoire décrit un état qui peut être périmé. Le cas grave signalé au professionnel : la source enseigne une doctrine contredite par l'expérience réelle d'une enquête (une erreur commise puis corrigée en session) — c'est une correction à porter à la source en priorité, pas seulement une addition.

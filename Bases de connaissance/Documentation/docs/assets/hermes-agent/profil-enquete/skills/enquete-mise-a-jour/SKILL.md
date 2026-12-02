@@ -51,6 +51,10 @@ yes | hermes profile update <nom-enquete>
 
 ## Les limites
 
+- Pour préciser cette skill, lire le document de même nom dans le dossier
+  `Bases de connaissance/Skills/narragora/` du dépôt de l'enquête, s'il existe.
+  Ses éléments complètent la skill, ils ne la contredisent jamais.
+
 - La commande préserve tout ce qui n'est pas détenu par la distribution, les réglages du poste (modèle, niveau de raisonnement, `terminal.cwd`) et les données de l'enquêteur ne se perdent pas à la mise à jour.
 - La mise à jour ne touche ni à l'instance LightRAG de l'enquête, ni à sa banque mémoire Hindsight, ni au dépôt Git de l'enquête, ils vivent hors du profil.
 - L'agent Enquête ne modifie jamais la source, la distribution vit dans le dépôt officiel de Narragora, son évolution appartient à l'équipe.

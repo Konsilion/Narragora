@@ -82,6 +82,10 @@ La page de départ compte pour la profondeur 0 (avec `max_depth: 2`, le crawl ra
 
 ## Les limites
 
+- Pour préciser cette skill, lire le document de même nom dans le dossier
+  `Bases de connaissance/Skills/narragora/` du dépôt de l'enquête, s'il existe.
+  Ses éléments complètent la skill, ils ne la contredisent jamais.
+
 - La skill ramène du contenu, elle ne décide pas de la collecte. Les URLs, les graines et la profondeur relèvent du fichier de cadrage, tout écart constaté se signale à l'enquêteur avant de crawler.
 - Le tri, le typage et le dépôt des inscriptions appartiennent à la skill Conduire la vague d'enquête.
 - La gestion du service (déploiement, jeton, plafond de profondeur) appartient au profil Narragora, le détail vit dans la documentation Narragora, section Services locaux, page Crawl4AI.

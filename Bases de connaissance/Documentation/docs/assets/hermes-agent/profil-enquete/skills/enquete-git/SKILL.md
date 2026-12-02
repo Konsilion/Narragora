@@ -41,6 +41,12 @@ rm -f "${TMPDIR:-/tmp}/gh_askpass.sh"
 8. À la clôture de la vague — **à la demande explicite de l'enquêteur**, après son retour de Kumu (vérification au vert par `verifier-individus.py`) et la narration raccordée (« Narration vague N - v2 » relue et validée) — suivre la séquence : préparer les commits Git de la vague sur sa branche ; consigner le regroupement dans `commits.ttl` par le script `consigner-cloture-vague.py` de la vague (l'usage vit dans le `--help` du script) ; passer `verifier-individus.py` sur l'ensemble (`individus.ttl` et `commits.ttl` au vert) ; committer les ABox — `commits.ttl` n'est jamais lui-même commité, il consigne le commit en cours, cet écart permanent est normal ; merger la branche de la vague vers la branche principale de l'enquête et la pousser ; vérifier l'additivité du merge contre la branche principale, aucun contenu de `individus.ttl` ni `commits.ttl` de la branche principale ne doit être retiré ni modifié, le contrôle additif de `verifier-individus.py` rejoué avec la version de la branche principale en référence fait foi (le contrôle le moins stochastique possible), pas une relecture à l'œil. Dans Zotero, le dossier de la vague quitte la racine « en cours » et rejoint la racine « terminées ». Une vague mergée ne se renégocie plus, discutable uniquement par les vagues suivantes.
 9. Le profil Enquête ne déploie rien, l'instance LightRAG de l'enquête est un bloc profilé de la stack racine, ajouté et démarré par le profil Narragora à la création. Les autres services du poste (Hindsight, Qdrant, Crawl4AI) appartiennent à la même stack racine. Le profil Enquête ne pilote jamais Docker, il interroge son API locale.
 
+## Les limites
+
+- Pour préciser cette skill, lire le document de même nom dans le dossier
+  `Bases de connaissance/Skills/narragora/` du dépôt de l'enquête, s'il existe.
+  Ses éléments complètent la skill, ils ne la contredisent jamais.
+
 ## Le rôle de l'enquêteur
 
 Demander et valider les dépôts. L'agent exécute les commandes Git et rend compte. L'enquêteur décide des moments de commit, de push et de merge — la clôture de la vague se fait à sa demande explicite, le merge se valide par lui. La création du dépôt appartient au profil Narragora (documentation Narragora, section Hermes Agent, page Gérer les profils Enquête), son utilisation à la première session du profil Enquête (page Initialiser l'enquête).

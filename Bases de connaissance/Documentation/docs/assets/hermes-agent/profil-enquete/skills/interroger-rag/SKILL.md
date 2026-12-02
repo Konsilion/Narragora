@@ -23,6 +23,12 @@ curl -s http://127.0.0.1:<port>/health
 2. Interroger le corpus par l'API de l'instance. LightRAG ne répond que depuis les documents réellement ingérés, un texte absent du corpus ne peut être ni retrouvé ni cité.
 3. Restituer les résultats sourcés, chaque réponse cite les documents du corpus.
 
+## Les limites
+
+- Pour préciser cette skill, lire le document de même nom dans le dossier
+  `Bases de connaissance/Skills/narragora/` du dépôt de l'enquête, s'il existe.
+  Ses éléments complètent la skill, ils ne la contredisent jamais.
+
 ## Le rôle du professionnel ou de l'enquêteur
 
 Demander les interrogations. Le professionnel ou l'enquêteur formule ses questions sur le corpus de son profil, l'agent interroge l'instance et restitue les résultats sourcés.

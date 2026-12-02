@@ -32,6 +32,10 @@ Une inscription est une trace écrite ou matérielle par laquelle une position, 
 
 ## Les limites
 
+- Pour préciser cette skill, lire le document de même nom dans le dossier
+  `Bases de connaissance/Skills/narragora/` du dépôt de l'enquête, s'il existe.
+  Ses éléments complètent la skill, ils ne la contredisent jamais.
+
 - La collecte et la mise en récit sont les étapes 1 et 2 de la vague, entièrement portées par l'agent, sans validation technique de l'enquêteur en cours de route.
 - L'objectif d'une phase de collecte est la phase close et bien cadrée, pas la victoire sur l'outil : face à un service qui résiste, sonder une ou deux alternatives puis boucler avec ce qui marche, l'écart se consigne au compte rendu, il ne bloque pas la phase.
 - La vague ne se crée pas d'elle-même : une fois le cadrage validé (étape 0), l'agent propose à l'enquêteur de créer la vague et de lancer la collecte, l'enquêteur tranche. Une vague déjà en cours se poursuit, sans en ouvrir une seconde. Le dossier de la vague, créé à l'ouverture par la skill Établir la stratégie d'enquête depuis le gabarit `vague-template/` (la structure seule, aucune information d'état), reçoit ensuite les résultats de la vague.
