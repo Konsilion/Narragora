@@ -15,7 +15,7 @@ Skill du domaine audit du profil Narragora. Elle porte l'audit complet de cohér
 Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
 `````text
---8<-- "docs/assets/hermes-agent/profil-narragora/skills/audit-documentation/SKILL.md"
+--8<-- "../../Hermes Agent/profil-narragora/skills/audit-documentation/SKILL.md"
 `````
 
 Le rôle du professionnel dans la skill : trancher les arbitrages et décider des moments de commit et de push. L'agent audite, re-vérifie et corrige les erreurs confirmées.

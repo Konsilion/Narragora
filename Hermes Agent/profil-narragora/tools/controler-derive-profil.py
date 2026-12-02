@@ -2,7 +2,7 @@
 """Contrôle la dérive du profil installé contre sa source versionnée.
 
 Le profil Hermes installé (~/.hermes/profiles/<nom>/) est une copie dérivée
-de la distribution versionnée du dépôt (docs/assets/hermes-agent/...). Rien
+de la distribution versionnée du dépôt (Hermes Agent/...). Rien
 ne garantit mécaniquement leur cohérence : une correction portée sur une
 seule des deux copies diverge silencieusement, et un `hermes profile update`
 écrase la copie installée.

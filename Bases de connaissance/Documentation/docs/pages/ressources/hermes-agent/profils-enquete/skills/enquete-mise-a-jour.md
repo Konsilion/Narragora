@@ -15,7 +15,7 @@ Skill du domaine maintenance du profil Enquête. Elle porte le rafraîchissement
 Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
 `````text
---8<-- "docs/assets/hermes-agent/profil-enquete/skills/enquete-mise-a-jour/SKILL.md"
+--8<-- "../../Hermes Agent/profil-enquete/skills/enquete-mise-a-jour/SKILL.md"
 `````
 
 Un profil déjà installé ne charge pas les évolutions du standard tout seul : la commande officielle `hermes profile update` recharge les fichiers détenus par la distribution en préservant les données de l'enquêteur. Le changement de conduite prend effet à la session suivante.

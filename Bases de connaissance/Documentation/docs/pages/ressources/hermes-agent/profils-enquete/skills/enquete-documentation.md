@@ -15,7 +15,7 @@ Skill du domaine documentation du profil Enquête. Elle gère le logiciel Zensic
 Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
 `````text
---8<-- "docs/assets/hermes-agent/profil-enquete/skills/enquete-documentation/SKILL.md"
+--8<-- "../../Hermes Agent/profil-enquete/skills/enquete-documentation/SKILL.md"
 `````
 
 Le rôle de l'enquêteur dans la skill : décider du contenu de sa documentation, valider les pages proposées. Le scaffold ne préécrit rien au-delà de l'index, l'agent propose et l'enquêteur décide.

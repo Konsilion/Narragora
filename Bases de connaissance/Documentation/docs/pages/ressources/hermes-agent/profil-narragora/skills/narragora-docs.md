@@ -15,7 +15,7 @@ Skill du domaine documentation du profil Narragora. Elle porte l'écriture, la r
 Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
 `````text
---8<-- "docs/assets/hermes-agent/profil-narragora/skills/narragora-docs/SKILL.md"
+--8<-- "../../Hermes Agent/profil-narragora/skills/narragora-docs/SKILL.md"
 `````
 
 Le rôle du professionnel dans la skill : décider des arbitrages éditoriaux (structure des sections, vocabulaire consacré, choix d'un terme). L'agent exécute et vérifie, une correction formulée devient la règle pour tout le site.

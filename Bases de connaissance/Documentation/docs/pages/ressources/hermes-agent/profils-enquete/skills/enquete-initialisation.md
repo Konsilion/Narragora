@@ -15,7 +15,7 @@ Skill du domaine initialisation du profil Enquête. Elle porte la première sess
 Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
 `````text
---8<-- "docs/assets/hermes-agent/profil-enquete/skills/enquete-initialisation/SKILL.md"
+--8<-- "../../Hermes Agent/profil-enquete/skills/enquete-initialisation/SKILL.md"
 `````
 
 Le rôle de l'enquêteur dans la skill : valider la fiche de présentation, donner la bibliothèque Zotero et les clés des services. C'est la première session du profil Enquête, avant toute vague.

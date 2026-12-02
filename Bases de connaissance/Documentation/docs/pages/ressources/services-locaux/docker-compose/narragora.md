@@ -90,9 +90,9 @@ docker compose -f ~/.narragora/docker-compose.yml logs -f   # suivre les journau
 Le fichier complet de la stack vit dans le dépôt, avec les dossiers profils :
 
 ```text
-Bases de connaissance/Documentation/docs/assets/hermes-agent/profil-narragora/narragora-stack/docker-compose.yml
+Hermes Agent/profil-narragora/narragora-stack/docker-compose.yml
 ```
 
 C'est lui que le profil Narragora déploie à l'installation, adapté à l'API locale du poste. Il porte aussi, en exemple commenté, le bloc service profilé d'une instance d'enquête, que le profil Narragora recopie à la création de chaque enquête (voir [LightRAG](../lightrag.md)).
 
-[Fichier de la stack racine](../../../../assets/hermes-agent/profil-narragora/narragora-stack/docker-compose.yml){: download="docker-compose.yml" }
+[Fichier de la stack racine](../../../../Hermes Agent/profil-narragora/narragora-stack/docker-compose.yml){: download="docker-compose.yml" }

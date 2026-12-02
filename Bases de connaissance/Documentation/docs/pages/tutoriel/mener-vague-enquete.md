@@ -20,7 +20,7 @@ On travaille toujours **à partir d'énoncés** (textes libres, comptes rendus, 
 
 La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée dans [Peupler l'ontologie](peupler-ontologie.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** de Narragora. Chaque étape pilotée par l'agent mobilise une **skill** du profil Enquête, présentée dans la section [Ressources : Hermes Agent, Profils Enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md).
 
-Les quatre scripts de la vague (`peupler-individus.py`, `verifier-individus.py`, `consigner-cloture-vague.py`, `creer-fragments.py`) sont portés par la documentation, ils vivent dans le clone d'installation du poste (`~/.narragora/officiel/narragora/"Bases de connaissance/Documentation/docs/assets/hermes-agent/profil-enquete/tools/"`).
+Les quatre scripts de la vague (`peupler-individus.py`, `verifier-individus.py`, `consigner-cloture-vague.py`, `creer-fragments.py`) sont portés par la documentation, ils vivent dans le clone d'installation du poste (`~/.narragora/officiel/narragora/"Hermes Agent/profil-enquete/tools/"`).
 
 ## Étape 0 : Établir la stratégie d'enquête
 
@@ -165,7 +165,7 @@ L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérifica
 
 1. La **compatibilité avec le pont**.
 2. Le **caractère strictement additif** du peuplement (aucun individu ni triplet existant modifié ou retiré).
-3. Les **informations minimales du [template d'import Kumu](../../assets/hermes-agent/profil-enquete/kumu/import_kumu_template.xlsx)**, à savoir label, type, description, source, et l'ID de vague renseigné sur chaque nouvelle entrée.
+3. Les **informations minimales du [template d'import Kumu](../../Hermes Agent/profil-enquete/kumu/import_kumu_template.xlsx)**, à savoir label, type, description, source, et l'ID de vague renseigné sur chaque nouvelle entrée.
 4. Le **raccord Zotero** : toute proposition porte son fragment, tout fragment Zotero porte sa citation et son inscription, tout identifiant porte une URI Zotero bien formée (le détail vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md)).
 5. Les **doublons par label normalisé** : les homonymes distincts sont listés en avertissement non bloquant, à vérifier dans Kumu — des homonymes légitimes existent.
 

@@ -47,6 +47,9 @@ markdown_extensions:
   - pymdownx.snippets:
       auto_append:
         - docs/pages/ressources/abreviations.md
+      base_path: ["."]
+      restrict_base_path: false
+      check_paths: true
   - admonition
   - attr_list
   - md_in_html

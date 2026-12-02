@@ -1,6 +1,6 @@
 # Doctrine des deux populations de l'ABox Git
 
-Source de foi : `TBox/Imports/Imports_Locaux/git-crm.ttl` (commentaire de la classe `git:Commit`), `ABox/commits.ttl` et `ABox/individus.ttl` (en-têtes), `Bases de connaissance/Documentation/docs/assets/hermes-agent/profil-narragora/tools/recenser-commits.py` et `Bases de connaissance/Documentation/docs/assets/hermes-agent/profil-enquete/tools/consigner-cloture-vague.py`. Tout s'y relit avant d'être affirmé — les numéros ci-dessous bougent avec les éditions.
+Source de foi : `TBox/Imports/Imports_Locaux/git-crm.ttl` (commentaire de la classe `git:Commit`), `ABox/commits.ttl` et `ABox/individus.ttl` (en-têtes), `Hermes Agent/profil-narragora/tools/recenser-commits.py` et `Hermes Agent/profil-enquete/tools/consigner-cloture-vague.py`. Tout s'y relit avant d'être affirmé — les numéros ci-dessous bougent avec les éditions.
 
 ## Deux fichiers, deux populations, aucune fusion
 

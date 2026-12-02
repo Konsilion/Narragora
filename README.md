@@ -11,7 +11,7 @@ Ce dépôt est le **dépôt officiel** de Narragora, son point de convergence. I
 | `TBox/`, `ABox/` | Le paquet ontologique, à la racine du dépôt (voir ci-dessous) |
 | `Bases de connaissance/` | La catégorie de la doctrine, que tout dépôt Narragora ou enquête porte |
 | `Bases de connaissance/Documentation/` | La documentation complète de Narragora (site Zensical) |
-| `Bases de connaissance/Documentation/docs/assets/hermes-agent/` | Les profils Hermes (distributions installables du profil Narragora et du profil Enquête, la stack du profil Narragora et leurs outils) |
+| `Hermes Agent/` | Les profils Hermes (distributions installables du profil Narragora et du profil Enquête, la stack du profil Narragora et leurs outils) |
 | `Bases de connaissance/Documentation/mkdocs.yml`, `Bases de connaissance/Documentation/docs/includes/` | La configuration du site de documentation |
 | `Bases de connaissance/Bibliotheque/` | La base « Bibliotheque/ » de la doctrine, le lien Zotero du dépôt officiel (groupe « narragora ») et le gabarit `vague-template/` |
 | `Bases de connaissance/Bibliotheque/RAG/` | L'instance LightRAG du dépôt, corpus de la Documentation (les dépôts d'enquête y logent leur corpus), mutualisée entre les membres (voir son [README](Bases%20de%20connaissance/Bibliotheque/RAG/README.md)) |

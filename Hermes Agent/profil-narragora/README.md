@@ -7,10 +7,10 @@ Le profil Narragora accompagne le professionnel qui construit et maintient Narra
 Dans un clone du dépôt officiel de Narragora :
 
 ```bash
-hermes profile install "Bases de connaissance/Documentation/docs/assets/hermes-agent/profil-narragora" --alias
+hermes profile install "Hermes Agent/profil-narragora" --alias
 ```
 
-Le dossier local `Bases de connaissance/Documentation/docs/assets/hermes-agent/profil-narragora/` sert de source, le manifest `distribution.yaml` fixe le nom du profil, `narragora`, et son allowlist `distribution_owned` limite l'import aux fichiers de la distribution (les dossiers `tools/` et `narragora-stack/` portés par la documentation restent hors de l'installation).
+Le dossier local `Hermes Agent/profil-narragora/` sert de source, le manifest `distribution.yaml` fixe le nom du profil, `narragora`, et son allowlist `distribution_owned` limite l'import aux fichiers de la distribution (les dossiers `tools/` et `narragora-stack/` portés par la documentation restent hors de l'installation).
 
 ## Le modèle
 

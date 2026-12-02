@@ -21,7 +21,7 @@ Skill du domaine collecte du profil Enquête. Elle porte la conduite autonome de
 Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
 `````text
---8<-- "docs/assets/hermes-agent/profil-enquete/skills/enquete-vague/SKILL.md"
+--8<-- "../../Hermes Agent/profil-enquete/skills/enquete-vague/SKILL.md"
 `````
 
 Une **inscription** est une trace écrite ou matérielle par laquelle une position, un cadrage ou un compromis est fixé et circule. Les inscriptions remontées servent de matériau au peuplement de l'ontologie. Seuls les nœuds de départ (les graines) sont tenus aux trois axes de cadrage, vérifiés à la [stratégie](enquete-strategie.md), les inscriptions et événements remontés en cours de vague peuvent s'en écarter, ce sont des résultats.

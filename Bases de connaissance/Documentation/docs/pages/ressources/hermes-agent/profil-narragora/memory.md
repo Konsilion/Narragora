@@ -31,7 +31,7 @@ La répartition :
 `MEMORY.md` n'est pas livré par la distribution, l'allowlist `distribution_owned` du manifest ne le revendique pas. Chaque profil installé garde le sien sur son poste, l'agent l'écrit à sa main et aucune mise à jour (`hermes profile update`) ne l'écrase. Le dépôt tient une version de référence, elle illustre les faits d'environnement attendus dans ce fichier :
 
 `````text
---8<-- "docs/assets/hermes-agent/profil-narragora/MEMORY.md"
+--8<-- "../../Hermes Agent/profil-narragora/MEMORY.md"
 `````
 
 ## Notes du profil, mémoire des travaux

@@ -15,7 +15,7 @@ Skill du domaine profils du profil Narragora. Elle porte le cycle de vie des pro
 Le fichier réel vit dans le dépôt, importé avec le profil, il est la source unique de cette page :
 
 `````text
---8<-- "docs/assets/hermes-agent/profil-narragora/skills/narragora-profils/SKILL.md"
+--8<-- "../../Hermes Agent/profil-narragora/skills/narragora-profils/SKILL.md"
 `````
 
 Le rôle du professionnel dans la skill : décider de la création, du renommage et de la fermeture. L'agent exécute les gestes et rend compte ; la fermeture d'une enquête ne s'improvise pas en conversation, elle se décide, le dépôt en jeu n'appartient pas au dispositif.

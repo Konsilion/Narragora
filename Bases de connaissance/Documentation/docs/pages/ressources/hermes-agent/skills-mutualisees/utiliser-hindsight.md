@@ -15,7 +15,7 @@ Skill du domaine mémoire, mutualisée entre les profils Narragora et Enquête. 
 La skill vit en deux exemplaires identiques dans le dépôt, un par dossier de profil. La page importe l'exemplaire du profil Enquête, le fichier réel est la source unique :
 
 `````text
---8<-- "docs/assets/hermes-agent/profil-enquete/skills/utiliser-hindsight/SKILL.md"
+--8<-- "../../Hermes Agent/profil-enquete/skills/utiliser-hindsight/SKILL.md"
 `````
 
 Le rôle du professionnel ou de l'enquêteur dans la skill : valider les arbitrages durables. L'agent écrit librement dans sa banque mémoire (convention permanente de Narragora), mais une entrée qui fait autorité sur la conduite du travail n'y entre qu'une fois arbitrée par le professionnel ou l'enquêteur. Le fonctionnement du service vit dans [Hindsight](../../services-locaux/hindsight.md).
