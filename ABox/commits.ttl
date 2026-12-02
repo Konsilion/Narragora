@@ -33,7 +33,7 @@ git:hash a owl:DatatypeProperty ;
 # ---------------------------------------------------------------------------
 nar:depotNarragora a crmdig:D1_Digital_Object ;
     rdfs:label "Depot Git de la documentation Narragora"@fr ;
-    rdfs:comment "Le depot Git /home/bremonni/.narragora/officiel/narragora, generé par recenser-commits.py le 2026-12-01."@fr .
+    rdfs:comment "Le depot Git /home/bremonni/.narragora/officiel/narragora, generé par recenser-commits.py le 2026-12-02."@fr .
 
 # ---------------------------------------------------------------------------
 # Acteurs (E39)
@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (334), synchronisés depuis git log
+# Commits (339), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -3717,4 +3717,59 @@ nar:commit6293d7558477 a git:Commit ;
 nar:ts-commit6293d7558477 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-01T23:50:17+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-01T23:50:17+01:00"^^xsd:dateTime .
+
+nar:commit1c1996331a1d a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "1c1996331a1dbd7d9681758c0c7d373ab43a0a08"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit1c1996331a1d ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit1c1996331a1d a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-01T23:50:21+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-01T23:50:21+01:00"^^xsd:dateTime .
+
+nar:commit198bc5e356e5 a git:Commit ;
+    rdfs:label "docs : arborescence restructurée en pages/, includes/ et assets/"@fr ;
+    git:hash "198bc5e356e50b23e8ecbb465534638be64ee701"^^xsd:string ;
+    crm:P3_has_note "docs : arborescence restructurée en pages/, includes/ et assets/"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit198bc5e356e5 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit198bc5e356e5 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-02T11:31:42+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-02T11:31:42+01:00"^^xsd:dateTime .
+
+nar:commitfb75c056a545 a git:Commit ;
+    rdfs:label "fix : câblage extra.css et gifs de l'accueil après la restructuration"@fr ;
+    git:hash "fb75c056a545c665d65df4be80ec19cd14cf9a3f"^^xsd:string ;
+    crm:P3_has_note "fix : câblage extra.css et gifs de l'accueil après la restructuration"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitfb75c056a545 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitfb75c056a545 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-02T11:39:23+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-02T11:39:23+01:00"^^xsd:dateTime .
+
+nar:commitcbcb357ea177 a git:Commit ;
+    rdfs:label "docs : le glossaire des abréviations rejoint la nav sous Ressources"@fr ;
+    git:hash "cbcb357ea177bb57549a9e4d7d62809af984f7ef"^^xsd:string ;
+    crm:P3_has_note "docs : le glossaire des abréviations rejoint la nav sous Ressources"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitcbcb357ea177 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitcbcb357ea177 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-02T11:44:30+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-02T11:44:30+01:00"^^xsd:dateTime .
+
+nar:commitb07f7aae1768 a git:Commit ;
+    rdfs:label "docs : doctrine « Bases de connaissance » (catégorie, bases Documentation/ et En"@fr ;
+    git:hash "b07f7aae17685c1187ee639c4735c0d80dabf9e7"^^xsd:string ;
+    crm:P3_has_note "docs : doctrine « Bases de connaissance » (catégorie, bases Documentation/ et Enquête/)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitb07f7aae1768 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitb07f7aae1768 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-02T12:40:26+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-02T12:40:26+01:00"^^xsd:dateTime .
 
