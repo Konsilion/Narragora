@@ -1,4 +1,4 @@
-name: enquete
+name: narragora
 version: 0.1.0
 description: Le compagnon d'enquête, un profil par enquête, de la stratégie au graphe, vague après vague.
 hermes_requires: ">=0.12.0"

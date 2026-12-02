@@ -4,7 +4,7 @@ Crawl4AI est le serveur de **crawling et de scraping du web** de Narragora. Il r
 
 ## Présentation
 
-Le crawling et le scraping du web ramènent les inscriptions depuis les URLs identifiées à l'étape de stratégie. Crawl4AI est un serveur **auto-hébergé dans un conteneur Docker**, déployé **avec le reste de la stack à l'installation du poste**. La première vague d'enquête le mobilise tel quel, sans déploiement supplémentaire. Son usage est détaillé dans la skill [Conduire la vague d'enquête](../hermes-agent/profils-enquete/skills/enquete-vague.md).
+Le crawling et le scraping du web ramènent les inscriptions depuis les URLs identifiées à l'étape de stratégie. Crawl4AI est un serveur **auto-hébergé dans un conteneur Docker**, déployé **avec le reste de la stack à l'installation du poste**. La première vague d'enquête le mobilise tel quel, sans déploiement supplémentaire. Son usage est détaillé dans la skill [Conduire la vague d'enquête](../hermes-agent/profil-narragora/skills/enquete-vague.md).
 
 ## Installation & vérification
 

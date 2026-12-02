@@ -1,11 +1,11 @@
 ---
 name: enquete-mise-a-jour
-description: "Use when rafraîchir le profil Enquête depuis sa source officielle."
+description: "Use when rafraîchir le profil depuis sa source officielle."
 ---
 
 # Mettre à jour le profil
 
-Skill du domaine maintenance du profil Enquête. Elle porte le rafraîchissement du profil depuis sa source officielle, pour charger les évolutions du standard (conduite en session, skills, fichiers d'identité) sans toucher aux données de l'enquête.
+Skill du domaine maintenance du profil. Elle porte le rafraîchissement du profil depuis sa source officielle, pour charger les évolutions du standard (conduite en session, skills, fichiers d'identité) sans toucher aux données de l'enquête.
 
 ## Ce que fait l'agent
 
@@ -34,10 +34,10 @@ git -C ~/.narragora/officiel/narragora pull
 3. Contrôler la dérive du profil avant tout rafraîchissement, la commande compare la copie installée à sa source :
 
 ```bash
-python3 ~/.narragora/officiel/narragora/"Hermes Agent/profil-narragora/tools/controler-derive-profil.py" <nom-enquete>
+python3 ~/.narragora/officiel/narragora/"Hermes Agent/enquete/tools/controler-derive-profil.py" <nom-enquete>
 ```
 
-Une dérive détectée arrête la procédure et se signale à l'enquêteur, le profil Narragora la trie (reversement vers la source ou suppression de la copie). Une copie strictement en retard sur la source n'est pas une dérive à trancher, l'update l'absorbe.
+Une dérive détectée arrête la procédure et se signale à l'enquêteur, il la trie avec l'équipe (reversement vers la source ou suppression de la copie). Une copie strictement en retard sur la source n'est pas une dérive à trancher, l'update l'absorbe.
 
 4. Lancer la mise à jour et la laisser finir :
 
@@ -65,4 +65,4 @@ Décider du rafraîchissement, en session ou à la demande de l'équipe. Il n'y 
 
 ## La division des responsabilités
 
-La maintenance du standard (cette distribution : `SOUL.md`, les skills, la documentation du standard) appartient au profil Narragora — le profil Enquête consomme son standard, il ne le maintient pas, et un profil déjà installé ne relit jamais sa distribution de lui-même : son rafraîchissement passe par le profil Narragora ou par cette commande à la demande de l'équipe. Le dépôt de l'enquête, lui, appartient à l'enquêteur et à son équipe : le profil Enquête en tient le pull et le push de collaboration (skill `enquete-git`), le standard ne touche jamais à ce dépôt, le dépôt ne touche jamais au standard — deux mondes, deux gestuels, aucune confusion.
+La maintenance du standard (cette distribution : `SOUL.md`, les skills, la documentation du standard) appartient à l'équipe — le profil consomme son standard, il ne le maintient pas, et un profil déjà installé ne relit jamais sa distribution de lui-même : son rafraîchissement passe par cette commande, à la demande de l'équipe. Le dépôt de l'enquête, lui, appartient à l'enquêteur et à son équipe : le profil en tient le pull et le push de collaboration (skill `enquete-git`), le standard ne touche jamais à ce dépôt, le dépôt ne touche jamais au standard — deux mondes, deux gestuels, aucune confusion.

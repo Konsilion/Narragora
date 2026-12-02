@@ -5,7 +5,7 @@ description: "Use when synchroniser le corpus de l'instance LightRAG avec le dos
 
 # Synchroniser le corpus
 
-Skill du domaine LightRAG, appelée par la skill `interroger-rag`. Elle porte la synchronisation entre le dossier « RAG » de la bibliothèque Zotero du profil et le corpus de son instance LightRAG locale. L'instance visée est celle du profil qui l'appelle, l'instance de la Documentation pour le profil Narragora (port 9621), celle de l'enquête pour un profil Enquête (port attribué à la création de l'enquête).
+Skill du domaine LightRAG, appelée par la skill `interroger-rag`. Elle porte la synchronisation entre le dossier « RAG » de la bibliothèque Zotero du profil et le corpus de son instance LightRAG locale. L'instance visée est celle du profil qui l'appelle, l'instance de la Documentation pour le profil narragora du mainteneur (port 9621), celle de l'enquête pour un profil installé au nom d'une enquête (port attribué à la création de l'enquête).
 
 ## Ce que fait l'agent
 
@@ -28,7 +28,7 @@ Skill du domaine LightRAG, appelée par la skill `interroger-rag`. Elle porte la
 
 1. Relire l'état du dépôt avant tout, `git pull --rebase` depuis sa racine (le gestuel de mutualisation complet vit dans le `README.md` du dossier `Bibliotheque/RAG/` du dépôt).
 
-2. Lancer le miroir de cette skill, à sec puis en sync, sur le port de l'instance. Pour un profil Enquête, le port se lit dans le bloc du profil dans le compose racine du poste (la ligne `ports` du bloc, forme `127.0.0.1:<port>:9621`) ; `GET /health` sur le port confirme l'instance et son champ `auth_mode` dit si l'instance attend un en-tête `X-API-Key`. Le défaut reste 9621, l'instance de la Documentation :
+2. Lancer le miroir de cette skill, à sec puis en sync, sur le port de l'instance. Pour un profil installé au nom d'une enquête, le port se lit dans le bloc du profil dans le compose du poste (la ligne `ports` du bloc, forme `127.0.0.1:<port>:9621`) ; `GET /health` sur le port confirme l'instance et son champ `auth_mode` dit si l'instance attend un en-tête `X-API-Key`. Le défaut reste 9621, l'instance de la Documentation :
 
 ```bash
 python3 skills/synchronisation-rag/scripts/miroir.py --port <port>   # dry-run, rien n'est écrit
@@ -39,7 +39,7 @@ python3 skills/synchronisation-rag/scripts/miroir.py sync --port <port>
 
 4. Committer l'état du corpus et du registre (`git add "Bases de connaissance/Bibliotheque/RAG/"`), puis pousser par le gestuel authentifié de la skill Git du profil (le dépôt est privé, le push nu échoue). Le corpus versionné est la base partagée, la communauté hérite de l'index sans repayer l'extraction LLM. Le professionnel décide des moments de commit et de push, l'agent rend compte.
 
-5. Si le pull a amené du corpus, les vecteurs du poste sont à reconstruire par l'outil officiel `lightrag-rebuild-vdb` (service LightRAG arrêté, le gestuel vit dans le `README.md` du dossier `Bibliotheque/RAG/`). Le profil Enquête ne pilote jamais Docker, l'arrêt et la relance du service passent par le profil Narragora.
+5. Si le pull a amené du corpus, les vecteurs du poste sont à reconstruire par l'outil officiel `lightrag-rebuild-vdb` (service LightRAG arrêté, le gestuel vit dans le `README.md` du dossier `Bibliotheque/RAG/`). L'arrêt et la relance du service relèvent de la gestion de la stack du poste, propre au profil, le détail vit dans la skill Initialiser l'enquête.
 
 6. En cas de conflit d'ingestion (deux membres ont importé en parallèle), le merge de l'index ne se fait pas proprement, c'est permis. L'état qui n'a pas été retenu au merge se réimporte depuis ses sources, la reconstruction des vecteurs suit le merge.
 

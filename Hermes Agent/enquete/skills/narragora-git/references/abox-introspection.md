@@ -8,7 +8,7 @@ Source de foi : `TBox/Imports/Imports_Locaux/git-crm.ttl` (commentaire de la cla
 |---|---|---|
 | Nature | ABox d'introspection : la trace des gestes | ABox de contenu : les saisies de l'enquête |
 | Population | Individus `git:Commit` (un par commit Git), acteurs auteurs (`E39`), vagues (`git:Branch`), merges (`git:Merge`), dépôt (`crmdig:D1`) | Acteurs, places, propositions/tensions (`nar:Proposition`, `E13`), dépôts cités, spans temporels |
-| Qui écrit | `recenser-commits.py` (dépôt officiel, mode régénération) et `consigner-cloture-vague.py` (dépôts d'enquête, mode additif strict) | L'enquêteur / profil Enquête, additif, jamais amputé (merge = union de graphes) |
+| Qui écrit | `recenser-commits.py` (dépôt officiel, mode régénération) et `consigner-cloture-vague.py` (dépôts d'enquête, mode additif strict) | L'enquêteur / profil, additif, jamais amputé (merge = union de graphes) |
 
 - **Aucun triplet ne relie un commit à son contenu** : « c'est Git qui porte l'adresse du contenu, aucun lien axiomatique entre les deux » (git-crm.ttl, classe `git:Commit`). L'articulation est conceptuelle, dans la doctrine, pas dans le graphe.
 - Les deux fichiers partagent la base d'IRI `nar:` et les mêmes préfixes : **un seul graphe au chargement** (union de graphes, cf. git-crm.ttl). Union à l'exécution, jamais fusion de fichiers : chacun garde sa population, son vérificateur et sa génération.

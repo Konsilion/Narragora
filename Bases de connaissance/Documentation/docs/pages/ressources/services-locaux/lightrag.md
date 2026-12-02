@@ -10,10 +10,10 @@ Narragora compte une **instance LightRAG par profil**, et le corpus de chaque in
 
 | Instance | Profil | Corpus | Dépôt |
 |---|---|---|---|
-| Documentation | le profil Narragora | la documentation de Narragora | le dépôt officiel, dossier `Bibliotheque/RAG/` |
-| Enquête | un profil Enquête | le dossier « RAG » de l'enquête | le dépôt de l'enquête, dossier `Bibliotheque/RAG/` |
+| Documentation | le profil narragora du mainteneur | la documentation de Narragora | le dépôt officiel, dossier `Bibliotheque/RAG/` |
+| Enquête | le profil de l'enquête | le dossier « RAG » de l'enquête | le dépôt de l'enquête, dossier `Bibliotheque/RAG/` |
 
-L'instance de la Documentation gère la connaissance de Narragora lui-même, le corpus documentaire de Narragora, ses pages et sa littérature. L'instance d'une enquête est déployée à la création de cette enquête (voir [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md)). Elle gère le corpus qui lui est propre.
+L'instance de la Documentation gère la connaissance de Narragora lui-même, le corpus documentaire de Narragora, ses pages et sa littérature. L'instance d'une enquête est déployée à la création de cette enquête (voir [Gérer les profils](../../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md)). Elle gère le corpus qui lui est propre.
 
 C'est la doctrine de la **mutualisation**. Le dossier `Bibliotheque/RAG/` du dépôt porte le corpus mutualisé (dans `data/`, le KV, le graphe et le statut des documents en fichiers JSON versionnés), les variables officielles épinglées (`env/.env.lightrag`) et le gabarit des variables privées (`.env.example`, les clés API du poste ne quittent jamais le poste). Les **vecteurs** ne sont pas mutualisés. Ils vivent dans le [Qdrant](#qdrant-lindex-vectoriel) du poste, un conteneur de la [stack Narragora](docker-compose/narragora.md), chaque corpus isolé par son `WORKSPACE`. Qdrant apporte l'index vectoriel de production, un HNSW persistant. Le stockage natif de LightRAG, NanoVectorDB, tiendrait tout en RAM. Un document importé par un membre, une fois committé et poussé, arrive chez tous déjà indexé, sans que personne repaye l'extraction LLM. Seuls les vecteurs se reconstruisent localement après un pull. Le gestuel complet (pull, reconstruction des vecteurs, import, commit, push, résolution d'un conflit d'ingestion) vit dans le `README.md` du dossier `Bibliotheque/RAG/` du dépôt.
 
@@ -37,7 +37,7 @@ La synchronisation entre Zotero et une instance est un acte **à la demande**. O
 
 Chaque enquête compte **une instance LightRAG**, sur un port distinct de `9621`, celui de l'instance de la Documentation. L'instance vit dans la **stack racine du poste** (`~/.narragora/docker-compose.yml`, voir [La stack Narragora](docker-compose/narragora.md)), comme un bloc service profilé au nom de l'enquête (attribut officiel `profiles`). Il n'existe plus de compose ni de dossier de stack par enquête.
 
-**Le profil Enquête ne touche jamais à Docker.** Il interroge l'API locale de son instance, `http://127.0.0.1:<port attribué>`, c'est tout. Son périmètre est verrouillé sur son dépôt `~/.narragora/enquetes/<nom-enquete>/`.
+Le profil interroge l'API locale de son instance, `http://127.0.0.1:<port attribué>`, c'est tout. Son périmètre est verrouillé sur son dépôt `~/.narragora/enquetes/<nom-enquete>/`.
 
 ### Le dépôt de l'enquête
 
@@ -47,7 +47,7 @@ Le dépôt de l'enquête vit dans le sous-dossier caché `~/.narragora/enquetes/
 ~/.narragora/enquetes/<nom-enquete>/    # la racine du dépôt Git de l'enquête
 ```
 
-Le dossier `enquetes/` regroupe, sous la même racine cachée que la stack racine du poste et le dossier `officiel/` des dépôts officiels, les dépôts des enquêtes du poste, un par profil Enquête ouvert. Le dossier porte le dépôt Git et le corpus, il ne porte plus aucune stack. Les secrets de l'enquête restent hors du dépôt GitHub, le `.env` privé vit dans le dossier `Bibliotheque/RAG/` du dépôt, couvert par le `.gitignore` du template.
+Le dossier `enquetes/` regroupe, sous la même racine cachée que la stack du poste et le dossier `officiel/` des dépôts officiels, les dépôts des enquêtes du poste, un par enquête ouverte. Le dossier porte le dépôt Git et le corpus, il ne porte plus aucune stack. Les secrets de l'enquête restent hors du dépôt GitHub, le `.env` privé vit dans le dossier `Bibliotheque/RAG/` du dépôt, couvert par le `.gitignore` du template.
 
 La doctrine n'est pas rétroactive, les enquêtes ouvertes avant la passe gardent leur dossier `RAG/` à la racine du dépôt. La migration de l'enquête know-how-4c n'est pas arbitrée, elle se décidera plus tard.
 
@@ -69,7 +69,7 @@ Le service monte le dossier `Bibliotheque/RAG/` du dépôt de l'enquête par bin
 
 ### Qui déploie
 
-C'est le profil Narragora qui déploie l'instance à la création de l'enquête, juste après la création ou le ralliement du dépôt (voir [Gérer les profils Enquête](../../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md)). Il ajoute le bloc service profilé au compose racine, attribue le port, puis démarre par `docker compose --profile <nom-enquete> up -d`. La stack racine est alors déjà en place, le Qdrant mutualisé et le réseau `narragora_commun` existent. Le profil Enquête, lui, ne pilote jamais Docker, il interroge son API locale.
+C'est le profil qui déploie l'instance à la création de l'enquête, juste après la création ou le ralliement du dépôt (voir [Gérer les profils](../../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md)). Il ajoute le bloc service profilé au compose, attribue le port, puis démarre par `docker compose --profile <nom-enquete> up -d`. La stack du poste est alors déjà en place, le Qdrant mutualisé et le réseau `narragora_commun` existent.
 
 ### Vérifier l'instance
 
@@ -79,7 +79,7 @@ L'instance expose sa probe de santé sur son port attribué :
 curl -s http://127.0.0.1:<port attribué>/health          # LightRAG (enquête)
 ```
 
-Pour l'état du service dans la stack racine, depuis le profil Narragora :
+Pour l'état du service dans la stack du poste, depuis le profil :
 
 ```bash
 docker compose -f ~/.narragora/docker-compose.yml --profile <nom-enquete> ps        # état du service
@@ -94,7 +94,7 @@ Le bloc service profilé vit en exemple commenté dans le fichier de la stack ra
 Hermes Agent/profil-narragora/narragora-stack/docker-compose.yml
 ```
 
-C'est lui que le profil Narragora recopie et adapte à la création de l'enquête, le compose déployé divergeant du gabarit à chaque création (état assumé, l'audit du poste vérifie les blocs attendus par enquête ouverte, pas la comparaison au gabarit). Le lien de téléchargement du fichier vit sur [La stack Narragora](docker-compose/narragora.md).
+C'est lui que le profil recopie et adapte à la création de l'enquête, le compose déployé divergeant du gabarit à chaque création (état assumé, l'audit du poste vérifie les blocs attendus par enquête ouverte, pas la comparaison au gabarit). Le lien de téléchargement du fichier vit sur [La stack Narragora](docker-compose/narragora.md).
 
 ??? note "Alternatives potentielles"
 

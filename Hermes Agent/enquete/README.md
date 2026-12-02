@@ -1,21 +1,17 @@
-# Profil Narragora
+# Le miroir de maintenance du dépôt officiel
 
-Le profil Narragora accompagne le professionnel qui construit et maintient Narragora (documentation, ontologies, outillage), jamais les enquêtes elles-mêmes. Il déploie la stack Docker racine du poste dans le dossier caché `~/.narragora/`, pilote le corpus documentaire, ajoute au compose racine le bloc profilé de chaque enquête ouverte, maintient le dépôt officiel et exploite sa mémoire long terme Hindsight (port retenu au déploiement, 8888 par défaut). La stack en place, il invite à ouvrir une enquête par un profil Enquête.
+Le dossier `Hermes Agent/enquete/` est la zone libre du dépôt officiel Narragora, l'appropriation propre de cette enquête qu'est le dépôt officiel lui-même (voir la documentation, section Hermes Agent, page [L'appropriation d'une enquête](../../Bases%20de%20connaissance/Documentation/docs/pages/ressources/hermes-agent/profil-enquete/index.md)). L'équipe du dépôt y a déposé les skills de maintenance du dispositif (documentation, ontologies, outillage), lues par le profil commun installé sur le poste du mainteneur.
 
-## Installation
+## Les skills de maintenance
 
-Dans un clone du dépôt officiel de Narragora :
+- `skills/narragora-docs` : l'écriture et la vérification des pages du site de documentation.
+- `skills/audit-documentation` : l'audit de cohérence complet de la documentation.
+- `skills/narragora-git` : le travail sur le dépôt officiel et la pile ontologique.
+- `skills/narragora-lightrag` : le déploiement et la gestion de la stack Docker du poste.
+- `skills/narragora-hindsight` : le déploiement et la gestion du service Hindsight.
 
-```bash
-hermes profile install "Hermes Agent/profil-narragora" --alias
-```
+Les outils de maintenance vivent dans `tools/` : `recenser-commits.py` (ABox d'introspection), `ttl_to_graph_multi.py` (graphe du pont), `controler-derive-profil.py` (contrôle de dérive des profils installés).
 
-Le dossier local `Hermes Agent/profil-narragora/` sert de source, le manifest `distribution.yaml` fixe le nom du profil, `narragora`, et son allowlist `distribution_owned` limite l'import aux fichiers de la distribution (les dossiers `tools/` et `narragora-stack/` portés par la documentation restent hors de l'installation).
+## Le gestuel du mainteneur
 
-## Le modèle
-
-À l'installation, le profil Narragora reçoit le bloc modèle du profil qui l'installe (le profil par défaut de Hermes), il tourne dès sa création sur le modèle réglé sur le poste (zai-glm-5-3, servi par l'API Mistral AI dans Narragora), au niveau de raisonnement high (surcharge `agent.reasoning_overrides` appliquée avec le bloc modèle). La clé API du fournisseur vit dans le `.env` du profil, recopié depuis le `.env.example` de la stack. Chacun peut ensuite régler un autre modèle ou un autre niveau à la main (`hermes model`).
-
-## Les clés
-
-Les clés des services (MISTRAL_API_KEY, BRAVE_SEARCH_API_KEY, ZOTERO_API_KEY et ZOTERO_GROUP_ID, MINERU_API_KEY) vivent dans le `.env` du profil, jamais dans le chat. Crawl4AI se règle par le `.env` de la stack dans `~/.narragora/`.
+Le mainteneur travaille avec le même profil commun que tous, son droit d'écriture sur le dépôt officiel se gère côté GitHub. Le dépôt officiel se maintient dans le clone permanent `~/.narragora/officiel/narragora/`, chaque passe se valide par un build strict. Le push passe par un askpass temporaire qui lit `~/.github-token`, jamais par une ligne de commande. Le template officiel des enquêtes (dépôt Konsilion/narragora-enquete) vit dans son clone permanent `~/.narragora/officiel/enquete-template/`, conduit selon la même procédure multi-dépôts. Le token GitHub ne se colle jamais dans le chat ni dans un fichier de distribution.

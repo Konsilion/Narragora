@@ -8,15 +8,14 @@ Avant de commencer, réunissez les **logiciels** et les **comptes et clés** ci-
 
 ## Le parcours d'installation
 
-L'installation complète compte sept étapes, dans l'ordre, à cocher au fil de l'avancement pour toujours savoir où l'on en est. Les étapes 3 à 6 sont couvertes par ce prompt unique, l'agent les enchaîne sans autre intervention de votre part que les clés demandées.
+L'installation complète compte six étapes, dans l'ordre, à cocher au fil de l'avancement pour toujours savoir où l'on en est. Les étapes 3 à 5 sont couvertes par ce prompt unique, l'agent les enchaîne sans autre intervention de votre part que les clés demandées.
 
 - [ ] **1. Installer les prérequis.** Les logiciels et les comptes et clés des deux sections ci-dessous.
 - [ ] **2. Installer Hermes Desktop et son paramétrage de base.** Le fournisseur LLM et le modèle en place ([Hermes Desktop](hermes.md)).
 - [ ] **3. Cloner le dépôt officiel de Narragora** (<https://github.com/Konsilion/Narragora>) dans le dossier caché `~/.narragora/officiel/narragora/`, l'unique emplacement de tout ce qui est Narragora sur le poste ([La stack Narragora](../ressources/services-locaux/docker-compose/narragora.md)).
-- [ ] **4. Installer le profil Narragora.** Le profil par défaut de Hermes l'importe depuis le clone, au prompt de déploiement ([Hermes Desktop, §3](hermes.md#3-lancer-linstallation-de-narragora)).
-- [ ] **5. Paramétrer Narragora.** Le profil Narragora déploie la stack des services locaux et branche les clés des services en ligne ([Hermes Desktop, §3](hermes.md#3-lancer-linstallation-de-narragora)).
-- [ ] **6. Créer un profil Enquête.** Le profil Narragora l'installe une fois la stack en place, le bloc modèle du poste et son niveau de raisonnement s'appliquent à la création ([Gérer les profils Enquête](../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md)).
-- [ ] **7. Paramétrer l'enquête** (existante ou nouvelle). Le profil Enquête câble le périmètre, le dépôt Git cloné dans `~/.narragora/enquetes/<nom-enquete>/`, la bibliothèque Zotero de groupe, les clés et l'instance LightRAG : la création (profil Enquête, dépôt, instance LightRAG) appartient au profil Narragora ([Gérer les profils Enquête](../ressources/hermes-agent/profil-narragora/skills/narragora-profils.md)), l'initialisation (fiche, Zotero, clés) au profil Enquête ([Initialiser l'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md)).
+- [ ] **4. Installer le profil narragora.** Le profil par défaut de Hermes l'importe depuis le clone, au prompt de déploiement, sous le nom de votre première enquête ([Hermes Desktop, §3](hermes.md#3-lancer-linstallation-de-narragora)).
+- [ ] **5. Paramétrer Narragora.** Le profil déploie la stack des services locaux et branche les clés des services en ligne ([Hermes Desktop, §3](hermes.md#3-lancer-linstallation-de-narragora)).
+- [ ] **6. Paramétrer l'enquête** (existante ou nouvelle). Le profil câble le périmètre à sa première session, le dépôt Git cloné dans `~/.narragora/enquetes/<nom-enquete>/`, la bibliothèque Zotero de groupe, les clés et l'instance LightRAG : la création du dépôt et de l'instance appartient au profil ([Gérer les profils](../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md)), l'initialisation (fiche, Zotero, clés) à sa première session ([Initialiser l'enquête](../ressources/hermes-agent/profil-narragora/skills/enquete-initialisation.md)).
 
 ## Fourni par l'équipe
 

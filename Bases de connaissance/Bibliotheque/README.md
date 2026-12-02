@@ -13,7 +13,7 @@ Ce dossier est un **template**. Il ne porte aucune information d'état : ni raci
 
 ## La logique du lien Zotero
 
-Le groupe « narragora » est une **bibliothèque de groupe Zotero**, jamais une bibliothèque personnelle. Son branchement (clé API, identifiant du groupe) vit dans le `.env` du profil Narragora, jamais dans ce dépôt.
+Le groupe « narragora » est une **bibliothèque de groupe Zotero**, jamais une bibliothèque personnelle. Son branchement (clé API, identifiant du groupe) vit dans le `.env` du profil, jamais dans ce dépôt.
 
 La bibliothèque porte deux racines :
 

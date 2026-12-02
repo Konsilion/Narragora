@@ -5,13 +5,13 @@ description: "Use when déployer ou gérer le service Hindsight du poste."
 
 # Gestion Hindsight
 
-Skill du domaine mémoire du profil Narragora, propre au profil Narragora. Elle porte le déploiement et la gestion du service Hindsight du poste, son serveur et sa base, et la création des banques mémoire des profils. L'usage de la mémoire par les profils est porté par la skill commune `utiliser-hindsight`.
+Skill du domaine mémoire, propre au miroir de maintenance du dépôt officiel. Elle porte le déploiement et la gestion du service Hindsight du poste, son serveur et sa base, et la création des banques mémoire des profils. L'usage de la mémoire par les profils est porté par la skill commune `utiliser-hindsight` de la distribution.
 
 ## Ce que fait l'agent
 
-1. Il déploie le serveur Hindsight et sa base dans la stack racine du poste, en premier dans l'ordre de déploiement, à partir du modèle officiel (compose external-pg de vectorize-io/hindsight). Hindsight porte les mémoires de tous les profils du poste, une banque mémoire par profil, le profil Narragora comme les profils Enquête.
+1. Il déploie le serveur Hindsight et sa base dans la stack racine du poste, en premier dans l'ordre de déploiement, à partir du modèle officiel (compose external-pg de vectorize-io/hindsight). Hindsight porte les mémoires de tous les profils du poste, une banque mémoire par profil.
 2. Il vérifie le service par sa probe de santé, sur le port retenu au déploiement.
-3. Il crée la banque mémoire d'un profil au moment où le profil se met en place, la banque naît avec le profil, jamais après coup. La sienne, `hermes-narragora`, à l'installation du profil Narragora, celle d'un profil Enquête, `hermes-<nom-enquete>`, à l'initialisation de l'enquête, créée et branchée par le profil Narragora en même temps que l'instance LightRAG. Le profil Enquête ne crée rien, il consomme sa banque déjà en place.
+3. Il crée la banque mémoire d'un profil au moment où le profil se met en place, la banque naît avec le profil, jamais après coup. La sienne, `hermes-<nom-du-profil>`, à l'installation du profil, celle d'une enquête suivante, `hermes-<nom-enquete>`, à la création de l'enquête, créée et branchée en même temps que l'instance LightRAG.
 
 ## La procédure de déploiement
 

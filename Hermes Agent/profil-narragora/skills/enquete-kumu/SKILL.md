@@ -5,7 +5,7 @@ description: "Use when peupler, vérifier ou visualiser le graphe Kumu."
 
 # Piloter Kumu
 
-Skill du domaine graphe du profil Enquête. Elle porte le cycle complet du graphe, du peuplement par le script au raccordement de la narration après le passage dans Kumu.
+Skill du domaine graphe du profil. Elle porte le cycle complet du graphe, du peuplement par le script au raccordement de la narration après le passage dans Kumu.
 
 ## Le peuplement
 

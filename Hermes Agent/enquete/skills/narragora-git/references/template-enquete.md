@@ -15,7 +15,7 @@ Le template des enquêtes (`~/.narragora/officiel/enquete-template/`) naît de l
 
 ## Lire la bibliothèque Zotero d'une enquête
 
-Les clés vivent dans le `.env` du profil Enquête (`~/.hermes/profiles/<enquete>/.env`), clés `ZOTERO_API_KEY` et `ZOTERO_GROUP_ID`. Les lire en silence, ne jamais afficher leur valeur ni les écrire dans un fichier du dépôt.
+Les clés vivent dans le `.env` du profil (`~/.hermes/profiles/<enquete>/.env`), clés `ZOTERO_API_KEY` et `ZOTERO_GROUP_ID`. Les lire en silence, ne jamais afficher leur valeur ni les écrire dans un fichier du dépôt.
 
 Gestuel :
 1. `GET /groups/<id>/collections?limit=100` — l'arbre complet des collections, `data.parentCollection` donne l'arborescence, `data.name` le nom, `meta.numItems` le remplissage.
@@ -23,11 +23,11 @@ Gestuel :
 3. `GET /groups/<id>/items/<key>` — le détail d'une note, son contenu HTML vit dans `data.note`.
 4. `GET /groups/<id>/items/<key>/children` — les notes enfants et pièces jointes d'un item.
 
-En-têtes requis : `Zotero-API-Key` et `Zotero-API-Version: 3`. Toute écriture par l'API est un acte d'enquête, pas de template : la lecture seule suffit à la généralisation, une écriture dans la bibliothèque d'une enquête depuis le profil Narragora ne se fait jamais.
+En-têtes requis : `Zotero-API-Key` et `Zotero-API-Version: 3`. Toute écriture par l'API est un acte d'enquête, pas de template : la lecture seule suffit à la généralisation, une écriture dans la bibliothèque d'une enquête depuis le miroir de maintenance ne se fait jamais.
 
 ## Intégrer la doctrine dans la même passe
 
-Un chantier de généralisation ne s'arrête pas au template : la doctrine portée par le nouveau dossier s'intègre à la documentation officielle et aux skills sources dans la même passe, sous peine de dire deux choses différentes. Les cibles types : la page du service dans `docs/pages/ressources/services-en-ligne/`, la page d'initialisation du profil (`initialiser-enquete.md`, qui liste les dossiers propres au dispositif), l'encadré doctrine de `logique-systeme.md`, le tutoriel (`index.md`, le mécanisme touché), le tableau des dépôts de `forge-git.md`, et les skills sources du profil Enquête sous `Hermes Agent/profil-narragora/skills/` (celles qui consomment le gabarit : stratégie, conduite de vague). Après édition, un build strict complet depuis `Documentation/` fait foi — un build anormalement rapide après purge se vérifie par `grep` du HTML servi (`site/...`) sur une phrase nouvelle, l'absence de la phrase dans le HTML servi signifie un build incrémental trompeur.
+Un chantier de généralisation ne s'arrête pas au template : la doctrine portée par le nouveau dossier s'intègre à la documentation officielle et aux skills sources dans la même passe, sous peine de dire deux choses différentes. Les cibles types : la page du service dans `docs/pages/ressources/services-en-ligne/`, la page d'initialisation du profil (`enquete-initialisation.md`, qui liste les dossiers propres au dispositif), l'encadré doctrine de `logique-systeme.md`, le tutoriel (`index.md`, le mécanisme touché), le tableau des dépôts de `forge-git.md`, et les skills sources de la distribution sous `Hermes Agent/profil-narragora/skills/` (celles qui consomment le gabarit : stratégie, conduite de vague). Après édition, un build strict complet depuis `Documentation/` fait foi — un build anormalement rapide après purge se vérifie par `grep` du HTML servi (`site/...`) sur une phrase nouvelle, l'absence de la phrase dans le HTML servi signifie un build incrémental trompeur.
 
 ## Périmètre
 

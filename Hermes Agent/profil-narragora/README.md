@@ -1,6 +1,8 @@
-# Profil Enquête
+# Profil narragora
 
-Le profil Enquête est le compagnon d'enquête de Narragora. Un profil Enquête correspond à une enquête, son dossier de travail est le dépôt Git de l'enquête, créé depuis le template officiel des enquêtes et cloné dans `~/.narragora/enquetes/<nom-enquete>/`. Il conduit la vague d'enquête de bout en bout, de la stratégie au graphe Kumu, étapes 0 à 6, et exploite sa mémoire long terme Hindsight (port retenu au déploiement, 8888 par défaut). Il n'agit que dans le périmètre de cette enquête, il ne touche jamais à Docker.
+Le profil narragora est le compagnon d'enquête de Narragora, le profil commun à toutes les enquêtes. Un profil installé correspond à une enquête, son dossier de travail est le dépôt Git de l'enquête, créé depuis le template officiel des enquêtes et cloné dans `~/.narragora/enquetes/<nom-enquete>/`. Il conduit la vague d'enquête de bout en bout, de la stratégie au graphe Kumu, étapes 0 à 6, et exploite sa mémoire long terme Hindsight (port retenu au déploiement, 8888 par défaut).
+
+Le profil est auto-porteur. À l'initialisation d'une enquête, il vérifie si les conteneurs nécessaires existent déjà (Qdrant, Hindsight, LightRAG, réseau commun), les crée s'ils sont absents, s'y connecte s'ils sont présents. Plusieurs enquêtes simultanées partagent la même stack, nommée narragora-stack.
 
 ## Installation
 
@@ -10,7 +12,7 @@ Un profil par enquête, le profil s'installe donc sous le nom de l'enquête, cho
 hermes profile install "Hermes Agent/profil-narragora" --name <nom-enquete>
 ```
 
-Le manifest porte le nom générique `enquete`, l'option `--name` installe le profil sous le nom de l'enquête, et son allowlist `distribution_owned` limite l'import aux fichiers de la distribution (les dossiers `tools/` et `kumu/` portés par la documentation restent hors de l'installation). À l'installation, le profil Enquête reçoit le bloc modèle du profil qui l'installe (le profil Narragora), il tourne dès sa création sur le modèle du poste (zai-glm-5-3, servi par l'API Mistral AI dans Narragora), au niveau de raisonnement high (surcharge `agent.reasoning_overrides` appliquée avec le bloc modèle). La clé API du fournisseur vit dans le `.env` du profil, assemblé à la création depuis le `.env` du profil Narragora. Chacun peut ensuite régler un autre modèle ou un autre niveau à la main (`hermes model`). Le dépôt de l'enquête (créé ou rejoint à la création) devient le dossier de travail du profil, fixé par la clé officielle `terminal.cwd` sur le clone `~/.narragora/enquetes/<nom-enquete>/`, l'instance LightRAG de l'enquête tourne sur le port attribué à la création, distinct de 9621, dans la stack racine du poste (déploiement par le profil Narragora).
+Le manifest porte le nom générique `narragora`, l'option `--name` installe le profil sous le nom de l'enquête, et son allowlist `distribution_owned` limite l'import aux fichiers de la distribution (les dossiers `tools/` et `kumu/` portés par la documentation restent hors de l'installation). À l'installation, le profil reçoit le bloc modèle du profil qui l'installe (le profil Default de Hermes), il tourne dès sa création sur le modèle du poste (zai-glm-5-3, servi par l'API Mistral AI dans Narragora), au niveau de raisonnement high (surcharge `agent.reasoning_overrides` appliquée avec le bloc modèle). La clé API du fournisseur vit dans le `.env` du profil, assemblé à l'installation. Chacun peut ensuite régler un autre modèle ou un autre niveau à la main (`hermes model`). Le dépôt de l'enquête (créé ou rejoint) devient le dossier de travail du profil, fixé par la clé officielle `terminal.cwd` sur le clone `~/.narragora/enquetes/<nom-enquete>/`, l'instance LightRAG de l'enquête tourne sur le port attribué à la création, distinct de 9621, dans la stack du poste.
 
 ## Les clés
 

@@ -5,7 +5,7 @@ description: "Use when conduire la vague, de la collecte au corpus final."
 
 # Conduire la vague d'enquête
 
-Skill du domaine collecte du profil Enquête. Elle porte la conduite autonome de la vague, de l'enquête sur le web jusqu'à la narration.
+Skill du domaine collecte du profil. Elle porte la conduite autonome de la vague, de l'enquête sur le web jusqu'à la narration.
 
 ## Ce que fait l'agent
 

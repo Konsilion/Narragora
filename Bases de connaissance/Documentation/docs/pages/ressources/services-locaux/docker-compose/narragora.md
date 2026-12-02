@@ -4,7 +4,7 @@ title: La stack Narragora
 
 # La stack Narragora
 
-La **stack Narragora** est le socle Docker du poste. Elle porte **les services mutualisés du poste** (Hindsight et sa base, Qdrant, Crawl4AI), **l'instance LightRAG de la Documentation** et les **blocs profilés des enquêtes**. Chaque service compte sa page propre dans la sous-section **Services locaux** ([Hindsight](../hindsight.md), [LightRAG](../lightrag.md) (Qdrant y vit en section), [Crawl4AI](../crawl4ai.md)), cette page ne porte que la stack elle-même et son paramétrage. Elle est déployée une fois à l'installation, par le profil Narragora (voir [Hermes Desktop, §3](../../../installation/hermes.md#3-lancer-linstallation-de-narragora)).
+La **stack Narragora** est le socle Docker du poste. Elle porte **les services mutualisés du poste** (Hindsight et sa base, Qdrant, Crawl4AI), **l'instance LightRAG de la Documentation** et les **blocs profilés des enquêtes**. Chaque service compte sa page propre dans la sous-section **Services locaux** ([Hindsight](../hindsight.md), [LightRAG](../lightrag.md) (Qdrant y vit en section), [Crawl4AI](../crawl4ai.md)), cette page ne porte que la stack elle-même et son paramétrage. Elle est déployée une fois à l'installation, par le profil (voir [Hermes Desktop, §3](../../../installation/hermes.md#3-lancer-linstallation-de-narragora)).
 
 ## 1. Le dossier de la stack
 
@@ -12,7 +12,7 @@ La stack vit dans le dossier caché `~/.narragora/`, l'unique emplacement de tou
 
 ```text
 ~/.narragora/
-├── officiel/             # le parent des deux dépôts officiels gérés par le profil Narragora
+├── officiel/             # le parent des deux dépôts officiels du poste
 │   ├── narragora/       # le clone du dépôt officiel (documentation, profils, corpus LightRAG de la Documentation)
 │   └── enquete-template/ # le clone permanent du template officiel des enquêtes (Konsilion/narragora-enquete)
 ├── docker-compose.yml    # la stack racine du poste, services mutualisés et blocs profilés d'enquête
@@ -21,7 +21,7 @@ La stack vit dans le dossier caché `~/.narragora/`, l'unique emplacement de tou
 └── enquetes/<nom-enquete>/    # les dépôts Git des enquêtes du poste (voir LightRAG)
 ```
 
-Le dossier est caché (le point initial du nom), la stack y est à l'abri des manipulations accidentelles, le gestuel de déploiement appartenant au profil Narragora. Le dossier `officiel/` regroupe les deux dépôts officiels gérés par le profil Narragora. Le clone du dépôt officiel vit dans `officiel/narragora/`, il porte la documentation, les profils installables et le dossier `Bibliotheque/RAG/` du corpus de la Documentation, monté par la stack. Le template officiel des enquêtes vit dans son clone permanent `officiel/enquete-template/`, champ d'écriture du profil Narragora au même titre que le dépôt officiel. Les dépôts Git des enquêtes vivent dans le sous-dossier `enquetes/` de la même racine, décrits avec leur instance LightRAG (voir [LightRAG](../lightrag.md)).
+Le dossier est caché (le point initial du nom), la stack y est à l'abri des manipulations accidentelles, le gestuel de déploiement appartenant au profil. Le dossier `officiel/` regroupe les deux dépôts officiels du poste. Le clone du dépôt officiel vit dans `officiel/narragora/`, il porte la documentation, le profil installable et le dossier `Bibliotheque/RAG/` du corpus de la Documentation, monté par la stack. Le template officiel des enquêtes vit dans son clone permanent `officiel/enquete-template/`. Les dépôts Git des enquêtes vivent dans le sous-dossier `enquetes/` de la même racine, décrits avec leur instance LightRAG (voir [LightRAG](../lightrag.md)).
 
 ## 2. Les quatre conteneurs mutualisés, plus l'instance Documentation
 
@@ -37,7 +37,7 @@ Le `docker-compose.yml` est rédigé par l'agent à partir des modèles officiel
 
 Les conteneurs ne portent pas de noms figés, un conteneur homonyme d'un autre projet du poste (un Hindsight déjà installé pour un autre usage, par exemple) ne peut donc pas bloquer le déploiement. Les services restent joignables par leur nom de service sur le réseau du compose (`hindsight-db:5432`, `qdrant:6333`).
 
-Les règles d'accès sont uniformes, toutes les API n'écoutent que sur `127.0.0.1` (poste seul). Hindsight et sa base portent les mémoires de **tous les profils** du poste, le profil Narragora comme les profils Enquête, une banque mémoire par profil (voir [Hindsight](../hindsight.md)). Qdrant porte les vecteurs de **toutes les instances LightRAG** du poste, l'instance Documentation de cette stack et celles des profils Enquête, chacune isolée par son `WORKSPACE` (voir [LightRAG](../lightrag.md) et sa [section Qdrant](../lightrag.md#qdrant-lindex-vectoriel)).
+Les règles d'accès sont uniformes, toutes les API n'écoutent que sur `127.0.0.1` (poste seul). Hindsight et sa base portent les mémoires de **tous les profils** du poste, une banque mémoire par profil (voir [Hindsight](../hindsight.md)). Qdrant porte les vecteurs de **toutes les instances LightRAG** du poste, l'instance Documentation de cette stack et celles des enquêtes, chacune isolée par son `WORKSPACE` (voir [LightRAG](../lightrag.md) et sa [section Qdrant](../lightrag.md#qdrant-lindex-vectoriel)).
 
 **Le port de Hindsight suit le poste.** L'API de Hindsight répond par défaut sur `127.0.0.1:8888`. Si un autre Hindsight tourne déjà sur ce port (un poste déjà équipé d'une instance antérieure), le déploiement retient **le premier port libre suivant** (8889, puis 8890, et ainsi de suite), porté par la variable `HINDSIGHT_PORT` du `.env` de la stack, lue par le compose. Son interface web (le Control Plane) suit la même règle, portée par `HINDSIGHT_CP_PORT` (9999 par défaut, premier port libre suivant sinon). Hermes pointe alors sur les ports retenus, et toutes les probes et consignes de la documentation valent pour le port de l'API retenu.
 
@@ -53,9 +53,9 @@ L'instance Documentation monte le dossier `Bibliotheque/RAG/` du dépôt officie
 
 ## 4. Qui déploie, dans quel ordre
 
-C'est le profil Narragora qui déploie cette stack à l'installation, service après service, en suivant cette documentation (le récap de chaque service, avec son pilote, voir [Outils & usages](../../../installation/logiciels.md)) :
+C'est le profil qui déploie cette stack à l'installation, service après service, en suivant cette documentation (le récap de chaque service, avec son pilote, voir [Outils & usages](../../../installation/logiciels.md)) :
 
-1. Il déploie **la stack du profil Narragora** avec Hindsight, la mémoire long terme (voir [Hindsight](../hindsight.md)), puis crée la banque mémoire du profil, `hermes-narragora` (voir [Hindsight](../hindsight.md)).
+1. Il déploie **la stack du poste** avec Hindsight, la mémoire long terme (voir [Hindsight](../hindsight.md)), puis crée la banque mémoire du profil, `hermes-<nom-enquete>` (voir [Hindsight](../hindsight.md)).
 2. Il y déploie **l'instance LightRAG de la Documentation**, la consultation de la connaissance, et son Qdrant (voir [LightRAG](../lightrag.md)).
 3. Il y déploie **Crawl4AI**, le crawling du web (voir [Crawl4AI](../crawl4ai.md)).
 4. Il branche les **services en ligne**, les clés API prenant place dans le `.env` de Hermes (voir [Fournisseur LLM](../../services-en-ligne/fournisseur-llm.md), première page du branchement des services).
@@ -64,7 +64,7 @@ C'est le profil Narragora qui déploie cette stack à l'installation, service ap
 
     D'autres configurations de l'agent (un profil vierge, installé et réglé à la main) pourraient piloter l'installation. Elles ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur les profils de Narragora, seuls profils fournis et testés.
 
-Les services locaux peuvent être installés par l'humain. Chaque page de cette section porte ses instructions, rien n'est caché. Il est toutefois recommandé de **confier l'installation au profil Narragora**. On lui donne la consigne, il déploie, vérifie et câble l'ensemble, service après service, en suivant cette documentation.
+Les services locaux peuvent être installés par l'humain. Chaque page de cette section porte ses instructions, rien n'est caché. Il est toutffois recommandé de **confier l'installation au profil**. On lui donne la consigne, il déploie, vérifie et câble l'ensemble, service après service, en suivant cette documentation.
 
 ## 5. Vérifier la stack
 
@@ -93,6 +93,6 @@ Le fichier complet de la stack vit dans le dépôt, avec les dossiers profils :
 Hermes Agent/profil-narragora/narragora-stack/docker-compose.yml
 ```
 
-C'est lui que le profil Narragora déploie à l'installation, adapté à l'API locale du poste. Il porte aussi, en exemple commenté, le bloc service profilé d'une instance d'enquête, que le profil Narragora recopie à la création de chaque enquête (voir [LightRAG](../lightrag.md)).
+C'est lui que le profil déploie à l'installation, adapté à l'API locale du poste. Il porte aussi, en exemple commenté, le bloc service profilé d'une instance d'enquête, que le profil recopie à la création de chaque enquête (voir [LightRAG](../lightrag.md)).
 
 [Fichier de la stack racine](../../../../../Hermes Agent/profil-narragora/narragora-stack/docker-compose.yml){: download="docker-compose.yml" }

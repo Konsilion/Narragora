@@ -19,21 +19,21 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 `MEMORY.md` et `USER.md` sont les fichiers du prompt système que l'agent
 réécrit lui-même, à sa main. Les règles qui fondent Narragora n'y ont donc
 pas leur place. Une consigne donnée en conversation pourrait amener l'agent
-à les retoucher, et la maintenance dériverait d'une session à l'autre.
+à les retoucher, et le processus standard dériverait d'un enquêteur à l'autre.
 La répartition :
 
-- les **principes de conduite** vivent dans [SOUL.md](soul.md), rédigé par l'humain et hors de portée de l'agent ;
-- la **procédure de chaque travail** vit dans les [skills du profil](skills/narragora-lightrag.md), verrouillées. Une demande faite en conversation ne réécrit pas le standard ;
-- `MEMORY.md` ne retient que des faits d'environnement : rien qui fasse autorité sur la conduite du travail.
+- les **principes de conduite** vivent dans [SOUL.md](soul.md), rédigé par l'équipe et hors de portée de l'agent ;
+- la **procédure de chaque étape** vit dans les [skills du profil](skills/enquete-strategie.md), verrouillées. Une demande faite en conversation ne réécrit pas le standard, son évolution relève de l'équipe ;
+- `MEMORY.md` ne retient que des faits d'environnement : rien qui fasse autorité sur la conduite de l'enquête.
 
 ## La version de référence
 
-`MEMORY.md` n'est pas livré par la distribution, l'allowlist `distribution_owned` du manifest ne le revendique pas. Chaque profil installé garde le sien sur son poste, l'agent l'écrit à sa main et aucune mise à jour (`hermes profile update`) ne l'écrase. Le dépôt tient une version de référence, elle illustre les faits d'environnement attendus dans ce fichier :
+`MEMORY.md` n'est pas livré par la distribution, l'allowlist `distribution_owned` du manifest ne le revendique pas. Chaque profil installé garde le sien sur son poste, l'agent l'écrit à sa main et aucune mise à jour (`hermes profile update`) ne l'écrase. Le dépôt tient une version de référence. Le profil installateur la copie dans le dossier du nouveau profil à la création de l'enquête (geste de la référence de création, voir [Gérer les profils](skills/gerer-les-profils.md)), sa mémoire part ainsi avec le contexte de l'enquête, jamais nue. Elle illustre les faits d'environnement attendus dans ce fichier :
 
 `````text
 --8<-- "../../Hermes Agent/profil-narragora/MEMORY.md"
 `````
 
-## Notes du profil, mémoire des travaux
+## Notes du profil, mémoire des enquêtes
 
-Les notes du profil portent les faits d'environnement. La mémoire des travaux vit dans [Hindsight](../../services-locaux/hindsight.md), la mémoire long terme de l'agent, dans la **banque mémoire propre au profil Narragora**. En cours de session, la skill active porte le détail. Les notes ne retiennent que ce qui doit survivre au chantier.
+Les notes du profil portent les faits d'environnement. La mémoire des enquêtes vit dans [Hindsight](../../services-locaux/hindsight.md), la mémoire long terme de l'agent, dans la **banque mémoire propre au profil**. En cours d'enquête, la skill active et la session portent le détail. Les notes ne retiennent que ce qui doit survivre à la vague.

@@ -12,7 +12,7 @@ metadata:
 
 # Crawler le web avec Crawl4AI
 
-Skill du domaine collecte du profil Enquête. Elle porte l'usage du serveur Crawl4AI du poste pour ramener les inscriptions depuis les URLs identifiées à la stratégie. Elle est appelée par la skill Conduire la vague d'enquête à l'étape de collecte, elle ne se substitue pas à elle. Le déploiement du service appartient à la stack racine du poste, déployée par le profil Narragora.
+Skill du domaine collecte du profil. Elle porte l'usage du serveur Crawl4AI du poste pour ramener les inscriptions depuis les URLs identifiées à la stratégie. Elle est appelée par la skill Conduire la vague d'enquête à l'étape de collecte, elle ne se substitue pas à elle. Le service appartient à la stack du poste, que le profil crée à l'initialisation si elle est absente.
 
 ## Ce que fait l'agent
 
@@ -24,7 +24,7 @@ Le crawl n'est jamais automatique : il ne démarre qu'à l'ordre explicite de l'
 
 ## Le serveur du poste
 
-Le service est déjà déployé sur le poste à l'installation, rien à installer, rien à déployer. Le profil Enquête ne touche jamais à Docker, il interroge l'API locale du service, écoute en local sur le port 11235 :
+Le service est déjà déployé sur le poste à l'installation, rien à installer, rien à déployer. Le service vit dans la stack du poste, que le profil crée à l'initialisation si elle est absente, il interroge l'API locale du service, écoute en local sur le port 11235 :
 
 ```bash
 curl -s http://localhost:11235/health
@@ -75,7 +75,7 @@ La page de départ compte pour la profondeur 0 (avec `max_depth: 2`, le crawl ra
 
 ## Les règles de sécurité
 
-- Le serveur n'est jamais exposé au-delà de localhost, le port 11235 écoute sur 127.0.0.1, ce réglage ne se change pas depuis le profil Enquête.
+- Le serveur n'est jamais exposé au-delà de localhost, le port 11235 écoute sur 127.0.0.1, ce réglage ne se change pas depuis le profil.
 - Le jeton ne quitte jamais le `.env`, il se lit par la variable `CRAWL4AI_API_TOKEN`, jamais en clair dans le chat ni dans un fichier du dépôt.
 - Jamais de code JavaScript dans les paramètres `js_code` ou `js_only`, ni dans `hooks`, d'une requête. Ces paramètres exécutent du code arbitraire dans le navigateur du serveur, une faille critique les a touchés avant la version 0.8.0 (corrigée depuis, le poste tourne au-dessus du correctif). Le crawl d'une vague n'en a jamais besoin, une page qui exige du JavaScript sur mesure est signalée à l'enquêteur, elle n'est pas contournée.
 - Une page protégée (bot wall, paywall, login) n'est pas forcée. La collecte passe à d'autres sources et rend compte de l'écart.
@@ -88,7 +88,7 @@ La page de départ compte pour la profondeur 0 (avec `max_depth: 2`, le crawl ra
 
 - La skill ramène du contenu, elle ne décide pas de la collecte. Les URLs, les graines et la profondeur relèvent du fichier de cadrage, tout écart constaté se signale à l'enquêteur avant de crawler.
 - Le tri, le typage et le dépôt des inscriptions appartiennent à la skill Conduire la vague d'enquête.
-- La gestion du service (déploiement, jeton, plafond de profondeur) appartient au profil Narragora, le détail vit dans la documentation Narragora, section Services locaux, page Crawl4AI.
+- La gestion du service (déploiement, jeton, plafond de profondeur) relève de la stack du poste, gérée par le profil (skill Initialiser l'enquête), le détail vit dans la documentation Narragora, section Services locaux, page Crawl4AI.
 
 ## Le rôle de l'enquêteur
 

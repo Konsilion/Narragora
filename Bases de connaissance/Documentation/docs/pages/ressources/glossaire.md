@@ -26,7 +26,7 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Chose négociée (*matter of concern*).** Un énoncé contesté. Dès qu'un autre actant pointe vers lui en le contestant, il devient une chose négociée. La distinction avec le fait établi n'est pas un jugement que porte l'enquêteur, c'est une propriété du réseau, observable en suivant les associations[^ant-latour2004] (voir **Fait établi**) ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
-- **Corpus final.** Le corpus réuni de la vague, les inscriptions collectées et le corpus initial ensemble, dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, dans Zotero. Une fois ce corpus réuni, l'agent peut proposer d'[amorcer le RAG](../ressources/services-locaux/lightrag.md) de l'enquête ([conduire la vague](hermes-agent/profils-enquete/skills/enquete-vague.md)).
+- **Corpus final.** Le corpus réuni de la vague, les inscriptions collectées et le corpus initial ensemble, dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, dans Zotero. Une fois ce corpus réuni, l'agent peut proposer d'[amorcer le RAG](../ressources/services-locaux/lightrag.md) de l'enquête ([conduire la vague](hermes-agent/profil-narragora/skills/enquete-vague.md)).
 
 - **Controverse.** Une controverse territoriale (la gestion de l'eau, un document d'urbanisme, un projet d'aménagement) se lit comme le **déploiement d'un réseau**, une succession de mesures, d'inscriptions et d'alliances qu'il s'agit de retracer sans présupposer lesquelles tiendront. Le graphe conserve la controverse. Une contradiction entre deux assertions n'est pas une erreur de saisie, c'est l'observable même de l'enquête ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
@@ -40,7 +40,7 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 ## É
 
-- **Enquête.** Le projet de recherche au triptyque propre territoire/thématique/temps, posé au cadrage et consigné dans le `README.md` du dépôt. Elle se déroule en vagues, qui reprennent son triptyque sans le changer : changer un axe appelle la création d'une nouvelle enquête ([Établir la stratégie d'enquête](hermes-agent/profils-enquete/skills/enquete-strategie.md)).
+- **Enquête.** Le projet de recherche au triptyque propre territoire/thématique/temps, posé au cadrage et consigné dans le `README.md` du dépôt. Elle se déroule en vagues, qui reprennent son triptyque sans le changer : changer un axe appelle la création d'une nouvelle enquête ([Établir la stratégie d'enquête](hermes-agent/profil-narragora/skills/enquete-strategie.md)).
 
 - **Énoncé.** Le matériau de l'enquête (une phrase, un paragraphe, un compte rendu, un texte libre, une note de terrain). « Un énoncé n'est jamais une information flottante : c'est un ensemble de propositions que quelqu'un porte sur des événements, inscrites dans un récit. Peupler l'ontologie, c'est rendre explicites ces quatre dimensions » ([peupler l'ontologie](../tutoriel/peupler-ontologie.md), [Mener la vague d'enquête](../tutoriel/mener-vague-enquete.md)).
 
@@ -52,13 +52,13 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Fait établi (*matter of fact*).** Un énoncé qui circule dans le réseau sans rencontrer de résistance et se comporte, en pratique, comme un fait établi, stabilisé faute de débat, jamais « vrai ». Dès qu'un autre actant le conteste, il devient **chose négociée**[^ant-latour2004] ([théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
-- **Fait local.** Un chemin propre au poste, un réglage propre à une machine, un secret — tout ce qu'une autre installation du dispositif ne retrouve pas. Une skill versionnée n'en porte jamais : le fait local vit dans la config du profil, son `.env` ou la mémoire de session, la skill le lit (règle complète : [skill narragora-git](hermes-agent/profil-narragora/skills/narragora-git.md), point 6).
+- **Fait local.** Un chemin propre au poste, un réglage propre à une machine, un secret — tout ce qu'une autre installation du dispositif ne retrouve pas. Une skill versionnée n'en porte jamais : le fait local vit dans la config du profil, son `.env` ou la mémoire de session, la skill le lit (règle complète : [skill narragora-git](hermes-agent/profil-enquete/skills/narragora-git.md), point 6).
 
 - **Fragment.** La portion exacte citée d'une inscription, localisée précisément dans le média qui la porte (passage de texte, plage d'un enregistrement, zone d'une image). Règle : **toute proposition doit pouvoir être citée. Sans fragment, elle n'est pas sourcée**. Le principe est indépendant du média, avec quatre classes symétriques (`TextFragment`, `ImageFragment`, `AudioFragment`, `VideoFragment`) sous `MediaFragment` (⊑ E73), localisées par `hasLocator` ([peupler l'ontologie](../tutoriel/peupler-ontologie.md), [module narratif](../dispositif/ontologies/nont-narrative.md)).
 
 ## G
 
-- **Graine.** Un nœud de départ de la vague, un événement du territoire à identifier ou une inscription du premier corpus, vérifié contre les trois axes de cadrage. Les résultats de l'enquête peuvent sortir des trois axes, les graines jamais ([établir la stratégie d'enquête](hermes-agent/profils-enquete/skills/enquete-strategie.md)).
+- **Graine.** Un nœud de départ de la vague, un événement du territoire à identifier ou une inscription du premier corpus, vérifié contre les trois axes de cadrage. Les résultats de l'enquête peuvent sortir des trois axes, les graines jamais ([établir la stratégie d'enquête](hermes-agent/profil-narragora/skills/enquete-strategie.md)).
 
 - **Grille de peuplement.** La grille de lecture commune (**dépouiller, ancrer, proposer, situer**) qui transforme un énoncé en connaissances peuplées, détaillée dans [Peupler l'ontologie](../tutoriel/peupler-ontologie.md) et qui s'applique aussi bien à la version IA que manuelle de l'enquête, à savoir **dépouiller** (de quoi parle ton énoncé ?), **ancrer** (remonte à l'événement), **proposer** (décompose en propositions, ancre-les dans les inscriptions), **situer** (rattache au récit, jamais optionnel).
 

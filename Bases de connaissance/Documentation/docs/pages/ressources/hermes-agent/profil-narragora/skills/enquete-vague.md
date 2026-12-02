@@ -4,7 +4,7 @@ title: Conduire la vague d'enquête
 
 # Conduire la vague d'enquête
 
-Skill du domaine collecte du profil Enquête. Elle porte la conduite autonome de la vague, de l'enquête sur le web jusqu'à la narration.
+Skill du domaine collecte du profil. Elle porte la conduite autonome de la vague, de l'enquête sur le web jusqu'à la narration.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Brave Search</span>

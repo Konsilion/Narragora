@@ -4,7 +4,7 @@ title: Accompagner la documentation
 
 # Accompagner la documentation
 
-Skill du domaine documentation du profil Enquête. Elle gère le logiciel Zensical dans le dépôt de l'enquête et accompagne la constitution de la documentation propre à l'enquête, née du scaffold Zensical vierge embarqué par le template.
+Skill du domaine documentation du profil. Elle gère le logiciel Zensical dans le dépôt de l'enquête et accompagne la constitution de la documentation propre à l'enquête, née du scaffold Zensical vierge embarqué par le template.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Hermes Agent</span>

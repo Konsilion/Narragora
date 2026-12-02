@@ -5,7 +5,7 @@ description: "Use when initialiser l'enquête à la première session : fiche du
 
 # Initialiser l'enquête
 
-Skill du domaine initialisation du profil Enquête. Elle porte la première session de l'enquête : la fiche de présentation du dépôt, la bibliothèque Zotero de groupe, les clés des services en ligne.
+Skill du domaine initialisation du profil. Elle porte la première session de l'enquête : la fiche de présentation du dépôt, la bibliothèque Zotero de groupe, les clés des services en ligne.
 
 ## Ce que fait l'agent
 
@@ -17,11 +17,12 @@ Skill du domaine initialisation du profil Enquête. Elle porte la première sess
 ## La procédure
 
 1. Actualiser le contexte du dépôt par un `git pull`, aucun travail ne part d'un état périmé.
-2. Lire le `README.md` du dépôt : une fiche déjà validée signe une enquête déjà initialisée, l'initialisation ne se rejoue pas. Une fiche vide ou incomplète appelle son écriture avec l'enquêteur.
-3. Écrire la fiche avec l'enquêteur, la faire valider, la committer : une saisie est un commit.
-4. Brancher la bibliothèque Zotero de groupe : clé API et identifiant du groupe dans le `.env` du profil, valeurs jamais affichées.
-5. Passer en revue les clés des services du `.env` du profil : chaque placeholder vide se donne par script à saisie masquée (`read -rs` sur `/dev/tty`), aucun secret ne transite par le chat, droits 600 sur le fichier.
-6. Vérifier : le dépôt est propre et poussé, la bibliothèque répond, aucune clé attendue ne manque ni n'est refusée par son service — chaque clé branchée se teste par une requête réelle à son service, le geste de la recherche web vit dans la documentation Narragora, section Services en ligne, page Recherche Web. Une clé refusée remonte à l'enquêteur avant toute vague, pas pendant elle. Rendre compte.
+2. **Vérifier la stack du poste.** Le profil est auto-porteur, il vérifie si les conteneurs nécessaires existent déjà (Qdrant, Hindsight, LightRAG, réseau commun), les crée s'ils sont absents, s'y connecte s'ils sont présents. Plusieurs enquêtes simultanées partagent la même stack, nommée narragora-stack. Le gestuel complet vit dans la documentation Narragora, section Services locaux, page La stack Narragora.
+3. Lire le `README.md` du dépôt : une fiche déjà validée signe une enquête déjà initialisée, l'initialisation ne se rejoue pas. Une fiche vide ou incomplète appelle son écriture avec l'enquêteur.
+4. Écrire la fiche avec l'enquêteur, la faire valider, la committer : une saisie est un commit.
+5. Brancher la bibliothèque Zotero de groupe : clé API et identifiant du groupe dans le `.env` du profil, valeurs jamais affichées.
+6. Passer en revue les clés des services du `.env` du profil : chaque placeholder vide se donne par script à saisie masquée (`read -rs` sur `/dev/tty`), aucun secret ne transite par le chat, droits 600 sur le fichier.
+7. Vérifier : le dépôt est propre et poussé, la bibliothèque répond, aucune clé attendue ne manque ni n'est refusée par son service — chaque clé branchée se teste par une requête réelle à son service, le geste de la recherche web vit dans la documentation Narragora, section Services en ligne, page Recherche Web. Une clé refusée remonte à l'enquêteur avant toute vague, pas pendant elle. Rendre compte.
 
 ## Les limites
 
@@ -32,11 +33,11 @@ Skill du domaine initialisation du profil Enquête. Elle porte la première sess
 - Le dossier `Hermes Agent/enquete/` du dépôt porte les documents libres de l'équipe de l'enquête, hors standard Narragora. Les lire au début de la session s'il s'en trouve.
 
 - L'initialisation précède la première vague : la stratégie d'enquête (étape 0) démarre une fois la fiche validée et les services branchés.
-- La création de l'enquête — le profil Enquête, le dépôt, l'instance LightRAG, la banque mémoire — appartient au profil Narragora : le profil Enquête n'installe rien et ne déploie rien.
+- La création de l'enquête — le dépôt, l'instance LightRAG, la banque mémoire — appartient au profil lui-même : le profil installé au nom de l'enquête gère la stack du poste, crée ou rejoint son dépôt, déploie son instance, branche sa mémoire.
 - Une clé absente ou refusée ne se contourne pas : le service correspondant reste non branché et le point remonte à l'enquêteur.
 - Seuls les dossiers `TBox/`, `ABox/` et `Bases de connaissance/Bibliotheque/` du dépôt sont propres au dispositif, le sous-dossier `Bibliotheque/RAG/` de l'enquête compris, le dossier `Bases de connaissance/Documentation/`, scaffold Zensical embarqué par le template, appartient à l'enquête, les dossiers `Hermes Agent/` aussi, le reste du dépôt aussi. Le dossier `Bases de connaissance/Bibliotheque/` porte la logique du lien et le gabarit `vague-template/`, aucune information d'état de la bibliothèque.
 - Les vagues ne se consignent pas dans la fiche, elles se lisent dans leurs traces : commits, corpus, narrations, `individus.ttl`, `commits.ttl`.
 
 ## Le rôle de l'enquêteur
 
-Valider la fiche de présentation, donner la bibliothèque Zotero de groupe et les clés des services en ligne. C'est la première session du profil Enquête, avant toute vague.
+Valider la fiche de présentation, donner la bibliothèque Zotero de groupe et les clés des services en ligne. C'est la première session du profil, avant toute vague.

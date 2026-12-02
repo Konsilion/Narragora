@@ -5,12 +5,12 @@ description: "Use when agir sur le dépôt Git de l'enquête."
 
 # Gérer le dépôt Git de l'enquête
 
-Skill du domaine Git du profil Enquête. Elle porte l'usage du dépôt Git de l'enquête, créé depuis le template officiel des enquêtes, seul dépôt sur lequel le profil agit.
+Skill du domaine Git du profil. Elle porte l'usage du dépôt Git de l'enquête, créé depuis le template officiel des enquêtes, seul dépôt sur lequel le profil agit.
 
 ## Ce que fait l'agent
 
 1. Avant toute demande, il actualise le contexte, un `git pull` amène l'état distant du dépôt de l'enquête, pour travailler sur la version à jour du corpus, de l'ABox et de la documentation. Aucune action ne part d'un état périmé.
-2. Il interagit uniquement avec le dépôt Git de l'enquête. Les autres dépôts, et d'abord le dépôt officiel de Narragora, ne relèvent pas du profil Enquête.
+2. Il interagit uniquement avec le dépôt Git de l'enquête. Les autres dépôts, et d'abord le dépôt officiel de Narragora, ne relèvent pas du profil.
 3. Il dépose sur le dépôt les fichiers ABox de l'enquête (l'ABox d'introspection `commits.ttl`, l'ABox peuplée `individus.ttl`). Le gestuel de mutualisation du corpus vit dans le `README.md` du dossier `Bibliotheque/RAG/` du dépôt.
 
 ## La procédure Git
@@ -37,9 +37,9 @@ rm -f "${TMPDIR:-/tmp}/gh_askpass.sh"
 4. Travailler dans le périmètre de l'enquête, le clone du dépôt de l'enquête est le dossier de travail du profil, tout autre dépôt est hors périmètre.
 5. Une saisie est un commit, une vague une branche. La branche de la vague naît à l'ouverture de la vague, dès la demande de sa création et avant tout autre geste qui la concerne (gabarit Zotero, cadrage, collecte, ABox) : aucun commit de vague ne se fait sur la branche principale, le merge à la clôture est le seul moment où la vague y revient. Travailler sur la branche de la vague en cours, un commit porte un acte et un seul, son message nomme l'acte. L'état d'une vague ne se diagnostique jamais depuis le seul arbre de travail : vérifier la branche courante (`git branch --show-current`) et croiser la mémoire persistante avant toute affirmation sur l'état d'une vague — une vague vit sur sa branche, l'arbre de travail peut être posé sur la branche principale, dont l'état périmé produit des affirmations fausses (une vague en cours y paraît inexistante).
 6. Déposer les fichiers ABox de l'enquête à leur place, `ABox/commits.ttl` pour l'ABox d'introspection, `ABox/individus.ttl` pour l'ABox peuplée, et rendre compte.
-7. Après un pull qui amène du corpus, suivre le gestuel de mutualisation du `README.md` du dossier `Bibliotheque/RAG/` du dépôt, l'arrêt et la relance du service LightRAG passent par le profil Narragora (bloc profilé de la stack racine), reconstruire les vecteurs par l'outil officiel `lightrag-rebuild-vdb` (le gestuel vit dans la skill Synchronisation RAG).
+7. Après un pull qui amène du corpus, suivre le gestuel de mutualisation du `README.md` du dossier `Bibliotheque/RAG/` du dépôt, l'arrêt et la relance du service LightRAG relèvent de la gestion de la stack du poste, propre au profil (skill Initialiser l'enquête), reconstruire les vecteurs par l'outil officiel `lightrag-rebuild-vdb` (le gestuel vit dans la skill Synchronisation RAG).
 8. À la clôture de la vague — **à la demande explicite de l'enquêteur**, après son retour de Kumu (vérification au vert par `verifier-individus.py`) et la narration raccordée (« Narration vague N - v2 » relue et validée) — suivre la séquence : préparer les commits Git de la vague sur sa branche ; consigner le regroupement dans `commits.ttl` par le script `consigner-cloture-vague.py` de la vague (l'usage vit dans le `--help` du script) ; passer `verifier-individus.py` sur l'ensemble (`individus.ttl` et `commits.ttl` au vert) ; committer les ABox — `commits.ttl` n'est jamais lui-même commité, il consigne le commit en cours, cet écart permanent est normal ; merger la branche de la vague vers la branche principale de l'enquête et la pousser ; vérifier l'additivité du merge contre la branche principale, aucun contenu de `individus.ttl` ni `commits.ttl` de la branche principale ne doit être retiré ni modifié, le contrôle additif de `verifier-individus.py` rejoué avec la version de la branche principale en référence fait foi (le contrôle le moins stochastique possible), pas une relecture à l'œil. Dans Zotero, le dossier de la vague quitte la racine « en cours » et rejoint la racine « terminées ». Une vague mergée ne se renégocie plus, discutable uniquement par les vagues suivantes.
-9. Le profil Enquête ne déploie rien, l'instance LightRAG de l'enquête est un bloc profilé de la stack racine, ajouté et démarré par le profil Narragora à la création. Les autres services du poste (Hindsight, Qdrant, Crawl4AI) appartiennent à la même stack racine. Le profil Enquête ne pilote jamais Docker, il interroge son API locale.
+9. Le profil ne déploie rien d'autre que la stack du poste, l'instance LightRAG de l'enquête est un bloc profilé de cette stack, ajouté et démarré par le profil à la création. Les autres services du poste (Hindsight, Qdrant, Crawl4AI) appartiennent à la même stack, partagée entre enquêtes. Le profil n'interroge que les API locales.
 
 ## Les limites
 
@@ -49,4 +49,4 @@ rm -f "${TMPDIR:-/tmp}/gh_askpass.sh"
 
 ## Le rôle de l'enquêteur
 
-Demander et valider les dépôts. L'agent exécute les commandes Git et rend compte. L'enquêteur décide des moments de commit, de push et de merge — la clôture de la vague se fait à sa demande explicite, le merge se valide par lui. La création du dépôt appartient au profil Narragora (documentation Narragora, section Hermes Agent, page Gérer les profils Enquête), son utilisation à la première session du profil Enquête (page Initialiser l'enquête).
+Demander et valider les dépôts. L'agent exécute les commandes Git et rend compte. L'enquêteur décide des moments de commit, de push et de merge — la clôture de la vague se fait à sa demande explicite, le merge se valide par lui. La création du dépôt appartient au profil (documentation Narragora, section Hermes Agent, page Gérer les profils), son utilisation à la première session du profil (page Initialiser l'enquête).

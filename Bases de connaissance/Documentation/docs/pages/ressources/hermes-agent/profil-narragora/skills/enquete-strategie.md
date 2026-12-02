@@ -4,7 +4,7 @@ title: Établir la stratégie d'enquête
 
 # Établir la stratégie d'enquête
 
-Skill du domaine stratégie du profil Enquête. Elle porte le cadrage du cahier des charges qui pilote la vague d'enquête.
+Skill du domaine stratégie du profil. Elle porte le cadrage du cahier des charges qui pilote la vague d'enquête.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Hermes Agent</span>

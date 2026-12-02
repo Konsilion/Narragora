@@ -8,7 +8,7 @@ metadata:
 
 # Accompagner la documentation
 
-Skill du domaine documentation du profil Enquête. Son périmètre tient en une phrase. Elle gère le logiciel Zensical dans le dépôt de l'enquête et accompagne la création de la documentation de l'enquête, aucune autre prérogative.
+Skill du domaine documentation du profil. Son périmètre tient en une phrase. Elle gère le logiciel Zensical dans le dépôt de l'enquête et accompagne la création de la documentation de l'enquête, aucune autre prérogative.
 
 ## Ce que fait l'agent
 
@@ -42,7 +42,7 @@ Le serveur écoute sur localhost, l'adresse exacte se lit dans sa sortie. Il s'a
   Ses éléments complètent la skill, ils ne la contredisent jamais.
 
 - La constitution de la documentation reste propre à l'enquête. Le scaffold embarqué par le template ne préécrit rien au-delà de l'index, l'agent propose des pages et l'enquêteur décide.
-- Le dépôt officiel de Narragora ne s'édite jamais depuis une enquête, sa documentation relève du profil Narragora.
+- Le dépôt officiel de Narragora ne s'édite jamais depuis une enquête, sa maintenance relève du mainteneur, qui travaille avec le même profil et un droit d'écriture géré côté GitHub.
 - Aucune prérogative hors Zensical et l'accompagnement, la doctrine, la distribution et les dépôts des autres enquêtes ne se touchent pas.
 - Le push reste l'ordre de l'enquêteur, la skill ne pousse rien.
 

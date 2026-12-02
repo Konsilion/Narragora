@@ -8,7 +8,7 @@ Zotero est la **mémoire partagée de Narragora** : bibliothèque d'inscriptions
 
 ## 1. Rejoindre le groupe Zotero
 
-Chaque enquête a **sa bibliothèque de groupe Zotero**, créée pour elle (ou existante), jamais une bibliothèque personnelle. Le profil Enquête branche cette bibliothèque à l'initialisation de l'enquête (voir [Initialiser l'enquête](../../ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md)).
+Chaque enquête a **sa bibliothèque de groupe Zotero**, créée pour elle (ou existante), jamais une bibliothèque personnelle. Le profil branche cette bibliothèque à l'initialisation de l'enquête (voir [Initialiser l'enquête](../../ressources/hermes-agent/profil-narragora/skills/enquete-initialisation.md)).
 
 1. Créez un compte sur [zotero.org](https://www.zotero.org/user/register/) si nécessaire.
 2. Rejoignez le groupe Zotero de votre enquête (un administrateur vous y invitera).
@@ -29,7 +29,7 @@ La clé API permet à Hermes d'accéder à la bibliothèque partagée sans conne
 
 ## 3. Brancher la clé
 
-Configurez la clé API et l'identifiant du groupe dans le `.env` du profil installé (`~/.hermes/profiles/<nom-du-profil>/.env` sous Linux/macOS, le profil Narragora à l'installation du poste, le profil Enquête à l'initialisation de l'enquête) :
+Configurez la clé API et l'identifiant du groupe dans le `.env` du profil installé (`~/.hermes/profiles/<nom-du-profil>/.env` sous Linux/macOS, le profil à l'installation du poste) :
 
 ```bash
 ZOTERO_API_KEY="votre_cle"
@@ -38,6 +38,6 @@ ZOTERO_GROUP_ID="id_du_groupe"
 
 La bibliothèque partagée compte un dossier « en cours » (les vagues en construction, un dossier par vague avec ses collections de phase « 1 - Strategie & Corpus initial », « 2 - Enquete & Corpus final », « 3 - Narration & Graphe ») et un dossier « terminées » (les vagues mergées, qui ne peuvent plus être négociées). Le détail de la structure vit dans [la logique système](../../dispositif/logique-systeme/logique-systeme.md).
 
-Ces informations d'état vivent dans la bibliothèque Zotero de l'enquête, jamais dans le dépôt Git. Le dépôt porte le lien seul : le dossier `Bases de connaissance/Bibliotheque/` du template officiel des enquêtes est la base « Bibliotheque/ » de la doctrine, il décrit la logique et le gabarit `vague-template/` que le profil Enquête recopie à l'ouverture de chaque vague, il ne porte aucune racine « en cours » ni « terminées » — c'est un template, pas une bibliothèque.
+Ces informations d'état vivent dans la bibliothèque Zotero de l'enquête, jamais dans le dépôt Git. Le dépôt porte le lien seul : le dossier `Bases de connaissance/Bibliotheque/` du template officiel des enquêtes est la base « Bibliotheque/ » de la doctrine, il décrit la logique et le gabarit `vague-template/` que le profil recopie à l'ouverture de chaque vague, il ne porte aucune racine « en cours » ni « terminées » — c'est un template, pas une bibliothèque.
 
 Le branchement des clés est terminé. Reste la forge des dépôts Git, qui ne branche aucune clé, documentée dans [Forge Git](forge-git.md). La preuve de concept (POC) est rivée sur ses services en ligne (Brave Search, Fournisseur LLM, MinerU, Zotero, Kumu, GitHub), l'outillage actuel de la base « Bibliotheque/ » est Zotero, seul outil testé dans le PoC. Les alternatives possibles vivent dans les encadrés de chaque page.

@@ -18,7 +18,7 @@ On travaille toujours **à partir d'énoncés** (textes libres, comptes rendus, 
 
     > Un énoncé n'est jamais une information flottante : c'est un ensemble de propositions que quelqu'un porte sur des événements, inscrites dans un récit. Peupler l'ontologie, c'est rendre explicites ces quatre dimensions.
 
-La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée dans [Peupler l'ontologie](peupler-ontologie.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** de Narragora. Chaque étape pilotée par l'agent mobilise une **skill** du profil Enquête, présentée dans la section [Ressources : Hermes Agent, Profils Enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md).
+La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée dans [Peupler l'ontologie](peupler-ontologie.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** de Narragora. Chaque étape pilotée par l'agent mobilise une **skill** du profil, présentée dans la section [Ressources : Hermes Agent, Profil narragora](../ressources/hermes-agent/profil-narragora/skills/enquete-strategie.md).
 
 Les quatre scripts de la vague (`peupler-individus.py`, `verifier-individus.py`, `consigner-cloture-vague.py`, `creer-fragments.py`) sont portés par la documentation, ils vivent dans le clone d'installation du poste (`~/.narragora/officiel/narragora/"Hermes Agent/profil-narragora/tools/"`).
 
@@ -65,7 +65,7 @@ Dès l'ouverture de la vague, l'agent crée sa **branche Git** (`vague-N`) depui
     3. Les PDF sont convertis en Markdown (MinerU), qu'ils viennent du crawl ou du corpus initial.
     4. Il dépose les inscriptions dans la collection « 2 - Enquete & Corpus final » du dossier de la vague, et y réunit le corpus initial : les items de « 1 - Strategie & Corpus initial » y sont ajoutés sans être retirés de « 1 » (les collections Zotero se cumulent sur un même item).
 
-    **Résultat : le corpus final de la vague**, inscriptions collectées et corpus initial réunis dans la collection « 2 - Enquete & Corpus final », dans Zotero. La collecte est entièrement portée par l'agent, le gestuel complet vit dans la skill [Conduire la vague d'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-vague.md).
+    **Résultat : le corpus final de la vague**, inscriptions collectées et corpus initial réunis dans la collection « 2 - Enquete & Corpus final », dans Zotero. La collecte est entièrement portée par l'agent, le gestuel complet vit dans la skill [Conduire la vague d'enquête](../ressources/hermes-agent/profil-narragora/skills/enquete-vague.md).
 
     **Amorcer le RAG (facultatif, proposé par l'agent).** Une fois le corpus final réuni, l'agent propose d'amorcer le corpus de l'instance LightRAG de l'enquête — quelques documents suffisent, tout le corpus n'est pas attendu, les graines du corpus initial sont un bon point de départ.
 
@@ -106,7 +106,7 @@ Dès l'ouverture de la vague, l'agent crée sa **branche Git** (`vague-N`) depui
 
     Elle se compose de **notes narratives** attachées à cet item, « Narrative n°1 », « Narrative n°2 », etc., autant que nécessaire. Chaque note — une **narrative** — traite une histoire et mobilise des sources du corpus final (événements, acteurs, etc.), comme les chapitres d'un livre. Le nombre de narratives se juge à l'ampleur de la connaissance à mobiliser : aucun compte imposé, la liberté de mise en récit du corpus (inférence) est le principe. Le renvoi suit la chaîne complète affirmation → fait → fragment → chip : chaque affirmation renvoie à un fragment, lui-même lié à une inscription du corpus final. Les chips sont posées telles quelles dans les notes, c'est le script de peuplement qui les décode à l'étape 3 — le markdown passé au peuplement les contient telles quelles.
 
-    **Rôle humain : relire la narration.** On ne cherche pas la perfection littéraire. On vérifie que chaque narrative est fidèle aux inscriptions, qu'aucun événement majeur ne manque, qu'aucune affirmation ne sort des sources. Le gestuel complet vit dans la skill [Conduire la vague d'enquête](../ressources/hermes-agent/profils-enquete/skills/enquete-vague.md).
+    **Rôle humain : relire la narration.** On ne cherche pas la perfection littéraire. On vérifie que chaque narrative est fidèle aux inscriptions, qu'aucun événement majeur ne manque, qu'aucune affirmation ne sort des sources. Le gestuel complet vit dans la skill [Conduire la vague d'enquête](../ressources/hermes-agent/profil-narragora/skills/enquete-vague.md).
 
 === "Sans IA"
 
@@ -128,9 +128,9 @@ Dès l'ouverture de la vague, l'agent crée sa **branche Git** (`vague-N`) depui
     <span class="tool-tag tool-tag--code">peupler-individus.py</span>
     </div>
 
-    Une fois la narration complète — **toutes** les narratives rédigées et relues par l'enquêteur — l'agent lance le script de peuplement (modèle zai-glm-5-3, effort de raisonnement low — une extraction de texte ne demande pas le raisonnement max du modèle, la doc Mistral liste low/high/max). Le script reçoit la narration en **fichier markdown** : l'agent réunit les notes narratives de l'item « Narration vague N - v1 » en un markdown passé au script, les chips de citation telles quelles. L'appel reçoit en outre `--fragments` : la sortie `--json` de `creer-fragments.py` sauvegardée par la vague à l'étape de création des fragments (le registre des fragments Zotero de la vague). Le script propose des **entités et relations** (acteurs, événements, participations, inscriptions, positions...) et les écrit dans le fichier `individus.ttl`, en équivalence avec la narration — toute inscription et tout fragment du registre vivent dans l'ABox, une proposition sans fragment valide est rejetée (le raccord complet vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md)).
+    Une fois la narration complète — **toutes** les narratives rédigées et relues par l'enquêteur — l'agent lance le script de peuplement (modèle zai-glm-5-3, effort de raisonnement low — une extraction de texte ne demande pas le raisonnement max du modèle, la doc Mistral liste low/high/max). Le script reçoit la narration en **fichier markdown** : l'agent réunit les notes narratives de l'item « Narration vague N - v1 » en un markdown passé au script, les chips de citation telles quelles. L'appel reçoit en outre `--fragments` : la sortie `--json` de `creer-fragments.py` sauvegardée par la vague à l'étape de création des fragments (le registre des fragments Zotero de la vague). Le script propose des **entités et relations** (acteurs, événements, participations, inscriptions, positions...) et les écrit dans le fichier `individus.ttl`, en équivalence avec la narration — toute inscription et tout fragment du registre vivent dans l'ABox, une proposition sans fragment valide est rejetée (le raccord complet vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md)).
 
-    Un acteur déjà peuplé par une vague antérieure n'est pas redéclaré : il est réutilisé, sa vague d'origine reste la sienne. Une longue narration se peuple par sections, et le JSON de l'appel est conservé — un peuplement à rejouer ne se repaye pas. Le gestuel des options (`--sections`, `--gleaning`, `--force-llm`) vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md).
+    Un acteur déjà peuplé par une vague antérieure n'est pas redéclaré : il est réutilisé, sa vague d'origine reste la sienne. Une longue narration se peuple par sections, et le JSON de l'appel est conservé — un peuplement à rejouer ne se repaye pas. Le gestuel des options (`--sections`, `--gleaning`, `--force-llm`) vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md).
 
     Les résultats sont stockés à **deux endroits** : `ABox/individus.ttl` (écriture **strictement additive**, aucune modification ni suppression de l'existant) et `import-kumu.xlsx`, **dérivé** d'`individus.ttl` (équivalence exacte, format d'import Kumu, feuilles `Elements` et `Connections`, chaque nouvelle entrée portant l'ID de vague). Les deux pièces jointes sont déposées avec l'item « Narration vague N - v1 », dans la sous-collection « 1 - Avant Kumu ».
 
@@ -166,7 +166,7 @@ L'agent charge le fichier `individus.ttl` avec l'ontologie et lance la vérifica
 1. La **compatibilité avec le pont**.
 2. Le **caractère strictement additif** du peuplement (aucun individu ni triplet existant modifié ou retiré).
 3. Les **informations minimales du [template d'import Kumu](../../../../Hermes Agent/profil-narragora/kumu/import_kumu_template.xlsx)**, à savoir label, type, description, source, et l'ID de vague renseigné sur chaque nouvelle entrée.
-4. Le **raccord Zotero** : toute proposition porte son fragment, tout fragment Zotero porte sa citation et son inscription, tout identifiant porte une URI Zotero bien formée (le détail vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md)).
+4. Le **raccord Zotero** : toute proposition porte son fragment, tout fragment Zotero porte sa citation et son inscription, tout identifiant porte une URI Zotero bien formée (le détail vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md)).
 5. Les **doublons par label normalisé** : les homonymes distincts sont listés en avertissement non bloquant, à vérifier dans Kumu — des homonymes légitimes existent.
 
 ??? note "Sous le capot"
@@ -177,7 +177,7 @@ En cas d'incohérence détectée, l'agent **signale les triplets fautifs en pré
 
 L'humain corrige directement dans Kumu. L'agent reprend le fichier exporté et le vérifie, jusqu'à validation. Les déclarations (E13) ne sont enregistrées dans l'ontologie qu'une fois les modifications validées.
 
-Le détail des contrôles et du cycle de correction vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md).
+Le détail des contrôles et du cycle de correction vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md).
 
 !!! warning "Incohérence post-Kumu"
 
@@ -201,7 +201,7 @@ L'agent accompagne l'**upload d'`import-kumu.xlsx`** dans Kumu, jusqu'à la cart
 
 **Rôle humain : interpréter, agir et corriger.** Le diagnostic débouche sur le network weaving (quelles connexions créer, quels intermédiaires renforcer, quelles inscriptions faire circuler). La correction des triplets fautifs signalés se fait dans Kumu, la narrative consolidée se relit et se valide.
 
-Le détail du cycle Kumu vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md).
+Le détail du cycle Kumu vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md).
 
 ## Étape 6 : Clôturer la vague
 

@@ -4,7 +4,7 @@ title: Piloter Kumu
 
 # Piloter Kumu
 
-Skill du domaine graphe du profil Enquête. Elle porte le cycle complet du graphe, le peuplement par le script, le passage dans Kumu, le contrôle du travail manuel, et la surveillance de la cohérence.
+Skill du domaine graphe du profil. Elle porte le cycle complet du graphe, le peuplement par le script, le passage dans Kumu, le contrôle du travail manuel, et la surveillance de la cohérence.
 
 <div class="step-tools" markdown>
 <span class="tool-tag tool-tag--code">peupler-individus.py</span>

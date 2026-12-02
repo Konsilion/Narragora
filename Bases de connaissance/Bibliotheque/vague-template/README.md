@@ -1,6 +1,6 @@
 # Gabarit du dossier de vague
 
-Ce dossier est le gabarit du dossier Zotero d'une vague. À l'ouverture d'une vague, le profil Enquête crée le dossier « vague N » sous la racine « en cours » de la bibliothèque de groupe et en recopie la structure ci-dessous, les collections et notes modèles comprises. Les placeholders en italique se remplacent au fil de la vague. Les fichiers décrits ici sont des modèles de notes Zotero, pas des fichiers du dépôt : le dossier sert de référence, la copie vit dans Zotero.
+Ce dossier est le gabarit du dossier Zotero d'une vague. À l'ouverture d'une vague, le profil crée le dossier « vague N » sous la racine « en cours » de la bibliothèque de groupe et en recopie la structure ci-dessous, les collections et notes modèles comprises. Les placeholders en italique se remplacent au fil de la vague. Les fichiers décrits ici sont des modèles de notes Zotero, pas des fichiers du dépôt : le dossier sert de référence, la copie vit dans Zotero.
 
 ## Un gabarit, aucune donnée
 
@@ -92,4 +92,4 @@ Les fichiers de travail (`individus.ttl`, `import-kumu.xlsx`, `export-kumu.xlsx`
 
 ## Les fragments de citation
 
-La sous-collection « Fragments », sous chaque « Narratives » (avant comme après Kumu), porte les **fragments de citation** : des items Zotero de type « document », un par citation retenue, qui portent les mêmes métadonnées que l'inscription du corpus final qu'ils citent (créateurs, champ extra « Type Narragora »), liés à elle par la relation « connexe », et qui portent chacun une note enfant avec la citation exacte et sa localisation. Le gestuel de création vit dans la skill Conduire la vague du profil Enquête.
+La sous-collection « Fragments », sous chaque « Narratives » (avant comme après Kumu), porte les **fragments de citation** : des items Zotero de type « document », un par citation retenue, qui portent les mêmes métadonnées que l'inscription du corpus final qu'ils citent (créateurs, champ extra « Type Narragora »), liés à elle par la relation « connexe », et qui portent chacun une note enfant avec la citation exacte et sa localisation. Le gestuel de création vit dans la skill Conduire la vague du profil.

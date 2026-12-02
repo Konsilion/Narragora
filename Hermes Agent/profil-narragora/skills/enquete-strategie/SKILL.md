@@ -5,7 +5,7 @@ description: "Use when cadrer la stratégie de la vague d'enquête."
 
 # Établir la stratégie d'enquête
 
-Skill du domaine stratégie du profil Enquête. Elle porte le cadrage du cahier des charges qui pilote la vague d'enquête.
+Skill du domaine stratégie du profil. Elle porte le cadrage du cahier des charges qui pilote la vague d'enquête.
 
 ## Ce que fait l'agent
 

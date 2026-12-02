@@ -1,4 +1,4 @@
-# Stack Docker du profil Narragora — les services mutualisés du poste.
+# Stack Docker du poste — les services mutualisés des enquêtes.
 # Rédigé à partir des modèles officiels : compose external-pg de vectorize-io/hindsight,
 # image officielle ghcr.io/hkuds/lightrag, images officielles qdrant/qdrant et unclecode/crawl4ai.
 # Déploiement et lecture : documentation de Narragora, page « La stack Narragora ».
@@ -99,7 +99,7 @@ services:
 
   # ---------------------------------------------------------------------
   # Bloc service profilé d'une instance d'enquête (exemple commenté).
-  # À l'ouverture d'une enquête, le profil Narragora ajoute un bloc de ce
+  # À l'ouverture d'une enquête, le profil ajoute un bloc de ce
   # gabarit au compose racine déployé, un service par enquête. L'attribut
   # officiel profiles garde le bloc éteint pour les commandes nues (un
   # docker compose down ne touche pas les services profilés), il

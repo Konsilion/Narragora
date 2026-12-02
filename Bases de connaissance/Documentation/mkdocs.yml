@@ -98,33 +98,29 @@ nav:
       - Glossaire: pages/ressources/glossaire.md
       - Abréviations: pages/ressources/abreviations.md
       - Hermes Agent:
-          - Profils Enquête:
-              - SOUL.md: pages/ressources/hermes-agent/profils-enquete/soul.md
-              - MEMORY.md: pages/ressources/hermes-agent/profils-enquete/memory.md
-              - USER.md: pages/ressources/hermes-agent/profils-enquete/user.md
-              - Skills:
-                  - Enquete:
-                      - Initialiser l'enquête: pages/ressources/hermes-agent/profils-enquete/skills/enquete-initialisation.md
-                      - Vague - Stratégie: pages/ressources/hermes-agent/profils-enquete/skills/enquete-strategie.md
-                      - Vague - Réalisation: pages/ressources/hermes-agent/profils-enquete/skills/enquete-vague.md
-                      - Vague - Correction: pages/ressources/hermes-agent/profils-enquete/skills/enquete-kumu.md
-                      - Explorer le web: pages/ressources/hermes-agent/profils-enquete/skills/enquete-crawl4ai.md
-                      - Documentation: pages/ressources/hermes-agent/profils-enquete/skills/enquete-documentation.md
-                  - Mettre à jour: pages/ressources/hermes-agent/profils-enquete/skills/enquete-mise-a-jour.md
-                  - Git: pages/ressources/hermes-agent/profils-enquete/skills/enquete-git.md
-          - Profil Narragora:
+          - Profil narragora:
               - SOUL.md: pages/ressources/hermes-agent/profil-narragora/soul.md
               - MEMORY.md: pages/ressources/hermes-agent/profil-narragora/memory.md
               - USER.md: pages/ressources/hermes-agent/profil-narragora/user.md
               - Skills:
-                  - Gestion:
-                      - LightRAG: pages/ressources/hermes-agent/profil-narragora/skills/narragora-lightrag.md
-                      - Hindsight: pages/ressources/hermes-agent/profil-narragora/skills/narragora-hindsight.md
-                      - Profils Enquête: pages/ressources/hermes-agent/profil-narragora/skills/narragora-profils.md
-                  - Documentation:
-                      - Maintenir la documentation: pages/ressources/hermes-agent/profil-narragora/skills/narragora-docs.md
-                      - Auditer la documentation: pages/ressources/hermes-agent/profil-narragora/skills/audit-documentation.md
-                  - Git: pages/ressources/hermes-agent/profil-narragora/skills/narragora-git.md
+                  - Enquete:
+                      - Initialiser l'enquête: pages/ressources/hermes-agent/profil-narragora/skills/enquete-initialisation.md
+                      - Vague - Stratégie: pages/ressources/hermes-agent/profil-narragora/skills/enquete-strategie.md
+                      - Vague - Réalisation: pages/ressources/hermes-agent/profil-narragora/skills/enquete-vague.md
+                      - Vague - Correction: pages/ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md
+                      - Explorer le web: pages/ressources/hermes-agent/profil-narragora/skills/enquete-crawl4ai.md
+                      - Documentation: pages/ressources/hermes-agent/profil-narragora/skills/enquete-documentation.md
+                  - Gérer les profils: pages/ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md
+                  - Mettre à jour: pages/ressources/hermes-agent/profil-narragora/skills/enquete-mise-a-jour.md
+                  - Git: pages/ressources/hermes-agent/profil-narragora/skills/enquete-git.md
+          - Profil enquete:
+              - L'appropriation d'une enquête: pages/ressources/hermes-agent/profil-enquete/index.md
+              - Skills (exemple du dépôt officiel):
+                  - Maintenir la documentation: pages/ressources/hermes-agent/profil-enquete/skills/narragora-docs.md
+                  - Auditer la documentation: pages/ressources/hermes-agent/profil-enquete/skills/audit-documentation.md
+                  - Git: pages/ressources/hermes-agent/profil-enquete/skills/narragora-git.md
+                  - Gestion stack RAG: pages/ressources/hermes-agent/profil-enquete/skills/narragora-lightrag.md
+                  - Gestion Hindsight: pages/ressources/hermes-agent/profil-enquete/skills/narragora-hindsight.md
       - Skills mutualisées:
               - Vue d'ensemble: pages/ressources/hermes-agent/skills-mutualisees/skills-mutualisees.md
               - Interroger RAG: pages/ressources/hermes-agent/skills-mutualisees/interroger-rag.md
