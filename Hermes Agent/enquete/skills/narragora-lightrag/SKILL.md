@@ -44,7 +44,7 @@ docker compose -f ~/.narragora/docker-compose.yml ps
 
 ## La création d'une enquête
 
-La procédure de création complète, geste par geste avec les commandes, vit dans [references/creer-enquete.md](references/creer-enquete.md). Règles permanentes :
+La procédure de création complète, geste par geste avec les commandes, vit dans la référence de création de la skill Gérer les profils de la distribution (`Hermes Agent/profil-narragora/skills/gerer-les-profils/references/creer-enquete.md`). Règles permanentes :
 
 - Le nom de l'enquête et son statut (nouvelle ou existante) se demandent au professionnel avant tout geste.
 - Aucune valeur de clé ne s'affiche jamais : les clés se branchent par grep et copie, la sortie ne montre que des présences ou des longueurs de valeur.
