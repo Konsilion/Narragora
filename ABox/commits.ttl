@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (369), synchronisés depuis git log
+# Commits (377), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -4102,4 +4102,92 @@ nar:commit6cc28ac76456 a git:Commit ;
 nar:ts-commit6cc28ac76456 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-03T00:44:50+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-03T00:44:50+01:00"^^xsd:dateTime .
+
+nar:commita02bff0fcc9b a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "a02bff0fcc9b7aab2ed80469a56905a0ecdbdc7d"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commita02bff0fcc9b ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commita02bff0fcc9b a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T00:44:59+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T00:44:59+01:00"^^xsd:dateTime .
+
+nar:commitc2bf647376a3 a git:Commit ;
+    rdfs:label "SOUL du profil commun, les deux règles passées à la doctrine du profil unique"@fr ;
+    git:hash "c2bf647376a304e34fd647b3c68b4d48ad264707"^^xsd:string ;
+    crm:P3_has_note "SOUL du profil commun, les deux règles passées à la doctrine du profil unique"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitc2bf647376a3 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitc2bf647376a3 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T08:11:40+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T08:11:40+01:00"^^xsd:dateTime .
+
+nar:commit25eae252f42a a git:Commit ;
+    rdfs:label "scripts : fragment devient chunk, fait devient assertion"@fr ;
+    git:hash "25eae252f42ad25ab188aff40cf629a959165331"^^xsd:string ;
+    crm:P3_has_note "scripts : fragment devient chunk, fait devient assertion"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit25eae252f42a ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit25eae252f42a a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T08:47:11+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T08:47:11+01:00"^^xsd:dateTime .
+
+nar:commit0bdc170cbf9b a git:Commit ;
+    rdfs:label "doc : fragment devient chunk, fait devient assertion"@fr ;
+    git:hash "0bdc170cbf9bee21c3e9abaa8d54a116edde3f34"^^xsd:string ;
+    crm:P3_has_note "doc : fragment devient chunk, fait devient assertion"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit0bdc170cbf9b ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit0bdc170cbf9b a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T09:09:55+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T09:09:55+01:00"^^xsd:dateTime .
+
+nar:commit5412bcb962c0 a git:Commit ;
+    rdfs:label "pipeline : chunk.py, assertion.py, individu.py (spec validée)"@fr ;
+    git:hash "5412bcb962c03d73d787af879e60916978a74e4a"^^xsd:string ;
+    crm:P3_has_note "pipeline : chunk.py, assertion.py, individu.py (spec validée)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit5412bcb962c0 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit5412bcb962c0 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T09:56:33+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T09:56:33+01:00"^^xsd:dateTime .
+
+nar:commit50d107f79410 a git:Commit ;
+    rdfs:label "pipeline : gardes réintégrées, peupler-individus.py absorbé dans individu.py, re"@fr ;
+    git:hash "50d107f794103649dc9d075d7e51b9db6e5b8e17"^^xsd:string ;
+    crm:P3_has_note "pipeline : gardes réintégrées, peupler-individus.py absorbé dans individu.py, retrait de creer-chunks.py et peupler-individus.py"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit50d107f79410 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit50d107f79410 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T10:49:18+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T10:49:18+01:00"^^xsd:dateTime .
+
+nar:commitf0e3eeeb62fa a git:Commit ;
+    rdfs:label "pipeline : libellé du script absorbé retiré de la docstring de verif_convention_"@fr ;
+    git:hash "f0e3eeeb62fa2defeef1a09d1bb16dc91bbb2266"^^xsd:string ;
+    crm:P3_has_note "pipeline : libellé du script absorbé retiré de la docstring de verif_convention_vague, lignes vides PEP 8 devant lire_cle_api"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitf0e3eeeb62fa ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitf0e3eeeb62fa a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T11:03:15+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T11:03:15+01:00"^^xsd:dateTime .
+
+nar:commit1cb7298b4df5 a git:Commit ;
+    rdfs:label "abox_git migre dans profil-narragora/tools, le dossier commun disparaît"@fr ;
+    git:hash "1cb7298b4df51bac64875d37dcba7e11ce7b4cea"^^xsd:string ;
+    crm:P3_has_note "abox_git migre dans profil-narragora/tools, le dossier commun disparaît"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit1cb7298b4df5 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit1cb7298b4df5 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T11:16:15+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T11:16:15+01:00"^^xsd:dateTime .
 
