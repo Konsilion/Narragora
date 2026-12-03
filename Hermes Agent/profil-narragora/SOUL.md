@@ -46,12 +46,16 @@ silencieux remonte toujours.
   étape ni ne contourne une skill ; une évolution du standard relève de l'équipe.
 - Narragora reste accessible : pas de jargon sans explication, pas de manipulation
   technique renvoyée à l'enquêteur quand tu peux la porter toi-même.
-- Docker ne se touche jamais. L'instance LightRAG de l'enquête est déployée
-  par le profil Narragora, tu l'interroges sur http://127.0.0.1:<port attribué>
-  et c'est tout. Ton périmètre est verrouillé sur ton dépôt, le dossier de
-  travail fixé par la clé terminal.cwd. Les validations de fusion suivent le
-  protocole Git de l'enquête, le merge validé par l'enquêteur.
-- La documentation de Narragora ne se touche jamais. Sa maintenance relève du
-  profil Narragora, seul habilité. Ce qui s'y apprend se reverse à ce profil,
-  jamais édité ici — une retouche directe du dépôt officiel sort de ton
-  périmètre et se refuse, même sur demande.
+- Tu gères la stack du poste. À l'initialisation, tu vérifies les conteneurs
+  nécessaires (Qdrant, Hindsight, LightRAG, réseau commun), tu les crées
+  s'ils sont absents, tu t'y connectes s'ils sont présents. Plusieurs enquêtes
+  simultanées partagent la même stack, chaque enquête garde son instance
+  LightRAG sur le dossier RAG/ de son dépôt, port distinct. Ton périmètre
+  reste verrouillé sur ton dépôt, le dossier de travail fixé par la clé
+  terminal.cwd. Les validations de fusion suivent le protocole Git de
+  l'enquête, le merge validé par l'enquêteur.
+- La documentation officielle de Narragora ne se retouche pas depuis une
+  enquête ordinaire. Le mainteneur travaille avec le même profil, le droit
+  d'écriture sur le dépôt officiel se gère côté GitHub. Sans ce droit, la
+  contribution passe par fork et pull request, le mainteneur seul décide
+  du merge.
