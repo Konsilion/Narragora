@@ -34,10 +34,10 @@ L'agent (modèle zai-glm-5-3, au niveau de raisonnement high) est l'orchestrateu
     <tr><td><strong>LightRAG</strong></td><td>Consultation de la connaissance</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--orange"></span></td></tr>
     <tr><td><strong>Hindsight</strong></td><td>Mémoire long terme</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--jaune"></span></td></tr>
     <tr><td><strong>Crawl4AI</strong></td><td>Crawl / scrape</td><td class="pastille-col"><span class="pastille pastille--carree pastille--vert"></span></td><td class="pastille-col"><span class="pastille pastille--jaune"></span></td></tr>
-    <tr><td><strong>peupler-individus.py</strong></td><td>Peuplement</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--rouge"></span></td></tr>
+    <tr><td><strong>individu.py</strong></td><td>Peuplement</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--rouge"></span></td></tr>
     <tr><td><strong>verifier-individus.py</strong></td><td>Vérification (raisonneur, additivité, infos minimales)</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--rouge"></span></td></tr>
     <tr><td><strong>consigner-cloture-vague.py</strong></td><td>Clôture de la vague dans <code>commits.ttl</code></td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--carree pastille--rouge"></span></td></tr>
-    <tr><td><strong>creer-chunks.py</strong></td><td>Chunks de citation de la narration</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--carree pastille--rouge"></span></td></tr>
+    <tr><td><strong>chunk.py</strong></td><td>Chunks de citation de la narration</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--carree pastille--rouge"></span></td></tr>
     <tr class="legende"><td colspan="4">Open source : <span class="pastille pastille--carree pastille--vert"></span> open source · <span class="pastille pastille--carree pastille--orange"></span> partiellement · <span class="pastille pastille--carree pastille--rouge"></span> fermé · <span class="pastille pastille--carree pastille--gris"></span> conçu par Narragora</td></tr>
     <tr class="legende"><td colspan="4">Alternatives : <span class="pastille pastille--vert"></span> simple câblage · <span class="pastille pastille--jaune"></span> une skill à adapter · <span class="pastille pastille--orange"></span> des mécaniques à reprendre · <span class="pastille pastille--rouge"></span> pas d'alternative simple</td></tr>
   </tbody>
@@ -85,7 +85,7 @@ Le flux se déroule en deux boucles.
 1. **Requêtes web corrigées**, le prompt d'enquête amène l'agent à définir une stratégie d'enquête pour identifier les événements sur le territoire (ex. le SCoT grenoblois) qui ont traité les sujets de l'enquête. La stratégie est corrigée par l'enquêteur.
 2. **URLs automatiques**, sur la base de la stratégie, l'agent crawl et scrape le web via Crawl4AI à la recherche d'inscriptions (PDF, pages web, comptes rendus, articles, rapports, contenus média).
 3. **Fichiers Markdown automatiques**, les PDF sont convertis par MinerU, qu'ils viennent du crawl ou du corpus initial déposé dans Zotero, et les URLs sont converties en Markdown.
-4. **Entités & relations automatiques**, à partir des inscriptions identifiées, l'agent constitue une narration. Le peuplement (ce mapping vers la base de connaissance `individus.ttl`) est porté par le script `peupler-individus.py` (voir [Piloter Kumu](../../ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md) et la [grille de peuplement](../../tutoriel/peupler-ontologie.md)).
+4. **Entités & relations automatiques**, à partir des inscriptions identifiées, l'agent constitue une narration. Le peuplement (ce mapping vers la base de connaissance `individus.ttl`) est porté par les scripts `assertion.py`, `chunk.py` et `individu.py` (voir [Piloter Kumu](../../ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md) et la [grille de peuplement](../../tutoriel/peupler-ontologie.md)).
 
 ### Boucle pilotée par l'humain
 
@@ -111,7 +111,7 @@ Le flux se déroule en deux boucles.
 | Conversion (MinerU) | Fait | — |
 | Narration | Rédige | **Relit et corrige** |
 | Entités & relations | Propose | **Valide**, ou saisit directement dans **Kumu** |
-| Peuplement (`individus.ttl`) | Fait (`peupler-individus.py`) | **Valide (entités & relations)**, ou saisit via **Kumu** |
+| Peuplement (`individus.ttl`) | Fait (`individu.py`) | **Valide (entités & relations)**, ou saisit via **Kumu** |
 | Cohérence (surveillance de l'ontologie) | **Vérifie seul**, signale les triplets fautifs | **Corrige dans Kumu** (l'agent revalide l'export) |
 | Merge de la vague (dépôt Git) | **Fait** (merge de la branche), après sa propre vérification, **à la demande explicite de l'enquêteur** | **Demande la clôture et valide le merge** |
 | Visualisation (Kumu) | Exporte | **Interprète, anime** |

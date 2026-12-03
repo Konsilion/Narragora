@@ -90,7 +90,7 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 ## P
 
-- **Peuplement.** Le mapping que le script `peupler-individus.py` traduit en équivalence entre la narration et la base de connaissance (`individus.ttl`), ou que l'enquêteur saisit à la main dans Kumu. À partir des inscriptions identifiées, la narration ou l'enquêteur mobilise des entités qui ont des relations entre elles ([logique système](../dispositif/logique-systeme/logique-systeme.md), [Kumu](../ressources/services-en-ligne/graphe-sna.md)).
+- **Peuplement.** Le mapping que les scripts `assertion.py`, `chunk.py` et `individu.py` traduisent en équivalence entre la narration et la base de connaissance (`individus.ttl`), ou que l'enquêteur saisit à la main dans Kumu. À partir des inscriptions identifiées, la narration ou l'enquêteur mobilise des entités qui ont des relations entre elles ([logique système](../dispositif/logique-systeme/logique-systeme.md), [Kumu](../ressources/services-en-ligne/graphe-sna.md)).
 
 - **Point de passage obligé.** Actant par lequel le réseau doit passer pour que la controverse se poursuive (étude d'impact, document d'urbanisme, réunion publique, personne ressource, instrument). La notion vient de la sociologie de la traduction[^ant-traduction]. Un point de passage est un avantage (qui le contrôle oriente la suite du débat) et une vulnérabilité. Un réseau trop centralisé sur lui s'effondre s'il se dérobe (voir le [diagnostic de structure](../dispositif/presentation.md)). La centralité d'intermédiarité (*brokerage*) de l'analyse de réseaux en repère les candidats.
 

@@ -39,8 +39,12 @@ SOUS-COMMANDES
                  relue (cache reconstruit par extraction) y fusionne les
                  candidats de localisation encore absents ; déduplication exacte
                  par (inscription, citation), seuil de 1500 caractères.
-  registration   enregistrer dans Zotero les chunks « pret » : item « Chunk N »
-                 (numérotation à la suite), relation symétrique, note enfant,
+  registration   enregistrer dans Zotero les chunks « pret » : pré-validation
+                 du lot entier avant toute écriture (un seul chunk fautif
+                 rejette le lot, aucune création partielle), item « Chunk N »
+                 (numérotation à la suite), déduplication exacte par
+                 (inscription, citation) contre la collection — passe
+                 idempotente —, relation symétrique, note enfant,
                  vérification après création ; la clé revient dans chunk.json.
   fusion         fusionner deux chunks (cf. RÈGLES DE FUSION).
   evaluation     poser le tag Zotero « inutilisé » sur tout chunk qu'aucune
@@ -107,7 +111,7 @@ class ErreurZotero(Exception):
 
 
 # --------------------------------------------------------------------------- #
-# Client Zotero (mêmes conventions que creer-chunks.py)
+# Client Zotero (conventions partagées de la machinerie Zotero du pipeline)
 # --------------------------------------------------------------------------- #
 def lire_group_id(valeur):
     """Identifiant du groupe : argument ou $ZOTERO_GROUP_ID ; None si absent."""
@@ -424,6 +428,24 @@ def dedupliquer_chunks(chunks):
     return ordre
 
 
+def chunk_duplon(items, inscription_key, citation_norm):
+    """Item chunk existant pour le couple (inscription, citation exacte).
+
+    La citation d'un chunk existant se relit dans son champ extra (ligne
+    « Citation Narragora : … », posée à la création), dans le même balayage
+    que la numérotation — la note enfant n'est jamais relue pour dédupliquer.
+    """
+    for item in items:
+        citation = citation_depuis_extra(item)
+        if citation is None or normaliser(citation) != citation_norm:
+            continue
+        relations = relations_vers_liste(item["data"].get("relations", {}).get("dc:relation"))
+        inscription = next((cle_depuis_uri(u) for u in relations if cle_depuis_uri(u)), None)
+        if inscription == inscription_key:
+            return item
+    return None
+
+
 def chunk_depuis_item(item, enfants=None):
     """Enregistrement de cache depuis un item chunk Zotero et sa note enfant."""
     donnees = item["data"]
@@ -688,6 +710,38 @@ def poser_tag(group_id, cle_api, item, tag, present):
     return (lire_item(group_id, item["key"], cle_api) or item), True
 
 
+def verifier(group_id, cle_api, cle_collection, cle_chunk, uri_inscription,
+             numero, citation, localisation):
+    """Contrôles post-création ; renvoie la liste des écarts.
+
+    Relecture GET du chunk (titre « Chunk N », itemType document, collection,
+    dc:relation, ligne Citation Narragora du champ extra) et de sa note enfant
+    (blockquote + localisation).
+    """
+    ecarts = []
+    chunk = lire_item(group_id, cle_chunk, cle_api)
+    if chunk is None:
+        return ["chunk %s introuvable après création" % cle_chunk]
+    donnees = chunk["data"]
+    attendus = {
+        "titre": (donnees.get("title"), "Chunk %d" % numero),
+        "type": (donnees.get("itemType"), "document"),
+        "collection": (cle_collection in donnees.get("collections", []), True),
+    }
+    for nom, (obtenu, attendu) in attendus.items():
+        if obtenu != attendu:
+            ecarts.append("%s du chunk inattendu : %r" % (nom, obtenu))
+    if uri_inscription not in relations_vers_liste(donnees.get("relations", {}).get("dc:relation")):
+        ecarts.append("dc:relation du chunk ne vise pas l'inscription")
+    if PREF_CITATION + citation not in (donnees.get("extra") or ""):
+        ecarts.append("ligne Citation Narragora absente du champ extra")
+    if not any(e["data"].get("itemType") == "note"
+               and html_note(citation, localisation) in (e["data"].get("note") or "")
+               for e in lire_enfants(group_id, cle_chunk, cle_api)):
+        ecarts.append("note enfant (blockquote + localisation) introuvable")
+    return ecarts
+
+
 # --------------------------------------------------------------------------- #
 # Sous-commandes
 # --------------------------------------------------------------------------- #
@@ -770,26 +824,50 @@ def extraire(args, group_id, cle_api):
 
 
 def enregistrer(args, group_id, cle_api):
-    """Registration : création dans Zotero des chunks « pret » et « localise » validés."""
+    """Registration : création dans Zotero des chunks « pret » et « localise » validés.
+
+    Pré-validation du lot entier (champs requis, seuil de longueur) AVANT tout
+    appel d'écriture : un seul chunk fautif rejette le lot (aucune création
+    partielle). La déduplication (inscription_key, citation normalisée)
+    contre la collection Zotero rend la passe idempotente (les chunks créés
+    dans la même passe comptent pour la déduplication). Chaque chunk créé
+    est relu (vérification post-création) : tout écart est compté en erreurs.
+    """
     chunks = lire_json(args.chunk_json, defaut=[])
-    items = balayer_collection(group_id, args.collection, cle_api)
     bilan = {"crees": 0, "deja_present": 0, "erreurs": 0}
+
+    # -- 1. Pré-validation du lot : un chunk fautif rejette le lot entier,
+    #       aucune création partielle (ni balayage Zotero).
+    lot = [c for c in chunks
+           if not c.get("chunk_key") and c.get("statut") in ("pret", "localise")
+           and not c.get("candidat")]
+    fautifs = []
+    for chunk in lot:
+        manques = [c for c in ("inscription_key", "citation", "localisation")
+                   if not normaliser(chunk.get(c, ""))]
+        message = ""
+        if manques:
+            message = "champ(s) manquant(s) : %s" % ", ".join(manques)
+        elif not longueur_valide(chunk["citation"]):
+            message = "chunk de %d caractères, seuil de %d" % (len(chunk["citation"]), SEUIL_LONGUEUR)
+        if message:
+            fautifs.append((chunk, message))
+    if fautifs:
+        if not args.dry_run:
+            for chunk, message in fautifs:
+                chunk.update(statut="erreur", message=message)
+            ecrire_json(args.chunk_json, chunks)
+        bilan["erreurs"] = len(fautifs)
+        bilan["messages"] = [m for _, m in fautifs]
+        bilan["erreur"] = "lot rejeté : %d chunk(s) fautif(s), rien n'a été créé" % len(fautifs)
+        return bilan, chunks
+
+    items = balayer_collection(group_id, args.collection, cle_api)
     for chunk in chunks:
         if chunk.get("chunk_key"):
             bilan["deja_present"] += 1
             continue
         if chunk.get("statut") not in ("pret", "localise") or chunk.get("candidat"):
-            continue
-        manques = [c for c in ("inscription_key", "citation", "localisation")
-                   if not normaliser(chunk.get(c, ""))]
-        if manques:
-            chunk.update(statut="erreur", message="champ(s) manquant(s) : %s" % ", ".join(manques))
-            bilan["erreurs"] += 1
-            continue
-        if not longueur_valide(chunk["citation"]):
-            chunk.update(statut="erreur", message="chunk de %d caractères, seuil de %d"
-                         % (len(chunk["citation"]), SEUIL_LONGUEUR))
-            bilan["erreurs"] += 1
             continue
         if args.dry_run:
             bilan["a_creer"] = bilan.get("a_creer", 0) + 1
@@ -800,17 +878,39 @@ def enregistrer(args, group_id, cle_api):
                          % chunk["inscription_key"])
             bilan["erreurs"] += 1
             continue
+        # -- 2. Déduplication exacte (inscription, citation normalisée) contre
+        #       la collection Zotero : re-run idempotent, aucun nouveau chunk.
+        uri_inscription = uri_item(group_id, chunk["inscription_key"])
+        existant = chunk_duplon(items, chunk["inscription_key"], normaliser(chunk["citation"]))
+        if existant is not None:
+            chunk.update(chunk_key=existant["key"], chunk_titre=existant["data"].get("title"),
+                         statut="deja_present")
+            bilan["deja_present"] += 1
+            continue
         numero = numero_suivant(items)
         cle_chunk = creer_chunk(group_id, args.collection, cle_api, numero, inscription,
                                 chunk["citation"])
-        chunk.update(chunk_key=cle_chunk, chunk_titre="Chunk %d" % numero, statut="cree")
+        chunk.update(chunk_key=cle_chunk, chunk_titre="Chunk %d" % numero)
         ok, message = lier_inscription(group_id, cle_api, inscription, uri_item(group_id, cle_chunk))
         if not ok:
             chunk["avertissement"] = "relation symétrique non posée : %s" % message
         creer_note(group_id, cle_api, cle_chunk, chunk["citation"], chunk["localisation"])
+        # -- 3. Vérification après création : tout écart est une erreur.
+        ecarts = verifier(group_id, cle_api, args.collection, cle_chunk,
+                          uri_inscription, numero, chunk["citation"], chunk["localisation"])
+        if ecarts:
+            chunk.update(statut="erreur",
+                         message="chunk %s créé mais écart(s) : %s" % (cle_chunk, " ; ".join(ecarts)))
+            bilan["erreurs"] += 1
+            continue
+        chunk["statut"] = "cree"
         enregistrement_complet(chunk, group_id, cle_api)
         bilan["crees"] += 1
-        items.append({"key": cle_chunk, "data": {"title": "Chunk %d" % numero}})
+        # Les chunks créés dans la même passe comptent pour la déduplication.
+        items.append({"key": cle_chunk, "data": {"title": "Chunk %d" % numero,
+                                                 "extra": TYPE_NARRAGORA_DOCUMENT + "\n"
+                                                           + PREF_CITATION + chunk["citation"],
+                                                 "relations": {"dc:relation": uri_inscription}}})
     if not args.dry_run:
         ecrire_json(args.chunk_json, chunks)
     return bilan, chunks
@@ -947,7 +1047,10 @@ def main(argv=None):
             bilan, _ = extraire(args, group_id, cle_api)
         elif args.commande == "registration":
             bilan, chunks = enregistrer(args, group_id, cle_api)
-            bilan["messages"] = [c["message"] for c in chunks if c.get("message")]
+            deja = list(bilan.get("messages") or [])
+            for c in chunks:
+                if c.get("message") and c["message"] not in deja:
+                    bilan.setdefault("messages", []).append(c["message"])
         elif args.commande == "fusion":
             bilan, _ = fusion(args, group_id, cle_api)
         else:

@@ -18,8 +18,9 @@ bloquants) avant que consigner-cloture-vague.py n'écrive dans commits.ttl :
        et chaque entrée NOUVELLE porte l'ID de sa vague (par convention
        P9i_forms_part_of vers l'individu nar:vague<N> de la vague, ou
        l'appartenance au bloc de la vague).
-  iv) RACCORD ZOTERO (chunks de citation, cf. peupler-individus.py
-      --chunks) : toute proposition :Proposition porte :hasChunk vers
+  iv) RACCORD ZOTERO (chunks de citation, cf. individu.py : émission du
+      raccord :TextChunk du registre chunk.json) : toute proposition
+      :Proposition porte :hasChunk vers
       un individu typé :TextChunk ; tout :TextChunk portant
       crm:P48_has_preferred_identifier (chunk Zotero) porte
       crm:P190_has_symbolic_content ET crm:P106i_forms_part_of vers un
@@ -30,7 +31,7 @@ bloquants) avant que consigner-cloture-vague.py n'écrive dans commits.ttl :
       de la narration elle-même, rôle distinct) est exempté de fait des
       contrôles sur les chunks Zotero.
   v)  DOUBLONS PAR LABEL NORMALISÉ (suspects de quasi-doublons, cf. P3 de
-      peupler-individus.py) : sur l'ABox entière, deux individus
+      individu.py) : sur l'ABox entière, deux individus
       DIFFÉRENTS (IRI distincts) portant des labels de même clé slugify
       sont listés en AVERTISSEMENT — pas bloquant : l'ABox peut
       légitimement contenir des homonymes distincts (la garde de
@@ -239,7 +240,7 @@ def controle_infos_minimales(apres, vague_id):
     Traduction ABox : rdfs:label @fr (Label), un rdf:type (Type),
     rdfs:comment @fr (Description), traçabilité vague (Source =
     annotation nar:deVague "<id de vague>" sur chaque individu,
-    convention de peupler-individus.py, cf. son docstring).
+    convention de individu.py, cf. son docstring).
     Le contrôle ne s'applique qu'aux individus, pas aux propriétés ni aux classes.
     """
     from rdflib import Graph, RDF, RDFS, URIRef, BNode
@@ -309,7 +310,7 @@ def controle_infos_minimales(apres, vague_id):
 
     # 2. individus tracés à une vague : convention d'individus.ttl UNIQUEMENT,
     #    l'annotation nar:deVague "<id de vague>" sur chaque individu
-    #    (convention de peupler-individus.py, cf. son docstring).
+    #    (convention de individu.py, cf. son docstring).
     #    P9i_forms_part_of et P10_falls_within ne sont PAS acceptés ici :
     #    P9i est la convention de consigner-cloture-vague.py (commits.ttl), et sur
     #    un Acteur (E39) il contredirait le typage sous HermiT.
@@ -339,7 +340,7 @@ def controle_infos_minimales(apres, vague_id):
                            f"(ID inconnu ou vague non peuplée)")
 
         # 4. P10_falls_within attendu EN SUS sur chaque événement et période de
-        #    la vague (convention de peupler-individus.py : les E5/E4 sont
+        #    la vague (convention de individu.py : les E5/E4 sont
         #    les seuls à porter la flèche vers la période nar:vague<N> ;
         #    la période nar:vague<N> elle-même en est exclue, elle ne pointe
         #    pas vers elle-même)
@@ -470,7 +471,7 @@ def controle_raccord_zotero(apres):
 
 # ----------------------------------------------------------------- contrôle v
 def _slugify(s):
-    """Clé slugify, même règle que peupler-individus.py (NFKD, sans
+    """Clé slugify, même règle que individu.py (NFKD, sans
     accents, alphanumérique + tirets, minuscules)."""
     import unicodedata
     s = unicodedata.normalize("NFKD", s or "")

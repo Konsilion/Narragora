@@ -2,7 +2,7 @@
    Une enquête le colle dans l'éditeur avancé de sa carte Kumu, renomme
    le titre et relance la métrique degree (icône Metrics). Douze types
    d'entités et vingt-quatre types de relations du pont CRM/NOnt
-   (vocabulaire exporté par peupler-individus.py). Colonne Source =
+   (vocabulaire exporté par individu.py). Colonne Source =
    vague d'enquête (nar:deVague), colonne Tags = thésaurus (thsna:,
    thnar:), le modèle générique ne porte pas de colonnes d'années.
    GESTUELLE (le détail vit dans la documentation Narragora, page du

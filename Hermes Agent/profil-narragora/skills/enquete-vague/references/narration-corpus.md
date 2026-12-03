@@ -24,7 +24,7 @@ Au-delà d'une vingtaine d'inscriptions longues (SCoT, SDAGE, rapports), la lect
 
 ### Du JSON d'assertions aux chunks
 
-Après l'extraction, le JSON d'assertions alimente le script `creer-chunks.py` **avant toute rédaction** : les chunks créés (une par assertion, dédupliqués par citation exacte) sont ce que les chips citent. Le gestuel complet vit dans [chunks-narration.md](chunks-narration.md).
+Après l'extraction, le JSON d'assertions alimente le flux `chunk.py` **avant toute rédaction** (localisation, extraction, registration autour du cache `chunk.json`) : les chunks créés (une par assertion, dédupliqués par citation exacte) sont ce que les chips citent. Le gestuel complet vit dans [chunks-narration.md](chunks-narration.md).
 
 ### Pièges
 

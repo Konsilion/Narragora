@@ -7,7 +7,7 @@ title: Piloter Kumu
 Skill du domaine graphe du profil. Elle porte le cycle complet du graphe, le peuplement par le script, le passage dans Kumu, le contrôle du travail manuel, et la surveillance de la cohérence.
 
 <div class="step-tools" markdown>
-<span class="tool-tag tool-tag--code">peupler-individus.py</span>
+<span class="tool-tag tool-tag--code">individu.py</span>
 <span class="tool-sep" aria-hidden="true">→</span>
 <span class="tool-tag tool-tag--code">verifier-individus.py</span>
 <span class="tool-sep" aria-hidden="true">→</span>
