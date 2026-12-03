@@ -33,7 +33,7 @@ git:hash a owl:DatatypeProperty ;
 # ---------------------------------------------------------------------------
 nar:depotNarragora a crmdig:D1_Digital_Object ;
     rdfs:label "Depot Git de la documentation Narragora"@fr ;
-    rdfs:comment "Le depot Git /home/bremonni/.narragora/officiel/narragora, generé par recenser-commits.py le 2026-12-03."@fr .
+    rdfs:comment "Le depot Git /home/bremonni/.narragora/narragora, generé par recenser-commits.py le 2026-12-03."@fr .
 
 # ---------------------------------------------------------------------------
 # Acteurs (E39)
@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (379), synchronisés depuis git log
+# Commits (381), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -4212,4 +4212,26 @@ nar:commit32a29051bffe a git:Commit ;
 nar:ts-commit32a29051bffe a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-03T11:26:54+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-03T11:26:54+01:00"^^xsd:dateTime .
+
+nar:commitf8dde664a9e5 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "f8dde664a9e5cb997608d881477b8474bdb5c3d8"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitf8dde664a9e5 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitf8dde664a9e5 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T11:26:54+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T11:26:54+01:00"^^xsd:dateTime .
+
+nar:commit7aef0d838383 a git:Commit ;
+    rdfs:label "Arborescence plate : racine sans parent officiel, template renommé narragora-enq"@fr ;
+    git:hash "7aef0d83838339d35bb0127fef0c9972bd1bfc2c"^^xsd:string ;
+    crm:P3_has_note "Arborescence plate : racine sans parent officiel, template renommé narragora-enquete"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit7aef0d838383 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit7aef0d838383 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T11:43:04+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T11:43:04+01:00"^^xsd:dateTime .
 
