@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (387), synchronisés depuis git log
+# Commits (392), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -4300,4 +4300,59 @@ nar:commit4ee5663af7a6 a git:Commit ;
 nar:ts-commit4ee5663af7a6 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-03T12:34:53+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-03T12:34:53+01:00"^^xsd:dateTime .
+
+nar:commit1c069cfb29ff a git:Commit ;
+    rdfs:label "ABox : commits.ttl régénéré"@fr ;
+    git:hash "1c069cfb29ff8ec0c73f2abf7823ddeaca21bfee"^^xsd:string ;
+    crm:P3_has_note "ABox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit1c069cfb29ff ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit1c069cfb29ff a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T12:35:00+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T12:35:00+01:00"^^xsd:dateTime .
+
+nar:commit3dad7c28bb1a a git:Commit ;
+    rdfs:label "Bascule LLM appliquée : chat sur ollama-cloud (provider_actif, glm-5.3-flash pou"@fr ;
+    git:hash "3dad7c28bb1ab5d66550defa1c78a7f05c3efedd"^^xsd:string ;
+    crm:P3_has_note "Bascule LLM appliquée : chat sur ollama-cloud (provider_actif, glm-5.3-flash pour LightRAG et outils ABox, réponse texte simple vérifiée par appel réel), embedding sur OpenRouter mistralai/mistral-embed-2312 ; l'appel réel d'embedding répond 402 tant que les crédits OpenRouter ne sont pas chargés, rebuild des vecteurs (lightrag-rebuild-vdb) à jouer après chargement"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit3dad7c28bb1a ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit3dad7c28bb1a a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T12:52:01+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T12:52:01+01:00"^^xsd:dateTime .
+
+nar:commit266cd9bd0ce4 a git:Commit ;
+    rdfs:label "doc : cadre parchemin recâblé après la restructuration (extra.css vit sous inclu"@fr ;
+    git:hash "266cd9bd0ce43ed687e38fffd30bec091cad2a35"^^xsd:string ;
+    crm:P3_has_note "doc : cadre parchemin recâblé après la restructuration (extra.css vit sous includes/stylesheets/, les 4 fonduses ../assets deviennent ../../assets, trois gifs de l'accueil et carte Kumu de Résultats), build strict purgé au vert"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit266cd9bd0ce4 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit266cd9bd0ce4 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T12:56:01+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T12:56:01+01:00"^^xsd:dateTime .
+
+nar:commitc9d7c1a4609b a git:Commit ;
+    rdfs:label "doc : carte Kumu de Résultats fondue dans la page comme les gifs de l'accueil (m"@fr ;
+    git:hash "c9d7c1a4609b7bd25864d902eab18272b8242eb5"^^xsd:string ;
+    crm:P3_has_note "doc : carte Kumu de Résultats fondue dans la page comme les gifs de l'accueil (mêmes quatre dégradés ~6 % en intersection sur .kumu-map, commentaire aligné), build strict purgé au vert"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitc9d7c1a4609b ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitc9d7c1a4609b a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T12:57:44+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T12:57:44+01:00"^^xsd:dateTime .
+
+nar:commit805f862e9949 a git:Commit ;
+    rdfs:label "doc : cadre parchemin retiré de Résultats (section .kumu-map supprimée de extra."@fr ;
+    git:hash "805f862e9949a61a3ece020c6968cfe50505cfb1"^^xsd:string ;
+    crm:P3_has_note "doc : cadre parchemin retiré de Résultats (section .kumu-map supprimée de extra.css), l'iframe Kumu redevient pleine page pilotée par le style de la page, comme avant la refonte,"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit805f862e9949 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit805f862e9949 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T12:59:22+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T12:59:22+01:00"^^xsd:dateTime .
 
