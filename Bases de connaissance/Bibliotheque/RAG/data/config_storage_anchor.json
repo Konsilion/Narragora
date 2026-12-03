@@ -1,0 +1,9 @@
+{
+  "backend": "JsonKVStorage",
+  "layout": "json_shards",
+  "members": [
+    "documentation"
+  ],
+  "schema_version": 1,
+  "storage_uuid": "731f2de1-c2d0-46c6-8074-53ac29a52b2a"
+}

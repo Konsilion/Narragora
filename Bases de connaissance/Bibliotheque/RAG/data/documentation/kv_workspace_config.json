@@ -1,0 +1,66 @@
+{
+  "$meta/storage_identity": {
+    "schema_version": 1,
+    "updated_at": "2026-11-28T17:02:18.866797+00:00",
+    "updated_by": "lightrag.initialize_storages",
+    "value": {
+      "uuid": "731f2de1-c2d0-46c6-8074-53ac29a52b2a"
+    },
+    "create_time": 1795885338,
+    "update_time": 1795885338,
+    "_id": "$meta/storage_identity"
+  },
+  "$meta/json_shard": {
+    "schema_version": 1,
+    "updated_at": "2026-11-28T17:02:18.866856+00:00",
+    "updated_by": "lightrag.initialize_storages",
+    "value": {
+      "workspace": "documentation"
+    },
+    "create_time": 1795885338,
+    "update_time": 1795885338,
+    "_id": "$meta/json_shard"
+  },
+  "documentation/embedding/entities": {
+    "schema_version": 1,
+    "workspace": "documentation",
+    "updated_at": "2026-12-03T22:31:53.331695+00:00",
+    "updated_by": "lightrag.initialize_storages",
+    "value": {
+      "model": "mistralai/mistral-embed-2312",
+      "dim": 1024,
+      "origin": "empty"
+    },
+    "create_time": 1796337113,
+    "update_time": 1796337113,
+    "_id": "documentation/embedding/entities"
+  },
+  "documentation/embedding/relationships": {
+    "schema_version": 1,
+    "workspace": "documentation",
+    "updated_at": "2026-12-03T22:31:53.335881+00:00",
+    "updated_by": "lightrag.initialize_storages",
+    "value": {
+      "model": "mistralai/mistral-embed-2312",
+      "dim": 1024,
+      "origin": "empty"
+    },
+    "create_time": 1796337113,
+    "update_time": 1796337113,
+    "_id": "documentation/embedding/relationships"
+  },
+  "documentation/embedding/chunks": {
+    "schema_version": 1,
+    "workspace": "documentation",
+    "updated_at": "2026-12-03T22:31:53.338706+00:00",
+    "updated_by": "lightrag.initialize_storages",
+    "value": {
+      "model": "mistralai/mistral-embed-2312",
+      "dim": 1024,
+      "origin": "empty"
+    },
+    "create_time": 1796337113,
+    "update_time": 1796337113,
+    "_id": "documentation/embedding/chunks"
+  }
+}
