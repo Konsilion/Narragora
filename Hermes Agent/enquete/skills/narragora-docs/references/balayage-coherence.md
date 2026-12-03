@@ -4,7 +4,7 @@ Le chantier « vérifier que la documentation est cohérente » (chemins périm�
 
 ## Les passes
 
-1. **Chemins périmés.** Grep chaque ancien nom de dossier ou de dépôt devenu local (`narragora-documentation`, `officiel/documentation`, un ancien nom de clone) ; les URL GitHub (`Konsilion/narragora-enquete`) sont valides, seuls les chemins locaux comptent. Inclure les blocs fence ` ```text ` — un renommage recâble la prose et oublie l'arbre de dossier en bloc (piège 18).
+1. **Chemins périmés.** Grep chaque ancien nom de dossier ou de dépôt devenu local. Cibles retirées le 03/12/26, `officiel/narragora`, `officiel/enquete-template`, `enquete-template`, `enquetes/`, `~/.narragora/enquete/`. Cibles historiques, `narragora-documentation` et tout ancien nom de clone. Les URL GitHub (`Konsilion/narragora-enquete`) restent valides, seuls les chemins locaux comptent. Inclure les blocs fence ` ```text `, un renommage recâble la prose et oublie l'arbre de dossier en bloc (piège 18).
 2. **Comptes en prose.** Grep les formes numérales (« huit skills », « les trois scripts ») et les confronter au réel : compter les `skills/` de la distribution visée, pas la phrase. Reformuler sans chiffre (piège 11).
 3. **Doctrine des clés et secrets.** Grep les localisations de secrets citées (`.hermes/.env`, `.env du profil`, `.env` de la stack) : une seule doctrine fait foi, les pages de branchement des services sont les reste-feux typiques d'une doctrine déplacée.
 4. **Phrases fausses corrigées.** Grep l'ancienne phrase exacte de tout chantier de correction passé — elle revit dans les pages sœurs et les gabarits (pièges 6-8).
