@@ -61,6 +61,8 @@ C'est le profil qui déploie cette stack à l'installation, service après servi
 3. Il y déploie **Crawl4AI**, le crawling du web (voir [Crawl4AI](../crawl4ai.md)).
 4. Il branche les **services en ligne**, les clés API prenant place dans le `.env` de Hermes (voir [Fournisseur LLM](../../services-en-ligne/fournisseur-llm.md), première page du branchement des services).
 
+Le gestuel de gestion de la stack vit dans la page [Gérer la stack](../../hermes-agent/profil-narragora/skills/stack-docker/gerer-la-stack.md) de la section Hermes Agent.
+
 ??? note "Alternatives potentielles"
 
     D'autres configurations de l'agent (un profil vierge, installé et réglé à la main) pourraient piloter l'installation. Elles ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur les profils de Narragora, seuls profils fournis et testés.

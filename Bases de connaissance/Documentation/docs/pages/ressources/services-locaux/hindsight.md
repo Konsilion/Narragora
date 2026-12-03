@@ -1,6 +1,6 @@
 # Hindsight : la mémoire long terme
 
-Hindsight est la **mémoire long terme** de l'agent dans Narragora. La mémoire traverse les étapes de l'enquête et les sessions, et chaque profil y dispose de sa **banque mémoire propre**. Le déploiement et le paramétrage de la stack vivent sur [La stack Narragora](docker-compose/narragora.md).
+Hindsight est la **mémoire long terme** de l'agent dans Narragora. La mémoire traverse les étapes de l'enquête et les sessions, et chaque profil y dispose de sa **banque mémoire propre**. Le déploiement et le paramétrage de la stack vivent sur [La stack Narragora](docker-compose/narragora.md), le gestuel de gestion du service dans [Hindsight](../hermes-agent/profil-narragora/skills/stack-docker/hindsight.md) de la section Stack docker.
 
 ## Présentation
 

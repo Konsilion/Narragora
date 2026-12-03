@@ -115,6 +115,12 @@ nav:
                   - Gestion:
                       - Utiliser Hindsight: pages/ressources/hermes-agent/profil-narragora/skills/utiliser-hindsight.md
                       - Gérer les profils: pages/ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md
+                      - Stack docker:
+                          - Gérer la stack: pages/ressources/hermes-agent/profil-narragora/skills/stack-docker/gerer-la-stack.md
+                          - LightRAG: pages/ressources/hermes-agent/profil-narragora/skills/stack-docker/lightrag.md
+                          - Hindsight: pages/ressources/hermes-agent/profil-narragora/skills/stack-docker/hindsight.md
+                          - Crawl4AI: pages/ressources/hermes-agent/profil-narragora/skills/stack-docker/crawl4ai.md
+                          - Qdrant: pages/ressources/hermes-agent/profil-narragora/skills/stack-docker/qdrant.md
                       - Git: pages/ressources/hermes-agent/profil-narragora/skills/enquete-git.md
                       - Mettre à jour: pages/ressources/hermes-agent/profil-narragora/skills/enquete-mise-a-jour.md
           - Enquête focus: pages/ressources/hermes-agent/profil-enquete/index.md

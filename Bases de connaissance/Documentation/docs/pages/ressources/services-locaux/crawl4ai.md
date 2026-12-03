@@ -1,6 +1,6 @@
 # Crawl4AI : le crawling du web
 
-Crawl4AI est le serveur de **crawling et de scraping du web** de Narragora. Il ramène à l'étape de collecte le contenu des URLs retenues par la stratégie d'enquête. Le déploiement et le paramétrage de la stack vivent sur [La stack Narragora](docker-compose/narragora.md).
+Crawl4AI est le serveur de **crawling et de scraping du web** de Narragora. Il ramène à l'étape de collecte le contenu des URLs retenues par la stratégie d'enquête. Le déploiement et le paramétrage de la stack vivent sur [La stack Narragora](docker-compose/narragora.md), le gestuel de gestion du service dans [Crawl4AI](../hermes-agent/profil-narragora/skills/stack-docker/crawl4ai.md) de la section Stack docker.
 
 ## Présentation
 
