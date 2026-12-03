@@ -37,19 +37,19 @@ La synchronisation entre Zotero et une instance est un acte **à la demande**. O
 
 Chaque enquête compte **une instance LightRAG**, sur un port distinct de `9621`, celui de l'instance de la Documentation. L'instance vit dans la **stack racine du poste** (`~/.narragora/docker-compose.yml`, voir [La stack Narragora](docker-compose/narragora.md)), comme un bloc service profilé au nom de l'enquête (attribut officiel `profiles`). Il n'existe plus de compose ni de dossier de stack par enquête.
 
-Le profil interroge l'API locale de son instance, `http://127.0.0.1:<port attribué>`, c'est tout. Son périmètre est verrouillé sur son dépôt `~/.narragora/enquetes/<nom-enquete>/`.
+Le profil interroge l'API locale de son instance, `http://127.0.0.1:<port attribué>`, c'est tout. Son périmètre est verrouillé sur son dépôt `~/.narragora/<nom-enquete>/`.
 
 ### Le dépôt de l'enquête
 
-Le dépôt de l'enquête vit dans le sous-dossier caché `~/.narragora/enquetes/<nom-enquete>/`, sous la racine commune de tout ce qui est Narragora sur le poste :
+Le dépôt de l'enquête vit directement sous la racine cachée commune, `~/.narragora/<nom-enquete>/`, l'unique emplacement de tout ce qui est Narragora sur le poste :
 
 ```text
-~/.narragora/enquetes/<nom-enquete>/    # la racine du dépôt Git de l'enquête
+~/.narragora/<nom-enquete>/    # la racine du dépôt Git de l'enquête
 ```
 
-Le dossier `enquetes/` regroupe, sous la même racine cachée que la stack du poste et le dossier `officiel/` des dépôts officiels, les dépôts des enquêtes du poste, un par enquête ouverte. Le dossier porte le dépôt Git et le corpus, il ne porte plus aucune stack. Les secrets de l'enquête restent hors du dépôt GitHub, le `.env` privé vit dans le dossier `Bibliotheque/RAG/` du dépôt, couvert par le `.gitignore` du template.
+Chaque dépôt d'enquête vit directement sous la racine cachée `~/.narragora/`, à côté du clone du dépôt officiel et du clone du template, un par enquête ouverte (arbitrage du 03/12/26, la racine est plate). Le dossier porte le dépôt Git et le corpus, il ne porte plus aucune stack. Les secrets de l'enquête restent hors du dépôt GitHub, le `.env` privé vit dans le dossier `Bibliotheque/RAG/` du dépôt, couvert par le `.gitignore` du template.
 
-La doctrine n'est pas rétroactive, les enquêtes ouvertes avant la passe gardent leur dossier `RAG/` à la racine du dépôt. La migration de l'enquête know-how-4c n'est pas arbitrée, elle se décidera plus tard.
+La doctrine n'est pas rétroactive, les enquêtes ouvertes avant la passe gardent leur arborescence de corpus d'origine. Le dépôt know-how-4c garde son corpus dans le dossier `RAG/` à la racine de son clone.
 
 ### Le bloc service profilé
 

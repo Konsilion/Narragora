@@ -24,7 +24,7 @@ La référence complète vit dans la référence de création ([references/creer
 1. Vérifier la stack du poste (Qdrant, réseau `narragora_commun`), la créer si elle est absente, s'y connecter si elle est présente.
 2. Installer le profil depuis la distribution `profil-narragora` du dépôt (`hermes profile install … --name <nom-enquete> -y`, avec `CRAWL4AI_API_TOKEN` exporté).
 3. Appliquer le bloc modèle du poste, le `clarify_timeout` illimité, assembler le `.env` du profil, semer la mémoire.
-4. Créer ou rejoindre le dépôt (askpass pour le privé), fixer le `terminal.cwd` sur le clone dans `~/.narragora/enquetes/<nom-enquete>/`.
+4. Créer ou rejoindre le dépôt (askpass pour le privé), fixer le `terminal.cwd` sur le clone dans `~/.narragora/<nom-enquete>/`.
 5. Déployer l'instance LightRAG profilée (bloc compose, port attribué, health check).
 6. Créer et brancher la banque mémoire `hermes-<nom-enquete>` (trois gestes : plugin, config, `config.json`).
 7. Vérifier par un tour réel du profil, lancé depuis un dossier neutre.
@@ -40,7 +40,7 @@ La référence complète vit dans la référence de création ([references/creer
 ## La procédure de renommage
 
 1. Renommer le profil : `hermes profile rename <ancien-nom> <nouveau-nom>`.
-2. Recâbler le dossier de travail : `hermes -p <nouveau-nom> config set terminal.cwd /home/<utilisateur>/.narragora/enquetes/<nouveau-nom>/` — le dépôt local se déplace (`mv ~/.narragora/enquetes/<ancien>/ ~/.narragora/enquetes/<nouveau>/`), et le dépôt distant porte le nom de l'enquête, son renommage se décide avec le professionnel.
+2. Recâbler le dossier de travail : `hermes -p <nouveau-nom> config set terminal.cwd /home/<utilisateur>/.narragora/<nouveau-nom>/` — le dépôt local se déplace (`mv ~/.narragora/<ancien/ ~/.narragora/<nouveau/`), et le dépôt distant porte le nom de l'enquête, son renommage se décide avec le professionnel.
 3. Recâbler l'instance LightRAG : nom du service, `profiles:`, montage bind et `env_file` dans le compose racine, port inchangé ou réattribué.
 4. Recâbler la banque mémoire : la banque `hermes-<ancien-nom>` se renomme par l'upsert `PUT /v1/default/banks/hermes-<nouveau-nom>` (les verbes se lisent dans le `openapi.json` du serveur), puis rebranchement du `hindsight/config.json` du profil, et seulement alors suppression `DELETE /v1/default/banks/hermes-<ancien-nom>` — l'ordre inverse perd la mémoire du profil.
 5. Recâbler le `.env` du `Bibliotheque/RAG/` du dépôt : `WORKSPACE=enquete-<nouveau-nom>`.
@@ -53,7 +53,7 @@ La référence complète vit dans la référence de création ([references/creer
 3. Retirer le bloc service du compose racine (`--profile` retiré aussi, un bloc orphelin casse le fichier).
 4. Supprimer la banque mémoire : `DELETE /v1/default/banks/hermes-<nom-enquete>` sur le serveur du poste, vérifier son absence dans `GET /v1/default/banks`.
 5. Supprimer le profil : `hermes profile delete <nom-enquete> -y`. La purge de l'identité de session s'effectue par `hermes profile purge-identity <nom-enquete>` si la sortie le demande.
-6. Le dépôt local dans `~/.narragora/enquetes/<nom-enquete>/` reste en place : il appartient à l'enquête, la fermeture du profil ne détruit pas ses données. Son sort (archivage, conservation, suppression) revient au professionnel.
+6. Le dépôt local dans `~/.narragora/<nom-enquete>/` reste en place : il appartient à l'enquête, la fermeture du profil ne détruit pas ses données. Son sort (archivage, conservation, suppression) revient au professionnel.
 7. Rendre compte : instance arrêtée et bloc retiré, banque supprimée, profil supprimé, dépôt conservé.
 
 ## Les pièges

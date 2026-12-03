@@ -12,16 +12,15 @@ La stack vit dans le dossier caché `~/.narragora/`, l'unique emplacement de tou
 
 ```text
 ~/.narragora/
-├── officiel/             # le parent des deux dépôts officiels du poste
-│   ├── narragora/       # le clone du dépôt officiel (documentation, profils, corpus LightRAG de la Documentation)
-│   └── enquete-template/ # le clone permanent du template officiel des enquêtes (Konsilion/narragora-enquete)
+├── narragora/            # le clone du dépôt officiel (documentation, profils, corpus LightRAG de la Documentation)
+├── narragora-enquete/    # le clone permanent du template officiel des enquêtes (Konsilion/narragora-enquete)
 ├── docker-compose.yml    # la stack racine du poste, services mutualisés et blocs profilés d'enquête
 ├── .env                  # variables privées du poste (mots de passe, clés API), jamais versionné
 ├── .env.example          # gabarit des variables privées, versionné et complété au déploiement
-└── enquetes/<nom-enquete>/    # les dépôts Git des enquêtes du poste (voir LightRAG)
+└── <nom-enquete>/        # les dépôts Git des enquêtes du poste, directement sous la racine (voir LightRAG)
 ```
 
-Le dossier est caché (le point initial du nom), la stack y est à l'abri des manipulations accidentelles, le gestuel de déploiement appartenant au profil. Le dossier `officiel/` regroupe les deux dépôts officiels du poste. Le clone du dépôt officiel vit dans `officiel/narragora/`, il porte la documentation, le profil installable et le dossier `Bibliotheque/RAG/` du corpus de la Documentation, monté par la stack. Le template officiel des enquêtes vit dans son clone permanent `officiel/enquete-template/`. Les dépôts Git des enquêtes vivent dans le sous-dossier `enquetes/` de la même racine, décrits avec leur instance LightRAG (voir [LightRAG](../lightrag.md)).
+Le dossier est caché (le point initial du nom), la stack y est à l'abri des manipulations accidentelles, le gestuel de déploiement appartenant au profil. La racine est plate (arbitrage du 03/12/26, tout dépôt vit directement sous la racine). Le clone du dépôt officiel vit dans `narragora/`, il porte la documentation, le profil installable et le dossier `Bibliotheque/RAG/` du corpus de la Documentation, monté par la stack. Le template officiel des enquêtes vit dans son clone permanent `narragora-enquete/`, homonyme du dépôt en ligne. Les dépôts Git des enquêtes clonent directement sous la racine, un par enquête ouverte, décrits avec leur instance LightRAG (voir [LightRAG](../lightrag.md)).
 
 ## 2. Les quatre conteneurs mutualisés, plus l'instance Documentation
 

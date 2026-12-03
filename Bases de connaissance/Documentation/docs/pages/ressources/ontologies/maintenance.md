@@ -90,7 +90,7 @@ Arithmétique de référence. 948 triples au total. 90 `subClassOf` et 91 `subPr
 L'en-tête du module Git promet l'introspection : « Son ABox est commits.ttl, synchronisé par script avec git log ». Les deux existent. Le dossier **`ABox/`** du repo unique contient `commits.ttl`, régénéré par le script `recenser-commits.py`, outil de maintenance du dépôt (`Hermes Agent/enquete/tools/recenser-commits.py`). Le script lit `git log` du dépôt officiel et fabrique un individu `git:Commit` par commit, avec son message en `P3_has_note`, son auteur (`git:auteur`, sous-propriété de `P14_carried_out_by`) vers un individu `E39_Actor`, sa date de prise (`git:le`, sous-propriété de `P4_has_time-span`) vers un `E52_Time-Span` en `xsd:dateTime`, et son dépôt (`git:dansDepot`, sous-propriété de `P12_occurred_in_the_presence_of`) vers un `crmdig:D1_Digital_Object` (le dépôt n'a pas de classe git, cf. note de conception du module). Les IRIs des individus sont dérivés du hash Git, un re-run ne duplique rien. Les sous-propriétés maison vivent dans l'ABox, pas dans le module ni dans le pont, et ne contraignent aucun terme officiel.
 
 ```bash
-python3 "Hermes Agent/enquete/tools/recenser-commits.py" --depot ~/.narragora/officiel/narragora
+python3 "Hermes Agent/enquete/tools/recenser-commits.py" --depot ~/.narragora/narragora
 ```
 
 Le 25/11/2026 : 32 commits, 1 acteur, banc Pellet sur pile + ABox **`Consistent: Yes`** (9 245 triples), le realize place chaque commit dans la co-branche `git#Commit` sous `E7_Activity`.

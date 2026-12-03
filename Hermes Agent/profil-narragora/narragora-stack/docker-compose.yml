@@ -119,10 +119,10 @@ services:
   #   ports:
   #     - "127.0.0.1:<port attribué>:9621"
   #   volumes:
-  #     - "/home/<utilisateur>/.narragora/enquetes/<nom-enquete>/Bases de connaissance/Bibliotheque/RAG/data:/app/data"
-  #     - "/home/<utilisateur>/.narragora/enquetes/<nom-enquete>/Bases de connaissance/Bibliotheque/RAG/.env:/app/.env:ro"
+  #     - "/home/<utilisateur>/.narragora/<nom-enquete>/Bases de connaissance/Bibliotheque/RAG/data:/app/data"
+  #     - "/home/<utilisateur>/.narragora/<nom-enquete>/Bases de connaissance/Bibliotheque/RAG/.env:/app/.env:ro"
   #   env_file:
-  #     - "/home/<utilisateur>/.narragora/enquetes/<nom-enquete>/Bases de connaissance/Bibliotheque/RAG/env/.env.lightrag"
+  #     - "/home/<utilisateur>/.narragora/<nom-enquete>/Bases de connaissance/Bibliotheque/RAG/env/.env.lightrag"
   #   networks:
   #     - commun
 

@@ -23,7 +23,7 @@ L'enquête vit dans un dépôt Git, créé depuis le [template officiel des enqu
 - **L'enquête est nouvelle.** Le profil crée le dépôt en ligne, à l'hébergeur indiqué, puis le clone sur le poste.
 - **L'enquête existe déjà.** Le profil clone le dépôt, puis vérifie les droits d'écriture par un test de push réel, et s'arrête s'ils manquent. L'accès au dépôt et à la bibliothèque Zotero se demande à l'équipe ([Prérequis](../installation/prerequis.md)).
 
-Le clone vit dans `~/.narragora/enquetes/<nom-enquete>/`, la racine du dépôt sur le poste. Le profil fixe son dossier de travail sur cette racine, l'agent de l'enquête y vit, les fichiers de l'enquête y vivent.
+Le clone vit dans `~/.narragora/<nom-enquete>/`, la racine du dépôt sur le poste. Le profil fixe son dossier de travail sur cette racine, l'agent de l'enquête y vit, les fichiers de l'enquête y vivent.
 
 ## Initialiser l'enquête
 

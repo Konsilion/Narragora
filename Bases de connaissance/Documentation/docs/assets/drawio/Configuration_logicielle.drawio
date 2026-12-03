@@ -309,7 +309,7 @@
         <mxCell id="zCtjVD4dCC-kCkD5kwT--14" connectable="0" parent="1" style="group" value="" vertex="1">
           <mxGeometry height="134" width="317" x="916" y="-3175" as="geometry" />
         </mxCell>
-        <mxCell id="zCtjVD4dCC-kCkD5kwT--3" parent="zCtjVD4dCC-kCkD5kwT--14" style="rounded=1;arcSize=11;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=26;fontStyle=1;fontColor=#000000;fillColor=#CCFFCC;strokeColor=none;strokeWidth=2;" value="Répertoire Git&lt;div&gt;&lt;span style=&quot;font-size: 20px; font-weight: 400;&quot;&gt;&lt;i&gt;&amp;lt;enquete-template&amp;gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="zCtjVD4dCC-kCkD5kwT--3" parent="zCtjVD4dCC-kCkD5kwT--14" style="rounded=1;arcSize=11;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=26;fontStyle=1;fontColor=#000000;fillColor=#CCFFCC;strokeColor=none;strokeWidth=2;" value="Répertoire Git&lt;div&gt;&lt;span style=&quot;font-size: 20px; font-weight: 400;&quot;&gt;&lt;i&gt;&amp;lt;narragora-enquete&amp;gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="117" width="306" y="17" as="geometry" />
         </mxCell>
         <mxCell id="zCtjVD4dCC-kCkD5kwT--13" parent="zCtjVD4dCC-kCkD5kwT--14" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#FF3333;strokeColor=#FFFFFF;strokeWidth=4;" value="" vertex="1">

@@ -44,7 +44,7 @@ python3 tools/chunk.py extraction --group <valeur du .env> --collection <clé Ch
 python3 tools/chunk.py registration --group <valeur du .env> --collection <clé Chunks de la vague> --corpus <clé du corpus final> --chunk-json chunk.json
 ```
 
-- le script s'appelle par son chemin dans le clone d'installation du poste (dossier `tools/` de la distribution, `~/.narragora/officiel/narragora/"Hermes Agent/profil-narragora/tools/"`), comme les autres outils de vague — il ne s'installe pas dans le dépôt de l'enquête ;
+- le script s'appelle par son chemin dans le clone d'installation du poste (dossier `tools/` de la distribution, `~/.narragora/narragora/"Hermes Agent/profil-narragora/tools/"`), comme les autres outils de vague — il ne s'installe pas dans le dépôt de l'enquête ;
 - l'ordre se tient dans ce sens : la registration n'a des chunks à enregistrer qu'après la localisation (les passages du corpus appuyant chaque assertion, statut « localise » dans le cache) puis l'extraction (la collection « Chunks » relue, les chunks existants fusionnés au cache, statuts « cree » ou « deja_present ») ;
 - `--group` : l'identifiant du groupe Zotero, la valeur du `.env` du profil ;
 - `--collection` : la clé de la sous-collection « Chunks » de la vague (extraction et registration) ;

@@ -1,6 +1,6 @@
 # Généraliser un artefact d'enquête vers le template
 
-Le template des enquêtes (`~/.narragora/officiel/enquete-template/`) naît de la généralisation d'artefacts réels d'enquêtes vivantes. Ce fichier porte les règles de généralisation et le gestuel de lecture Zotero.
+Le template des enquêtes (`~/.narragora/narragora-enquete/`) naît de la généralisation d'artefacts réels d'enquêtes vivantes. Ce fichier porte les règles de généralisation et le gestuel de lecture Zotero.
 
 ## Règles de généralisation
 
@@ -31,4 +31,4 @@ Un chantier de généralisation ne s'arrête pas au template : la doctrine port�
 
 ## Périmètre
 
-Le template vit dans son clone permanent, les dépôts des enquêtes sous `~/.narragora/enquetes/` ne se modifient jamais — ils servent de source de lecture, pas d'écriture. Le build strict s'applique au scaffold « Documentation/ » du template, le build du dispositif reste propre au dépôt Narragora.
+Le template vit dans son clone permanent, les dépôts des enquêtes sous `~/.narragora/` ne se modifient jamais — ils servent de source de lecture, pas d'écriture. Le build strict s'applique au scaffold « Documentation/ » du template, le build du dispositif reste propre au dépôt Narragora.
