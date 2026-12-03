@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""abox_git.py : module commun des scripts ABox Git de Narragora.
+"""abox_git.py : module partagé des scripts ABox Git de Narragora.
 
 Ce module extrait, une seule fois, les invariants partagés par les deux
 scripts qui peuplent l'ABox Git (commits.ttl) : le recensement intégral
@@ -15,19 +15,26 @@ part et d'autre ; toute divergence de règle entre les émetteurs duplique
 l'individu en silence. Ces IRI vivent dans ce module, une seule fois,
 désormais.
 
-IMPORT DEPUIS LES SCRIPTS APPELANTS. Ce module vit dans le paquet « commun »
-sous la racine hermes-agent/ ; les scripts appelants vivent deux niveaux de
-profondeur en dessous (profil-narragora/tools/ et enquete/tools/).
-Le geste d'import, depuis le script appelant : insérer le parent commun
-hermes-agent/ dans sys.path depuis __file__ du script appelant, puis
-importer depuis le paquet —
+IMPORT DEPUIS LES SCRIPTS APPELANTS. Ce module vit dans
+profil-narragora/tools/, à côté de consigner-cloture-vague.py ; l'autre
+appelant, recenser-commits.py, vit dans enquete/tools/. Le geste d'import,
+depuis le script appelant : insérer le répertoire du module dans sys.path
+depuis __file__ du script appelant, puis importer le module —
+
+consigner-cloture-vague.py (le module est voisin) :
+
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import abox_git
+
+recenser-commits.py (le module est deux niveaux plus haut, puis
+profil-narragora/tools/) :
 
     import os, sys
     sys.path.insert(0, os.path.abspath(os.path.join(
-        os.path.dirname(os.path.abspath(__file__)), "..", "..")))
-    from commun.abox_git import (FORMAT_LOG, IRI_DEPOT, PREFIXES,
-                                 blocs_commits, git, iri_acteur, iri_commit,
-                                 lire_commits, resoudre_depot, ttl_escape)
+        os.path.dirname(os.path.abspath(__file__)), "..", "..",
+        "profil-narragora", "tools")))
+    import abox_git
 
 Les chemins du poste ne vivent que dans les arguments d'appel des scripts,
 jamais dans ce module.

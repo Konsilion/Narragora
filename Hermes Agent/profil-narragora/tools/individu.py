@@ -2323,7 +2323,7 @@ def bloc_kumu(nouveaux, connexions, id_vague, texte_ttl=""):
 
 
 def ttl_escape(s):
-    """Échappement TTL selon le style maison (commun/abox_git.py) + aplatissement."""
+    """Échappement TTL selon le style maison (profil-narragora/tools/abox_git.py) + aplatissement."""
     s = (s or "").replace("\\", "\\\\").replace('"', '\\"')
     return re.sub(r"\s+", " ", s).strip()
 

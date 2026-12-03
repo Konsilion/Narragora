@@ -35,10 +35,9 @@ hash Git et du nom de branche) : un re-run ne duplique rien, les individus déj�
 présents sont sautés. Si le fichier n'existe pas encore, l'en-tête de préfixes
 est écrit d'abord.
 
-Import du module commun : les invariants partagés avec recenser-commits.py
+Import du module voisin : les invariants partagés avec recenser-commits.py
 (format du journal Git, IRI de commit/acteur/dépôt, préfixes) vivent dans
-commun/abox_git.py, importé ici par sys.path (hermes-agent/ est deux niveaux
-au-dessus de tools/ : tools/ puis profil-narragora/).
+le module voisin abox_git.py, importé depuis le répertoire du script.
 
 Usage :
   python consigner-cloture-vague.py --depot <depot> --branche-principale <branche> --vague <branche_vague> [--sortie commits.ttl] [--json]
@@ -54,9 +53,8 @@ import re
 import subprocess
 import sys
 
-sys.path.insert(0, os.path.abspath(os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "..", "..")))
-from commun import abox_git
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import abox_git
 
 
 def iri_existantes(fichier):

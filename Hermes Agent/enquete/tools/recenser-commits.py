@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """recenser-commits.py : synchronise l'ABox commits.ttl avec git log (Narragora).
 
-Wrapper fin du module commun commun/abox_git.py : le bloc de préfixes, la
+Wrapper fin du module abox_git.py (profil-narragora/tools/) : le bloc de préfixes, la
 lecture du journal Git, les IRI partagés (commit, acteur, dépôt) et l'émission
 des blocs Turtle vivent dans le module commun ; ce script n'assume que la
 garde anti-écrasement, le câblage des arguments et le bilan final.
@@ -27,8 +27,9 @@ import json
 import datetime
 
 sys.path.insert(0, os.path.abspath(os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "..", "..")))
-from commun import abox_git
+    os.path.dirname(os.path.abspath(__file__)), "..", "..",
+    "profil-narragora", "tools")))
+import abox_git
 
 
 def main():
@@ -76,7 +77,7 @@ def main():
 
     commits = abox_git.lire_commits(depot)
 
-    acteurs = {}   # email -> IRI locale de l'acteur (module commun)
+    acteurs = {}   # email -> IRI locale de l'acteur (module abox_git)
     noms = {}      # email -> nom d'affichage du premier commit
     for c in commits:
         if c["ae"] not in acteurs:

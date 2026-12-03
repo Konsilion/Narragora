@@ -24,5 +24,5 @@ Source de foi : `TBox/Imports/Imports_Locaux/git-crm.ttl` (commentaire de la cla
 
 - Lancé à la clôture d'une vague, quand `verifier-individus.py` est au vert ; **mode additif strict** (append, jamais de réécriture), re-parse rdflib du fichier complet après append.
 - Consigne : un individu `git:Branch` (la vague, E4_Period), les commits propres à la vague (`merge^1..merge^2` si fusionnée, sinon `merge-base..vague`) — le travail interne de groupe n'est pas enregistré —, un `git:Merge` si la vague est fusionnée (`P134_continued` vers le sommet de vague), et le rattachement `crm:P9i_forms_part_of` de chaque commit à sa vague.
-- Un commit déjà recensé par `recenser-commits.py` ne reçoit **que** le rattachement ; les IRIs sont partagées entre les deux scripts (idempotence), elles vivent dans le module commun `commun/abox_git.py`.
+- Un commit déjà recensé par `recenser-commits.py` ne reçoit **que** le rattachement ; les IRIs sont partagées entre les deux scripts (idempotence), elles vivent dans le module partagé `profil-narragora/tools/abox_git.py`.
 - Le régime de chaque script suit le dépôt : le dépôt officiel (histoire linéaire, pas de vagues) est le terrain de `recenser-commits.py` ; les dépôts d'enquête (histoire en vagues) celui de `consigner-cloture-vague.py`, qui écarte structurellement `recenser-commits.py` dès la première clôture.
