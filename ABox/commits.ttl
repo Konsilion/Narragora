@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (392), synchronisés depuis git log
+# Commits (395), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -4355,4 +4355,37 @@ nar:commit805f862e9949 a git:Commit ;
 nar:ts-commit805f862e9949 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-03T12:59:22+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-03T12:59:22+01:00"^^xsd:dateTime .
+
+nar:commitaefb59eb42db a git:Commit ;
+    rdfs:label "ABox : commits.ttl régénéré (392 commits, quatre nouveaux depuis la précédente p"@fr ;
+    git:hash "aefb59eb42db67bbb51bf516fbd8ae9e7bd5a116"^^xsd:string ;
+    crm:P3_has_note "ABox : commits.ttl régénéré (392 commits, quatre nouveaux depuis la précédente passe, dont les trois commits doc du 03/12)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitaefb59eb42db ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitaefb59eb42db a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T13:03:49+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T13:03:49+01:00"^^xsd:dateTime .
+
+nar:commitc7d0ee6f596f a git:Commit ;
+    rdfs:label "doc : pages des skills du miroir retirées, la section devient Enquête focus, nav"@fr ;
+    git:hash "c7d0ee6f596f8b3e66765628f8b6ad0c6f1b0d8e"^^xsd:string ;
+    crm:P3_has_note "doc : pages des skills du miroir retirées, la section devient Enquête focus, nav Skills réorganisée en groupes Enquete et Gestion, glossaire recâblé sur Mettre à jour"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitc7d0ee6f596f ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitc7d0ee6f596f a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T15:57:25+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T15:57:25+01:00"^^xsd:dateTime .
+
+nar:commit64e58b864d5c a git:Commit ;
+    rdfs:label "skills : skill Gérer la stack créée dans la distribution (absorption de narragor"@fr ;
+    git:hash "64e58b864d5c22b55c38f632bfa939d0e954d099"^^xsd:string ;
+    crm:P3_has_note "skills : skill Gérer la stack créée dans la distribution (absorption de narragora-lightrag et narragora-hindsight, quatre références par service, gabarit des clés absorbé), section doc Stack docker (cinq pages, nav entre Gérer les profils et Git), délégation depuis Gérer les profils et sa référence de création, renvois des skills recâblés, miroir du mainteneur réduit à documentation, audit et git"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit64e58b864d5c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit64e58b864d5c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T16:13:28+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T16:13:28+01:00"^^xsd:dateTime .
 
