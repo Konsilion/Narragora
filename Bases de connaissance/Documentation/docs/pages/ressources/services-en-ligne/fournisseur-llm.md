@@ -12,6 +12,14 @@ Tout réglage LLM du dispositif vit dans **`narragora-config.yaml`**, le point d
 
 Le script **`llm-config.py`** (`profil-narragora/tools/`) applique le fichier aux consommateurs du poste, en **dry-run par défaut**. Il vérifie chaque modèle contre le catalogue réel du fournisseur, puis par un appel réel, et affiche le diff des lignes visées sans rien écrire. L'option `--apply` réécrit uniquement les lignes gérées, puis affiche les gestes de suite : recréer les conteneurs concernés, reconstruire les vecteurs si l'embedding a changé, committer le `.env.lightrag` versionné, recharger le profil Hermes.
 
+## Le choix du modèle
+
+Le choix du modèle est **à l'appréciation de chaque utilisateur**. Plusieurs modèles conviennent à un poste et aucun n'est imposé. Le fichier livré reflète l'état du poste qui l'a produit, il ne vaut pas recommandation.
+
+Ce choix se fait dans `narragora-config.yaml`, dans le bloc de chaque consommateur. Le même bloc porte l'effort de raisonnement (`effort_raisonnement`, valeurs `none`, `low`, `high`, `max`), lui aussi libre. Le profil Hermes du poste prend son modèle et son niveau dans son bloc `profils_hermes`, que `llm-config.py` pose par `hermes config set`.
+
+Le modèle retenu doit seulement servir le rôle qu'on lui donne. L'extraction d'une instance LightRAG exige une réponse texte simple, c'est la seule contrainte que le dispositif impose au choix (le piège se lit plus bas).
+
 ## Les fournisseurs déclarés
 
 Trois fournisseurs sont déclarés, en API compatible OpenAI, chacun avec son `base_url` dans le fichier :

@@ -51,7 +51,7 @@ Téléchargez le paquet correspondant à votre plateforme depuis le [site offici
 
 ## 2. Configurer le modèle
 
-Au premier lancement, choisissez le fournisseur et le modèle dans **Settings → Model → Main model**, puis cliquez sur **Apply**. Le fournisseur et le modèle en place dans Narragora se lisent dans `narragora-config.yaml`, appliqués par `llm-config.py` (le détail sur le [Fournisseur LLM](../ressources/services-en-ligne/fournisseur-llm.md)). Ce réglage se propage au profil de Narragora à son installation, chacun pouvant ensuite en régler un autre à la main.
+Au premier lancement, choisissez le fournisseur et le modèle dans **Settings → Model → Main model**, puis cliquez sur **Apply**. Le choix du modèle est libre, plusieurs conviennent et aucun n'est imposé. Le fournisseur et le modèle du dispositif se lisent et se règlent dans `narragora-config.yaml`, appliqués par `llm-config.py` (le détail sur le [Fournisseur LLM](../ressources/services-en-ligne/fournisseur-llm.md)). Ce réglage se propage au profil de Narragora à son installation, chacun pouvant ensuite en régler un autre à la main.
 
 ??? note "En ligne de commande (installation Linux)"
 
