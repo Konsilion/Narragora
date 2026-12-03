@@ -104,8 +104,8 @@ document {
   border-color: #777777;
 }
 
-/* elements: Fragment */
-fragment {
+/* elements: Chunk */
+chunk {
   color: #B7A97A;
   border-color: #8F855F;
 }
@@ -177,7 +177,7 @@ connection ["connection type"="porte sur le pays"] {
 }
 
 connection ["connection type"="est formé de"],
-connection ["connection type"="a pour fragment"],
+connection ["connection type"="a pour chunk"],
 porte-connection {
   color: #9a8f7a;
   width: 1;

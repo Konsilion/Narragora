@@ -4,7 +4,7 @@ Gestuel d'appel du script de peuplement `peupler-individus.py` du dossier `tools
 
 ## L'appel de base
 
-L'appel complet reçoit la narration en markdown avec ses chips, `--vague` l'ID de la vague, `--fragments` le registre sauvegardé par la vague à la création des fragments. Le double stockage (`individus.ttl` + `import-kumu.xlsx`) et le typage fin des acteurs sont décrits dans le corps de la skill [Piloter Kumu](../SKILL.md).
+L'appel complet reçoit la narration en markdown avec ses chips, `--vague` l'ID de la vague, `--chunks` le registre sauvegardé par la vague à la création des chunks. Le double stockage (`individus.ttl` + `import-kumu.xlsx`) et le typage fin des acteurs sont décrits dans le corps de la skill [Piloter Kumu](../SKILL.md).
 
 ## Les homonymes ne peuplent plus en double
 

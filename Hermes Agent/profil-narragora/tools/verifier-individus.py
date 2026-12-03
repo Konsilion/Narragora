@@ -18,17 +18,17 @@ bloquants) avant que consigner-cloture-vague.py n'écrive dans commits.ttl :
        et chaque entrée NOUVELLE porte l'ID de sa vague (par convention
        P9i_forms_part_of vers l'individu nar:vague<N> de la vague, ou
        l'appartenance au bloc de la vague).
-  iv) RACCORD ZOTERO (fragments de citation, cf. peupler-individus.py
-      --fragments) : toute proposition :Proposition porte :hasFragment vers
-      un individu typé :TextFragment ; tout :TextFragment portant
-      crm:P48_has_preferred_identifier (fragment Zotero) porte
+  iv) RACCORD ZOTERO (chunks de citation, cf. peupler-individus.py
+      --chunks) : toute proposition :Proposition porte :hasChunk vers
+      un individu typé :TextChunk ; tout :TextChunk portant
+      crm:P48_has_preferred_identifier (chunk Zotero) porte
       crm:P190_has_symbolic_content ET crm:P106i_forms_part_of vers un
       individu typé crm:E73_Information_Object ou crmdig:D1_Digital_Object ;
       tout nœud crm:E42_Identifier porte un P190 bien formé (URI
       http://zotero.org/groups/<GID>/items/<CLÉ>, GID et CLÉ alphanumériques,
-      regex ancrée). Le TextFragment « Narration source » (sans P48 : texte
+      regex ancrée). Le TextChunk « Narration source » (sans P48 : texte
       de la narration elle-même, rôle distinct) est exempté de fait des
-      contrôles sur les fragments Zotero.
+      contrôles sur les chunks Zotero.
   v)  DOUBLONS PAR LABEL NORMALISÉ (suspects de quasi-doublons, cf. P3 de
       peupler-individus.py) : sur l'ABox entière, deux individus
       DIFFÉRENTS (IRI distincts) portant des labels de même clé slugify
@@ -405,7 +405,7 @@ CRMDIG = "http://www.cidoc-crm.org/extensions/crmdig/"
 
 
 def controle_raccord_zotero(apres):
-    """Raccord Zotero : propositions sourcées, fragments Zotero complets,
+    """Raccord Zotero : propositions sourcées, chunks Zotero complets,
     identifiants E42 bien formés (cf. docstring, contrôle iv)."""
     from rdflib import Graph, RDF, URIRef
     g = Graph()
@@ -415,9 +415,9 @@ def controle_raccord_zotero(apres):
     def types_de(s):
         return set(g.objects(s, RDF.type))
 
-    TEXTFRAGMENT = URIRef(NONT + "TextFragment")
+    TEXTCHUNK = URIRef(NONT + "TextChunk")
     PROPOSITION = URIRef(NONT + "Proposition")
-    HASFRAGMENT = URIRef(NONT + "hasFragment")
+    HASCHUNK = URIRef(NONT + "hasChunk")
     P48 = URIRef(CRM + "P48_has_preferred_identifier")
     P190 = URIRef(CRM + "P190_has_symbolic_content")
     P106I = URIRef(CRM + "P106i_forms_part_of")
@@ -425,26 +425,26 @@ def controle_raccord_zotero(apres):
     E73 = URIRef(CRM + "E73_Information_Object")
     D1 = URIRef(CRMDIG + "D1_Digital_Object")
 
-    # 1. toute proposition porte :hasFragment vers un :TextFragment
+    # 1. toute proposition porte :hasChunk vers un :TextChunk
     propositions = set(g.subjects(RDF.type, PROPOSITION))
     for s in sorted(propositions, key=str):
-        cibles = list(g.objects(s, HASFRAGMENT))
+        cibles = list(g.objects(s, HASCHUNK))
         if not cibles:
-            erreurs.append(f"proposition sans :hasFragment : {s}")
+            erreurs.append(f"proposition sans :hasChunk : {s}")
             continue
         for o in cibles:
-            if TEXTFRAGMENT not in types_de(o):
-                erreurs.append(f":hasFragment de {s} ne vise pas un :TextFragment : {o}")
+            if TEXTCHUNK not in types_de(o):
+                erreurs.append(f":hasChunk de {s} ne vise pas un :TextChunk : {o}")
 
-    # 2. tout :TextFragment Zotero (portant P48) porte P190 et P106i vers E73/D1
-    for s in sorted(set(g.subjects(RDF.type, TEXTFRAGMENT)), key=str):
+    # 2. tout :TextChunk Zotero (portant P48) porte P190 et P106i vers E73/D1
+    for s in sorted(set(g.subjects(RDF.type, TEXTCHUNK)), key=str):
         if not list(g.objects(s, P48)):
             continue  # « Narration source » (sans P48) : exempté de fait
         if not list(g.objects(s, P190)):
-            erreurs.append(f"fragment Zotero sans crm:P190_has_symbolic_content : {s}")
+            erreurs.append(f"chunk Zotero sans crm:P190_has_symbolic_content : {s}")
         cibles = list(g.objects(s, P106I))
         if not cibles:
-            erreurs.append(f"fragment Zotero sans crm:P106i_forms_part_of : {s}")
+            erreurs.append(f"chunk Zotero sans crm:P106i_forms_part_of : {s}")
         for o in cibles:
             if not (types_de(o) & {E73, D1}):
                 erreurs.append(f"crm:P106i_forms_part_of de {s} ne vise pas un "
@@ -460,7 +460,7 @@ def controle_raccord_zotero(apres):
                            f"attendue) : {s} → {valeurs}")
 
     log(f"== iv) Raccord Zotero : {len(propositions)} proposition(s), "
-        f"{len(set(g.subjects(RDF.type, TEXTFRAGMENT)))} fragment(s), "
+        f"{len(set(g.subjects(RDF.type, TEXTCHUNK)))} chunk(s), "
         f"{len(set(g.subjects(RDF.type, E42)))} identifiant(s) — "
         f"{len(erreurs)} erreur(s) ==")
     for e in erreurs[:15]:
@@ -579,7 +579,7 @@ def _main():
     ok_global = ok_global and ok3
     verdicts["infos_minimales"] = {"ok": ok3, "erreurs": len(e3)}
 
-    # iv) raccord Zotero (fragments, identifiants E42)
+    # iv) raccord Zotero (chunks, identifiants E42)
     ok4, e4 = controle_raccord_zotero(individus)
     ok_global = ok_global and ok4
     verdicts["raccord_zotero"] = {"ok": ok4, "erreurs": len(e4)}
