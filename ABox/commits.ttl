@@ -33,7 +33,7 @@ git:hash a owl:DatatypeProperty ;
 # ---------------------------------------------------------------------------
 nar:depotNarragora a crmdig:D1_Digital_Object ;
     rdfs:label "Depot Git de la documentation Narragora"@fr ;
-    rdfs:comment "Le depot Git /home/bremonni/.narragora/narragora, generé par recenser-commits.py le 2026-12-03."@fr .
+    rdfs:comment "Le depot Git /home/bremonni/.narragora/narragora, generé par recenser-commits.py le 2026-12-04."@fr .
 
 # ---------------------------------------------------------------------------
 # Acteurs (E39)
@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (403), synchronisés depuis git log
+# Commits (411), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -4476,4 +4476,92 @@ nar:commite47a1837f310 a git:Commit ;
 nar:ts-commite47a1837f310 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-03T16:46:33+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-03T16:46:33+01:00"^^xsd:dateTime .
+
+nar:commit7256d53ab952 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "7256d53ab952c0de941fe40fb69e8aee9d6d6e5b"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit7256d53ab952 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit7256d53ab952 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T16:46:35+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T16:46:35+01:00"^^xsd:dateTime .
+
+nar:commitcc632b13a9e7 a git:Commit ;
+    rdfs:label "doctrine : un seul profil Narragora pour la stack, les dépôts et toutes les enqu"@fr ;
+    git:hash "cc632b13a9e7993945a15c547c5b59c8085820d0"^^xsd:string ;
+    crm:P3_has_note "doctrine : un seul profil Narragora pour la stack, les dépôts et toutes les enquêtes"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitcc632b13a9e7 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitcc632b13a9e7 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T17:12:35+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T17:12:35+01:00"^^xsd:dateTime .
+
+nar:commit0483e7f14159 a git:Commit ;
+    rdfs:label "configuration : l'effort de raisonnement se déclare par bloc llm et s'applique ("@fr ;
+    git:hash "0483e7f1415948deb2e6493a70ba15d73f56c43c"^^xsd:string ;
+    crm:P3_has_note "configuration : l'effort de raisonnement se déclare par bloc llm et s'applique (Hindsight, LightRAG, profil)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit0483e7f14159 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit0483e7f14159 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T23:44:47+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T23:44:47+01:00"^^xsd:dateTime .
+
+nar:commitd6696bfa3f12 a git:Commit ;
+    rdfs:label "configuration : toutes les instances LightRAG se déclarent dans narragora-config"@fr ;
+    git:hash "d6696bfa3f121a18751c5f695d2b7a78cd78af9c"^^xsd:string ;
+    crm:P3_has_note "configuration : toutes les instances LightRAG se déclarent dans narragora-config.yaml, sous le nom de leur conteneur"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitd6696bfa3f12 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitd6696bfa3f12 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T23:51:46+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T23:51:46+01:00"^^xsd:dateTime .
+
+nar:commite3e121161de4 a git:Commit ;
+    rdfs:label "docs : la section instances_lightrag se lit d'un trait"@fr ;
+    git:hash "e3e121161de45809c24f72a6402666436ce6152a"^^xsd:string ;
+    crm:P3_has_note "docs : la section instances_lightrag se lit d'un trait"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commite3e121161de4 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commite3e121161de4 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T23:52:28+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T23:52:28+01:00"^^xsd:dateTime .
+
+nar:commit7f30fb581c62 a git:Commit ;
+    rdfs:label "configuration : l'instance de l'enquête know-how-4c passe sur Ollama Cloud et Op"@fr ;
+    git:hash "7f30fb581c62b75936b087b22a7e673ece2fa5f4"^^xsd:string ;
+    crm:P3_has_note "configuration : l'instance de l'enquête know-how-4c passe sur Ollama Cloud et OpenRouter, sortie du plafond Mistral"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit7f30fb581c62 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit7f30fb581c62 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T23:58:42+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T23:58:42+01:00"^^xsd:dateTime .
+
+nar:commite243386a70da a git:Commit ;
+    rdfs:label "deux rôles LLM par instance LightRAG, et le corpus se versionne"@fr ;
+    git:hash "e243386a70daf8a4c4889bcf495960d93fb71905"^^xsd:string ;
+    crm:P3_has_note "deux rôles LLM par instance LightRAG, et le corpus se versionne"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commite243386a70da ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commite243386a70da a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-04T00:21:00+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-04T00:21:00+01:00"^^xsd:dateTime .
+
+nar:commit5a0d5eb46008 a git:Commit ;
+    rdfs:label "réglages llm : extraction LightRAG et outils ABox sans raisonnement, chat LightR"@fr ;
+    git:hash "5a0d5eb46008ed14feb918b43131dbea6bbe9e5b"^^xsd:string ;
+    crm:P3_has_note "réglages llm : extraction LightRAG et outils ABox sans raisonnement, chat LightRAG en high"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit5a0d5eb46008 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit5a0d5eb46008 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-04T00:32:01+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-04T00:32:01+01:00"^^xsd:dateTime .
 
