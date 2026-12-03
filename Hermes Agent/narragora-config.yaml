@@ -99,17 +99,18 @@ instances_lightrag:
       dim: 1024
 
   # Instance de l'enquête know-how-4c, service lightrag-know-how-4c du
-  # compose, port 9622. Restée sur Mistral quand la Documentation est passée
-  # sur Ollama Cloud et OpenRouter.
-  # Mistral : le plafond de dépense du compte est atteint depuis le 3 décembre
-  # 2026, toute requête répond 402 alors que la clé est valide. Basculer cette
-  # section sur ollama-cloud et openrouter, puis rebuild des vecteurs (le
-  # couple modèle et dimension est l'identité du corpus).
+  # compose, port 9622. Passée sur Ollama Cloud et OpenRouter le 3 décembre
+  # 2026, comme la Documentation, pour sortir du plafond de dépense Mistral
+  # (402 sur toute requête, clé valide).
+  # L'embedding a changé d'identité (mistral-embed vers
+  # mistralai/mistral-embed-2312, même dimension) : ses vecteurs se
+  # reconstruisent par lightrag-rebuild-vdb, le corpus lui-même ne bouge pas.
   narragora-lightrag-know-how-4c-1:
     llm:
-      provider: mistral
-      model: mistral-medium-3.5
+      provider: ollama-cloud
+      model: deepseek-v4.1-flash:1017
+      effort_raisonnement: low
     embedding:
-      provider: mistral
-      model: mistral-embed
+      provider: openrouter
+      model: mistralai/mistral-embed-2312
       dim: 1024
