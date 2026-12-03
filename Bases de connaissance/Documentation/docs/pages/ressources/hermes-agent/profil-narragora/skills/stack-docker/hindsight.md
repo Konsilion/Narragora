@@ -20,4 +20,4 @@ Le fichier réel vit dans le dépôt, importé avec le profil, il est la source 
 
 Le rôle du professionnel dans la skill : fournir la clé du LLM qui sert Hindsight et valider les ports retenus. L'agent déploie la base puis le serveur, crée les banques mémoires et branche le profil. Le détail du service vit dans [Hindsight](../../../../services-locaux/hindsight.md).
 
-La page du profil qui déploie cette skill : [SOUL.md du profil narragora](../../soul.md). La skill suivante : [Crawl4AI](crawl4ai.md).
+La page du profil qui déploie cette skill : [SOUL.md du profil Narragora](../../soul.md). La skill suivante : [Crawl4AI](crawl4ai.md).

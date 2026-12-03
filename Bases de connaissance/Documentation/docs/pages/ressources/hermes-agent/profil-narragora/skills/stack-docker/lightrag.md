@@ -20,4 +20,4 @@ Le fichier réel vit dans le dépôt, importé avec le profil, il est la source 
 
 Le rôle du professionnel dans la skill : fournir les clés privées de l'instance et valider les étapes. L'agent déploie l'instance de la Documentation et les blocs profilés des enquêtes, attribue les ports et vérifie par probe. Le détail du service vit dans [LightRAG](../../../../services-locaux/lightrag.md).
 
-La page du profil qui déploie cette skill : [SOUL.md du profil narragora](../../soul.md). La skill suivante : [Hindsight](hindsight.md).
+La page du profil qui déploie cette skill : [SOUL.md du profil Narragora](../../soul.md). La skill suivante : [Hindsight](hindsight.md).

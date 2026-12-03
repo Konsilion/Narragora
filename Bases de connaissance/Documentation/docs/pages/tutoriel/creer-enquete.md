@@ -12,7 +12,7 @@ Dans Narragora, la création puis l'initialisation se demandent par la conversat
 
 ## Nommer l'enquête
 
-Le nom de l'enquête devient le nom du **profil** qui la conduit, un mot unique choisi par l'utilisateur : le profil commun narragora s'installe sous ce nom, un profil par enquête.
+Le nom de l'enquête devient le nom du **profil** qui la conduit, un mot unique choisi par l'utilisateur : le profil Narragora s'installe sous ce nom, un profil par enquête.
 
 Une enquête créée correspond à un profil, qui correspond à un dépôt Git ([logique système](../dispositif/logique-systeme/logique-systeme.md#la-base-de-connaissance)). Deux enfants d'un même compte de poste, deux noms distincts.
 

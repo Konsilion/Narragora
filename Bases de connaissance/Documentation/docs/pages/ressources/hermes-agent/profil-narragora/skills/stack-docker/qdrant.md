@@ -20,4 +20,4 @@ Le fichier réel vit dans le dépôt, importé avec le profil, il est la source 
 
 Le rôle du professionnel dans la skill : aucune validation n'est attendue de lui, le service se déploie avec le reste de la stack. L'agent démarre Qdrant et vérifie par probe. Le détail du service vit dans [la section Qdrant de la page LightRAG](../../../../services-locaux/lightrag.md#qdrant-lindex-vectoriel).
 
-La page du profil qui déploie cette skill : [SOUL.md du profil narragora](../../soul.md). La skill suivante : [Gérer le dépôt Git de l'enquête](../enquete-git.md).
+La page du profil qui déploie cette skill : [SOUL.md du profil Narragora](../../soul.md). La skill suivante : [Gérer le dépôt Git de l'enquête](../enquete-git.md).

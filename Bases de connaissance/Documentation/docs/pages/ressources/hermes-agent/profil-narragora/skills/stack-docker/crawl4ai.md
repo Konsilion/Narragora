@@ -20,4 +20,4 @@ Le fichier réel vit dans le dépôt, importé avec le profil, il est la source 
 
 Le rôle du professionnel dans la skill : valider les étapes du déploiement, le jeton du service étant une valeur privée générée au déploiement. L'agent démarre le service et vérifie par probe. Le détail du service vit dans [Crawl4AI](../../../../services-locaux/crawl4ai.md).
 
-La page du profil qui déploie cette skill : [SOUL.md du profil narragora](../../soul.md). La skill suivante : [Qdrant](qdrant.md).
+La page du profil qui déploie cette skill : [SOUL.md du profil Narragora](../../soul.md). La skill suivante : [Qdrant](qdrant.md).

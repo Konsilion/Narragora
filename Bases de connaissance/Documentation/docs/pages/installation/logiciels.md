@@ -6,7 +6,7 @@ Aide-mémoire du poste installé. La page suit l'ordre du [parcours d'installati
 
 ### Hermes Agent
 
-Le harness s'installe par [Hermes Desktop](hermes.md). Il est configuré par le **profil narragora** de Narragora ([Profil narragora](../ressources/hermes-agent/profil-narragora/soul.md)), un profil par enquête, aucun réglage n'est à faire en dehors de ce profil.
+Le harness s'installe par [Hermes Desktop](hermes.md). Il est configuré par le **profil Narragora** de Narragora ([Profil Narragora](../ressources/hermes-agent/profil-narragora/soul.md)), un profil par enquête, aucun réglage n'est à faire en dehors de ce profil.
 
 ## Docker compose – Services locaux
 

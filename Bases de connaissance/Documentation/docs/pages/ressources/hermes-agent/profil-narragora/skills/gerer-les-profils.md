@@ -4,7 +4,7 @@ title: Gérer les profils
 
 # Gérer les profils
 
-Skill du domaine profils du profil commun. Elle porte le cycle de vie des profils d'enquête du poste : création, mise à jour, renommage, fermeture. La création détaillée geste après geste vit dans sa référence de création ; la présente skill porte la vue d'ensemble du cycle et les gestes qui n'y figurent pas.
+Skill du domaine profils du profil Narragora. Elle porte le cycle de vie des profils d'enquête du poste : création, mise à jour, renommage, fermeture. La création détaillée geste après geste vit dans sa référence de création ; la présente skill porte la vue d'ensemble du cycle et les gestes qui n'y figurent pas.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Hermes Agent</span>

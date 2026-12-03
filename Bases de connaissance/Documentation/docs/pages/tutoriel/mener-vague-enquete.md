@@ -18,7 +18,7 @@ On travaille toujours **à partir d'énoncés** (textes libres, comptes rendus, 
 
     > Un énoncé n'est jamais une information flottante : c'est un ensemble de propositions que quelqu'un porte sur des événements, inscrites dans un récit. Peupler l'ontologie, c'est rendre explicites ces quatre dimensions.
 
-La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée dans [Peupler l'ontologie](peupler-ontologie.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** de Narragora. Chaque étape pilotée par l'agent mobilise une **skill** du profil, présentée dans la section [Ressources : Hermes Agent, Profil narragora](../ressources/hermes-agent/profil-narragora/skills/enquete-strategie.md).
+La grille de peuplement (dépouiller, ancrer, proposer, situer) est détaillée dans [Peupler l'ontologie](peupler-ontologie.md). Cette page montre comment ils s'enchaînent sur un cas réel, et **quand utiliser chaque outil** de Narragora. Chaque étape pilotée par l'agent mobilise une **skill** du profil, présentée dans la section [Ressources : Hermes Agent, Profil Narragora](../ressources/hermes-agent/profil-narragora/skills/enquete-strategie.md).
 
 Les cinq scripts de la vague (`assertion.py`, `chunk.py`, `individu.py`, `verifier-individus.py`, `consigner-cloture-vague.py`) sont portés par la documentation, ils vivent dans le clone d'installation du poste (`~/.narragora/narragora/"Hermes Agent/profil-narragora/tools/"`).
 

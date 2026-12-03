@@ -10,7 +10,7 @@ Narragora compte une **instance LightRAG par profil**, et le corpus de chaque in
 
 | Instance | Profil | Corpus | Dépôt |
 |---|---|---|---|
-| Documentation | le profil narragora du mainteneur | la documentation de Narragora | le dépôt officiel, dossier `Bibliotheque/RAG/` |
+| Documentation | le profil Narragora du mainteneur | la documentation de Narragora | le dépôt officiel, dossier `Bibliotheque/RAG/` |
 | Enquête | le profil de l'enquête | le dossier « RAG » de l'enquête | le dépôt de l'enquête, dossier `Bibliotheque/RAG/` |
 
 L'instance de la Documentation gère la connaissance de Narragora lui-même, le corpus documentaire de Narragora, ses pages et sa littérature. L'instance d'une enquête est déployée à la création de cette enquête (voir [Gérer les profils](../../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md)). Elle gère le corpus qui lui est propre.

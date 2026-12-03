@@ -97,7 +97,7 @@ nav:
   - Ressources:
       - Glossaire: pages/ressources/glossaire.md
       - Hermes Agent:
-          - Profil narragora:
+          - Profil Narragora:
               - SOUL.md: pages/ressources/hermes-agent/profil-narragora/soul.md
               - MEMORY.md: pages/ressources/hermes-agent/profil-narragora/memory.md
               - USER.md: pages/ressources/hermes-agent/profil-narragora/user.md
