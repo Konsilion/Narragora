@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (383), synchronisés depuis git log
+# Commits (387), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -4256,4 +4256,48 @@ nar:commit84ad1cdf730b a git:Commit ;
 nar:ts-commit84ad1cdf730b a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-03T11:52:04+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-03T11:52:04+01:00"^^xsd:dateTime .
+
+nar:commit15d5ba2f2eff a git:Commit ;
+    rdfs:label "ABox : commits.ttl régénéré"@fr ;
+    git:hash "15d5ba2f2eff7f5ec60f9c88412667759aa9da60"^^xsd:string ;
+    crm:P3_has_note "ABox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit15d5ba2f2eff ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit15d5ba2f2eff a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T11:52:09+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T11:52:09+01:00"^^xsd:dateTime .
+
+nar:commitb805aac2c9c5 a git:Commit ;
+    rdfs:label "Doc : les skills mutualisées entrent sous le profil narragora"@fr ;
+    git:hash "b805aac2c9c533a3271ed17403ac2adcd3b970d8"^^xsd:string ;
+    crm:P3_has_note "Doc : les skills mutualisées entrent sous le profil narragora"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitb805aac2c9c5 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitb805aac2c9c5 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T12:17:51+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T12:17:51+01:00"^^xsd:dateTime .
+
+nar:commitcf4cf2134f70 a git:Commit ;
+    rdfs:label "Doc : les trois skills RAG et Hindsight au niveau des autres, la vue d'ensemble "@fr ;
+    git:hash "cf4cf2134f70e69d3eb819286157b284c0023816"^^xsd:string ;
+    crm:P3_has_note "Doc : les trois skills RAG et Hindsight au niveau des autres, la vue d'ensemble mutualisées retirée"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitcf4cf2134f70 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitcf4cf2134f70 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T12:22:47+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T12:22:47+01:00"^^xsd:dateTime .
+
+nar:commit4ee5663af7a6 a git:Commit ;
+    rdfs:label "Mécanisme narragora-config.yaml : point d'entrée unique des réglages LLM du disp"@fr ;
+    git:hash "4ee5663af7a62225b4840ffe6b9cd2a18aa90617"^^xsd:string ;
+    crm:P3_has_note "Mécanisme narragora-config.yaml : point d'entrée unique des réglages LLM du dispositif (fournisseurs, endpoints, modèles par application), appliqué par tools/llm-config.py (dry-run par défaut, vérification catalogue et appel réel, gestes de suite) ; individu.py lit le YAML à l'exécution ; compose gabarit sans défaut de fournisseur ; gabarits .env.example, distribution, skills et documentation recâblés ; bascule arbitrée (chat ollama-cloud, embedding OpenRouter mistralai/mistral-embed-2312) documentée, application à venir"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit4ee5663af7a6 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit4ee5663af7a6 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T12:34:53+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T12:34:53+01:00"^^xsd:dateTime .
 
