@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (381), synchronisés depuis git log
+# Commits (383), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -4234,4 +4234,26 @@ nar:commit7aef0d838383 a git:Commit ;
 nar:ts-commit7aef0d838383 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-03T11:43:04+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-03T11:43:04+01:00"^^xsd:dateTime .
+
+nar:commit712df0bfcf3f a git:Commit ;
+    rdfs:label "ABox : commits.ttl régénéré après l'aplatissement de la racine"@fr ;
+    git:hash "712df0bfcf3f3fef04ee8219854d1b2d137e2e3a"^^xsd:string ;
+    crm:P3_has_note "ABox : commits.ttl régénéré après l'aplatissement de la racine"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit712df0bfcf3f ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit712df0bfcf3f a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T11:43:13+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T11:43:13+01:00"^^xsd:dateTime .
+
+nar:commit84ad1cdf730b a git:Commit ;
+    rdfs:label "Balayage de cohérence : les noms retirés le 03/12/26 entrent comme cibles de gre"@fr ;
+    git:hash "84ad1cdf730b4404e1d49aa61f6b46e44ab9dda6"^^xsd:string ;
+    crm:P3_has_note "Balayage de cohérence : les noms retirés le 03/12/26 entrent comme cibles de grep"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit84ad1cdf730b ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit84ad1cdf730b a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T11:52:04+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T11:52:04+01:00"^^xsd:dateTime .
 
