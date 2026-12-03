@@ -52,6 +52,10 @@ services:
       HINDSIGHT_API_LLM_BASE_URL: ${HINDSIGHT_API_LLM_BASE_URL:?}
       HINDSIGHT_API_LLM_MODEL: ${HINDSIGHT_API_LLM_MODEL:?}
       HINDSIGHT_API_LOG_LEVEL: info
+      # Plafond du reranker local (défaut 300). Le cross-encoder CPU note
+      # chaque candidat, 100 garde le recall sous la dizaine de secondes
+      # et évite de bloquer l'event loop de l'API.
+      HINDSIGHT_API_RERANKER_MAX_CANDIDATES: 100
 
   lightrag:
     image: ghcr.io/hkuds/lightrag:v1.5.8
