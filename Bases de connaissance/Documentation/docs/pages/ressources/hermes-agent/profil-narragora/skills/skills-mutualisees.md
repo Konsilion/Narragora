@@ -6,7 +6,7 @@ title: Vue d'ensemble
 
 Trois skills du profil commun, au contenu générique, importées avec le profil. Le dépôt tient un seul exemplaire, dans le dossier du profil narragora. Cette section présente chaque mécanique une seule fois, l'exemplaire importé est celui de la distribution.
 
-La liste complète des skills vit dans la navigation du site, section **Skills** du [profil narragora](../profil-narragora/soul.md).
+La liste complète des skills du profil vit dans la navigation, cette section **Skills** du [profil narragora](../soul.md).
 
 ## Les trois skills mutualisées
 

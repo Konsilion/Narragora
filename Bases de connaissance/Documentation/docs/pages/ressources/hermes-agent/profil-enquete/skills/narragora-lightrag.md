@@ -4,7 +4,7 @@ title: Gestion stack RAG
 
 # Gestion stack RAG
 
-Skill du domaine LightRAG, exemple d'appropriation du dépôt officiel. Elle porte le déploiement et la gestion de la stack Docker du poste. Le déploiement et la gestion de Hindsight sont portés par la skill [Gestion Hindsight](narragora-hindsight.md), l'interrogation du corpus et sa synchronisation par les skills communes [Interroger RAG](../../skills-mutualisees/interroger-rag.md) et [Synchronisation RAG](../../skills-mutualisees/synchronisation-rag.md).
+Skill du domaine LightRAG, exemple d'appropriation du dépôt officiel. Elle porte le déploiement et la gestion de la stack Docker du poste. Le déploiement et la gestion de Hindsight sont portés par la skill [Gestion Hindsight](narragora-hindsight.md), l'interrogation du corpus et sa synchronisation par les skills communes [Interroger RAG](../../profil-narragora/skills/interroger-rag.md) et [Synchronisation RAG](../../profil-narragora/skills/synchronisation-rag.md).
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Hermes Agent</span>

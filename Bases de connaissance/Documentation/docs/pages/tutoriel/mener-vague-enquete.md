@@ -69,7 +69,7 @@ Dès l'ouverture de la vague, l'agent crée sa **branche Git** (`vague-N`) depui
 
     **Amorcer le RAG (facultatif, proposé par l'agent).** Une fois le corpus final réuni, l'agent propose d'amorcer le corpus de l'instance LightRAG de l'enquête — quelques documents suffisent, tout le corpus n'est pas attendu, les graines du corpus initial sont un bon point de départ.
 
-    **Rôle humain : poser le geste Zotero de l'amorce.** C'est l'enquêteur qui glisse les items choisis dans le dossier « RAG » de la bibliothèque et pose le tag `narragoRAG` sur les attachments `.md`. La synchronisation de l'instance suit sur sa demande, par la skill [Synchroniser le corpus](../ressources/hermes-agent/skills-mutualisees/synchronisation-rag.md).
+    **Rôle humain : poser le geste Zotero de l'amorce.** C'est l'enquêteur qui glisse les items choisis dans le dossier « RAG » de la bibliothèque et pose le tag `narragoRAG` sur les attachments `.md`. La synchronisation de l'instance suit sur sa demande, par la skill [Synchroniser le corpus](../ressources/hermes-agent/profil-narragora/skills/synchronisation-rag.md).
 
 === "Sans IA"
 
@@ -88,7 +88,7 @@ Dès l'ouverture de la vague, l'agent crée sa **branche Git** (`vague-N`) depui
 
     **Résultat : le corpus final de la vague**, inscriptions collectées et corpus initial réunis dans la collection « 2 - Enquete & Corpus final », dans Zotero.
 
-    **Amorcer le RAG (facultatif).** Une fois le corpus final réuni, l'enquêteur peut amorcer le corpus de l'instance LightRAG de l'enquête — quelques documents suffisent, les graines du corpus initial sont un bon point de départ. Il glisse les items choisis dans le dossier « RAG » de la bibliothèque et pose le tag `narragoRAG` sur les attachments `.md`, puis demande la synchronisation par la skill [Synchroniser le corpus](../ressources/hermes-agent/skills-mutualisees/synchronisation-rag.md).
+    **Amorcer le RAG (facultatif).** Une fois le corpus final réuni, l'enquêteur peut amorcer le corpus de l'instance LightRAG de l'enquête — quelques documents suffisent, les graines du corpus initial sont un bon point de départ. Il glisse les items choisis dans le dossier « RAG » de la bibliothèque et pose le tag `narragoRAG` sur les attachments `.md`, puis demande la synchronisation par la skill [Synchroniser le corpus](../ressources/hermes-agent/profil-narragora/skills/synchronisation-rag.md).
 
 !!! tip "Qu'est-ce qu'une inscription ?"
 

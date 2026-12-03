@@ -4,7 +4,7 @@ title: Gestion Hindsight
 
 # Gestion Hindsight
 
-Skill du domaine mémoire, exemple d'appropriation du dépôt officiel. Elle porte le déploiement et la gestion du service Hindsight du poste, son serveur et sa base, et la création des banques mémoire des profils. L'usage de la mémoire par les profils est porté par la skill commune [Utiliser Hindsight](../../skills-mutualisees/utiliser-hindsight.md).
+Skill du domaine mémoire, exemple d'appropriation du dépôt officiel. Elle porte le déploiement et la gestion du service Hindsight du poste, son serveur et sa base, et la création des banques mémoire des profils. L'usage de la mémoire par les profils est porté par la skill commune [Utiliser Hindsight](../../profil-narragora/skills/utiliser-hindsight.md).
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Hermes Agent</span>

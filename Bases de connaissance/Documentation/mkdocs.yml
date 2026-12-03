@@ -110,6 +110,11 @@ nav:
                       - Vague - Correction: pages/ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md
                       - Explorer le web: pages/ressources/hermes-agent/profil-narragora/skills/enquete-crawl4ai.md
                       - Documentation: pages/ressources/hermes-agent/profil-narragora/skills/enquete-documentation.md
+                  - Mutualisées:
+                      - Vue d'ensemble: pages/ressources/hermes-agent/profil-narragora/skills/skills-mutualisees.md
+                      - Interroger RAG: pages/ressources/hermes-agent/profil-narragora/skills/interroger-rag.md
+                      - Synchronisation RAG: pages/ressources/hermes-agent/profil-narragora/skills/synchronisation-rag.md
+                      - Utiliser Hindsight: pages/ressources/hermes-agent/profil-narragora/skills/utiliser-hindsight.md
                   - Gérer les profils: pages/ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md
                   - Mettre à jour: pages/ressources/hermes-agent/profil-narragora/skills/enquete-mise-a-jour.md
                   - Git: pages/ressources/hermes-agent/profil-narragora/skills/enquete-git.md
@@ -121,11 +126,6 @@ nav:
                   - Git: pages/ressources/hermes-agent/profil-enquete/skills/narragora-git.md
                   - Gestion stack RAG: pages/ressources/hermes-agent/profil-enquete/skills/narragora-lightrag.md
                   - Gestion Hindsight: pages/ressources/hermes-agent/profil-enquete/skills/narragora-hindsight.md
-      - Skills mutualisées:
-              - Vue d'ensemble: pages/ressources/hermes-agent/skills-mutualisees/skills-mutualisees.md
-              - Interroger RAG: pages/ressources/hermes-agent/skills-mutualisees/interroger-rag.md
-              - Synchronisation RAG: pages/ressources/hermes-agent/skills-mutualisees/synchronisation-rag.md
-              - Utiliser Hindsight: pages/ressources/hermes-agent/skills-mutualisees/utiliser-hindsight.md
       - Logiciels:
           - Docker compose: pages/ressources/services-locaux/docker-compose/narragora.md
           - Services locaux:

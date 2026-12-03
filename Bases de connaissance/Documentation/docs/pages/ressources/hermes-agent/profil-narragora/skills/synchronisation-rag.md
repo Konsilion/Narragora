@@ -18,6 +18,6 @@ Le fichier réel vit dans la distribution du profil commun, il est la source uni
 --8<-- "../../Hermes Agent/profil-narragora/skills/synchronisation-rag/SKILL.md"
 `````
 
-Le rôle du professionnel ou de l'enquêteur dans la skill : demander les synchronisations et décider des moments de commit et de push. Le miroir relit l'état réel de Zotero et de l'instance, rejoue les écarts, l'agent rend compte de chaque action jouée. Le détail du service vit dans [LightRAG](../../services-locaux/lightrag.md).
+Le rôle du professionnel ou de l'enquêteur dans la skill : demander les synchronisations et décider des moments de commit et de push. Le miroir relit l'état réel de Zotero et de l'instance, rejoue les écarts, l'agent rend compte de chaque action jouée. Le détail du service vit dans [LightRAG](../../../services-locaux/lightrag.md).
 
-La page du profil qui déploie cette skill : [SOUL.md du profil narragora](../profil-narragora/soul.md). La skill mutualisée suivante : [Utiliser Hindsight](utiliser-hindsight.md).
+La page du profil qui déploie cette skill : [SOUL.md du profil narragora](../soul.md). La skill mutualisée suivante : [Utiliser Hindsight](utiliser-hindsight.md).

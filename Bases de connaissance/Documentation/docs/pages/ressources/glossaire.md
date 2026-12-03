@@ -82,7 +82,7 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 - **Network weaving.** Le diagnostic aide à **concevoir des interventions science-société** pour agir sur le réseau identifié (connecter délibérément des acteurs ou des clusters qui gagneraient à collaborer, identifier les intermédiaires à renforcer, faire circuler des inscriptions entre des mondes qui s'ignorent). On tisse avec des non-humains autant qu'avec des humains. L'intervention entre à son tour dans le graphe, et Narragora s'analyse et se critique comme n'importe quel autre actant du réseau ([présentation du dispositif](../dispositif/presentation.md), [théorie de l'acteur-réseau](../dispositif/socle-epistemologique/theorie-acteur-reseau.md)).
 
-- **NarragoRAG (tag).** Le tag Zotero qui INDEXE un document dans l'instance LightRAG : posé sur la pièce jointe `.md` de l'item (jamais sur l'item parent), il fait servir le document dans les requêtes ; retiré, le document reste importé mais n'est plus servi. La PRÉSENCE de l'item dans le dossier « RAG » importe le document, le tag l'indexe ([LightRAG](../ressources/services-locaux/lightrag.md), [skill synchronisation-rag](hermes-agent/skills-mutualisees/synchronisation-rag.md)).
+- **NarragoRAG (tag).** Le tag Zotero qui INDEXE un document dans l'instance LightRAG : posé sur la pièce jointe `.md` de l'item (jamais sur l'item parent), il fait servir le document dans les requêtes ; retiré, le document reste importé mais n'est plus servi. La PRÉSENCE de l'item dans le dossier « RAG » importe le document, le tag l'indexe ([LightRAG](../ressources/services-locaux/lightrag.md), [skill synchronisation-rag](hermes-agent/profil-narragora/skills/synchronisation-rag.md)).
 
 ## O
 
@@ -100,7 +100,7 @@ Le glossaire rassemble le vocabulaire de Narragora, les notions de l'enquête (t
 
 ## R
 
-- **RAG (dossier).** Le dossier « RAG » de la bibliothèque Zotero de groupe, un par instance LightRAG : la télécommande du corpus. La PRÉSENCE d'un item portant une pièce jointe `.md` importe le document dans l'instance, le tag **NarragoRAG** sur la pièce jointe l'indexe, le retrait du dossier le désactive. La synchronisation est un acte à la demande ([LightRAG](../ressources/services-locaux/lightrag.md), [skill synchronisation-rag](hermes-agent/skills-mutualisees/synchronisation-rag.md)).
+- **RAG (dossier).** Le dossier « RAG » de la bibliothèque Zotero de groupe, un par instance LightRAG : la télécommande du corpus. La PRÉSENCE d'un item portant une pièce jointe `.md` importe le document dans l'instance, le tag **NarragoRAG** sur la pièce jointe l'indexe, le retrait du dossier le désactive. La synchronisation est un acte à la demande ([LightRAG](../ressources/services-locaux/lightrag.md), [skill synchronisation-rag](hermes-agent/profil-narragora/skills/synchronisation-rag.md)).
 
 - **Récit (*Narrative*).** La mise en récit, « ce qui est raconté », qui se compose d'événements. Distinct de la fabula (la suite chronologique des événements) et de la narration (l'acte de raconter). Un même ensemble d'événements admet des récits concurrents. Le compte rendu de la mairie propose un récit parmi d'autres, les opposants en produisent un autre, sur les mêmes événements ([module narratif](../dispositif/ontologies/nont-narrative.md), [Mener la vague d'enquête](../tutoriel/mener-vague-enquete.md)).
 
