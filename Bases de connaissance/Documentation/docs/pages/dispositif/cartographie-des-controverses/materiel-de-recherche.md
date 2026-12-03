@@ -6,7 +6,7 @@ Dans la cartographie des controverses, il est nécessaire de raconter le territo
 
 L'objectif premier du terrain est de comprendre comment le territoire est décrit, raconté, justifié et débattu autour de la thématique choisie. Chaque démarche mobilisée produit un ensemble d'éléments descriptifs indissociables de leur contexte d'obtention (subjectivité), constituant le **matériau** de l'enquête. 
 
-Narragora conserve les traces du territoire sous forme d'**inscriptions** et de leurs fragments, enregistrés au moment dit du "peuplement" de l'ontologie. Ces enregistrements de récits, reposant sur des objets d'information, sont les **énoncés** portés par des narrations. ([peupler l'ontologie](../../tutoriel/peupler-ontologie.md)).
+Narragora conserve les traces du territoire sous forme d'**inscriptions** et de leurs chunks, enregistrés au moment dit du "peuplement" de l'ontologie. Ces enregistrements de récits, reposant sur des objets d'information, sont les **énoncés** portés par des narrations. ([peupler l'ontologie](../../tutoriel/peupler-ontologie.md)).
 
 ### Comment faire parler le territoire ?
 
@@ -44,9 +44,9 @@ Dans Narragora, la cartographie sensible n'est pas un moyen de collecte distinct
 
 ### Les matériaux de recherche produits par la collecte
 
-Ce que la collecte produit, ce sont des **registres d'inscriptions** associées à des événements. Ces inscriptions sont porteuses d'objets informationnels (E73 du CIDOC CRM), par lesquels une position, un cadrage ou un compromis se fixent par écrit puis circulent. Une **inscription se compose de fragments**, portions de l'inscription elles-mêmes citables, qui ancrent chaque déclaration dans son support. 
+Ce que la collecte produit, ce sont des **registres d'inscriptions** associées à des événements. Ces inscriptions sont porteuses d'objets informationnels (E73 du CIDOC CRM), par lesquels une position, un cadrage ou un compromis se fixent par écrit puis circulent. Une **inscription se compose de chunks**, portions de l'inscription elles-mêmes citables, qui ancrent chaque déclaration dans son support. 
 
-Un fragment est lui-même un objet informationnel. Dans le module narratif, la classe MediaFragment est déclarée sous-classe de E73. **Tout ce qui vaut pour une inscription vaut donc pour son fragment**. Les sous-classes (TextFragment, ImageFragment, AudioFragment, VideoFragment) ne précisent que le type de média, qui vit dans la classe du fragment.
+Un chunk est lui-même un objet informationnel. Dans le module narratif, la classe MediaChunk est déclarée sous-classe de E73. **Tout ce qui vaut pour une inscription vaut donc pour son chunk**. Les sous-classes (TextChunk, ImageChunk, AudioChunk, VideoChunk) ne précisent que le type de média, qui vit dans la classe du chunk.
 
 En face de cette matière riche mais hétérogène que sont les récits, nous proposons différents [moyens d'analyse](moyen-danalyse.md).
 

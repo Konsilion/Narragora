@@ -32,7 +32,7 @@ Tout événement saisi par l'enquête est donc, par inférence, un **atome de r�
 
 Les actes de l'enquête portent sur ces événements : 
 
-- une *Proposition* (triplet réifié sujet-prédicat-objet) cite des événements par *propSubject* et s'ancre dans un fragment d'inscription par *hasFragment*. La triade fabula/récit/narration [^triade narrative] est détaillée dans la présentation du [module narratif](../ontologies/nont-narrative.md).
+- une *Proposition* (triplet réifié sujet-prédicat-objet) cite des événements par *propSubject* et s'ancre dans un chunk d'inscription par *hasChunk*. La triade fabula/récit/narration [^triade narrative] est détaillée dans la présentation du [module narratif](../ontologies/nont-narrative.md).
 
 Une vague d'enquête (suite d'événements remontés du territoire) réajuste les observations et les descriptions issues de la vague précédente, elle alimente ainsi la narration qu'est l'enquête en soi ([logique système](../logique-systeme/logique-systeme.md)). La cartographie des controverses procède de manière analogue, en un « va-et-vient entre description, analyse et collecte de données » et un ajustement récursif des observations et des descriptions d'une passe à l'autre [^ant-controverses] [^ant-venturini12].
 
@@ -48,7 +48,7 @@ Une controverse territoriale (la gestion de l'eau, un document d'urbanisme, un p
 
 Décrire ne suffit pas, encore faut-il que ce qui est consigné le soit de manière traçable et donc criticable. Le pont entre l'ANT et le CIDOC CRM articule deux nœuds complémentaires : la classe **E13 Attribute Assignment** et la **Proposition** du module narratif. 
 
-- La **Proposition** porte la charge sémantique de l'assertion : ce qui est affirmé, par *propSubject*/*propPredicate*/*propObject*, et son ancrage dans un fragment d'inscription par *hasFragment*.
+- La **Proposition** porte la charge sémantique de l'assertion : ce qui est affirmé, par *propSubject*/*propPredicate*/*propObject*, et son ancrage dans un chunk d'inscription par *hasChunk*.
 - L'acte E13 porte la **signature** de la proposition : *P14 carried out by* (qui asserte ?) et *P4 has time-span* (quand ?). Toute arête est portée par un acte signé, l'acte E13 ayant pour sujet la proposition qu'il asserte (E13 ⊑ E7 ⊑ E5 satisfait la range de *propSubject*). L'acte E13 correspond dans Narragora aux actions git commit, merge, fork ou encore branche.
 
 Plusieurs E13 peuvent aboutir à des valeurs contradictoires mais par la **Proposition** (relation réifiée), le graphe stocke des **actes** déclaratifs mais n'assure pas leur cohérence sémantique.

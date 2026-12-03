@@ -30,9 +30,9 @@ Un récit peut raconter la fin avant le début (analepse), un entretien peut rap
 
 « La réunion publique du 12 mars a eu pour participant l'association R » s'enregistre ainsi comme une proposition, non comme un fait. Le graphe note qu'un énoncé est fait à propos d'un événement, et où le vérifier, il ne l'affirme pas comme vrai.
 
-!!! info "L'ancrage matériel : le fragment, quel que soit le média"
+!!! info "L'ancrage matériel : le chunk, quel que soit le média"
 
-    Toute proposition s'ancre dans une source : `hasSource` (E73 → Entity), `hasReference` (E90 → E90, la référence de citation) et surtout le **fragment** (`hasFragment`, E73 → MediaFragment, localisé par `hasLocator` en syntaxe W3C Media Fragments : `#char=` selon la RFC 5147 pour le texte, `#xywh=` pour une zone d'image, `#t=` pour une plage audio ou vidéo)[^onto-mediafrag]. Le module étend ainsi l'ancrage textuel de la NOnt publiée (`hasTextFragment`, retiré du module) à **quatre classes symétriques** : `TextFragment` (⊑ E33), `ImageFragment` (⊑ E36), `AudioFragment` et `VideoFragment` (sans ancrage CRM dédié), toutes sous `MediaFragment` ⊑ E73. Le type de média vit dans la classe du fragment, pas dans des propriétés propres à chaque média.
+    Toute proposition s'ancre dans une source : `hasSource` (E73 → Entity), `hasReference` (E90 → E90, la référence de citation) et surtout le **chunk** (`hasChunk`, E73 → MediaChunk, localisé par `hasLocator` en syntaxe W3C Media Fragments : `#char=` selon la RFC 5147 pour le texte, `#xywh=` pour une zone d'image, `#t=` pour une plage audio ou vidéo)[^onto-mediafrag]. Le module étend ainsi l'ancrage textuel de la NOnt publiée (`hasTextFragment`, retiré du module) à **quatre classes symétriques** : `TextChunk` (⊑ E33), `ImageChunk` (⊑ E36), `AudioChunk` et `VideoChunk` (sans ancrage CRM dédié), toutes sous `MediaChunk` ⊑ E73. Le type de média vit dans la classe du chunk, pas dans des propriétés propres à chaque média.
 
 **Les croyances.** `holdsBelief` (E39 → E2) relie un acteur à ce qu'il tient pour vrai. Le champ « qui croit quoi » est approfondi par CRMinf (I2 Belief, J4), que le module et le pont relaient (J5 *holds to be* étant inutilisable faute d'IRI pour I6, le contournement par P2/E55 est documenté dans [CIDOC CRM et extensions](cidoc-crm.md)).
 

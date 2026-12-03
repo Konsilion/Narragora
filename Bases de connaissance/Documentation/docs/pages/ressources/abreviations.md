@@ -140,9 +140,9 @@
 
 *[Matériel de recherche]: collecte (le matériau, ce que les démarches d'enquête produisent. Dans Narragora, sa trace se conserve en inscriptions, lues au peuplement comme énoncés)
 *[matériau]: ce que les démarches de collecte produisent, indissociable de son contexte d'obtention (dit inscription dans le graphe de Narragora, dit énoncé au peuplement)
-*[Inscription]: dispositif (la trace écrite ou matérielle par laquelle une position, un cadrage ou un compromis est fixé et circule, ancrée dans le graphe par ses fragments. Dit matériau au niveau de la collecte, lu comme énoncé au peuplement)
-*[inscription]: la trace écrite ou matérielle qui fixe et fait circuler une position, un cadrage ou un compromis. Le matériau formalisé de la collecte, cité par fragments au peuplement
+*[Inscription]: dispositif (la trace écrite ou matérielle par laquelle une position, un cadrage ou un compromis est fixé et circule, ancrée dans le graphe par ses chunks. Dit matériau au niveau de la collecte, lu comme énoncé au peuplement)
+*[inscription]: la trace écrite ou matérielle qui fixe et fait circuler une position, un cadrage ou un compromis. Le matériau formalisé de la collecte, cité par chunks au peuplement
 *[Énoncé]: peuplement (une phrase, un paragraphe, un compte rendu, une note de terrain, l'unité de saisie de la grille de peuplement, décomposée en propositions ancrées dans des inscriptions. Le matériau de la collecte, au moment d'être peuplé)
-*[énoncé]: l'unité de saisie du peuplement, décomposée en propositions sourcées par des fragments d'inscriptions (le matériau de la collecte, au moment de son traitement)
+*[énoncé]: l'unité de saisie du peuplement, décomposée en propositions sourcées par des chunks d'inscriptions (le matériau de la collecte, au moment de son traitement)
 
 <!-- Plateformes de Narragora -->

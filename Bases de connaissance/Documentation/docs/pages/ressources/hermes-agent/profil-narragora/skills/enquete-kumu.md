@@ -22,7 +22,7 @@ Le fichier réel vit dans le dépôt, importé avec le profil, il est la source 
 --8<-- "../../Hermes Agent/profil-narragora/skills/enquete-kumu/SKILL.md"
 `````
 
-Chaque assertion renvoie à un fragment d'inscription, c'est la [grille de peuplement](../../../../tutoriel/peupler-ontologie.md) : dépouiller, ancrer, proposer, situer. La saisie manuelle s'appuie sur le [template d'import Kumu](../../../../../Hermes Agent/profil-narragora/kumu/import_kumu_template.xlsx), le détail du service vit dans [Graphe SNA](../../../services-en-ligne/graphe-sna.md).
+Chaque assertion renvoie à un chunk d'inscription, c'est la [grille de peuplement](../../../../tutoriel/peupler-ontologie.md) : dépouiller, ancrer, proposer, situer. La saisie manuelle s'appuie sur le [template d'import Kumu](../../../../../Hermes Agent/profil-narragora/kumu/import_kumu_template.xlsx), le détail du service vit dans [Graphe SNA](../../../services-en-ligne/graphe-sna.md).
 
 Le rôle de l'enquêteur dans la skill : valider et corriger dans Kumu, jusqu'aux cinq contrôles au vert.
 
