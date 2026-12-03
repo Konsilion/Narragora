@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (397), synchronisés depuis git log
+# Commits (399), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -4410,4 +4410,26 @@ nar:commit5ab661857ee7 a git:Commit ;
 nar:ts-commit5ab661857ee7 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-03T16:16:09+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-03T16:16:09+01:00"^^xsd:dateTime .
+
+nar:commit7e492666b8d5 a git:Commit ;
+    rdfs:label "ABox : commits.ttl régénéré (396 commits, deux nouveaux dont le réalignement de "@fr ;
+    git:hash "7e492666b8d553ec62e54936b9be08151fdab4e0"^^xsd:string ;
+    crm:P3_has_note "ABox : commits.ttl régénéré (396 commits, deux nouveaux dont le réalignement de la chaîne des skills)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit7e492666b8d5 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit7e492666b8d5 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T16:16:13+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T16:16:13+01:00"^^xsd:dateTime .
+
+nar:commit4603616fde79 a git:Commit ;
+    rdfs:label "stack : plafond du reranker Hindsight à 100 candidats (le cross-encoder CPU en n"@fr ;
+    git:hash "4603616fde79ef2ae45a49e579a93626d510621a"^^xsd:string ;
+    crm:P3_has_note "stack : plafond du reranker Hindsight à 100 candidats (le cross-encoder CPU en notait 300 en 12 à 45 s, bloquant l'event loop de l'API)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit4603616fde79 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit4603616fde79 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-03T16:31:30+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-03T16:31:30+01:00"^^xsd:dateTime .
 
