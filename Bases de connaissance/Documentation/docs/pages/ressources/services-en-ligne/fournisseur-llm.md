@@ -8,9 +8,9 @@ Le **fournisseur LLM** sert les modèles qui font tourner le dispositif : l'agen
 
 ## Un fichier unique, un script
 
-Tout réglage LLM du dispositif vit dans **`narragora-config.yaml`**, le point d'entrée unique des fournisseurs, endpoints et modèles. Le fichier vit à la racine de la distribution, dans le dossier `Hermes Agent/` du dépôt officiel, à côté des dossiers `profil-narragora/` et `enquete/`. Il déclare les fournisseurs, le fournisseur actif, un bloc par application et la liste des profils Hermes du poste. Aucune clé n'y vit : chaque fournisseur y désigne sa clé par le nom de sa variable d'environnement (`key_env`), jamais par sa valeur.
+Tout réglage LLM du dispositif vit dans **`narragora-config.yaml`**, le point d'entrée unique des fournisseurs, endpoints et modèles. Le fichier vit à la racine de la distribution, dans le dossier `Hermes Agent/` du dépôt officiel, à côté des dossiers `profil-narragora/` et `enquete/`. Il déclare les fournisseurs, le fournisseur actif, un bloc par application et la liste `profils_hermes` du profil du poste. Aucune clé n'y vit : chaque fournisseur y désigne sa clé par le nom de sa variable d'environnement (`key_env`), jamais par sa valeur.
 
-Le script **`llm-config.py`** (`profil-narragora/tools/`) applique le fichier aux consommateurs du poste, en **dry-run par défaut**. Il vérifie chaque modèle contre le catalogue réel du fournisseur, puis par un appel réel, et affiche le diff des lignes visées sans rien écrire. L'option `--apply` réécrit uniquement les lignes gérées, puis affiche les gestes de suite : recréer les conteneurs concernés, reconstruire les vecteurs si l'embedding a changé, committer le `.env.lightrag` versionné, recharger les profils Hermes.
+Le script **`llm-config.py`** (`profil-narragora/tools/`) applique le fichier aux consommateurs du poste, en **dry-run par défaut**. Il vérifie chaque modèle contre le catalogue réel du fournisseur, puis par un appel réel, et affiche le diff des lignes visées sans rien écrire. L'option `--apply` réécrit uniquement les lignes gérées, puis affiche les gestes de suite : recréer les conteneurs concernés, reconstruire les vecteurs si l'embedding a changé, committer le `.env.lightrag` versionné, recharger le profil Hermes.
 
 ## Les fournisseurs déclarés
 
@@ -29,9 +29,9 @@ Chaque application consommatrice porte son bloc dans le fichier :
 - **Hindsight** : le LLM de la consolidation mémoire, appliqué au `.env` de la stack racine du poste.
 - **LightRAG de la Documentation** : les rôles LLM et l'embedding de l'instance, chacun son bloc. L'extraction exige un modèle à réponse texte simple, les blocs thinking la font planter (LightRAG v1.5.8) : la vérification réelle du script refuse un tel modèle (le piège complet vit dans le `README.md` du dossier `Bibliotheque/RAG/`).
 - **Outils ABox** : le peuplement par `individu.py` lit le fichier directement à l'exécution, avec repli sur ses constantes propres si le fichier est absent.
-- **Profils Hermes** : la liste `profils_hermes` nomme les profils du poste à régler. Le script leur pose le bloc modèle par les commandes `hermes config set` et écrit la clé du fournisseur dans leur `.env` (la doctrine du bloc modèle du profil installateur reste celle de [Hermes Desktop, §2](../../installation/hermes.md#2-configurer-le-modele)).
+- **Profils Hermes** : la liste `profils_hermes` nomme le profil du poste à régler. Le script lui pose le bloc modèle par les commandes `hermes config set` et écrit la clé du fournisseur dans son `.env` (la doctrine du bloc modèle du profil installateur reste celle de [Hermes Desktop, §2](../../installation/hermes.md#2-configurer-le-modele)).
 
-Le périmètre s'arrête là. Les dépôts, instances et profils d'enquête ne sont pas gérés par le mécanisme, ils gardent leurs réglages propres.
+Le périmètre s'arrête là. Les dépôts et instances d'enquête ne sont pas gérés par le mécanisme, ils gardent leurs réglages propres.
 
 ## Bascule de fournisseur
 
@@ -43,7 +43,7 @@ Le modèle et la dimension d'embedding sont **l'identité du corpus** : versionn
 
 ## Brancher les clés
 
-La clé du poste se branche dans le `.env` du profil installé (`~/.hermes/profiles/<nom-du-profil>/.env` sous Linux/macOS, le profil à l'installation du poste), ou en ligne de commande avec `hermes config set` (la commande écrit dans `.env` automatiquement) :
+La clé du poste se branche dans le `.env` du profil installé (`~/.hermes/profiles/narragora/.env` sous Linux/macOS, le profil à l'installation du poste), ou en ligne de commande avec `hermes config set` (la commande écrit dans `.env` automatiquement) :
 
 ```bash
 MISTRAL_API_KEY="votre_cle"

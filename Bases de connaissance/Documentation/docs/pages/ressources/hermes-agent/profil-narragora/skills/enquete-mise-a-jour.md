@@ -18,6 +18,6 @@ Le fichier réel vit dans le dépôt, importé avec le profil, il est la source 
 --8<-- "../../Hermes Agent/profil-narragora/skills/enquete-mise-a-jour/SKILL.md"
 `````
 
-Un profil déjà installé ne charge pas les évolutions du standard tout seul : la commande officielle `hermes profile update` recharge les fichiers détenus par la distribution en préservant les données de l'enquêteur. Le changement de conduite prend effet à la session suivante.
+Un profil déjà installé ne charge pas les évolutions du standard tout seul : la commande officielle `yes | hermes profile update narragora` recharge les fichiers détenus par la distribution en préservant les données de l'enquêteur. Le changement de conduite prend effet à la session suivante.
 
 Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md).

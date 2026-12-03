@@ -4,7 +4,7 @@ title: Gérer la stack
 
 # Gérer la stack
 
-Skill du domaine Docker du profil Narragora. Elle porte la gestion de la stack Docker du poste : le déploiement des services, des instances d'enquête et des banques mémoire, la vérification de la stack en service. Une référence par service en détaille le gestuel, embarquée par les pages qui suivent.
+Skill du domaine Docker du profil Narragora. Elle porte la gestion de la stack Docker du poste : le déploiement des services, des instances d'enquête et de la banque mémoire du poste, la vérification de la stack en service. Une référence par service en détaille le gestuel, embarquée par les pages qui suivent.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">Docker</span>

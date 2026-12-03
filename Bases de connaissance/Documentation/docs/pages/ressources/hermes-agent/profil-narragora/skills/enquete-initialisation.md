@@ -18,8 +18,8 @@ Le fichier réel vit dans le dépôt, importé avec le profil, il est la source 
 --8<-- "../../Hermes Agent/profil-narragora/skills/enquete-initialisation/SKILL.md"
 `````
 
-Le rôle de l'enquêteur dans la skill : valider la fiche de présentation, donner la bibliothèque Zotero et les clés des services. C'est la première session du profil, avant toute vague.
+Le rôle de l'enquêteur dans la skill : valider la fiche de présentation, donner la bibliothèque Zotero et les clés des services. C'est la première session consacrée à l'enquête par le profil unique, avant toute vague.
 
-La création de l'enquête — le dépôt, l'instance LightRAG, la banque mémoire — est le geste du profil lui-même, auto-porteur ([Gérer les profils](gerer-les-profils.md)), l'initialisation de la stack vit dans cette skill.
+La création de l'enquête — le dépôt, l'instance LightRAG — est le geste du profil unique ([Gérer le profil et les enquêtes](gerer-les-profils.md)), la banque mémoire existe une fois pour le poste, l'initialisation de la stack vit dans cette skill.
 
 Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Établir la stratégie d'enquête](enquete-strategie.md).

@@ -9,7 +9,7 @@ Cette page ouvre la section Tutoriel. Elle présente la grammaire de l'enquête 
 La section compte cinq pages.
 
 - **Cette vue d'ensemble**, la grammaire de l'enquête et le plan du parcours.
-- **[Créer une enquête](creer-enquete.md)**, la mise en place d'une enquête sur le poste : la création et l'initialisation par le profil installé au nom de l'enquête.
+- **[Créer une enquête](creer-enquete.md)**, la mise en place d'une enquête sur le poste : la création et l'initialisation par le profil unique.
 - **[Mener la vague d'enquête](mener-vague-enquete.md)**, une vague d'enquête complète, du cadrage initial à la clôture de la vague, étape par étape avec les outils.
 - **[Clôturer une vague](cloturer-une-vague.md)**, la séquence de clôture détaillée : les commits de la vague, le merge vers la branche principale et le contrôle d'additivité.
 - **[Scinder une enquête](scinder-enquete.md)**, le moment où le travail en cours cesse d'être une vague et devient une nouvelle enquête.
@@ -85,8 +85,8 @@ Les étapes 4 à 6 sont communes aux deux voies (voir [Qui fait quoi](#qui-fait-
 Avant une première vague, deux pages préparent le terrain.
 
 - **Le poste à installer.** Docker, git et Hermes Desktop, puis les comptes et clés des services en ligne. Le gestuel complet vit dans [Prérequis](../installation/prerequis.md).
-- **L'enquête à mettre en place.** Le profil installé au nom de l'enquête, le dépôt Git créé depuis le template officiel des enquêtes, la bibliothèque Zotero de groupe et l'instance LightRAG. Le gestuel complet vit dans les skills : création ([Gérer les profils](../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md)), initialisation ([Initialiser l'enquête](../ressources/hermes-agent/profil-narragora/skills/enquete-initialisation.md)), le parcours pas à pas dans [Créer une enquête](creer-enquete.md).
-- **Une enquête existante à rejoindre.** L'accès à la bibliothèque Zotero de groupe et au dépôt Git de l'enquête se demande à l'équipe. Le profil clone ensuite le dépôt ([Prérequis](../installation/prerequis.md), [Gérer les profils](../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md)).
+- **L'enquête à mettre en place.** Le profil unique `narragora`, le dépôt Git créé depuis le template officiel des enquêtes, la bibliothèque Zotero de groupe et l'instance LightRAG. Le gestuel complet vit dans les skills : création ([Gérer le profil et les enquêtes](../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md)), initialisation ([Initialiser l'enquête](../ressources/hermes-agent/profil-narragora/skills/enquete-initialisation.md)), le parcours pas à pas dans [Créer une enquête](creer-enquete.md).
+- **Une enquête existante à rejoindre.** L'accès à la bibliothèque Zotero de groupe et au dépôt Git de l'enquête se demande à l'équipe. Le profil clone ensuite le dépôt ([Prérequis](../installation/prerequis.md), [Gérer le profil et les enquêtes](../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md)).
 
 ---
 

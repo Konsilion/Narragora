@@ -16,7 +16,7 @@ Selon la [documentation officielle](https://hermes-agent.nousresearch.com/docs/u
 
 ## La version de référence
 
-`USER.md` n'est pas livré par la distribution, l'allowlist `distribution_owned` du manifest ne le revendique pas. Chaque profil installé garde le sien sur son poste, l'agent le remplit à mesure et aucune mise à jour (`hermes profile update`) ne l'écrase. Le dépôt tient une version de référence, elle illustre le portrait attendu de l'enquêteur :
+`USER.md` n'est pas livré par la distribution, l'allowlist `distribution_owned` du manifest ne le revendique pas. Le profil installé garde le sien sur son poste, l'agent le remplit à mesure et aucune mise à jour (`hermes profile update`) ne l'écrase. Le dépôt tient une version de référence, elle illustre le portrait attendu de l'enquêteur :
 
 `````text
 --8<-- "../../Hermes Agent/profil-narragora/USER.md"

@@ -6,7 +6,7 @@ Aide-mémoire du poste installé. La page suit l'ordre du [parcours d'installati
 
 ### Hermes Agent
 
-Le harness s'installe par [Hermes Desktop](hermes.md). Il est configuré par le **profil Narragora** de Narragora ([Profil Narragora](../ressources/hermes-agent/profil-narragora/soul.md)), un profil par enquête, aucun réglage n'est à faire en dehors de ce profil.
+Le harness s'installe par [Hermes Desktop](hermes.md). Il est configuré par le **profil Narragora** de Narragora ([Profil Narragora](../ressources/hermes-agent/profil-narragora/soul.md)), un profil unique qui porte toutes les enquêtes, aucun réglage n'est à faire en dehors de ce profil.
 
 ## Docker compose – Services locaux
 
@@ -24,6 +24,6 @@ Les quatre scripts ne s'installent pas : ils sont portés par le dépôt officie
 
 !!! success "Installation terminée"
 
-    Votre poste est installé, câblé et vérifié. Tous les prérequis sont réunis, les services locaux déployés, les clés des services en ligne branchées dans le `.env` de Hermes. Il n'y a plus rien à installer. La suite appartient à l'enquête : la création d'une enquête suivante vit dans [Gérer les profils](../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md), l'initialisation dans [Initialiser l'enquête](../ressources/hermes-agent/profil-narragora/skills/enquete-initialisation.md).
+    Votre poste est installé, câblé et vérifié. Tous les prérequis sont réunis, les services locaux déployés, les clés des services en ligne branchées dans le `.env` de Hermes. Il n'y a plus rien à installer. La suite appartient à l'enquête : la création d'une enquête suivante vit dans [Gérer le profil et les enquêtes](../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md), l'initialisation dans [Initialiser l'enquête](../ressources/hermes-agent/profil-narragora/skills/enquete-initialisation.md).
 
     Passez au [tutoriel](../tutoriel/mener-vague-enquete.md) pour une première vague d'enquête complète.

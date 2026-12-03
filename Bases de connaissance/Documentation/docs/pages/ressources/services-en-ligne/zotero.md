@@ -29,12 +29,19 @@ La clé API permet à Hermes d'accéder à la bibliothèque partagée sans conne
 
 ## 3. Brancher la clé
 
-Configurez la clé API et l'identifiant du groupe dans le `.env` du profil installé (`~/.hermes/profiles/<nom-du-profil>/.env` sous Linux/macOS, le profil à l'installation du poste) :
+Configurez la clé API dans le `.env` du profil installé (`~/.hermes/profiles/narragora/.env` sous Linux/macOS, le profil à l'installation du poste) :
 
 ```bash
 ZOTERO_API_KEY="votre_cle"
+```
+
+L'identifiant du groupe appartient à l'enquête, pas au profil. Il se pose dans le `.env` privé du `Bibliotheque/RAG/` du dépôt de l'enquête, à côté de `WORKSPACE`, une bibliothèque de groupe par enquête :
+
+```bash
 ZOTERO_GROUP_ID="id_du_groupe"
 ```
+
+Le profil exporte cette valeur avant tout appel Zotero, le miroir de synchronisation et les outils de peuplement la lisent dans l'environnement.
 
 La bibliothèque partagée compte un dossier « en cours » (les vagues en construction, un dossier par vague avec ses collections de phase « 1 - Strategie & Corpus initial », « 2 - Enquete & Corpus final », « 3 - Narration & Graphe ») et un dossier « terminées » (les vagues mergées, qui ne peuvent plus être négociées). Le détail de la structure vit dans [la logique système](../../dispositif/logique-systeme/logique-systeme.md).
 

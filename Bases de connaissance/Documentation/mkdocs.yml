@@ -114,7 +114,7 @@ nav:
                           - Synchronisation RAG: pages/ressources/hermes-agent/profil-narragora/skills/synchronisation-rag.md
                   - Gestion:
                       - Utiliser Hindsight: pages/ressources/hermes-agent/profil-narragora/skills/utiliser-hindsight.md
-                      - Gérer les profils: pages/ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md
+                      - Gérer le profil et les enquêtes: pages/ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md
                       - Stack docker:
                           - Gérer la stack: pages/ressources/hermes-agent/profil-narragora/skills/stack-docker/gerer-la-stack.md
                           - LightRAG: pages/ressources/hermes-agent/profil-narragora/skills/stack-docker/lightrag.md

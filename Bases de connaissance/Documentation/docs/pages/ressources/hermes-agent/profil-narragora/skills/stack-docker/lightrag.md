@@ -4,7 +4,7 @@ title: LightRAG
 
 # LightRAG
 
-LightRAG est la consultation de la connaissance documentaire de Narragora, une instance par profil : celle de la Documentation dans la stack du poste, celles des enquêtes en blocs profilés sur des ports attribués. La page descriptive du service vit dans la section Logiciels : [LightRAG](../../../../services-locaux/lightrag.md). Le gestuel de gestion du service vit dans la référence LightRAG de la skill [Gérer la stack](gerer-la-stack.md), cette page l'embarque.
+LightRAG est la consultation de la connaissance documentaire de Narragora, une instance pour la Documentation dans la stack du poste, une instance par enquête en bloc profilé sur un port attribué à sa création. La page descriptive du service vit dans la section Logiciels : [LightRAG](../../../../services-locaux/lightrag.md). Le gestuel de gestion du service vit dans la référence LightRAG de la skill [Gérer la stack](gerer-la-stack.md), cette page l'embarque.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">LightRAG</span>

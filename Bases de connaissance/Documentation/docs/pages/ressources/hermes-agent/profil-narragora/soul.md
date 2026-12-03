@@ -18,7 +18,7 @@ Une identité stable et sobre tient dans le temps : quelques règles de voix, sa
 
 ## La version de Narragora
 
-Un profil Enquête correspond à **une enquête** (voir la [logique système](../../../dispositif/logique-systeme/logique-systeme.md#la-base-de-connaissance)). Le dossier de travail du profil est le dépôt Git de l'enquête, créé depuis le template officiel des enquêtes, cloné dans `~/.narragora/<nom-enquete>/` et fixé par la clé officielle `terminal.cwd`. Le profil n'agit que sur cette enquête, il fonctionne et pense dans ce périmètre, il gère la stack Docker du poste à l'initialisation. La première session, l'initialisation de l'enquête, vit dans la skill [Initialiser l'enquête](skills/enquete-initialisation.md).
+Le profil Narragora est **unique** sur le poste et couvre **toutes les enquêtes** (voir la [logique système](../../../dispositif/logique-systeme/logique-systeme.md#la-base-de-connaissance)). Son dossier de travail est `~/.narragora/`, fixé par la clé officielle `terminal.cwd`, et chaque enquête est un dépôt Git sous cette racine, créé depuis le template officiel des enquêtes et cloné dans `~/.narragora/<nom-enquete>/`. Le profil agit sur toutes les enquêtes du poste, il gère la stack Docker à l'installation. La première session d'une enquête, son initialisation, vit dans la skill [Initialiser l'enquête](skills/enquete-initialisation.md).
 
 Le fichier réel vit dans le dépôt, importé avec le profil (voir [l'installation de Narragora](../../../installation/hermes.md#3-lancer-linstallation-de-narragora)), il est la source unique de cette page :
 

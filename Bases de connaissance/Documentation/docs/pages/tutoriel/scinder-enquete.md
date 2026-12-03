@@ -6,7 +6,7 @@ title: Scinder une enquête
 
 Cette page du tutoriel dit quand le travail en cours cesse d'être une vague de l'enquête en cours, et devient l'affaire d'une nouvelle enquête. Elle se lit après [Créer une enquête](creer-enquete.md) et [Mener la vague d'enquête](mener-vague-enquete.md), qu'elle prolonge.
 
-Le gestuel ne s'y répète pas : il vit dans [Créer une enquête](creer-enquete.md), la création dans [Gérer les profils](../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md), l'initialisation dans [Initialiser l'enquête](../ressources/hermes-agent/profil-narragora/skills/enquete-initialisation.md). La scission dans la grammaire Git (branche, fork, la réversibilité qui décide) vit dans le [module CRMgit](../ressources/ontologies/integration-locale/crmgit.md), les termes du parcours dans le [glossaire](../ressources/glossaire.md).
+Le gestuel ne s'y répète pas : il vit dans [Créer une enquête](creer-enquete.md), la création dans [Gérer le profil et les enquêtes](../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md), l'initialisation dans [Initialiser l'enquête](../ressources/hermes-agent/profil-narragora/skills/enquete-initialisation.md). La scission dans la grammaire Git (branche, fork, la réversibilité qui décide) vit dans le [module CRMgit](../ressources/ontologies/integration-locale/crmgit.md), les termes du parcours dans le [glossaire](../ressources/glossaire.md).
 
 ## Quand la vague ne suffit plus
 
@@ -29,7 +29,7 @@ Une vague reprend le triptyque de l'enquête sans le changer. Deux situations so
 
 ## Ce que la nouvelle enquête exige
 
-Une enquête scindée est une enquête à part entière. Elle se crée par le même geste que toute enquête, porté par le profil ([Gérer les profils](../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md)), et s'initialise à sa première session ([Initialiser l'enquête](../ressources/hermes-agent/profil-narragora/skills/enquete-initialisation.md)).
+Une enquête scindée est une enquête à part entière. Elle se crée par le même geste que toute enquête, porté par le profil ([Gérer le profil et les enquêtes](../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md)), et s'initialise à sa première session ([Initialiser l'enquête](../ressources/hermes-agent/profil-narragora/skills/enquete-initialisation.md)).
 
 Son intention, l'enquête autonome qu'elle ouvre, se consigne dans le `README.md` du dépôt par l'enquêteur : la fiche de présentation la porte, pas l'ontologie.
 

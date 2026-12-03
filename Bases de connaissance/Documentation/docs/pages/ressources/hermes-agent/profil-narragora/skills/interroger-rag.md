@@ -4,7 +4,7 @@ title: Interroger RAG
 
 # Interroger RAG
 
-Skill du domaine LightRAG, portée par le profil Narragora. Elle porte l'interrogation du corpus du profil qui l'appelle, indexé dans son instance LightRAG locale, l'instance de la Documentation pour le profil Narragora du mainteneur, celle de l'enquête pour un profil installé au nom d'une enquête.
+Skill du domaine LightRAG, portée par le profil Narragora. Elle porte l'interrogation du corpus de l'enquête que le profil conduit, indexé dans son instance LightRAG locale : l'instance de la Documentation pour le corpus documentaire, celle de l'enquête pour le corpus de l'enquête.
 
 <div class="step-tools" markdown>
 <span class="tool-tag">LightRAG</span>

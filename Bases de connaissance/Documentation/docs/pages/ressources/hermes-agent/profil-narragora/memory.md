@@ -28,7 +28,7 @@ La répartition :
 
 ## La version de référence
 
-`MEMORY.md` n'est pas livré par la distribution, l'allowlist `distribution_owned` du manifest ne le revendique pas. Chaque profil installé garde le sien sur son poste, l'agent l'écrit à sa main et aucune mise à jour (`hermes profile update`) ne l'écrase. Le dépôt tient une version de référence. Le profil installateur la copie dans le dossier du nouveau profil à la création de l'enquête (geste de la référence de création, voir [Gérer les profils](skills/gerer-les-profils.md)), sa mémoire part ainsi avec le contexte de l'enquête, jamais nue. Elle illustre les faits d'environnement attendus dans ce fichier :
+`MEMORY.md` n'est pas livré par la distribution, l'allowlist `distribution_owned` du manifest ne le revendique pas. Le profil installé garde le sien sur son poste, l'agent l'écrit à sa main et aucune mise à jour (`hermes profile update`) ne l'écrase. Le dépôt tient une version de référence. Le profil installateur la copie dans le dossier du profil à son installation (geste de la skill [Gérer le profil et les enquêtes](skills/gerer-les-profils.md)), sa mémoire part ainsi avec le contexte du poste, jamais nue. Elle illustre les faits d'environnement attendus dans ce fichier :
 
 `````text
 --8<-- "../../Hermes Agent/profil-narragora/MEMORY.md"
@@ -36,4 +36,4 @@ La répartition :
 
 ## Notes du profil, mémoire des enquêtes
 
-Les notes du profil portent les faits d'environnement. La mémoire des enquêtes vit dans [Hindsight](../../services-locaux/hindsight.md), la mémoire long terme de l'agent, dans la **banque mémoire propre au profil**. En cours d'enquête, la skill active et la session portent le détail. Les notes ne retiennent que ce qui doit survivre à la vague.
+Les notes du profil portent les faits d'environnement. La mémoire des enquêtes vit dans [Hindsight](../../services-locaux/hindsight.md), la mémoire long terme de l'agent, dans la **banque mémoire unique du poste**, `hermes-narragora`. En cours d'enquête, la skill active et la session portent le détail. Les notes ne retiennent que ce qui doit survivre à la vague.

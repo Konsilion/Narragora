@@ -18,7 +18,7 @@ Le fichier réel vit dans le dépôt, importé avec le profil, il est la source 
 --8<-- "../../Hermes Agent/profil-narragora/skills/enquete-crawl4ai/SKILL.md"
 `````
 
-La skill est appelée par la [Conduire la vague d'enquête](enquete-vague.md) à l'étape de collecte, elle ne se substitue pas à elle. Le détail du service (déploiement, jeton, réglage de profondeur) vit dans [Crawl4AI](../../../services-locaux/crawl4ai.md), le service appartient à la stack du poste, créée par le profil à l'initialisation si elle est absente.
+La skill est appelée par la [Conduire la vague d'enquête](enquete-vague.md) à l'étape de collecte, elle ne se substitue pas à elle. Le détail du service (déploiement, jeton, réglage de profondeur) vit dans [Crawl4AI](../../../services-locaux/crawl4ai.md), le service appartient à la stack du poste, créée par le profil à l'installation si elle est absente.
 
 Le rôle de l'enquêteur dans la skill : aucun, la collecte est entièrement portée par l'agent, le service est déjà déployé à l'installation.
 

@@ -6,14 +6,14 @@ LightRAG est la **consultation de la connaissance documentaire** de Narragora. L
 
 LightRAG est un moteur de *retrieval-augmented generation* (RAG). Chaque document ingéré est découpé, indexé et relié dans un graphe d'entités et de relations. À chaque requête, le service retrouve les passages pertinents du corpus et génère une réponse qui cite ses sources. Le corpus ingéré fait foi. LightRAG ne répond que depuis les documents réellement ingérés. Un texte absent du corpus ne peut être ni retrouvé ni cité.
 
-Narragora compte une **instance LightRAG par profil**, et le corpus de chaque instance vit dans **le dépôt** correspondant :
+Narragora compte **une instance LightRAG par enquête**, celle de la Documentation comprise, et le corpus de chaque instance vit dans **le dépôt** correspondant :
 
-| Instance | Profil | Corpus | Dépôt |
+| Instance | Usage | Corpus | Dépôt |
 |---|---|---|---|
-| Documentation | le profil Narragora du mainteneur | la documentation de Narragora | le dépôt officiel, dossier `Bibliotheque/RAG/` |
-| Enquête | le profil de l'enquête | le dossier « RAG » de l'enquête | le dépôt de l'enquête, dossier `Bibliotheque/RAG/` |
+| Documentation | la connaissance de Narragora | la documentation de Narragora | le dépôt officiel, dossier `Bibliotheque/RAG/` |
+| Enquête | le corpus de l'enquête | le dossier « RAG » de l'enquête | le dépôt de l'enquête, dossier `Bibliotheque/RAG/` |
 
-L'instance de la Documentation gère la connaissance de Narragora lui-même, le corpus documentaire de Narragora, ses pages et sa littérature. L'instance d'une enquête est déployée à la création de cette enquête (voir [Gérer les profils](../../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md)). Elle gère le corpus qui lui est propre.
+L'instance de la Documentation gère la connaissance de Narragora lui-même, le corpus documentaire de Narragora, ses pages et sa littérature. L'instance d'une enquête est déployée à la création de cette enquête (voir [Gérer le profil et les enquêtes](../../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md)). Elle gère le corpus qui lui est propre.
 
 C'est la doctrine de la **mutualisation**. Le dossier `Bibliotheque/RAG/` du dépôt porte le corpus mutualisé (dans `data/`, le KV, le graphe et le statut des documents en fichiers JSON versionnés), les variables officielles épinglées (`env/.env.lightrag`) et le gabarit des variables privées (`.env.example`, les clés API du poste ne quittent jamais le poste). Les **vecteurs** ne sont pas mutualisés. Ils vivent dans le [Qdrant](#qdrant-lindex-vectoriel) du poste, un conteneur de la [stack Narragora](docker-compose/narragora.md), chaque corpus isolé par son `WORKSPACE`. Qdrant apporte l'index vectoriel de production, un HNSW persistant. Le stockage natif de LightRAG, NanoVectorDB, tiendrait tout en RAM. Un document importé par un membre, une fois committé et poussé, arrive chez tous déjà indexé, sans que personne repaye l'extraction LLM. Seuls les vecteurs se reconstruisent localement après un pull. Le gestuel complet (pull, reconstruction des vecteurs, import, commit, push, résolution d'un conflit d'ingestion) vit dans le `README.md` du dossier `Bibliotheque/RAG/` du dépôt.
 
@@ -31,13 +31,13 @@ Le dossier « RAG » est la **télécommande** du corpus : chaque document y com
 
 Le miroir de la synchronisation tient le registre `registre_narragoRAG.json` (un par instance, versionné dans le dépôt), qui mémorise les slugs déjà importés — LightRAG ne conserve pas la source des ingesta texte. Le gestuel complet des trois états vit dans le `README.md` du dossier `Bibliotheque/RAG/` du dépôt.
 
-La synchronisation entre Zotero et une instance est un acte **à la demande**. On demande au profil de synchroniser son corpus avec son instance. Le miroir relit l'état réel du dossier Zotero et de l'instance, importe les nouveaux fichiers, indexe ou désindexe selon le tag `narragoRAG`, désactive ceux qui ont quitté le dossier — toujours en préservant la source et le cache d'extraction LLM — et rend compte. Aucune synchronisation automatique. Le corpus servi ne change que sur commande. La place de LightRAG dans l'architecture complète de Narragora se lit dans la [logique système](../../dispositif/logique-systeme/logique-systeme.md).
+La synchronisation entre Zotero et une instance est un acte **à la demande**. On demande au profil de synchroniser le corpus de l'enquête avec son instance. Le miroir relit l'état réel du dossier Zotero et de l'instance, importe les nouveaux fichiers, indexe ou désindexe selon le tag `narragoRAG`, désactive ceux qui ont quitté le dossier — toujours en préservant la source et le cache d'extraction LLM — et rend compte. Aucune synchronisation automatique. Le corpus servi ne change que sur commande. La place de LightRAG dans l'architecture complète de Narragora se lit dans la [logique système](../../dispositif/logique-systeme/logique-systeme.md).
 
 ## L'instance d'une enquête
 
-Chaque enquête compte **une instance LightRAG**, sur un port distinct de `9621`, celui de l'instance de la Documentation. L'instance vit dans la **stack racine du poste** (`~/.narragora/docker-compose.yml`, voir [La stack Narragora](docker-compose/narragora.md)), comme un bloc service profilé au nom de l'enquête (attribut officiel `profiles`). Il n'existe plus de compose ni de dossier de stack par enquête.
+Chaque enquête compte **une instance LightRAG**, sur le premier port libre à partir de `9621`, attribué à sa création, aucun port n'étant réservé d'avance, la Documentation comprise. L'instance vit dans la **stack racine du poste** (`~/.narragora/docker-compose.yml`, voir [La stack Narragora](docker-compose/narragora.md)), comme un bloc service profilé au nom de l'enquête (attribut officiel `profiles`). Il n'existe plus de compose ni de dossier de stack par enquête.
 
-Le profil interroge l'API locale de son instance, `http://127.0.0.1:<port attribué>`, c'est tout. Son périmètre est verrouillé sur son dépôt `~/.narragora/<nom-enquete>/`.
+Le profil interroge l'API locale de l'instance de l'enquête, `http://127.0.0.1:<port attribué>`, c'est tout. Le périmètre de la session est verrouillé sur le dépôt de l'enquête, `~/.narragora/<nom-enquete>/`.
 
 ### Le dépôt de l'enquête
 
@@ -65,11 +65,11 @@ Le service monte le dossier `Bibliotheque/RAG/` du dépôt de l'enquête par bin
 
 **Les variables officielles** de l'instance (backends de stockage, URL de Qdrant, embedding épinglé) vivent dans `Bibliotheque/RAG/env/.env.lightrag` du dépôt de l'enquête, versionnées, sans secret. Le service les charge par `env_file`.
 
-**Les variables privées du poste** vivent dans le `.env` du dossier `Bibliotheque/RAG/` du dépôt (le `WORKSPACE` propre à l'enquête, la clé `LIGHTRAG_API_KEY` — facultative, une instance sans clé ni comptes tourne en accès invité, sa webui s'ouvre sans login —, les clés du LLM et de l'embedding), couvert par le `.gitignore` du template du dépôt. Aucune n'est versionnée. Le port attribué est distinct de `9621`, celui de l'instance de la Documentation, et des ports des autres enquêtes du poste, il vit littéralement dans le bloc service du compose racine.
+**Les variables privées du poste** vivent dans le `.env` du dossier `Bibliotheque/RAG/` du dépôt (le `WORKSPACE` propre à l'enquête, l'identifiant `ZOTERO_GROUP_ID` de sa bibliothèque de groupe, la clé `LIGHTRAG_API_KEY` — facultative, une instance sans clé ni comptes tourne en accès invité, sa webui s'ouvre sans login —, les clés du LLM et de l'embedding), couvert par le `.gitignore` du template du dépôt. Aucune n'est versionnée. Le port attribué est le premier libre à partir de `9621`, attribué à la création, aucun port n'est réservé d'avance, il vit littéralement dans le bloc service du compose racine.
 
 ### Qui déploie
 
-C'est le profil qui déploie l'instance à la création de l'enquête, juste après la création ou le ralliement du dépôt (voir [Gérer les profils](../../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md)). Il ajoute le bloc service profilé au compose, attribue le port, puis démarre par `docker compose --profile <nom-enquete> up -d`. La stack du poste est alors déjà en place, le Qdrant mutualisé et le réseau `narragora_commun` existent.
+C'est le profil qui déploie l'instance à la création de l'enquête, juste après la création ou le ralliement du dépôt (voir [Gérer le profil et les enquêtes](../../ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md)). Il ajoute le bloc service profilé au compose, attribue le port, puis démarre par `docker compose --profile <nom-enquete> up -d`. La stack du poste est alors déjà en place, le Qdrant mutualisé et le réseau `narragora_commun` existent.
 
 ### Vérifier l'instance
 
