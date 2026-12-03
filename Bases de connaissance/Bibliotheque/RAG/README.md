@@ -88,7 +88,7 @@ En cas de conflit d'ingestion (deux membres ont importé en parallèle), le merg
 
 ## Le choix du modèle LLM, un piège connu
 
-L'extraction qui construit le graphe appelle le LLM en réponse texte simple. Un modèle qui répond en blocs `thinking` puis `text` (les glm-5.x servis via l'API Mistral, entre autres) fait planter l'extraction à la v1.5.8 de LightRAG, le correctif n'est pas publié upstream. Dans le dépôt officiel, le modèle se règle dans `Hermes Agent/narragora-config.yaml` (bloc `lightrag-documentation`) et s'applique par `llm-config.py`, dont la vérification réelle refuse un modèle qui répond en blocs thinking. Dans un dépôt d'enquête, chaque membre règle son `LLM_MODEL` dans le `.env` privé, en valeur sûre un modèle à réponse texte simple.
+L'extraction qui construit le graphe appelle le LLM en réponse texte simple. Un modèle qui répond en blocs `thinking` puis `text` (les glm-5.x servis via l'API Mistral, entre autres) fait planter l'extraction à la v1.5.8 de LightRAG, le correctif n'est pas publié upstream. Dans le dépôt officiel, le modèle se règle dans `Hermes Agent/narragora-config.yaml`, section `instances_lightrag`, sous le nom du conteneur de l'instance, et s'applique par `llm-config.py`, dont la vérification réelle refuse un modèle qui répond en blocs thinking. Pour une instance d'enquête, le même fichier porte sa section, la clé étant le nom de son conteneur.
 
 ## Vérifier l'instance du dépôt
 

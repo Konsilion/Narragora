@@ -4,11 +4,11 @@ title: Fournisseur LLM
 
 # Fournisseur LLM
 
-Le **fournisseur LLM** sert les modèles qui font tourner le dispositif : l'agent (le modèle principal de Hermes Desktop, voir [Hermes Desktop, §2](../../installation/hermes.md#2-configurer-le-modele)), la consolidation mémoire d'Hindsight, l'extraction et l'embedding de l'instance LightRAG de la Documentation, et les outils ABox. Le rôle de chaque brique dans Narragora se lit dans [la logique logicielle](../../dispositif/logique-systeme/logique-systeme.md#3-les-services-en-ligne).
+Le **fournisseur LLM** sert les modèles qui font tourner le dispositif : l'agent (le modèle principal de Hermes Desktop, voir [Hermes Desktop, §2](../../installation/hermes.md#2-configurer-le-modele)), la consolidation mémoire d'Hindsight, l'extraction et l'embedding des instances LightRAG du poste, et les outils ABox. Le rôle de chaque brique dans Narragora se lit dans [la logique logicielle](../../dispositif/logique-systeme/logique-systeme.md#3-les-services-en-ligne).
 
 ## Un fichier unique, un script
 
-Tout réglage LLM du dispositif vit dans **`narragora-config.yaml`**, le point d'entrée unique des fournisseurs, endpoints et modèles. Le fichier vit à la racine de la distribution, dans le dossier `Hermes Agent/` du dépôt officiel, à côté des dossiers `profil-narragora/` et `enquete/`. Il déclare les fournisseurs, le fournisseur actif, un bloc par application et la liste `profils_hermes` du profil du poste. Aucune clé n'y vit : chaque fournisseur y désigne sa clé par le nom de sa variable d'environnement (`key_env`), jamais par sa valeur.
+Tout réglage LLM du dispositif vit dans **`narragora-config.yaml`**, le point d'entrée unique des fournisseurs, endpoints et modèles. Le fichier vit à la racine de la distribution, dans le dossier `Hermes Agent/` du dépôt officiel, à côté des dossiers `profil-narragora/` et `enquete/`. Il déclare les fournisseurs, le fournisseur actif, un bloc par application, la liste `profils_hermes` du profil du poste et, en fin de fichier, les instances LightRAG. Aucune clé n'y vit : chaque fournisseur y désigne sa clé par le nom de sa variable d'environnement (`key_env`), jamais par sa valeur.
 
 Le script **`llm-config.py`** (`profil-narragora/tools/`) applique le fichier aux consommateurs du poste, en **dry-run par défaut**. Il vérifie chaque modèle contre le catalogue réel du fournisseur, puis par un appel réel, et affiche le diff des lignes visées sans rien écrire. L'option `--apply` réécrit uniquement les lignes gérées, puis affiche les gestes de suite : recréer les conteneurs concernés, reconstruire les vecteurs si l'embedding a changé, committer le `.env.lightrag` versionné, recharger le profil Hermes.
 
@@ -27,11 +27,20 @@ Trois fournisseurs sont déclarés, en API compatible OpenAI, chacun avec son `b
 Chaque application consommatrice porte son bloc dans le fichier :
 
 - **Hindsight** : le LLM de la consolidation mémoire, appliqué au `.env` de la stack racine du poste.
-- **LightRAG de la Documentation** : les rôles LLM et l'embedding de l'instance, chacun son bloc. L'extraction exige un modèle à réponse texte simple, les blocs thinking la font planter (LightRAG v1.5.8) : la vérification réelle du script refuse un tel modèle (le piège complet vit dans le `README.md` du dossier `Bibliotheque/RAG/`).
 - **Outils ABox** : le peuplement par `individu.py` lit le fichier directement à l'exécution, avec repli sur ses constantes propres si le fichier est absent.
 - **Profils Hermes** : la liste `profils_hermes` nomme le profil du poste à régler. Le script lui pose le bloc modèle par les commandes `hermes config set` et écrit la clé du fournisseur dans son `.env` (la doctrine du bloc modèle du profil installateur reste celle de [Hermes Desktop, §2](../../installation/hermes.md#2-configurer-le-modele)).
 
-Le périmètre s'arrête là. Les dépôts et instances d'enquête ne sont pas gérés par le mécanisme, ils gardent leurs réglages propres.
+Les instances LightRAG ont leur section à part, en fin de fichier.
+
+## Les instances LightRAG
+
+Chaque instance LightRAG du poste a sa section sous `instances_lightrag`, une par conteneur et indépendantes les unes des autres : le fournisseur, le modèle, l'effort de raisonnement et l'embedding de l'une ne valent que pour elle. **La clé est le nom du conteneur**, tel que le compose de la stack le nomme (`<projet>-<service>-1`, par exemple `narragora-lightrag-1` pour la Documentation et `narragora-lightrag-know-how-4c-1` pour une enquête).
+
+Le script retrouve par cette clé le service du compose, puis les deux fichiers qu'il monte : le `.env` privé (hôtes, clés, `WORKSPACE`) et le `env/.env.lightrag` versionné (identité du corpus). Aucun chemin ne se duplique dans le YAML. Une instance absente de cette section n'est pas réglée par le mécanisme.
+
+L'extraction exige un modèle à réponse texte simple, les blocs thinking la font planter (LightRAG v1.5.8) : la vérification réelle du script refuse un tel modèle (le piège complet vit dans le `README.md` du dossier `Bibliotheque/RAG/`).
+
+Le périmètre couvre ainsi toutes les instances du poste, celles des enquêtes comprises. Le dépôt d'une enquête, lui, ne porte qu'une copie réduite de `narragora-config.yaml`, limitée aux fournisseurs et au bloc `outils-abox` que lit `individu.py` à l'exécution ; l'instance de l'enquête se déclare dans le fichier officiel.
 
 ## Bascule de fournisseur
 

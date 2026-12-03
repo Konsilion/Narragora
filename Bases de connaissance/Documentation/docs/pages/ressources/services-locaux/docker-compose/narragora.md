@@ -50,7 +50,7 @@ L'instance Documentation monte le dossier `Bibliotheque/RAG/` du dépôt officie
 
 **Les variables privées du poste** (mots de passe, clés API, `WORKSPACE`, `LIGHTRAG_API_KEY`) vivent dans le `.env` à la racine de la stack et dans le `.env` du dossier `Bibliotheque/RAG/` du dépôt, jamais versionnés. Docker Compose lit le `.env` pour l'interpolation `${...}`. Le `.env.example` en est le gabarit, complété au déploiement puis copié en `.env` (droits d'accès restreints).
 
-Les lignes LLM de ces `.env` (le LLM d'Hindsight, le LLM et l'embedding de l'instance LightRAG de la Documentation) ne se règlent pas à la main : elles s'appliquent par `llm-config.py` depuis `narragora-config.yaml`, le mécanisme vit sur [Fournisseur LLM](../../services-en-ligne/fournisseur-llm.md).
+Les lignes LLM de ces `.env` (le LLM d'Hindsight, le LLM et l'embedding des instances LightRAG du poste) ne se règlent pas à la main : elles s'appliquent par `llm-config.py` depuis `narragora-config.yaml`, le mécanisme vit sur [Fournisseur LLM](../../services-en-ligne/fournisseur-llm.md).
 
 ## 4. Qui déploie, dans quel ordre
 
