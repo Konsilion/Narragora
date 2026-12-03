@@ -12,7 +12,7 @@
 # LightRAG du poste (rôles LLM et embedding), le profil Hermes « narragora »,
 # les outils ABox (individu.py lit ce fichier directement à l'exécution).
 # L'effort de raisonnement se déclare par bloc llm, extraction ou chat
-# (effort_raisonnement, valeurs low / high / max), llm-config.py l'applique là
+# (effort_raisonnement, valeurs none / low / high / max), llm-config.py l'applique là
 # où un réglage existe.
 #
 # Les instances LightRAG se déclarent en fin de fichier, sous
@@ -66,7 +66,7 @@ apps:
   outils-abox:
     llm:
       model: deepseek-v4.1-flash:1017
-      effort_raisonnement: low   # l'extraction de texte ne demande pas le raisonnement max, le max boucle et rallonge les passes
+      effort_raisonnement: none   # l'extraction de texte ne raisonne pas du tout (low explose les tokens de réflexion sur ce modèle)
 
 # Les profils Hermes du poste, pilotés par hermes config set au moment de
 # l'application (doctrine du bloc modèle, la clé atterrit dans le .env du
@@ -84,7 +84,8 @@ profils_hermes:
 # son fournisseur, ses modèles, ses efforts et son embedding ne valent que pour
 # elle. Chaque instance a deux rôles LLM distincts, extraction et chat.
 # extraction construit le graphe, il exige un modèle à réponse texte simple et
-# un effort bas (un modèle à blocs thinking fait planter la v1.5.8). chat
+# un effort none (aucun raisonnement, low explose les tokens de réflexion sur ce
+# modèle ; un modèle à blocs thinking fait planter la v1.5.8). chat
 # répond aux requêtes, il peut prendre un effort haut et un autre modèle, la
 # clé du conteneur reste la même pour les deux. La clé EST le nom du conteneur,
 # <projet>-<service>-1, tel que le
@@ -98,10 +99,10 @@ instances_lightrag:
   narragora-lightrag-1:
     extraction:
       model: deepseek-v4.1-flash:1017   # réponse texte simple exigée en v1.5.8, vérifiée par appel réel (le raisonnement sort dans un champ à part)
-      effort_raisonnement: low   # l'extraction ne demande pas le raisonnement max
+      effort_raisonnement: none  # aucun raisonnement, low explose les tokens de réflexion sur ce modèle
     chat:
       model: deepseek-v4.1-flash:1017   # la requête peut raisonner, l'extraction non
-      effort_raisonnement: max
+      effort_raisonnement: high
     embedding:
       provider: openrouter
       model: mistralai/mistral-embed-2312
@@ -118,11 +119,11 @@ instances_lightrag:
     extraction:
       provider: ollama-cloud
       model: deepseek-v4.1-flash:1017
-      effort_raisonnement: low
+      effort_raisonnement: none
     chat:
       provider: ollama-cloud
       model: deepseek-v4.1-flash:1017
-      effort_raisonnement: max
+      effort_raisonnement: high
     embedding:
       provider: openrouter
       model: mistralai/mistral-embed-2312
