@@ -26,4 +26,4 @@ Chaque assertion renvoie à un chunk d'inscription, c'est la [grille de peupleme
 
 Le rôle de l'enquêteur dans la skill : valider et corriger dans Kumu, jusqu'aux cinq contrôles au vert.
 
-Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Gérer le dépôt Git de l'enquête](enquete-git.md).
+Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Crawler le web avec Crawl4AI](enquete-crawl4ai.md).

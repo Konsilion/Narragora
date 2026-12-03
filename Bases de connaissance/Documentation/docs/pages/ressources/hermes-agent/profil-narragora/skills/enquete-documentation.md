@@ -20,4 +20,4 @@ Le fichier réel vit dans le dépôt, importé avec le profil, il est la source 
 
 Le rôle de l'enquêteur dans la skill : décider du contenu de sa documentation, valider les pages proposées. Le scaffold ne préécrit rien au-delà de l'index, l'agent propose et l'enquêteur décide.
 
-Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La page suivante : [Mettre à jour le profil](enquete-mise-a-jour.md).
+Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La page suivante : [Interroger RAG](interroger-rag.md).

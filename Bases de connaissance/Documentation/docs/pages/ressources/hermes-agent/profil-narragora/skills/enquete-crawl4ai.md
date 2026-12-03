@@ -22,4 +22,4 @@ La skill est appelée par la [Conduire la vague d'enquête](enquete-vague.md) à
 
 Le rôle de l'enquêteur dans la skill : aucun, la collecte est entièrement portée par l'agent, le service est déjà déployé à l'installation.
 
-Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Piloter Kumu](enquete-kumu.md).
+Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Accompagner la documentation](enquete-documentation.md).

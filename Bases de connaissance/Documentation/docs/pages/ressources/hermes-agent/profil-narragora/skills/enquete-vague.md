@@ -28,4 +28,4 @@ Une **inscription** est une trace écrite ou matérielle par laquelle une positi
 
 Pour la collecte, aucune validation technique n'est attendue de l'enquêteur, Crawl4AI étant déjà déployé sur le poste à l'installation. L'enquêteur relit ensuite la narration produite, le détail des rôles vit dans [Mener la vague d'enquête](../../../../tutoriel/mener-vague-enquete.md).
 
-Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Crawler le web avec Crawl4AI](enquete-crawl4ai.md).
+Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Piloter Kumu](enquete-kumu.md).

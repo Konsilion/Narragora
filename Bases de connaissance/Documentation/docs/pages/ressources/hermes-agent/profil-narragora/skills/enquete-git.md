@@ -20,4 +20,4 @@ Le fichier réel vit dans le dépôt, importé avec le profil, il est la source 
 
 Le rôle de l'enquêteur dans la skill : demander et valider les dépôts. L'agent exécute les commandes Git et rend compte, l'enquêteur décide des moments de commit et de push, la création du dépôt à l'initialisation de l'enquête vit dans la skill [Initialiser l'enquête](enquete-initialisation.md).
 
-Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Interroger RAG](interroger-rag.md).
+Les pages du profil qui portent cette conduite : [SOUL.md](../soul.md), [MEMORY.md](../memory.md), [USER.md](../user.md). La skill suivante : [Mettre à jour le profil](enquete-mise-a-jour.md).
