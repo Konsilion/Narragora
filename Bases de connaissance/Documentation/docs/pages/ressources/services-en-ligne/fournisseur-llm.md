@@ -34,7 +34,7 @@ Les instances LightRAG ont leur section à part, en fin de fichier.
 
 ## Les instances LightRAG
 
-Chaque instance LightRAG du poste a sa section sous `instances_lightrag`, une par conteneur et indépendantes les unes des autres : le fournisseur, le modèle, l'effort de raisonnement et l'embedding de l'une ne valent que pour elle. **La clé est le nom du conteneur**, tel que le compose de la stack le nomme (`<projet>-<service>-1`, par exemple `narragora-lightrag-1` pour la Documentation et `narragora-lightrag-know-how-4c-1` pour une enquête).
+Chaque instance LightRAG du poste a sa section sous `instances_lightrag`, une par conteneur, chacune indépendante : le fournisseur, le modèle, l'effort de raisonnement et l'embedding de l'une ne valent que pour elle. **La clé est le nom du conteneur**, tel que le compose de la stack le nomme (`<projet>-<service>-1`, par exemple `narragora-lightrag-1` pour la Documentation et `narragora-lightrag-know-how-4c-1` pour une enquête).
 
 Le script retrouve par cette clé le service du compose, puis les deux fichiers qu'il monte : le `.env` privé (hôtes, clés, `WORKSPACE`) et le `env/.env.lightrag` versionné (identité du corpus). Aucun chemin ne se duplique dans le YAML. Une instance absente de cette section n'est pas réglée par le mécanisme.
 

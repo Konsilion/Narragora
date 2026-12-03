@@ -15,12 +15,12 @@
 # valeurs low / high / max), llm-config.py l'applique là où un réglage existe.
 #
 # Les instances LightRAG se déclarent en fin de fichier, sous
-# instances_lightrag, une section par conteneur et indépendantes les unes des
-# autres (fournisseur, modèle, effort et embedding propres à chacune). La clé
-# est le nom du conteneur tel que le compose le nomme, <projet>-<service>-1 :
-# llm-config.py y retrouve le service du compose de la stack, puis le .env
-# privé et le .env.lightrag versionné du dossier RAG/ qu'il monte. Aucun
-# chemin ne se duplique ici.
+# instances_lightrag, une section par conteneur, chacune indépendante
+# (fournisseur, modèle, effort et embedding propres). La clé est le nom du
+# conteneur tel que le compose le nomme, <projet>-<service>-1 : llm-config.py
+# y retrouve le service du compose de la stack, puis le .env privé et le
+# .env.lightrag versionné du dossier RAG/ qu'il monte. Aucun chemin ne se
+# duplique ici.
 #
 # Piège embedding : le modèle et la dimension d'embedding sont l'identité du
 # corpus (versionnés dans RAG/env/.env.lightrag). Les changer invalide les
