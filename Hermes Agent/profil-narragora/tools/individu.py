@@ -335,6 +335,8 @@ def lire_cache_llm(chemin_ttl, id_vague):
         print(f"AVERTISSEMENT : cache LLM {chemin} vide — appel LLM.")
         return None
     return contenu
+
+
 def lire_cle_api():
     """Clé API : environnement d'abord, sinon les .env du poste (lecture seule)."""
     for env_cle in ENV_CLES:
@@ -1724,8 +1726,8 @@ def verifier_kumu(chemin_xlsx):
         ok = ok and n_el > 0
     return ok, n_el, n_co
 def verif_convention_vague(chemin_ttl, id_vague):
-    """Auto-vérification (pré-verifier-individus.py) : chaque individu (nouveau
-    ou réutilisé) porte au moins une nar:deVague — un individu RÉUTILISÉ
+    """Auto-vérification avant le passage de verifier-individus.py, chaque
+    individu (nouveau ou réutilisé) porte au moins une nar:deVague — un individu RÉUTILISÉ
     d'une vague antérieure garde celle de sa vague d'origine et c'est LÉGAL
     (aucune seconde annotation, cf. docstring CONVENTION DE VAGUE). Le
     contrôle porte sur le fichier complet : il ne peut pas se déclencher sur
