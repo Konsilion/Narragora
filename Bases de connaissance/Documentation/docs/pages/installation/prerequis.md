@@ -36,7 +36,7 @@ L'installation complète compte six étapes, dans l'ordre, à cocher au fil de l
 - [ ] **Compte Zotero + clé API** (lecture/écriture sur le groupe), à créer sur [zotero.org](https://www.zotero.org/user/register/) puis [zotero.org/settings/keys](https://www.zotero.org/settings/keys) (le détail sur [Zotero](../ressources/services-en-ligne/zotero.md)).
 - [ ] **Clé API Brave Search** (plan Free, 2 000 requêtes/mois), à créer sur [brave.com/search/api](https://brave.com/search/api/) (le détail sur [Brave Search](../ressources/services-en-ligne/brave-search.md)).
 - [ ] **Clé API MinerU**, à créer sur [mineru.net](https://mineru.net) (le détail sur [MinerU](../ressources/services-en-ligne/mineru.md)).
-- [ ] **Clé API du fournisseur LLM** (Mistral AI), à obtenir par l'utilisateur (le détail sur le [Fournisseur LLM](../ressources/services-en-ligne/fournisseur-llm.md)).
+- [ ] **Clés API des fournisseurs LLM** (Mistral AI, Ollama Cloud, OpenRouter : `MISTRAL_API_KEY`, `OLLAMA_API_KEY`, `OPENROUTER_API_KEY`), à obtenir par l'utilisateur (le détail sur le [Fournisseur LLM](../ressources/services-en-ligne/fournisseur-llm.md)).
 - [ ] **Compte Kumu** (gratuit), à créer sur [kumu.io](https://kumu.io/) (le détail sur [Kumu](../ressources/services-en-ligne/graphe-sna.md)).
 - [ ] **Compte GitHub**, à créer sur [github.com/signup](https://github.com/signup) (le détail sur [Forge Git](../ressources/services-en-ligne/forge-git.md)).
 

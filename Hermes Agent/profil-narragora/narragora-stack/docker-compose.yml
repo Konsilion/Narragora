@@ -43,9 +43,14 @@ services:
       HINDSIGHT_API_WORKER_ID: hindsight-narragora
       HINDSIGHT_API_DATABASE_URL: postgresql://hindsight:${POSTGRES_PASSWORD}@hindsight-db:5432/hindsight
       HINDSIGHT_API_LLM_PROVIDER: openai
+      # Les trois lignes LLM viennent du .env de la stack, écrites par
+      # profil-narragora/tools/llm-config.py depuis Hermes Agent/
+      # narragora-config.yaml (jamais de valeur par défaut ici : un déploiement
+      # sans .env complet doit échouer plutôt que partir sur un fournisseur
+      # que personne n'a choisi).
       HINDSIGHT_API_LLM_API_KEY: ${HINDSIGHT_API_LLM_API_KEY:?}
-      HINDSIGHT_API_LLM_BASE_URL: ${HINDSIGHT_API_LLM_BASE_URL:-https://api.mistral.ai/v1}
-      HINDSIGHT_API_LLM_MODEL: zai-glm-5-2
+      HINDSIGHT_API_LLM_BASE_URL: ${HINDSIGHT_API_LLM_BASE_URL:?}
+      HINDSIGHT_API_LLM_MODEL: ${HINDSIGHT_API_LLM_MODEL:?}
       HINDSIGHT_API_LOG_LEVEL: info
 
   lightrag:

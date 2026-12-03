@@ -2,26 +2,53 @@
 title: Fournisseur LLM
 ---
 
-# Fournisseur LLM : Mistral AI
+# Fournisseur LLM
 
-Le **fournisseur LLM** sert le modèle qui fait tourner l'agent (le modèle principal de Hermes Desktop, voir [Hermes Desktop, §2](../../installation/hermes.md#2-configurer-le-modele)) et, via la même API, l'extraction de LightRAG et la consolidation d'Hindsight (le rôle dans Narragora, voir [la logique logicielle](../../dispositif/logique-systeme/logique-systeme.md#3-les-services-en-ligne)).
+Le **fournisseur LLM** sert les modèles qui font tourner le dispositif : l'agent (le modèle principal de Hermes Desktop, voir [Hermes Desktop, §2](../../installation/hermes.md#2-configurer-le-modele)), la consolidation mémoire d'Hindsight, l'extraction et l'embedding de l'instance LightRAG de la Documentation, et les outils ABox. Le rôle de chaque brique dans Narragora se lit dans [la logique logicielle](../../dispositif/logique-systeme/logique-systeme.md#3-les-services-en-ligne).
 
-## Le fournisseur actuel
+## Un fichier unique, un script
 
-Narragora utilise **Mistral AI** (l'instance **CNRS Emmy** du projet, accessible par une API compatible OpenAI). Le modèle principal est **zai-glm-5-3**, l'embedding **mistral-embed**. Le modèle principal tourne au niveau de raisonnement **high** (la surcharge `agent.reasoning_overrides.zai-glm-5-3` du config du profil, appliquée à la création comme le bloc modèle).
+Tout réglage LLM du dispositif vit dans **`narragora-config.yaml`**, le point d'entrée unique des fournisseurs, endpoints et modèles. Le fichier vit à la racine de la distribution, dans le dossier `Hermes Agent/` du dépôt officiel, à côté des dossiers `profil-narragora/` et `enquete/`. Il déclare les fournisseurs, le fournisseur actif, un bloc par application et la liste des profils Hermes du poste. Aucune clé n'y vit : chaque fournisseur y désigne sa clé par le nom de sa variable d'environnement (`key_env`), jamais par sa valeur.
 
-Le **profil de Narragora** reçoit ce réglage à son installation : le profil installateur (le profil par défaut de Hermes à l'installation du poste, le profil en place à la création d'une enquête suivante) applique au nouveau profil le bloc modèle du poste, qui tourne dès sa création sur le modèle de Narragora. Le niveau de raisonnement du modèle suit le même gestuel, la surcharge `agent.reasoning_overrides.<modèle>` est lue dans le config du profil installateur puis écrite dans le config du nouveau profil (`hermes -p <nom-du-profil> config set agent.reasoning_overrides.<modèle> high`). La clé API, elle, reste locale au poste (le branchement ci-dessous). Chaque installateur peut ensuite régler un autre modèle ou un autre niveau à la main (`hermes model`), le bloc appliqué ne contraint que la création.
+Le script **`llm-config.py`** (`profil-narragora/tools/`) applique le fichier aux consommateurs du poste, en **dry-run par défaut**. Il vérifie chaque modèle contre le catalogue réel du fournisseur, puis par un appel réel, et affiche le diff des lignes visées sans rien écrire. L'option `--apply` réécrit uniquement les lignes gérées, puis affiche les gestes de suite : recréer les conteneurs concernés, reconstruire les vecteurs si l'embedding a changé, committer le `.env.lightrag` versionné, recharger les profils Hermes.
+
+## Les fournisseurs déclarés
+
+Trois fournisseurs sont déclarés, en API compatible OpenAI, chacun avec son `base_url` dans le fichier :
+
+| Fournisseur | Clé (`key_env`) |
+|---|---|
+| **Mistral AI** | `MISTRAL_API_KEY` |
+| **Ollama Cloud** | `OLLAMA_API_KEY` |
+| **OpenRouter** | `OPENROUTER_API_KEY` |
+
+## Un bloc par application
+
+Chaque application consommatrice porte son bloc dans le fichier :
+
+- **Hindsight** : le LLM de la consolidation mémoire, appliqué au `.env` de la stack racine du poste.
+- **LightRAG de la Documentation** : les rôles LLM et l'embedding de l'instance, chacun son bloc. L'extraction exige un modèle à réponse texte simple, les blocs thinking la font planter (LightRAG v1.5.8) : la vérification réelle du script refuse un tel modèle (le piège complet vit dans le `README.md` du dossier `Bibliotheque/RAG/`).
+- **Outils ABox** : le peuplement par `individu.py` lit le fichier directement à l'exécution, avec repli sur ses constantes propres si le fichier est absent.
+- **Profils Hermes** : la liste `profils_hermes` nomme les profils du poste à régler. Le script leur pose le bloc modèle par les commandes `hermes config set` et écrit la clé du fournisseur dans leur `.env` (la doctrine du bloc modèle du profil installateur reste celle de [Hermes Desktop, §2](../../installation/hermes.md#2-configurer-le-modele)).
+
+Le périmètre s'arrête là. Les dépôts, instances et profils d'enquête ne sont pas gérés par le mécanisme, ils gardent leurs réglages propres.
+
+## Bascule de fournisseur
+
+`provider_actif` est le levier unique de bascule du chat : les blocs qui ne nomment pas leur fournisseur suivent le fournisseur actif. Basculer, c'est éditer le fichier (le fournisseur actif, le bloc d'une application), puis lancer `llm-config.py`, contrôler le diff du dry-run, puis appliquer. L'embedding suit son propre bloc, avec le piège ci-dessous.
+
+## Le piège embedding
+
+Le modèle et la dimension d'embedding sont **l'identité du corpus** : versionnés dans `env/.env.lightrag` du dossier `Bibliotheque/RAG/`, communs à tous les postes. Les changer invalide les vecteurs du Qdrant du poste : la bascule d'embedding exige le **rebuild des vecteurs** (`lightrag-rebuild-vdb`, la recette vit dans le `README.md` du dossier `Bibliotheque/RAG/`), puis le commit du `.env.lightrag` modifié. Le script affiche ces gestes de suite après l'application.
+
+## Brancher les clés
 
 La clé du poste se branche dans le `.env` du profil installé (`~/.hermes/profiles/<nom-du-profil>/.env` sous Linux/macOS, le profil à l'installation du poste), ou en ligne de commande avec `hermes config set` (la commande écrit dans `.env` automatiquement) :
 
 ```bash
 MISTRAL_API_KEY="votre_cle"
+OLLAMA_API_KEY="votre_cle"
+OPENROUTER_API_KEY="votre_cle"
 ```
 
-Les requêtes LLM sont majoritairement facturées au dépôt CNRS du projet, les données en production transitent par ce fournisseur.
-
-??? note "Alternatives potentielles"
-
-    D'autres fournisseurs d'API compatible OpenAI (ex. OpenAI, Anthropic, DeepSeek, xAI) pourraient alimenter cette brique, un serveur local (ex. Ollama) écartant même la sortie des données du poste. Ils ne sont **pas disponibles** dans Narragora actuel. La preuve de concept (POC) est branchée sur Mistral AI, seul fournisseur testé et intégré.
-
-Une fois la clé branchée, le branchement des autres services en ligne se poursuit avec [Brave Search](brave-search.md).
+Une fois les clés branchées, le branchement des autres services en ligne se poursuit avec [Brave Search](brave-search.md).

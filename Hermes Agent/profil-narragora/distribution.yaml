@@ -6,8 +6,14 @@ author: Konsilion
 license: MIT
 env_requires:
   - name: MISTRAL_API_KEY
-    description: Clé API Mistral, le LLM des services du poste
+    description: Clé API Mistral, le LLM des services du poste tant que provider_actif la désigne
     required: true
+  - name: OLLAMA_API_KEY
+    description: Clé API Ollama Cloud, le fournisseur désigné par narragora-config.yaml
+    required: true
+  - name: OPENROUTER_API_KEY
+    description: Clé API OpenRouter, l'embedding de l'instance LightRAG après bascule
+    required: false
   - name: BRAVE_SEARCH_API_KEY
     description: Clé API Brave Search, la recherche web
     required: true

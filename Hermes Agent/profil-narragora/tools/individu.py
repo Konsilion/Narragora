@@ -125,10 +125,46 @@ PREFIXES = {"crm": CRM, "crmdig": CRMDIG, "": NONT, "nar": NAR, "rdfs": RDFS,
 # bloc TTL, export Kumu, convention de vague) — tout est porté par ce script :
 # aucun chargement de module d'extraction par chemin.
 # --------------------------------------------------------------------------- #
-ENDPOINT = "https://api.mistral.ai/v1/chat/completions"
-MODELE = "zai-glm-5-3"
-EFFORT_RAISONNEMENT = "low"  # valeurs du modèle : low / high / max (docs.mistral.ai)
-ENV_CLES = ("MISTRAL_API_KEY", "HERMES_CUSTOM_API_MISTRAL_AI_API_KEY")  # nom documenté d'abord, nom historique en repli
+ENDPOINT_DEFAUT = "https://api.mistral.ai/v1/chat/completions"
+MODELE_DEFAUT = "zai-glm-5-3"
+EFFORT_DEFAUT = "low"  # valeurs du modèle : low / high / max (docs.mistral.ai)
+ENV_CLES_DEFAUT = ("MISTRAL_API_KEY", "HERMES_CUSTOM_API_MISTRAL_AI_API_KEY")  # nom documenté d'abord, nom historique en repli
+
+
+def _reglages_llm():
+    """Réglages LLM (endpoint, modèle, effort, noms de clés) depuis
+    Hermes Agent/narragora-config.yaml, point d'entrée unique des réglages
+    LLM du dispositif (appliqué aussi par tools/llm-config.py).
+    En l'absence du fichier, repli sur les constantes par défaut ci-dessus."""
+    chemin = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "narragora-config.yaml")
+    if not os.path.isfile(chemin):
+        return ENDPOINT_DEFAUT, MODELE_DEFAUT, EFFORT_DEFAUT, ENV_CLES_DEFAUT
+    try:
+        import yaml
+        with open(chemin, encoding="utf-8") as f:
+            cfg = yaml.safe_load(f) or {}
+    except ImportError:
+        raise SystemExit("ERREUR : narragora-config.yaml présent mais PyYAML absent du python3 (paquet python3-yaml).")
+    llm = (((cfg.get("apps") or {}).get("outils-abox") or {}).get("llm")) or {}
+    provider = (cfg.get("providers") or {}).get(llm.get("provider", cfg.get("provider_actif"))) or {}
+    base_url = (provider.get("base_url") or "").rstrip("/")
+    if not base_url:
+        return ENDPOINT_DEFAUT, MODELE_DEFAUT, EFFORT_DEFAUT, ENV_CLES_DEFAUT
+    key_env = provider.get("key_env")
+    if key_env:
+        repli = provider.get("key_env_repli") or []
+        if isinstance(repli, str):
+            repli = [repli]
+        env_cles = tuple([key_env] + list(repli))
+    else:
+        env_cles = ENV_CLES_DEFAUT
+    return (base_url + "/chat/completions",
+            llm.get("model", MODELE_DEFAUT),
+            llm.get("effort_raisonnement", EFFORT_DEFAUT),
+            env_cles)
+
+
+ENDPOINT, MODELE, EFFORT_RAISONNEMENT, ENV_CLES = _reglages_llm()
 FICHIERS_ENV = sorted(glob.glob(os.path.expanduser("~/.hermes/profiles/*/.env"))) + [os.path.expanduser("~/.hermes/.env")]
 PREFIXES_COURTS = {  # pour les noms courts Kumu
     CRM: "crm:", CRMDIG: "crmdig:", NONT: ":", NAR: "nar:",
@@ -351,7 +387,8 @@ def lire_cle_api():
                         m = re.match(rf"^\s*{env_cle}\s*=\s*(.+?)\s*$", ligne)
                         if m:
                             return m.group(1).strip().strip("'\"")
-    raise SystemExit("ERREUR : clé API absente (MISTRAL_API_KEY ou HERMES_CUSTOM_API_MISTRAL_AI_API_KEY, ni environnement ni .env du poste).")
+    raise SystemExit("ERREUR : clé API absente (%s, ni environnement ni .env du poste)."
+                     % " ou ".join(ENV_CLES))
 def parse_span(debut, fin):
     """(début, fin) ISO partielles → (P82a, P82b, label) ; (None, None, None) si vide."""
     debut, fin = (debut or "").strip(), (fin or "").strip()
