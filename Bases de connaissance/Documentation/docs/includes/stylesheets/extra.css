@@ -295,15 +295,15 @@ body[data-md-color-scheme="slate"] {
 }
 .md-content__inner:has(.hero-grid).md-typeset .grid.cards > ul > li:nth-child(1) img,
 .md-content__inner:has(.hero-grid).md-typeset .grid.cards > ol > li:nth-child(1) img {
-  background-image: url("../assets/images/cadre_A_dechirure_marquee.png");
+  background-image: url("../../assets/images/cadre_A_dechirure_marquee.png");
 }
 .md-content__inner:has(.hero-grid).md-typeset .grid.cards > ul > li:nth-child(2) img,
 .md-content__inner:has(.hero-grid).md-typeset .grid.cards > ol > li:nth-child(2) img {
-  background-image: url("../assets/images/cadre_A_forme_2.png");
+  background-image: url("../../assets/images/cadre_A_forme_2.png");
 }
 .md-content__inner:has(.hero-grid).md-typeset .grid.cards > ul > li:nth-child(3) img,
 .md-content__inner:has(.hero-grid).md-typeset .grid.cards > ol > li:nth-child(3) img {
-  background-image: url("../assets/images/cadre_A_forme_3.png");
+  background-image: url("../../assets/images/cadre_A_forme_3.png");
 }
 /* ————— Fin : les cartes elles-mêmes restent celles du thème. ————— */
 
@@ -501,7 +501,7 @@ body[data-md-color-scheme="slate"] .md-typeset .graph-frame iframe {
   box-sizing: border-box;
   padding: 4.5%;
   background-color: var(--md-default-bg-color, #fff);
-  background-image: url("../assets/images/cadre_A_dechirure_marquee.png");
+  background-image: url("../../assets/images/cadre_A_dechirure_marquee.png");
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
