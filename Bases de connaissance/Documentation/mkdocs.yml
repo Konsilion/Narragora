@@ -110,14 +110,12 @@ nav:
                       - Vague - Correction: pages/ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md
                       - Explorer le web: pages/ressources/hermes-agent/profil-narragora/skills/enquete-crawl4ai.md
                       - Documentation: pages/ressources/hermes-agent/profil-narragora/skills/enquete-documentation.md
-                  - Mutualisées:
-                      - Vue d'ensemble: pages/ressources/hermes-agent/profil-narragora/skills/skills-mutualisees.md
-                      - Interroger RAG: pages/ressources/hermes-agent/profil-narragora/skills/interroger-rag.md
-                      - Synchronisation RAG: pages/ressources/hermes-agent/profil-narragora/skills/synchronisation-rag.md
-                      - Utiliser Hindsight: pages/ressources/hermes-agent/profil-narragora/skills/utiliser-hindsight.md
                   - Gérer les profils: pages/ressources/hermes-agent/profil-narragora/skills/gerer-les-profils.md
                   - Mettre à jour: pages/ressources/hermes-agent/profil-narragora/skills/enquete-mise-a-jour.md
                   - Git: pages/ressources/hermes-agent/profil-narragora/skills/enquete-git.md
+                  - Interroger RAG: pages/ressources/hermes-agent/profil-narragora/skills/interroger-rag.md
+                  - Synchronisation RAG: pages/ressources/hermes-agent/profil-narragora/skills/synchronisation-rag.md
+                  - Utiliser Hindsight: pages/ressources/hermes-agent/profil-narragora/skills/utiliser-hindsight.md
           - Profil enquete:
               - L'appropriation d'une enquête: pages/ressources/hermes-agent/profil-enquete/index.md
               - Skills (exemple du dépôt officiel):

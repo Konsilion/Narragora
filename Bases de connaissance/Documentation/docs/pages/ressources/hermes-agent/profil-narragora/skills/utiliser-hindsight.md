@@ -20,4 +20,4 @@ Le fichier réel vit dans la distribution du profil commun, il est la source uni
 
 Le rôle du professionnel ou de l'enquêteur dans la skill : valider les arbitrages durables. L'agent écrit librement dans sa banque mémoire (convention permanente de Narragora), mais une entrée qui fait autorité sur la conduite du travail n'y entre qu'une fois arbitrée par le professionnel ou l'enquêteur. Le fonctionnement du service vit dans [Hindsight](../../../services-locaux/hindsight.md).
 
-La page du profil qui déploie cette skill : [SOUL.md du profil narragora](../soul.md). Retour à la présentation des [skills mutualisées](skills-mutualisees.md).
+La page du profil qui déploie cette skill : [SOUL.md du profil narragora](../soul.md).

@@ -20,4 +20,4 @@ Le fichier réel vit dans la distribution du profil commun, il est la source uni
 
 Le rôle du professionnel ou de l'enquêteur dans la skill : formuler les questions sur le corpus. L'agent interroge l'instance LightRAG et restitue les résultats sourcés. Le détail du service vit dans [LightRAG](../../../services-locaux/lightrag.md).
 
-La page du profil qui déploie cette skill : [SOUL.md du profil narragora](../soul.md). La skill mutualisée suivante : [Synchronisation RAG](synchronisation-rag.md).
+La page du profil qui déploie cette skill : [SOUL.md du profil narragora](../soul.md). La skill suivante : [Synchronisation RAG](synchronisation-rag.md).
