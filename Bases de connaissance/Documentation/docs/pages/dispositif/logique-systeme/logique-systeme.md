@@ -37,13 +37,14 @@ L'agent (le modèle du poste et son niveau de raisonnement, réglés dans [`narr
     <tr><td><strong>individu.py</strong></td><td>Peuplement</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--rouge"></span></td></tr>
     <tr><td><strong>verifier-individus.py</strong></td><td>Vérification (raisonneur, additivité, infos minimales)</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--rouge"></span></td></tr>
     <tr><td><strong>consigner-cloture-vague.py</strong></td><td>Clôture de la vague dans <code>commits.ttl</code></td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--carree pastille--rouge"></span></td></tr>
-    <tr><td><strong>chunk.py</strong></td><td>Chunks de citation de la narration</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--carree pastille--rouge"></span></td></tr>
+    <tr><td><strong>chunk.py</strong></td><td>Chunks de citation des assertions</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--carree pastille--rouge"></span></td></tr>
+    <tr><td><strong>assertion.py</strong></td><td>Assertions de la narration (items Zotero, chips vers les chunks)</td><td class="pastille-col"><span class="pastille pastille--carree pastille--gris"></span></td><td class="pastille-col"><span class="pastille pastille--carree pastille--rouge"></span></td></tr>
     <tr class="legende"><td colspan="4">Open source : <span class="pastille pastille--carree pastille--vert"></span> open source · <span class="pastille pastille--carree pastille--orange"></span> partiellement · <span class="pastille pastille--carree pastille--rouge"></span> fermé · <span class="pastille pastille--carree pastille--gris"></span> conçu par Narragora</td></tr>
     <tr class="legende"><td colspan="4">Alternatives : <span class="pastille pastille--vert"></span> simple câblage · <span class="pastille pastille--jaune"></span> une skill à adapter · <span class="pastille pastille--orange"></span> des mécaniques à reprendre · <span class="pastille pastille--rouge"></span> pas d'alternative simple</td></tr>
   </tbody>
 </table>
 
-Les services tournent dans la stack Docker du poste, les quatre scripts de la vague sont portés par le dépôt officiel cloné ([Installation](../../installation/logiciels.md)), le fonctionnement détaillé de chaque service dans les pages de [Ressources](../../ressources/services-locaux/docker-compose/narragora.md).
+Les services tournent dans la stack Docker du poste, les cinq scripts de la vague sont portés par le dépôt officiel cloné ([Installation](../../installation/logiciels.md)), le fonctionnement détaillé de chaque service dans les pages de [Ressources](../../ressources/services-locaux/docker-compose/narragora.md).
 
 ### 3. Les services en ligne
 
@@ -85,12 +86,12 @@ Le flux se déroule en deux boucles.
 1. **Requêtes web corrigées**, le prompt d'enquête amène l'agent à définir une stratégie d'enquête pour identifier les événements sur le territoire (ex. le SCoT grenoblois) qui ont traité les sujets de l'enquête. La stratégie est corrigée par l'enquêteur.
 2. **URLs automatiques**, sur la base de la stratégie, l'agent crawl et scrape le web via Crawl4AI à la recherche d'inscriptions (PDF, pages web, comptes rendus, articles, rapports, contenus média).
 3. **Fichiers Markdown automatiques**, les PDF sont convertis par MinerU, qu'ils viennent du crawl ou du corpus initial déposé dans Zotero, et les URLs sont converties en Markdown.
-4. **Entités & relations automatiques**, à partir des inscriptions identifiées, l'agent constitue une narration. Le peuplement (ce mapping vers la base de connaissance `individus.ttl`) est porté par les scripts `assertion.py`, `chunk.py` et `individu.py` (voir [Piloter Kumu](../../ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md) et la [grille de peuplement](../../tutoriel/peupler-ontologie.md)).
+4. **Entités & relations automatiques**, à partir des inscriptions identifiées, l'agent constitue une narration. Le peuplement (ce mapping vers la base de connaissance `individus.ttl`) est porté par les scripts `chunk.py`, `assertion.py` et `individu.py` (voir [Piloter Kumu](../../ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md) et la [grille de peuplement](../../tutoriel/peupler-ontologie.md)).
 
 ### Boucle pilotée par l'humain
 
 1. **Narration de l'enquête**, l'enquêteur relit la narration produite et la corrige.
-2. **Déclarations justificatives / Entités & relations corrigées**, chaque affirmation de la narration doit être justifiée par un chunk d'inscription et reliée à son acte de signature E13. La règle complète vit dans la skill [Piloter Kumu](../../ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md). L'enquêteur valide ou corrige les entités et relations proposées.
+2. **Déclarations justificatives / Entités & relations corrigées**, chaque affirmation de la narration doit renvoyer à une assertion, item de la bibliothèque Zotero lié à ses chunks d'inscription, et être reliée à son acte de signature E13. La règle complète vit dans la skill [Piloter Kumu](../../ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md). L'enquêteur valide ou corrige les entités et relations proposées.
 
 3. **Merge de la vague vers le dépôt Git**, le `.ttl` peuplé, une fois la cohérence vérifiée par l'agent (voies script et saisie Kumu confondues) et la narration raccordée après le retour de Kumu, la vague est ramenée sur le dépôt Git de l'enquête, créé depuis le template officiel des enquêtes, par le **merge de sa branche** — à la demande explicite de l'enquêteur, la séquence détaillée vit dans [Clôturer une vague](../../tutoriel/cloturer-une-vague.md). La vague vit dans Zotero pendant toute sa durée, le merge la consigne sur Git.
 

@@ -45,11 +45,12 @@ Chaque proposition se rattache à un événement. Pose les quatre questions suiv
 Découpe l'énoncé en phrases élémentaires, chacune devenant une **proposition** (sujet–prédicat–objet). Puis demande *où cela est écrit, enregistré ou montré*.
 
 - Le média qui encode le propos est une **inscription**.
-- La portion exacte citée est un **chunk** (passage de texte, plage d'un enregistrement, zone d'une image), localisé précisément dans le média.
+- La portion exacte citée est un **chunk**, item Zotero de type « document » (passage de texte, plage d'un enregistrement, zone d'une image), localisé précisément dans le média.
+- L'affirmation atomique est une **assertion**, item de la bibliothèque Zotero qui porte la phrase et renvoie à ses chunks par les chips de sa note enfant.
 
-**Toute proposition doit pouvoir être citée. Sans chunk, elle n'est pas sourcée.**
+**Toute proposition doit pouvoir être citée. Sans assertion, elle n'est pas sourcée ; une assertion sans chunk n'est pas citable.**
 
-La chaîne de citation vit d'un bout à l'autre : affirmation → assertion → chunk → chip de citation pointant le chunk. Dans le peuplement par le script, le chunk peuplé est le chunk Zotero créé depuis l'assertion (gestuel : [skill Conduire la vague, référence chunks-narration](../ressources/hermes-agent/profil-narragora/skills/enquete-vague.md)), le chip décodé par le script, et c'est la **clé Zotero** du chunk qui fait l'identité du `TextChunk` peuplé dans l'ABox — la citation en est le contenu, pas la clé. Une proposition sans chunk, ou de clé hors du registre des chunks de la vague, est rejetée par le script. Le détail technique vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md).
+La chaîne de citation vit d'un bout à l'autre : affirmation → assertion → chunk → inscription. L'affirmation renvoie à une **assertion**, item de la bibliothèque Zotero qui porte la phrase atomique et sa localisation, et l'assertion renvoie à ses chunks par les chips de sa note enfant ; une proposition ne s'appuie jamais sur un chunk directement. Dans le peuplement par le script, le chunk peuplé est le chunk Zotero créé depuis le JSON de la vague (gestuel : [skill Conduire la vague, référence chunks-narration](../ressources/hermes-agent/profil-narragora/skills/enquete-vague.md)), et c'est la **clé Zotero** du chunk qui fait l'identité du `TextChunk` peuplé dans l'ABox — la citation en est le contenu, pas la clé. Une proposition sans assertion, ou dont l'assertion ne porte aucun chunk de la vague, est rejetée par le script. Le détail technique vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md).
 
 Chaque proposition peuplée porte en outre l'ID de la vague d'enquête (le détail des contrôles vit dans la skill [Piloter Kumu](../ressources/hermes-agent/profil-narragora/skills/enquete-kumu.md)).
 
@@ -81,7 +82,7 @@ Situer, c'est rendre explicite cette mise en récit. Un énoncé n'est jamais ne
 |---|---|---|
 | Opération 4 zappée | « c'est un fait, pas un récit » | Toujours demander qui parle, et dans quel récit. |
 | Énoncé vague | « les acteurs se sont opposés » | La grille répond d'elle-même (*qui, précisément ? où est-ce écrit ?*) |
-| Proposition non sourcée | une affirmation sans chunk | Pas de chunk = pas de proposition |
+| Proposition non sourcée | une affirmation sans assertion | Pas d'assertion sourcée par un chunk = pas de proposition |
 | Rôle implicite | l'acteur est relié sans rôle | Toute participation porte un rôle (organisateur, scribe, expert...) |
 
 [^crm]: Crofts, N., Doerr, M., Gill, T., Stead, S., & Stiff, M. (eds.) (2023). *Definition of the CIDOC Conceptual Reference Model*. ISO 21127:2023. [cidoc-crm.org](https://cidoc-crm.org/)
