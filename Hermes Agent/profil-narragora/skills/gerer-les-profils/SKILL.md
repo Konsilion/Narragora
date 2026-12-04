@@ -50,7 +50,7 @@ La référence complète vit dans [references/creer-enquete.md](references/creer
 ## La procédure de renommage
 
 1. Déplacer le dossier du dépôt : `mv ~/.narragora/<ancien-nom>/ ~/.narragora/<nouveau-nom>/`.
-2. Recâbler l'instance LightRAG : nom du service, `profiles:`, montage bind et `env_file` dans le compose racine, port inchangé ou réattribué. Le bloc profilé suit la référence lightrag de la skill Gérer la stack (`Hermes Agent/profil-narragora/skills/gerer-la-stack/references/lightrag.md`). La clé de la section `instances_lightrag` du fichier officiel suit le nom du conteneur : la réécrire, sinon `llm-config.py` ne retrouve plus l'instance.
+2. Recâbler l'instance LightRAG : nom du service, `profiles:`, montage bind et `env_file` dans le compose racine, port inchangé ou réattribué. Le bloc profilé suit la référence lightrag de la skill Gérer la stack (`Hermes Agent/profil-narragora/skills/gerer-la-stack/references/lightrag.md`). La clé de la section `instances_lightrag` du `narragora-config.yaml` du dépôt suit le nom du conteneur : la réécrire, sinon `llm-config.py` ne retrouve plus l'instance.
 3. Recâbler le `.env` du `Bibliotheque/RAG/` du dépôt : `WORKSPACE=enquete-<nouveau-nom>`.
 4. Recâbler le dépôt distant : son renommage se décide avec le professionnel.
 5. Vérifier : tour réel du profil, health de l'instance.

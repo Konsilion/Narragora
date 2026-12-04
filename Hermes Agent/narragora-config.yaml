@@ -8,12 +8,16 @@
 # variable d'environnement (key_env), lue dans l'environnement du poste ou
 # ~/.hermes/.env.
 #
-# Périmètre géré : le LLM de la stack (Hindsight), toutes les instances
-# LightRAG du poste (rôles LLM et embedding), le profil Hermes « narragora »,
-# les outils ABox (individu.py lit ce fichier directement à l'exécution).
+# Périmètre géré : le LLM de la stack (Hindsight), l'instance LightRAG de la
+# Documentation (rôles LLM et embedding), le profil Hermes « narragora », les
+# outils ABox (individu.py lit ce fichier directement à l'exécution).
 # L'effort de raisonnement se déclare par bloc llm, extraction ou chat
 # (effort_raisonnement, valeurs none / low / high / max), llm-config.py l'applique là
 # où un réglage existe.
+#
+# Chaque dépôt porte son propre narragora-config.yaml : celui-ci règle la
+# Documentation, le dépôt d'une enquête règle son instance, ses fournisseurs et
+# ses efforts dans le sien. Aucune instance d'enquête ne se déclare ici.
 #
 # Les instances LightRAG se déclarent en fin de fichier, sous
 # instances_lightrag, une section par conteneur, chacune indépendante
@@ -79,8 +83,8 @@ profils_hermes:
       effort_raisonnement: max
 
 # =============================================================================
-# Les instances LightRAG du poste, une section par conteneur, en fin de
-# fichier pour les tenir toutes ensemble. Chaque section est indépendante :
+# Les instances LightRAG déclarées par ce dépôt, une section par conteneur, en
+# fin de fichier. Chaque section est indépendante :
 # son fournisseur, ses modèles, ses efforts et son embedding ne valent que pour
 # elle. Chaque instance a deux rôles LLM distincts, extraction et chat.
 # extraction construit le graphe, il exige un modèle à réponse texte simple et
@@ -92,7 +96,7 @@ profils_hermes:
 # compose de la stack le nomme ; llm-config.py en déduit le service, le .env
 # privé (WORKSPACE, hôtes, clés) et le .env.lightrag versionné (identité du
 # corpus). Une section sans bloc embedding n'est pas traitée comme une
-# instance LightRAG.
+# instance LightRAG. Une enquête déclare la sienne dans le fichier de son dépôt.
 # =============================================================================
 instances_lightrag:
   # Instance de la Documentation, service lightrag du compose, port 9621.
@@ -102,27 +106,6 @@ instances_lightrag:
       effort_raisonnement: none  # aucun raisonnement, low explose les tokens de réflexion sur ce modèle
     chat:
       model: deepseek-v4.1-flash:1017   # la requête peut raisonner, l'extraction non
-      effort_raisonnement: high
-    embedding:
-      provider: openrouter
-      model: mistralai/mistral-embed-2312
-      dim: 1024
-
-  # Instance de l'enquête know-how-4c, service lightrag-know-how-4c du
-  # compose, port 9622. Passée sur Ollama Cloud et OpenRouter le 3 décembre
-  # 2026, comme la Documentation, pour sortir du plafond de dépense Mistral
-  # (402 sur toute requête, clé valide).
-  # L'embedding a changé d'identité (mistral-embed vers
-  # mistralai/mistral-embed-2312, même dimension) : ses vecteurs se
-  # reconstruisent par lightrag-rebuild-vdb, le corpus lui-même ne bouge pas.
-  narragora-lightrag-know-how-4c-1:
-    extraction:
-      provider: ollama-cloud
-      model: deepseek-v4.1-flash:1017
-      effort_raisonnement: none
-    chat:
-      provider: ollama-cloud
-      model: deepseek-v4.1-flash:1017
       effort_raisonnement: high
     embedding:
       provider: openrouter
