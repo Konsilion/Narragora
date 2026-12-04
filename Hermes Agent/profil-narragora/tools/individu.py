@@ -23,7 +23,11 @@ SOUS-COMMANDES
                registre des chunks est chunk.json ; normalisation, fusion
                intra-extraction (P1), rapprochement inter-vagues (P7),
                résolution des IRI inclus ; P5 : extraction par sections
-               au-delà de SEUIL_SECTIONS (12000 caractères) ou --sections ;
+               au-delà de SEUIL_SECTIONS (12000 caractères) ou --sections —
+               un lot sans titres markdown (assertions localisées) se coupe
+               sur ses lignes d'assertion, chaque section portant sa propre
+               table de chunks, sans quoi une réponse unique dépasse la
+               fenêtre de sortie du modèle (finish_reason=length) ;
                P6 : relance --gleaning « qu'as-tu manqué » (passe unique
                uniquement, ignorée en mode sections) ; tolérance cache LLM :
                purge et un seul rappel si le JSON en cache est invalide
@@ -299,7 +303,7 @@ Schéma JSON STRICT à produire :
   ],
   "propositions": [
     {"slug": "slug-lisible", "label": "Intitulé court de l'affirmation", "texte": "l'affirmation reformulée en 1 phrase, avec son porteur",
-     "event_sujet": "slug de l'événement dont cette proposition rend compte",
+     "event_sujet": "slug de l'événement dont cette proposition rend compte (OBLIGATOIRE : si aucun événement ne porte l'affirmation, créez dans evenements celui qu'elle documente et référencez-le ; une proposition sans événement est rejetée)",
      "predicat": "PREDICAT_AUTORISE", "objet_slug": "slug de l'entité objet",
      "source_slug": "slug de l'inscription qui la porte, ou null",
      "chunk_key": "CLÉ du marqueur [[CHUNK:CLÉ]] qui source l'affirmation (OBLIGATOIRE : sans chunk, pas de proposition sourcée)"}
@@ -312,7 +316,9 @@ Contraintes ABSOLUES :
 - "nature" d'acteur : une valeur EXACTE de : personne, organisation. Toute personne physique (nom propre individuel) est « personne » ; tout collectif (collectivité, société, syndicat, association, instance, agence, bureau d'études, régie) est « organisation ».
 - "predicat" de proposition : une valeur EXACTE de : crm:P129_is_about, crm:P67_refers_to, crm:P12_occurred_in_the_presence_of, crm:P14_carried_out_by, crm:P7_took_place_at, crm:P10_falls_within, :hasEntity, :causallyDependsOn, :isPresentedBefore, :partOfNarrative.
 - "chunk_key" de proposition : la CLÉ (8 caractères alphanumériques) d'un marqueur [[CHUNK:CLÉ]] présent dans le lot d'assertions. OBLIGATOIRE : toute affirmation sourcée par un marqueur [[CHUNK:CLE]] doit porter la clé de ce marqueur ; sans chunk, pas de proposition sourcée.
-- Quand le message utilisateur commence par une « Table des chunks cités », les labels des inscriptions citées par ces chunks REPRENSENT LES TITRES EXACTS de la table, l'année de la narration pouvant suivre le titre entre parenthèses.
+- "event_sujet" OBLIGATOIRE : aucune proposition sans événement. Une affirmation documentaire qui ne se rattache à aucun événement du récit porte l'événement qu'elle documente (production, adoption, publication, réunion, mesure), créé dans evenements s'il manque.
+- Une proposition par affirmation : deux affirmations distinctes ne partagent JAMAIS le même triplet (event_sujet, predicat, objet_slug). Un triplet réutilisé pour deux faits fusionne les propositions et fait perdre le texte propre de chacune ; donnez à chaque fait son événement ou son objet distinct.
+- Quand le message utilisateur porte une « Table des chunks cités », les labels des inscriptions citées par ces chunks REPRENNENT LES TITRES EXACTS de la table, l'année de la narration pouvant suivre le titre entre parenthèses.
 - Les slugs : minuscules, mots séparés par des tirets, stables et référencés : tout slug cité (lieu_slug, acteur_slug, entites, sujets, event_sujet, objet_slug, source_slug, presente_avant, cause) DOIT être défini dans acteurs, lieux, inscriptions ou evenements.
 - N'utilise AUCUNE classe d'ontologie, AUCUN IRI : uniquement les champs ci-dessus.
 - Extrais uniquement ce que les assertions disent ; n'invente pas de dates. Une controverse = deux propositions distinctes (une par porteur).
@@ -1873,18 +1879,65 @@ def registre_depuis_chunks(chunks):
     return registre, ordre
 
 
+def table_chunks(registre, cles=None):
+    """Table « [[CHUNK:clé]] -> titre EXACT de l'inscription » (toutes, ou les clés données)."""
+    lignes = ["Table des chunks cités ci-dessous (clé du marqueur -> titre EXACT de l'inscription Zotero source)."]
+    for cle in sorted(registre if cles is None else cles):
+        if cle in registre:
+            lignes.append("  [[CHUNK:%s]] -> %s" % (cle, registre[cle].get("inscription_titre") or ""))
+    return "\n".join(lignes)
+
+
 def texte_assertions(assertions, registre):
     """Texte soumis au modèle : table des chunks cités, puis une ligne par assertion."""
-    lignes = ["Table des chunks cités ci-dessous (clé du marqueur -> titre EXACT de l'inscription Zotero source)."]
-    for cle in sorted(registre):
-        lignes.append("  [[CHUNK:%s]] -> %s" % (cle, registre[cle].get("inscription_titre") or ""))
-    lignes.append("")
+    lignes = [table_chunks(registre), ""]
     for assertion in assertions:
         if assertion.get("tri") == "rejetee":
             continue
         marqueurs = " ".join("[[CHUNK:%s]]" % k for k in assertion.get("chunk_keys") or [])
         lignes.append("- %s %s" % (marqueurs, normaliser(assertion.get("texte"))))
     return "\n".join(lignes)
+
+
+def sections_assertions(assertions, registre, seuil=SEUIL_SECTIONS):
+    """Sections de taille bornée d'un lot d'assertions sans titres markdown (P5).
+
+    Un lot d'assertions localisées ne porte aucun titre : le découper sur les
+    seuls titres rendrait une section unique, dont la réponse dépasse la
+    fenêtre de sortie du modèle (finish_reason=length). Le lot se coupe donc
+    sur ses LIGNES d'assertion, jamais au milieu d'une ligne, sous `seuil`
+    caractères de corps ; une assertion plus longue que le seuil forme sa
+    propre section. Chaque section porte SA table de chunks (ceux qu'elle
+    cite) : la correspondance [[CHUNK:clé]] -> titre exact de l'inscription
+    reste disponible au modèle section par section, sans quoi il ne peut pas
+    rendre les titres exacts. Le titre est un compte lisible
+    (« assertions 1-58 sur 387 »). Renvoie [(titre, texte_de_la_section)].
+    """
+    lignes, cles_par_ligne = [], []
+    for assertion in assertions:
+        if assertion.get("tri") == "rejetee":
+            continue
+        cles = [k for k in assertion.get("chunk_keys") or [] if k]
+        marqueurs = " ".join("[[CHUNK:%s]]" % k for k in cles)
+        lignes.append("- %s %s" % (marqueurs, normaliser(assertion.get("texte"))))
+        cles_par_ligne.append(cles)
+    if not lignes:
+        return []
+    bornes, debut, taille = [], 0, 0
+    for rang, ligne in enumerate(lignes):
+        longueur = len(ligne) + 1
+        if rang > debut and taille + longueur > seuil:
+            bornes.append((debut, rang))
+            debut, taille = rang, 0
+        taille += longueur
+    bornes.append((debut, len(lignes)))
+    sections = []
+    for debut, fin in bornes:
+        cles = {k for groupe in cles_par_ligne[debut:fin] for k in groupe}
+        corps = "\n".join(lignes[debut:fin])
+        sections.append(("assertions %d-%d sur %d" % (debut + 1, fin, len(lignes)),
+                         table_chunks(registre, cles) + "\n\n" + corps))
+    return sections
 
 # --------------------------------------------------------------------------- #
 # Garde narrative (déterministe, avant tout appel au modèle) : le cache
@@ -2220,6 +2273,10 @@ def extraire(args):
     sections = None
     if args.sections or len(texte) > SEUIL_SECTIONS:
         sections = decouper_sections(texte)
+        if len(sections) <= 1:
+            # lot sans titres markdown (assertions localisées) : découpage borné
+            # sur les lignes d'assertion, chaque section portant sa table de chunks
+            sections = sections_assertions(assertions, registre)
         print("Mode sections (P5) : %d section(s) (lot d'assertions de %d caractères%s%s)."
               % (len(sections), len(texte),
                  ", seuil de %d dépassé" % SEUIL_SECTIONS if len(texte) > SEUIL_SECTIONS else "",
