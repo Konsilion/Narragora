@@ -29,7 +29,7 @@ git:hash a owl:DatatypeProperty ;
 
 
 # ---------------------------------------------------------------------------
-# Depot Narragora (crmdig:D1, aucune classe git, cf. module git-crm)
+# Depot recense (crmdig:D1, aucune classe git, cf. module git-crm)
 # ---------------------------------------------------------------------------
 nar:depotNarragora a crmdig:D1_Digital_Object ;
     rdfs:label "Depot Git de la documentation Narragora"@fr ;
@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (426), synchronisés depuis git log
+# Commits (429), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -4729,4 +4729,37 @@ nar:commit1712357f8131 a git:Commit ;
 nar:ts-commit1712357f8131 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-04T12:39:38+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-04T12:39:38+01:00"^^xsd:dateTime .
+
+nar:commit4af682a4907f a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "4af682a4907fa616376a06b315226d608e3aac39"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit4af682a4907f ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit4af682a4907f a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-04T12:39:38+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-04T12:39:38+01:00"^^xsd:dateTime .
+
+nar:commita697e34b7b4c a git:Commit ;
+    rdfs:label "scripts : la garde narrative du peuplement — un cache non cité par les narrative"@fr ;
+    git:hash "a697e34b7b4c70e316788eb0f9761b8ffc4602ad"^^xsd:string ;
+    crm:P3_has_note "scripts : la garde narrative du peuplement — un cache non cité par les narratives est refusé avant tout appel au modèle (--narratif obligatoire, extraction comme registration, --liste-non-citees, --selftest)"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commita697e34b7b4c ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commita697e34b7b4c a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-04T13:03:29+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-04T13:03:29+01:00"^^xsd:dateTime .
+
+nar:commit1b2046a253fe a git:Commit ;
+    rdfs:label "abox : le libellé et le chemin du dépôt se dérivent du dépôt — plus de « documen"@fr ;
+    git:hash "1b2046a253fe3f80882e7a36cf6503d84666aca4"^^xsd:string ;
+    crm:P3_has_note "abox : le libellé et le chemin du dépôt se dérivent du dépôt — plus de « documentation Narragora » collé sur une enquête"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit1b2046a253fe ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit1b2046a253fe a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-04T13:03:29+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-04T13:03:29+01:00"^^xsd:dateTime .
 
