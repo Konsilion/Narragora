@@ -33,7 +33,7 @@ git:hash a owl:DatatypeProperty ;
 # ---------------------------------------------------------------------------
 nar:depotNarragora a crmdig:D1_Digital_Object ;
     rdfs:label "Depot Git de la documentation Narragora"@fr ;
-    rdfs:comment "Le depot Git /home/bremonni/.narragora/narragora, generé par recenser-commits.py le 2026-12-04."@fr .
+    rdfs:comment "Le depot Git ., generé par recenser-commits.py le 2026-12-04."@fr .
 
 # ---------------------------------------------------------------------------
 # Acteurs (E39)
@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (413), synchronisés depuis git log
+# Commits (418), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -4586,4 +4586,59 @@ nar:commit10399a0b4c4e a git:Commit ;
 nar:ts-commit10399a0b4c4e a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-04T00:44:23+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-04T00:44:23+01:00"^^xsd:dateTime .
+
+nar:commitbb5d83d4dfc7 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "bb5d83d4dfc78933e304fe6dee0a6783cb7bd051"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitbb5d83d4dfc7 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitbb5d83d4dfc7 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-04T00:44:28+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-04T00:44:28+01:00"^^xsd:dateTime .
+
+nar:commitbaacf7b319cb a git:Commit ;
+    rdfs:label "doc : la chaîne de citation à quatre étages — l'assertion est un item, le chunk "@fr ;
+    git:hash "baacf7b319cbfa02f49200550a25decc01c982c9"^^xsd:string ;
+    crm:P3_has_note "doc : la chaîne de citation à quatre étages — l'assertion est un item, le chunk naît du JSON avant le récit"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitbaacf7b319cb ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitbaacf7b319cb a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-04T11:01:01+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-04T11:01:01+01:00"^^xsd:dateTime .
+
+nar:commit0be64287bd53 a git:Commit ;
+    rdfs:label "skills : l'assertion devient un objet de bibliothèque, la narration cite des ass"@fr ;
+    git:hash "0be64287bd537208d5f3f7e67c98018e1d25f2eb"^^xsd:string ;
+    crm:P3_has_note "skills : l'assertion devient un objet de bibliothèque, la narration cite des assertions"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit0be64287bd53 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit0be64287bd53 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-04T11:01:01+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-04T11:01:01+01:00"^^xsd:dateTime .
+
+nar:commit7e876d5ca8b8 a git:Commit ;
+    rdfs:label "skills : reversement de la dérive du profil — revue des clés valeur par valeur, "@fr ;
+    git:hash "7e876d5ca8b8584ec069b74081708b84fed94a27"^^xsd:string ;
+    crm:P3_has_note "skills : reversement de la dérive du profil — revue des clés valeur par valeur, ABox d'introspection régénérée après chaque commit"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit7e876d5ca8b8 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit7e876d5ca8b8 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-04T11:01:01+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-04T11:01:01+01:00"^^xsd:dateTime .
+
+nar:commit447fca3e11aa a git:Commit ;
+    rdfs:label "outils : chunk.py et assertion.py au standard de la chaîne, verifier-chaine-cita"@fr ;
+    git:hash "447fca3e11aa98312cc9bd32e72517887fc92905"^^xsd:string ;
+    crm:P3_has_note "outils : chunk.py et assertion.py au standard de la chaîne, verifier-chaine-citations.py pour le contrôle déterministe"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit447fca3e11aa ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit447fca3e11aa a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-04T11:01:01+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-04T11:01:01+01:00"^^xsd:dateTime .
 
