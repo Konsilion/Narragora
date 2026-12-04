@@ -33,7 +33,7 @@ git:hash a owl:DatatypeProperty ;
 # ---------------------------------------------------------------------------
 nar:depotNarragora a crmdig:D1_Digital_Object ;
     rdfs:label "Depot Git de la documentation Narragora"@fr ;
-    rdfs:comment "Le depot Git ., generé par recenser-commits.py le 2026-12-04."@fr .
+    rdfs:comment "Le depot Git /home/bremonni/.narragora/narragora, generé par recenser-commits.py le 2026-12-04."@fr .
 
 # ---------------------------------------------------------------------------
 # Acteurs (E39)
@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (422), synchronisés depuis git log
+# Commits (424), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -4685,4 +4685,26 @@ nar:commitf47b4c894298 a git:Commit ;
 nar:ts-commitf47b4c894298 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-04T11:07:46+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-04T11:07:46+01:00"^^xsd:dateTime .
+
+nar:commitdf40a5715ae6 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "df40a5715ae61ee2edca44da1b2e68b965e20aea"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitdf40a5715ae6 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitdf40a5715ae6 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-04T11:07:46+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-04T11:07:46+01:00"^^xsd:dateTime .
+
+nar:commite65bf40dbf87 a git:Commit ;
+    rdfs:label "skills : la chaîne de citation payée par la vague 1 — vérificateur, API Zotero, "@fr ;
+    git:hash "e65bf40dbf87efc1e540df1c75784a1a893fff12"^^xsd:string ;
+    crm:P3_has_note "skills : la chaîne de citation payée par la vague 1 — vérificateur, API Zotero, rédaction déléguée, miroir"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commite65bf40dbf87 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commite65bf40dbf87 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-04T12:27:26+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-04T12:27:26+01:00"^^xsd:dateTime .
 
