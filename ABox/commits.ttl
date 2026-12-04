@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (418), synchronisés depuis git log
+# Commits (420), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -4641,4 +4641,26 @@ nar:commit447fca3e11aa a git:Commit ;
 nar:ts-commit447fca3e11aa a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-04T11:01:01+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-04T11:01:01+01:00"^^xsd:dateTime .
+
+nar:commitbb87c2965728 a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "bb87c29657284420cc3d9a46ca3a0b270d63cab0"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitbb87c2965728 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitbb87c2965728 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-04T11:01:04+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-04T11:01:04+01:00"^^xsd:dateTime .
+
+nar:commit7a0997bf78a1 a git:Commit ;
+    rdfs:label "skills : le registre et le vérificateur dans le gestuel de la vague — reversemen"@fr ;
+    git:hash "7a0997bf78a14be26f894b2ffb6b2465fe1ec3c7"^^xsd:string ;
+    crm:P3_has_note "skills : le registre et le vérificateur dans le gestuel de la vague — reversement de la dérive du profil"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit7a0997bf78a1 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit7a0997bf78a1 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-04T11:01:31+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-04T11:01:31+01:00"^^xsd:dateTime .
 
