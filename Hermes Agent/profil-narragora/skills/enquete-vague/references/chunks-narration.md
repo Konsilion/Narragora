@@ -85,6 +85,22 @@ Une narration dont les chips pointent l'inscription directement (doctrine antér
 4. **Réécrire chaque note narrative** : chips remplacés par des chips pointant les Assertions — jamais un chunk, jamais l'inscription —, registre repeuplé depuis le CSL JSON des assertions, PUT sur la note existante avec version à jour.
 5. **Construire le mapping chip → assertion par appariement** : chaque entrée du cache `chunk.json` porte le slug d'inscription, la citation et la localisation, chaque assertion enregistrée porte `assertion_key` et `chunk_keys` — apparier chaque chip après avoir vérifié par paires que les trois champs correspondent entre le lot et le cache, avant de remplacer le moindre chip.
 
+## Le contrôle de la chaîne après la registration
+
+Deux commandes, toujours dans cet ordre : l'autotest d'abord, un contrôle non discriminant rendant un faux « zéro faute ».
+
+```bash
+python3 tools/verifier-chaine-citations.py --selftest
+python3 tools/verifier-chaine-citations.py --group <valeur du .env> \
+  --assertions <clé de la collection Assertions> --chunks <clé de la collection Chunks> \
+  --corpus <clé du corpus final> --assertions-json assertions_vague<N>.json \
+  --chunk-json chunk_vague<N>.json --registre assertions_vague<N>.registre.json
+```
+
+- `--snapshot <fichier>` rejoue hors ligne un instantané déjà tiré ; `--json` sert l'agent ; codes de sortie `0` chaîne conforme, `1` faute, `2` erreur d'usage ; pagination vérifiée contre le total annoncé, aucune conclusion sur une lecture bornée ;
+- le verdict nomme les écarts par code (`CHIP_ABSENT`, `CHIP_NON_CHUNK`, `CHIP_HORS_COLLECTION`, `VERBATIM_DIVERGENT`, `REL_CIBLE_NON_INSCRIPTION`, `REGISTRE_MANQUANT`…), chaque code désignant un objet précis : on corrige l'objet, jamais le contrôle ;
+- les lignes « remarque » ne sont pas des fautes : un titre décalé du rang du JSON, une note de compte rendu dans le corpus final s'y lisent sans invalider la chaîne.
+
 ## Le chunk côté « 2 - Apres Kumu »
 
 La consolidation de la v2 peut créer de nouveaux chunks : les assertions issues de la mise à jour passent par le même flux `chunk.py`, vers la collection « Chunks » du côté « 2 - Apres Kumu » (sous « Narratives »). La numérotation et la déduplication y suivent les mêmes règles, chaque chunk restant lié à son inscription du corpus final.
@@ -107,3 +123,4 @@ Le retrait d'un chunk laisse un trou dans la série (« Chunk 2 » en tête apr�
 - La ligne « Type Narragora : <libellé> (thsna:<Terme>) » d'une inscription doit rester seule sur sa ligne et close à la parenthèse : tout texte ajouté après (annotation « graine », commentaire) casse le parse du type par le script et rend `inscription_type` null dans le cache `chunk.json` — le raccord ABox du peuplement s'en trouve amputé pour toutes les assertions de cette inscription.
 - La clé API ne s'affiche jamais dans la sortie, un compte rendu ou un commit — elle vit dans le `.env` du profil.
 - Un trou de numérotation ne se comble pas d'office : la renumérotation générale casse le mapping lot ↔ cache du gestuel de reprise et ouvre des collisions de déduplication — proposer le retitrage minimal d'un seul chunk (section « Le retitrage d'un chunk ») et laisser l'enquêteur choisir lequel.
+- Un témoin de test créé dans la vraie bibliothèque est **définitif** (aucune suppression sans ordre) et prend les premiers numéros de la série : une passe d'essai sur `--limite 5` consomme les titres « Assertion 1 » à « Assertion 5 » hors de l'ordre du fichier, et la passe complète qui suit numérote à partir de là — le rang du titre ne coïncide plus avec l'ordre du JSON. La jointure passe par `assertion_id` et le registre, jamais par le rang ; l'écart se lit en remarque au contrôle et ne se répare pas par renumérotation. Un essai sur cinq objets se paie donc une fois pour toutes : le mandater en connaissance de cause, ou l'accepter.
