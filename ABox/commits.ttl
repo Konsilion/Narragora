@@ -42,7 +42,7 @@ nar:acteurbremonniigemcpn181ugafr a crm:E39_Actor ;
     rdfs:label "Nicolas Brémond"@fr .
 
 # ---------------------------------------------------------------------------
-# Commits (420), synchronisés depuis git log
+# Commits (422), synchronisés depuis git log
 # ---------------------------------------------------------------------------
 nar:commit8c5aacd2f434 a git:Commit ;
     rdfs:label "Documentation kNOW-HOW +4°C : état avant push GitHub"@fr ;
@@ -4663,4 +4663,26 @@ nar:commit7a0997bf78a1 a git:Commit ;
 nar:ts-commit7a0997bf78a1 a crm:E52_Time-Span ;
     crm:P82a_begin_of_the_begin "2026-12-04T11:01:31+01:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2026-12-04T11:01:31+01:00"^^xsd:dateTime .
+
+nar:commit86422c3aaf7d a git:Commit ;
+    rdfs:label "abox : commits.ttl régénéré"@fr ;
+    git:hash "86422c3aaf7d5255c930af9891065f4dfda72f8d"^^xsd:string ;
+    crm:P3_has_note "abox : commits.ttl régénéré"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commit86422c3aaf7d ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commit86422c3aaf7d a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-04T11:01:36+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-04T11:01:36+01:00"^^xsd:dateTime .
+
+nar:commitf47b4c894298 a git:Commit ;
+    rdfs:label "merge : la chaîne de citation à quatre étages entre dans le standard"@fr ;
+    git:hash "f47b4c89429848dca4cb4d2dec64d748f2ca0bea"^^xsd:string ;
+    crm:P3_has_note "merge : la chaîne de citation à quatre étages entre dans le standard"@fr ;
+    git:auteur nar:acteurbremonniigemcpn181ugafr ;
+    git:le nar:ts-commitf47b4c894298 ;
+    git:dansDepot nar:depotNarragora .
+nar:ts-commitf47b4c894298 a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2026-12-04T11:07:46+01:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2026-12-04T11:07:46+01:00"^^xsd:dateTime .
 
